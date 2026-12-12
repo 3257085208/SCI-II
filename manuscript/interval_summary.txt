@@ -1,0 +1,10 @@
+== Round-level summary (independent runs; percentile bootstrap 95% CI, indicative) ==
+
+knee L3 HTTP P99: runs=['4.45', '4.63', '4.54', '4.34', '6.34'] mean=4.86 CI95=[4.42, 5.60] range=[4.34, 6.34]
+knee L4 HTTP P99: runs=['21.08', '22.32', '23.81', '23.57', '28.00'] mean=23.76 CI95=[22.08, 26.03] range=[21.08, 28.00]
+censoring naive estimate: n=7 mean=1.50 CI95=[1.50, 1.50]
+censoring aware estimate: n=7 mean=5.00 CI95=[5.00, 5.00]
+censoring released HTTP P99: n=7 mean=20.75 CI95=[19.01, 22.46] range=[16.69, 24.98]
+censoring quota   HTTP P99: n=7 mean=11.50 CI95=[10.19, 12.82] range=[9.16, 13.99]
+synthesis HTTP P99: passes=['2.54', '2.82', '3.01', '3.46'] mean=2.96 CI95=[2.66, 3.30]
+synthesis Redis P99: passes=['2.07', '7.55', '2.70', '3.35'] mean=3.92 CI95=[2.38, 6.34]
