@@ -1,0 +1,1514 @@
+%% ---------------------------------------------------------------------------
+%%  Journal of Grid Computing (Springer) -- manuscript source
+%%  Single-column A4 layout, Springer caption/label conventions.
+%%  Compile:  tectonic -X compile main.tex      (or pdflatex main.tex twice)
+%%  If the editors ask for the official Springer Nature template, keep this
+%%  body and swap the preamble for \documentclass[sn-basic]{sn-jnl}.
+%% ---------------------------------------------------------------------------
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{textcomp}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,left=18mm,right=18mm,top=20mm,bottom=22mm,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{listings}
+\usepackage[font=small,labelfont=bf,labelsep=quad,justification=raggedright,singlelinecheck=false]{caption}
+\usepackage{float}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\captionsetup[figure]{name=Fig.}
+\setlength{\emergencystretch}{3em}
+\tolerance=1500
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,breakatwhitespace=false,
+        columns=fullflexible,keepspaces=true,frame=single,framesep=2pt,
+        xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+\renewcommand{\arraystretch}{1.08}
+\makeatletter
+\renewcommand{\@biblabel}[1]{#1.}
+\makeatother
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Observation-Calibrated Safe Capacity for Oversubscribed Cloud Hosts\par}
+\vspace{12pt}
+{\large Kaixiang Nie\par}
+\vspace{6pt}
+Fujian Chuanzheng Communications College, Fuzhou, Fujian, China\par
+\vspace{4pt}
+{\small Corresponding author: Kaixiang Nie, \url{me@niekaixiang.com}\par}
+\end{center}
+\vspace{10pt}
+\begin{center}\bfseries Abstract\end{center}
+\noindent Small providers sell cheap virtual private servers (VPS) by packing many mostly idle tenants onto a few
+physical cores, so oversubscription is the arithmetic of the business rather than an option. Capacity
+decisions in this market usually rest on three numbers: the usage a tenant reports, the average host
+utilization, and a static oversubscription ratio. Each of them fails here for a structural reason. A binding
+quota truncates demand, so reported usage is only a lower bound; we characterise when a throttle-corrected
+estimate recovers demand, and construct a case in which no estimator that sees only aggregate usage and
+throttle counters can be correct for all workloads. Tenant bursts share phase structure, so two fleets with
+the same average duty differ several-fold in the capacity they can carry, 28 against 8 seats at 20\% duty and
+a customer bar of P5 at or above 70\%. Sampling resolution then decides whether the bursts are visible at
+all. We combine the three into a capacity procedure, a corrected demand estimate, a phase-aware admission
+rule and a sampling requirement, implemented as a controller and evaluated on a nested host, a 96-thread
+machine carrying a 64-VM fleet, and read-only telemetry from two production hosts. The controller holds the
+customer bar at 16-20 tenants under randomized phases and stops at 8 under aligned phases, where a
+utilization-based baseline oversells to 40 and drops customer P5 to 16\%.
+
+{\raggedright\noindent{\bfseries Keywords}\quad Cloud resource management; Oversubscription; Admission control; Censored demand; Tail latency; Virtualization\par}
+
+{\raggedright\noindent{\bfseries Mathematics Subject Classification (MSC 2020)}\quad 68M14; 68M20; 90B18; 62G15\par}
+
+\vspace{10pt}
+
+\section{Introduction}
+
+\subsection{Setting}
+
+Cheap virtual private servers are sold on the assumption that most tenants stay idle most of the time. A provider buys a few physical cores and sells a much larger number of small VMs, so oversubscription is not an optimization the provider may adopt but the arithmetic of the business: ``1 core, 2 GB'' is affordable because the tenant rarely asks for its core. Two hosts we operate show the scale. One carries 64 customer VMs (70 vCPUs configured) on 4 physical cores, 8 logical threads. The other configures 285 VMs, of which 276 run, on 50 cores: 8.3x vCPU and 2.0x memory oversubscription in steady state.
+
+The question a provider faces is therefore not whether to oversubscribe but how far, and the answer has to come from data the provider actually has. That data is poorer than it looks. Reported usage, average utilization and a static oversubscription ratio are the three numbers such decisions usually rest on, and each of them fails in this operating regime for a different structural reason.
+
+\subsection{Why the usual capacity numbers fail}
+
+\emph{Censoring.} CPU quotas are standard here and they protect the host, but they also destroy the signal the provider needs. Once a tenant reaches its cap, its usage stops tracking its demand: a tenant throttled at 50\% while asking for 100\% looks, in aggregate counters, like a tenant that wants half a core. Section 3.3.1 shows that better aggregation does not remove the ambiguity, because two processes can produce identical (usage, throttle) observations with different demand; no estimator that sees only these counters is correct for all workloads. What can be certified is narrower, a point estimate of the mean over the running stretch together with a floor $q(1+t)$ that holds under continuous saturation.
+
+\emph{Phase.} Capacity is governed by when tenants work, not by how much they work on average. At the same 20\% duty, 64 tenants in random phase safely sell 28 seats at the customer bar (P5 $\geq$ 70\% of baseline, with a fine-scanned boundary of [28,32)), while the same tenants fully aligned sell 8 (boundary [8,10)). The reverse ordering appears as well: a fleet that is 35\% busy overall collapses while a fleet that is 98\% busy stays healthy. Utilization cannot separate these cases. One-second per-tenant history can, and the phase of incoming tenants can to some extent be arranged at provisioning time.
+
+\emph{Resolution.} The sampling rate has to resolve the bursts whose collisions the controller prices. A monitor averaging over a window longer than the burst reports the mean of a signal it never saw, which is why the same policy can look safe in one configuration and oversell in another.
+
+The three failures have one cause: the host observes less than it needs. We treat that as a design problem rather than a modelling one, and ask what observation set is necessary and how small it can be while still supporting a safe admission decision. Section 3.6 answers the first half of that question for the capabilities we use; the evaluation answers the second half for our workload family.
+
+\subsection{Approach}
+
+Fig.\ 1 shows the study pipeline. Two testbeds make the questions measurable: a nested Proxmox VE host (4 vCPU, 19.5 GiB, 16 tenants) and a bare-metal machine (2x Xeon 8259CL, 96 threads, 991 GiB, a 64-VM fleet), with isolation claims checked against the SMT and NUMA topology. Read-only telemetry from the two production hosts anchors the workload model.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig1.png}
+\caption{Study pipeline: Identify -> Predict -> Actuate with the minimal observation set}
+\label{fig:1}
+\end{figure}
+
+For identification we analyse the censoring estimator (Section 3.3.1), validate it over 90 paired cycles and run a three-estimator ablation (naive, quota-scaled, throttle-corrected) on a mixed-occupancy workload. For prediction we derive a capacity law $N^* = C/(\varphi + (1-\varphi)\rho) = C/(\rho\kappa)$, test it at three mixed-phase operating points, and run an experiment in which only the phase of the tenants changes. For actuation we specify a risk-calibrated admission controller (Section 5.3.1), compare it online against six alternative policies on identical arrival streams, and measure which primitives survive stress: core isolation, memory double gating, IO caps.
+
+\subsection{Results}
+
+Censoring. Five tenants pegged at a 30\% quota report 1.50 cores while their true demand is 5.00 cores, a 3.3x under-report in 7 of 7 rounds. In the 50\%-quota repeat, throttle-corrected estimates match the truth over all 90 cycles while naive ``release'' decisions violate the SLO in 90 of 90. The 30\%-quota rework replicates the direction (naive 3.6x low; corrected median absolute error 0.55 cores, 88/\allowbreak{}90 within $\pm$20\%). A mixed-occupancy ablation (3 pegged and 3 idle at 30\%, truth 3.3) gives aggregate errors of -2.31 for the naive estimator, +0.01 for quota scaling, -0.20 for throttle correction, +2.70 for full-vCPU and -0.16 uncapped. The +0.01 needs a warning: quota scaling is closest here only because bursty peaks saturate the quota, and per tenant it is the corrected estimator that stays exact, while the window-averaged throttle fraction is diluted by idle time for bursty tenants (0.033 against a true 0.10). Estimator choice therefore has to rest on per-tenant correctness, which is why Section 9 turns to multi-resolution throttle sequences.
+
+Phase. The capacity law meets its three mixed-phase break points on the physical host: at $\varphi$ = 0.50 it predicts 13.3 (13 pass, 16 fail), at 0.75 it predicts 10.0 (10 pass, 13 fail), at 0.25 it predicts 20.0 (20-24 pass, 28 fail). Random-phase capacity is 3.5x the aligned figure at the primary bar, and 3.5x to 4x across bars. The utilization counterexample (35\% against 98\%) holds on both testbeds.
+
+Actuation. Isolation is the only primitive that survives every storm we ran, with physical core placement verified. The phase-aware admission stops inside the fine-scanned synchronized bracket (8 seats, where 10 is the first failure) and meets the customer bar. Kernel Samepage Merging reclaims 21.4 GiB, 33.4\% of fleet RAM, with service P99 moving from 0.73 to 0.76 ms; idle ``1 GB'' VMs hold 156-315 MB of host memory once free pages are reported back. Micro-period quotas were re-measured in the same campaign, and the earlier +35\% throughput claim is withdrawn (Section 9.1).
+
+Evidence. The knee rests on 100 rounds in two batches, censoring on 180 cycles in two batches, the combined stress on a 30-round campaign, and the boundary statements on a 4-round fine scan and 3 synchronized rounds. Anomalies are reported rather than smoothed: VMs lost to the OOM killer, degraded rounds, drift between batches. Statistics are round-clustered, with Clopper-Pearson bounds wherever a zero-failure count is quoted.
+
+\subsection{Contributions}
+
+Identification of censoring, validated across batches: the running-stretch-mean estimator and the conditions under which it is exact, a conditional floor, a construction showing aggregate non-identifiability, and validation over 180 cycles and 60 independent rounds in two batches.
+
+A phase-aware admission controller with intervention evidence: the full specification (pseudocode, parameters, calibration protocol), the 14-round comparison against six policies under identical arrival streams, the phase-arrangement intervention that changes capacity 2x to 4x with identical tenants, and fine-scanned boundaries (synchronized [8,10), random [28,32)).
+
+Two supporting results. The safe-capacity approximation and its three prediction artifacts (parametric simulation, empirical forward prediction, online peak envelope) are reported at the quality the measurements support, 4 of 5 cases with zero over-admission, the optimistic synchronized case being vetoed by the online gate; prediction ranks risk here, the gate carries safety. A per-resource efficiency ledger separates gains that tenants cannot see from costs that they can.
+
+Both testbeds, the production telemetry, every script and all raw traces are released.
+
+\subsection{Organization}
+
+Section 2 reviews related work. Section 3 gives the system model, the metrics and the identifiability analysis. Section 4 reports the measurement study that motivates the design, Section 5 specifies the controller and the shaping playbook, and Section 6 documents the implementation and the testbeds. Section 7 evaluates admission and shaping, Section 8 validates the capacity law on the bare-metal host, and Section 9 covers the resource-efficiency modules. Section 10 discusses validity and Section 11 concludes.
+
+\section{Related Work}
+
+\subsection{Oversubscription and Admission in Cloud Platforms}
+
+Oversubscription is central to cloud resource efficiency. AUDIBLE \cite{jandaghi2024audible} (ASPLOS 2024) controls server capacity violations with per-tenant empirical distributions combined convolutionally, and substantially improves packing at hyperscale. Coach \cite{reidys2025coach} (ASPLOS 2025) exploits long-term temporal patterns across all resources, then monitors and mitigates contention. Hestia \cite{wang2026hestia} (SIGCOMM 2026) aggregates workloads by temporal complementarity, using a volatility metric (MCV) to stabilize oversubscription ratios. All three assume long, rich, correlatable history, and all three target platform-side capacity accounting.
+
+Our setting exposes two blind spots in that line when the provider is small. The first is synchronization. Temporal complementarity works because tenant loads are out of phase. When tenant loads synchronize (hourly jobs, batch deployments, attacks), aggregation aligns the spikes, and our one-minute periodic spike timeline is direct evidence. The second is the observability gap. Hyperscalers aggregate over billing windows, whereas small providers protect themselves with hard quotas. Once a quota binds, ``usage'' becomes a censored observation, and Section 5 shows that decisions based on it systematically overestimate headroom (3.3$\times$ underestimate of true demand).
+
+On the admission side, Kerveros \cite{sajal2023kerveros} (OSDI 2023) reports production capacity bookkeeping and buffering in a large public cloud. ProtoHAIL/\allowbreak{}ProtoRAIL \cite{wang2025protorail} learns risk-aware adaptive vCPU oversubscription ratios through prototypical imitation learning, with a human in the loop. Conformal demand envelopes for GPU clusters \cite{chen2024riskgpu} (2024) turn oversubscription into calibrated risk envelopes. SCROOGEVM \cite{jacquet2024scroogevm} adjusts oversubscription ratios from detected host quiescence. RSR \cite{majd2025rsr} (2026) uses calibrated interval prediction to size individual VMs. These works are strong on prediction and calibration, but their evaluation targets are platform-side capacity violations or single-VM sizing. None of them asks which control mechanism actually protects business tail latency on a small host. Our controlled comparisons of CPU quotas, CPU weights, core isolation, memory double-gates and IO caps/\allowbreak{}weights answer that question, and they yield the ``isolation first, hard caps second, no soft priorities'' conclusion.
+
+\subsection{Resource-Control Primitives and Scheduling}
+
+cgroup v2 supplies the entire control surface we use: \texttt{cpu.max} (bandwidth quota and period), \texttt{cpu.weight}, \texttt{memory.high}/\allowbreak{}\texttt{memory.max}, \texttt{memory.swap.max}, \texttt{io.max}/\allowbreak{}\texttt{io.weight}/\allowbreak{}\texttt{io.latency}, and Pressure Stall Information (PSI) \cite{kernel_psi,kernel_cgroupv2_io,kvmforum2021_vcpu_scheduling}. The kernel documentation defines the semantics of each knob but leaves their combined behavior under multi-tenant oversubscription open. Our measurements add facts that matter operationally. Block-IO accounting may bind to the whole-disk device rather than the mounted partition. \texttt{io.weight} distributes bandwidth only when an IO scheduler such as BFQ honors it, so the host default \texttt{none} turns it into a no-op. CPU quotas protect averages and manufacture pulse trains that hurt tail latency. Even 100$\times$ CPU weight does not protect short-request tails on a saturated host.
+
+On the KVM scheduling side, the community has long studied lock-holder preemption and vCPU spinning under oversubscription \cite{kvmforum2021_vcpu_scheduling} (KVM Forum 2021). A December 2025 kernel patch series (sched/\allowbreak{}kvm: Semantics-aware vCPU scheduling for oversubscribed KVM) continues that work with a vCPU debooster and IPI-aware directed yield. These mechanism-level results agree with ours. Tail latency on an oversubscribed host is not an average-value problem. The reliable way to bring tails back under control is to remove the critical workload from the contention set (isolation) rather than to fine-tune priorities within it.
+
+\subsection{Industrial Practice and Tools}
+
+The Kubernetes ecosystem expresses differentiated policies as ``overcommit classes''. Inditex's k8s-overcommit-operator \cite{inditex_k8s_overcommit_operator} rewrites resource requests per workload label, and OpenShift's ClusterResourceOverride \cite{redhat_clusterresourceoverride} controls node density through request/\allowbreak{}limit ratios. KubeVirt \cite{kubevirt_issue15710} exposes a global \texttt{cpuAllocationRatio}, and its community still requests per-VM overcommit overrides (issue \#15710: opened 2025-09, closed unfixed 2026-02). Per-customer oversubscription tiers therefore remain poorly supported in practice. Research prototypes SweetSpotVM/\allowbreak{}SlackVM \cite{jacquet2024sweetspotvm} demonstrate multi-level oversubscription templates with local schedulers. Calabi \cite{calabi_host_memory}'s host resource management stacks Gold/\allowbreak{}Silver/\allowbreak{}Bronze slices, guest/\allowbreak{}emulator CPU pools and pinning, and uses KSM/\allowbreak{}zram for memory oversubscription. Our work complements these artifacts with quantitative boundaries. On the memory path, for instance, compression/\allowbreak{}swap is the failure path our measurements recommend keeping off by default. Uncapped trials OOM-killed two tenants, and capped trials drained host swap. The double-gate (memory.high + memory.swap.max=0) instead bounds oversubscription without killing tenants or polluting host swap. ORCA \cite{lambert2026orca} combines consolidation prediction with memory oversubscription and reports production deployment experience. Its density-versus-regression trade-off is complementary to this work.
+
+\subsection{Measurement Methodology}
+
+Metior \cite{he2021metior} (ASE 2021) warns that adjacent time-series samples are not independent, so quantile comparisons must be estimated in time blocks or in independent runs. All our controlled comparisons use a fixed SLO (P99 $\leq$ 10 ms), identical arrival sequences and open-loop generators that log planned and actual send times, timeouts and errors. Every key conclusion is replicated: five rounds for the knee, seven for censoring, four synthesis passes. Results that do not meet this standard are labeled preliminary.
+
+\subsection{Positioning}
+
+The distinction from temporal-pattern work is mechanistic, and we state the boundary explicitly. Coach \cite{reidys2025coach} and Hestia \cite{wang2026hestia} also exploit temporal structure, but their mechanisms presuppose mobility or arrangability. Coach relies on long-term prediction and on VM types with guaranteed/\allowbreak{}oversubscribed partitions, while Hestia aggregates complementary workloads into groups and schedules them with a control-plane budget. Our regime (one or few small hosts, no migration freedom, no long history, quota-censored demand) forbids these mechanisms. PPC is therefore a read-only, measurement-driven estimator, and its new mechanism has two parts. The first is a joint block bootstrap over per-tenant 1-s phase profiles, which convolves the measured joint structure rather than the marginals. The second is a decision rule that pairs the Section 3.3.1 identifiability boundary with ``point estimate + tail bar + zero-over-admission''. The two settings therefore ask different questions. Prior work schedules workloads to smooth volatility; this paper predicts safe capacity and enforces it online when scheduling is unavailable.
+
+We claim neither a new learning algorithm nor a new prediction theory. This is a measurement-driven systems study for small providers. It decomposes ``multi-resource oversubscription with multiple control levers'' into experimental units that can be compared separately. It quantifies which folk practices hold and which do not under short history, censored demand and mixed bursty loads. It also delivers a combined-stress-validated admission and shaping configuration. The relationship to hyperscale work is complementary. Our hosts are smaller, observability is worse, and the decision population is cheaper. Those are the operating conditions of a large share of the global low-cost VPS market.
+
+\section{System Model and Problem Definition}
+
+\begin{quote}
+\noindent This section formalizes only what the later experiments actually use. No assumption is introduced without an evaluation.
+\end{quote}
+
+\subsection{Platform and Tenant Model}
+
+We consider a single multi-tenant host, the typical small-provider setup, with $C$ logical CPUs, $M$ bytes of physical memory and one shared block device. Throttling and accounting are keyed to the whole-disk device. Two classes of workloads run on it:
+
+\begin{itemize}
+  \item Sensitive services: $s$ lightweight service VMs, for example status monitoring, gateway and static serving, whose end-to-end latency must meet a service-level objective. We instrument one HTTP and one Redis service.
+  \item Customer VMs (tenants): $n$ oversubscribed customer machines, typically 1 vCPU and a few GiB of memory. These are the revenue source. A tenant's load is described by a class: duty cycle $\rho$ (fraction of time working), period $P$, phase $\phi$ (aligned or randomized), resident memory and IO intensity. We cover four classes: pegged ($\rho{=}1$), bursty ($\rho{\approx}1/3$), idle ($\rho{\approx}1/10$) and synchronized (aligned phase).
+\end{itemize}
+
+Each tenant VM $i$ can be constrained by a control vector $a_i = (\mathrm{pin}_i, q_i, w_i, g_i, b_i, \mathrm{swapmax}_i)$, all of it through the cgroup v2 interface \cite{kernel_cgroupv2}: core set, CPU quota (\texttt{cpu.max}), CPU weight (\texttt{cpu.weight}), memory soft limit (\texttt{memory.high}), block-IO cap (\texttt{io.max}) and per-cgroup swap limit (\texttt{memory.swap.max}). Controls never change the sold configuration, so there is no migration and no down-sizing, which matches the operational envelope of small providers.
+
+\subsection{Service-Level Objective and Metrics}
+
+\emph{Service SLO.} Within an evaluation window of length $W$, the $P_{99}$ of request completion latency must satisfy $P_{99} \le L$. We use $W \in [30, 120]$ s depending on the scenario and $L = 10$ ms. Thresholds are fixed before the runs and never adjusted afterwards. A window that violates is counted as a violation window. Requests are injected at a fixed rate by an open-loop generator that records planned send time, actual send time and completion. Timeouts (>2 s) and errors are counted separately and excluded from latency quantiles.
+
+\emph{Customer-side experience.} The work rate of a tenant is its measurable busy-loop iteration rate (it/\allowbreak{}s), compared against the unconstrained full-speed baseline, roughly 55--75 M it/\allowbreak{}s depending on load shape. This metric expresses where the cost lands. A fleet is summarised by the 5th percentile of this ratio across its tenants, written P5.
+
+\emph{Host-side evidence.} We read per-cgroup \texttt{cpu.stat} (\texttt{usage\_\allowbreak{}usec}, \texttt{nr\_\allowbreak{}throttled}, \texttt{throttled\_\allowbreak{}usec}), \texttt{memory.current}/\allowbreak{}\texttt{memory.events} and \texttt{io.stat}, plus host-level \texttt{MemAvailable}/\allowbreak{}swap, the 3-second CPU busy fraction and PSI pressure counters \cite{kernel_psi}.
+
+\subsection{Demand, Censoring, and the Observation Model}
+
+The true demand $d_i(t)$ of tenant $i$ is the CPU it would consume without quota and without contention truncation. The observable usage satisfies
+
+$$u_i(t) \;\le\; \min\big(d_i(t),\; q_i\big),$$
+
+Usage is truncated either by an explicit quota ($q_i$ binding) or by contention, since all tenants shrink proportionally when the host saturates. Both hide demand from a usage dashboard. We focus on quota censoring and detect it through throttle evidence:
+
+$$\text{censored}_i(t) \;=\; \mathbf{1}\big[\Delta\,\mathrm{throttled\_usec}_i(t) > \epsilon \;\vee\; \Delta\,\mathrm{nr\_throttled}_i(t) > 0 \big],$$
+
+that is, the tenant was actually throttled in the window. Two estimators follow:
+
+\begin{itemize}
+  \item naive: $\hat d_i^{\text{naive}} = u_i$ (dashboards take usage as demand);
+  \item censoring-aware (empirical estimator): if $\text{censored}_i = 1$, with throttle fraction $t_i$ over the window, take $\hat d_i = \min(\text{vCPU},\, u_i/(1-t_i))$. The formula assumes the tenant would keep burning at its unthrottled rate during throttled time. It is near-unbiased for saturated demand, our primary workload family, where the ground-truth error is $\leq$9\% in Section 7.3.2. It over-estimates bursty demand, with a counterexample in the unit tests: true demand 0.3, quota 0.2 $\to$ estimate 1.0. It may under-estimate intermittent saturation. It is therefore an empirical estimator to be characterized per workload family, not a distribution-free bound, and ``at least its full vCPU'' remains the conservative fallback. If $\text{censored}_i = 0$, use $u_i$, since $u_i$ is always a (weak) lower bound on demand. The absence of throttling rules out quota censoring only, not contention shrinkage.
+\end{itemize}
+
+\emph{History length} enters the same way. A newly arrived tenant has $T_{\text{hist}} = 0$ and admits only class priors or conservative bounds. The cold-start discussion builds on this, and a dedicated experiment is listed as future work.
+
+\subsubsection{Identifiability of Censoring: What Counters Can and Cannot Recover}
+
+\emph{Observation model and assumptions.} The window $W$ spans several quota periods $P$, the quota $q$ is in cores, and the budget is $qP$ per period. Let $u$ be mean usage, $t$ the throttled-time fraction, $\bar d$ the window-mean demand, and $\overline{d}_{\text{run}}/\overline{d}_{\text{thr}}$ the mean demand inside the running and throttled stretches. Assumptions: (A1) single cgroup, work-conserving, no external steal; (A2) the budget is exhausted within the window, otherwise there is no throttle evidence; (A3) $W \gg P$, so period-boundary effects are ignored. Caveat: \texttt{throttled\_\allowbreak{}usec} counts the cgroup's throttled state in real CFS and may include slack inside throttled windows. The identities below are therefore a bandwidth (budget-exhaustion) model, and the residual against the implementation is reported at the end.
+
+Proposition 1 (what the point estimate really is, and when it is exact). When the budget is exhausted, total delivery in the window is $uW = qW$, all of it inside the unthrottled stretch. Hence $$\hat d := \frac{q}{1-t} \;=\; \overline{d}_{\text{run}}\qquad(\text{mean demand over the running stretch}),$$ and under $d(t)\ge q$ throughout (no idle slack) we have the bias identity $$\bar d - \hat d \;=\; t\,\big(\overline{d}_{\text{thr}} - \overline{d}_{\text{run}}\big).$$ The exactness condition is $\overline{d}_{\text{thr}} = \overline{d}_{\text{run}}$, that is, equal means over the throttled and running stretches. Constant demand is sufficient but not necessary. \emph{Non-constant example:} take $q{=}0.3$, one 1 s period, and demand 0.6 (first 0.5 s) /\allowbreak{} 0.4 (0.25 s) /\allowbreak{} 0.8 (0.25 s). The budget is exhausted at 0.5 s, $t{=}0.5$, and $\hat d = 0.3/0.5 = 0.6 = \bar d$, although demand is plainly not constant. In general, peaks inside the running stretch followed by decay (the typical burst) produce over-estimation, and demand rising during throttle (low-then-high) produces under-estimation. The sign is shape-dependent and not identifiable from aggregates.
+
+\emph{Counterexamples in both directions (idealized model).} Over-estimation: $q{=}0.5$, $P{=}1$ s, demand 1.0 for the first 0.5 s and then 0.5. The budget is exhausted at 0.5 s, $t{=}0.5$, $\hat d = 1.0 > \bar d = 0.75$. Under-estimation: $q{=}0.5$, demand 0.5 for 0.9 s and then 1.0. The budget exhausts at 0.95 s, $t{=}0.05$, $\hat d = 0.526 < \bar d = 0.55$.
+
+\emph{Proposition 2 (conditional lower bound, under $d \ge q$).} If $d(t) \ge q$ throughout the window (continuous saturation, no slack), then $$\bar d \;\ge\; q\,(1+t).$$ \emph{(Proof: the running stretch accumulates exactly $qW$; the throttled stretch contributes at least $q\,tW$ because $d \ge q$ there; add and divide by $W$. Equality iff $d \equiv q$ while throttled. $\square$)} Boundary: the precondition ``$d \ge q$ throughout'' cannot be verified from aggregate counters. It is a property of the target workload family (continuous saturation), not a per-tenant certification. In the system this floor is used only for tenants with continuous throttle evidence, the conservative backstop of Section 3.3. For everyone else we report the point estimate plus uncertainty and claim no bound.
+
+\emph{Boundary (counterexample):} ``continuous throttling'' and ``d>=q throughout'' are not equivalent. Take q=0.2 with demand 1.0 for the first 20\% of each period and 0.1 for the rest. The budget still exhausts every period (t=0.8, constant throttle evidence), yet the true mean is 0.28, \emph{below} q(1+t)=0.36. The engineering trigger is therefore an empirical conservative policy, not a certified bound. Its bias direction is over-estimation, that is, more conservative admission, so it cannot cause over-admission. The status of the bound remains conditional on d>=q per Proposition 2.
+
+\emph{Proposition 3 (aggregate non-identifiability).} There exist two demand processes with identical $(u,t,q)$ but different window means. No function of $(u,t,q)$ can be correct for all processes, which is an identifiability impossibility, and the bias sign is not identifiable. \emph{Construction (throttle time explicitly accounted).} Take $q{=}0.2$, vCPU$=1$, window = one period. Process A: $d \equiv 5/9 \approx 0.556$; it never goes slack, and $5/9$ makes $t$ exactly 0.64. The budget exhausts at $0.36W$, $t=0.64$, $u=0.2$, mean $5/9 \approx 0.556$. Process B: $d=1.0$ for 84\% of the duration, 0 otherwise. The budget exhausts at $0.2W$, throttled until $0.84W$, $t=0.64$, $u=0.2$, mean $0.84$. The observation $(u,t)=(0.2,0.64)$ is identical while the means differ by $0.284$, so any estimator errs by $\ge 0.142$ on one of them. $\square$
+
+\emph{Practical consequences.} (i) Aggregate unbiasedness is unattainable, so estimators are characterized per workload family. (ii) Recovering demand \emph{structure} requires \emph{time resolution}, a per-window $t$ sequence or 1-s history. That is the motivation for the phase-profiled aggregation in Section 5: amplitude from throttle evidence, with a conservative floor, and structure from time history. (iii) Under-estimation, the unsafe direction, needs an explicit backstop. For continuously saturated tenants the design uses $\hat d = \mathrm{vCPU}$.
+
+\emph{Empirical characterization.} On the saturated family the error is $\leq$9\% across three quota levels (6.3c). In the v2 batch (90 cycles = 450 tenant-windows incl. 90 offline) throttle detection plus the vCPU backstop gives exactly 1.00. The 360 online windows average $t = 0.470$, and the bare formula gives 0.943, which is -5.7\% low. That gap is the residual between Proposition 1's model and real CFS accounting (period boundaries, throttled-state timing including slack), and the backstop removes it. The bursty family exposes the other side. The backstop reports 1.0 for a true 0.3 (Section 3.3), and it is conservative by design. For the intermittent family the no-double-promise and pause monitors cover the under-estimation.
+
+\subsection{Decision Problems}
+
+The system makes two kinds of decisions over an arrival sequence:
+
+\begin{enumerate}
+  \item Admission: for each arriving tenant, the system uses the currently visible evidence (history, throttle evidence, host pressure, latest service-tail windows) to output allow or defer with a reason. Batch arrivals require reservation accounting, so the same spare capacity is not promised twice.
+  \item Shaping: choose control parameters $a_i$ for admitted tenants, and decide on ``release/\allowbreak{}expand'' requests from capped tenants.
+\end{enumerate}
+
+The objective is to maximize admitted volume (count, VM-hours or configuration-weighted) subject to the service SLO. Costs (customer work-rate loss, throttled-tenant queueing) are reported separately and not hidden.
+
+\subsection{Assumptions and Scope}
+
+\begin{itemize}
+  \item Tenant load is not adversarial. Our ``pegged tenant'' is legitimate but extreme (mining, compilation). Malicious behavior is out of scope.
+  \item There is no live migration, no killing of tenants and no re-configuring of already-sold resources. These change the service model and are deferred.
+  \item The testbed is a nested virtualization environment, Proxmox inside a KVM guest. Results reflect the behavior of a topology isomorphic to small-provider production, but they do not substitute for bare-metal extrapolation.
+  \item The 10 ms SLO is our strict default. The evaluation section discusses sensitivity across thresholds.
+\end{itemize}
+
+\subsection{What must be observed}
+
+The decision problems studied here are limited by what the host can observe, not by the capacity algorithm. Three constructions carry that argument. Appendix A states them formally and checks them numerically, and each one also has a measured counterpart in the experiments below.
+
+\emph{Proposition A (censoring impossibility).} Given only aggregate counters (usage, throttle fraction, quota), no estimator that sees only these counters can be correct for all workloads: two processes can produce identical observations with different demand (construction in Section 3.3.1, Prop. 3). This is an identifiability impossibility, since it holds for any deterministic function of the observations, and it is stronger than statistical unbiasedness. \emph{Corollary:} dashboard-driven release/\allowbreak{}oversell decisions are unfixably dangerous. 90/\allowbreak{}90 independent-round judgments violate (Section 4.3b).
+
+Proposition B1 (capacity is not determined by marginals; construction). $N$ tenants each work $w$ seconds per period $P$, with identical per-tenant marginals. Aligned phases give peak concurrency N, while random phases give an overlap distribution with mean $\rho N$, where $\rho = w/P$. With pool capacity $C$, the aligned fleet is safe iff $N \leq C$. The random fleet's capacity is bounded above by $C/\rho$; the necessary condition on mean concurrency is $\rho N \leq C$. That is a capacity ratio of at most $1/\rho = 5$ at $\rho = 0.2$, so random/\allowbreak{}aligned $\leq 5$. Physical realization (Section 8.4): primary-bar capacities 28 vs 8 (fine-scan brackets [28,32)/\allowbreak{}[8,10)), with the unsafe fleet reporting \emph{lower} utilization (30.4\% vs 66.4--68.0\%).
+
+\emph{Proposition B2 (threshold impossibility; theorem).} Let the monitoring window be $L$ seconds. An aligned fleet's windowed delivered utilization is capped at $U(L) = [w\lfloor L/P \rfloor + \min(L \bmod P, w)] / L$. The total overlap of an $L$-second window with the burst windows is at most $w\lfloor L/P \rfloor + \min(L \bmod P, w)$, so delivery is at most C times that overlap. For $L \leq P$, $U(L) = \min(w,L)/L$, which gives 12/\allowbreak{}30 = 40\% for the 30-s rolling window of the sync experiments. For $L$ an integer multiple of $P$, $U = \rho$. For $L = kP + r$ with $r > 0$, $U$ can slightly exceed $\rho$, for example 24/\allowbreak{}90 = 26.7\% at $L = 90$ s. Hence any rule ``admit while windowed utilization $< \theta$'' with $\theta > U(L)$ admits unbounded $N$ on aligned fleets whose safe capacity is only $C$. \emph{Measured counterpart:} util80 ($L$=30 s, $\theta$=80\% > 40\%) sells to the experiment cap (40) in the aligned phase while its criterion reads \textasciitilde{}20-40\% (Section 7.4.1). The ``35\%-busy collapse vs 98\%-busy safe'' inversion is a field instance of this theorem.
+
+\emph{Proposition C (sampling insufficiency).} Let a monitor sample utilization at a fixed interval $\Delta$, with burst width $w < \Delta$. There exist benign and dangerous fleets whose sample sequences are identical, for example all zeros while the safe capacities differ: place the bursts between samples. \emph{Evidence level:} formal construction plus indirect measurement. util80's stop alternates 28 vs 40 across identical runs, which is sampling-moment sensitive (Section 7.4.1). The direct experiment (fixed phases, sampling interval varied) is listed as future work, so this proposition is cited as a construction with indirect evidence only. \emph{Corollary:} the sampling rate must resolve the burst shape of interest. Our online history uses 1 second, and a 12-s aligned burst is one phase-bucket wide.
+
+Minimal sufficient observation set (this paper's design implements it):
+
+\begin{table}[htbp]
+\centering
+\caption{Observation capabilities: the failure axis each covers, mechanism, and measured consequence when missing}
+\label{tab:1}
+\small
+\begin{tabularx}{\textwidth}{@{}XlXX@{}}
+\toprule
+Capability & Failure axis it covers & Mechanism & Measured consequence when missing \\
+\midrule
+(1) Censoring identification (quota + throttle evidence) & hidden demand & point estimate + conservative heuristic & naive/\allowbreak{}quantile: 90/\allowbreak{}90 release violations \\
+(2) Phase resolution (joint structure, >= 1 s history) & overlap averaged away & phase profiles + PPC & iid/\allowbreak{}marginal methods: 40 seats in sync, P5 = 16\% \\
+(3) Time resolution (sampling rate >= burst width) & bursts sampled away & 1-s history + aligned sampling & single-point busy: 28/\allowbreak{}40 stop drift across identical runs \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Evidence levels and boundaries:} A, B1, B2 and C are formal constructions or theorems, with B2 provable, and each has measured counterparts: A at 90/\allowbreak{}90, B1 and B2 at Section 8.4 and the util80 sync record, C as a construction plus the util80 drift as indirect evidence, with direct runs queued. Executable re-checks are in Appendix A (\texttt{tools/\allowbreak{}theory\_\allowbreak{}tests.py}, output archived in \texttt{research\_\allowbreak{}data/\allowbreak{}theory\_\allowbreak{}checks.txt}). ``Jointly sufficient'' is an empirical statement for our target workload family and quality bars, not a theorem. In the 14 rounds, the policy with all three is the only one with no service-side violation in either phase and random-phase customer compliance. The aligned-phase customer evidence (show5) is merged, and the anti-aliasing direct experiment remains future work.
+
+\section{Measurement Study}
+
+\begin{quote}
+\noindent This section is the paper's empirical core (Figs.\ 2, 3, 5--12). All numbers come from the archived pilot data plus the v2 mass-repeat campaign, and each subsection ends with explicit boundaries. Settings are shared across the section. The service SLO is P99 $\leq$ 10 ms. Probes inject 100 req/\allowbreak{}s in open loop and log the planned and actual send time and the completion time of every request. Host busy fraction comes from 3-second \texttt{/\allowbreak{}proc/\allowbreak{}stat} windows. Customer rate counts busy-loop iterations per second, with a full-speed baseline of $\approx$ 55--75 M it/\allowbreak{}s.
+\end{quote}
+
+\subsection{Knee and Instantaneous Overlap (Fig.\ 2)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig2.png}
+\caption{Knee curve: service latency vs pegged co-tenants (nested bed)}
+\label{fig:2}
+\end{figure}
+
+\emph{Setup.} Two services, one HTTP and one Redis at 1 vCPU each, are held constant while pegged neighbors (1 vCPU busy loops) are added from 0 to 5. Each level is probed for 20 s per service at 100 req/\allowbreak{}s, after a 10 s settle. Five rounds run in randomized order.
+
+\emph{Results.} Cross-round means (ms):
+
+\begin{table}[htbp]
+\centering
+\caption{Knee curve: service latency vs number of pegged co-tenants (5 rounds)}
+\label{tab:2}
+\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Neighbors & HTTP P50 & HTTP P99 & HTTP P999 & Redis P99 & Host busy \\
+\midrule
+0 & 1.39 & 2.57 & 4.0 & 2.40 & \textasciitilde{}3\% \\
+1 & 1.44 & 3.00 & 6.3 & 2.68 & \textasciitilde{}42\% \\
+2 & 1.59 & 3.38 & 13.7 & 3.19 & \textasciitilde{}67\% \\
+3 & 1.92 & 4.86 & 26.8 & 4.95 & \textasciitilde{}86\% \\
+4 & 11.0 & 23.8 & 27.4 & 20.8 & 100\% \\
+5 & 6.9 & 21.5 & 25.9 & 18.5 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Observations.} (i) The knee sits stably at 3$\to$4. With the fourth pegged neighbor, P50 jumps from 1.9 to 11.0 ms and P99 from 4.9 to 23.8 ms, tightly across five rounds. (ii) The tail warns before the median collapses: P999 already fluctuates at 2--3 neighbors (14--27 ms), one or two levels earlier. (iii) The 4-vs-5 comparison is non-monotonic in P50 (11.0 vs 6.9), so reading averages alone would rank 5 neighbors ``better''. (iv) There were no timeouts anywhere. By error rate or mean, the service ``looks healthy''.
+
+\emph{Interpretation.} Once the runnable set persistently exceeds the logical core count (C = 4: the fourth pegged tenant plus the service and probe threads), short requests begin queueing for scheduling shares. Collapse is an event of instantaneous concurrency crossing the capacity line. It is not average utilization reaching a threshold; at 3 neighbors the host is already 86\% busy and still healthy. That is why fixed-utilization thresholds fail here, and why we manage instantaneous concurrency in the design.
+
+\emph{Boundaries.} One host with 4 logical cores, and neighbors continuously pegged, which is the worst case. No quotas or isolation are applied. The absolute numbers do not extrapolate to other core counts; the mechanism does not depend on the count.
+
+\subsubsection{Repeat: 50-Round Amplification (Fig.\ 3)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig3.png}
+\caption{50-round knee repeat (v2 reconstruction); v3 rework in Fig.\ 4}
+\label{fig:3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig4.png}
+\caption{Knee v3 rework (all neighbors online): L2 clean, L3 45/\allowbreak{}50, L4 100\% collapse}
+\label{fig:4}
+\end{figure}
+
+\emph{Setup.} The automated engine reran the Section 4.1 procedure 50 times (v2 campaign, randomized order, a settle between levels, two 20 s probes per round). In round 2 the host OOM-killed the fourth pegged neighbor, which stayed down. From then on the nominal 4-neighbor level in fact ran 3 neighbors, and the nominal 5-neighbor level ran 4. We therefore merge by neighbors actually running: L3 plus L4-from-round-3, all at 3 neighbors, gives n = 98; L5-from-round-3, at 4 neighbors, gives n = 48.
+
+\emph{Results (HTTP P99, ms; Fig.\ 3 left).}
+
+\begin{table}[htbp]
+\centering
+\caption{Knee sweep, 50-round rebuild (v2 batch), grouped by the number of co-tenants actually running}
+\label{tab:3}
+\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Neighbors running & n & mean & median & range & > 10 ms \\
+\midrule
+0 & 50 & 2.92 & 2.84 & 2.45--4.17 & 0 \\
+1 & 50 & 3.42 & 3.31 & 2.74--4.82 & 0 \\
+2 & 50 & 4.47 & 4.47 & 3.19--5.95 & 0 \\
+3 & 98 & 7.36 & 7.10 & 4.71--13.50 & 7 (7\%) \\
+4 & 48 & 24.44 & 24.42 & 20.66--28.48 & 48 (100\%, all > 20 ms) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Redis mirrors this (6.8 ms $\to$ 21.4 ms). The round-1 L4 sample, taken while the fourth neighbor was still up so that exactly 4 were running, reads 22.99 ms, inside the four-neighbor band.
+
+Rework batch: all five neighbors online throughout, 50 rounds (Fig.\ 4).
+
+\begin{table}[htbp]
+\centering
+\caption{Knee sweep, v3 rework: 50 rounds with all five co-tenants online throughout}
+\label{tab:4}
+\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Neighbors running & n & mean & median & range & > 10 ms \\
+\midrule
+0 (v3) & 50 & 3.14 & 3.1 & 2.6--4.1 & 0 (0\%) \\
+1 (v3) & 50 & 3.62 & 3.6 & 2.9--4.6 & 0 (0\%) \\
+2 (v3) & 50 & 5.35 & 5.3 & 3.9--8.0 & 0 (0\%) \\
+3 (v3) & 50 & 15.41 & 16.0 & 7.4--23.4 & 45 (90\%) \\
+4 (v3) & 50 & 24.45 & 24.1 & 19.9--30.6 & 50 (100\%) \\
+5 (v3) & 50 & 21.62 & 21.1 & 18.5--25.5 & 50 (100\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Observations.} (i) The 3$\to$4 cliff reproduces round after round. All 48/\allowbreak{}48 four-neighbor rounds sit at P99 $\geq$ 20.7 ms, while 93/\allowbreak{}98 three-neighbor rounds stay $\leq$ 12 ms, and the two distributions do not overlap (Fig.\ 3 right). (ii) Absolute levels run slightly higher than in the first 5-round batch (3n 4.9, 4n 23.8 ms $\to$ 7.4/\allowbreak{}24.4 ms here). The ordering and the cliff position are unchanged. We record the drift; plausible causes include host state after \textasciitilde{}40 days online and cache or fragmentation differences between batches. (iii) The verdict is threshold-insensitive. Even at a 13.5 ms bar, only 7\% of three-neighbor rounds would be flagged, while the four-neighbor minimum is 20.7 ms. (iv) In the v3 rework L2 stays clean (all $\leq$ 8.0 ms; the eps=0 capacity remains 2). L3's violation rate moves up sharply, to 45/\allowbreak{}50 rounds (median P99 16.0 ms), diverging from the v2 reconstruction (eps\textasciitilde{}7\%; exact Clopper-Pearson 95\% interval [78\%, 97\%] for L3). Both batches agree that L4 collapses 100\% ([93\%, 100\%]). The eps=0 capacity and the L4 collapse therefore replicate; only L3's risk budget drifts with the host environment (same protocol, same 87\% busy; absolute drift recorded). The conservative statement uses the eps=0 capacity of 2.
+
+\emph{Boundaries.} The batch baseline differs from the first batch, which is the absolute drift; the post-mortem level merging uses run logs and is automated in \texttt{make\_\allowbreak{}v2\_\allowbreak{}figs.py}. The v3 rework shows that L3's risk budget is batch-sensitive, 7\% vs 90\% violation across batches at the same busy. Capacity claims therefore use the eps=0 bar, 2 neighbors, and per-batch eps values are reported explicitly.
+
+\subsection{Synchronized Bursts (Figs.\ 5 and 6)}
+
+\emph{Setup.} The tenant mix is ``6 synchronized (working during the first \textasciitilde{}6 s of every wall-clock minute) + 2 bursty + 2 pegged'', and a 120 s probe records per-second latency. Two phase controls follow. The first compares ten idle-class customers with clustered phases (near-simultaneous starts) against fully randomized phases (\texttt{--randphase}). The second mixes randomized phases with a single pegged tenant.
+
+\emph{Results.} (i) The synchronized scenario has a strict periodic timeline (Fig.\ 5):
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig5.png}
+\caption{Synchronized burst timeline}
+\label{fig:5}
+\end{figure}
+
+\begin{lstlisting}
+quiet:    P99 ~ 2-3 ms
+burst:    P50 rises to 4-8 ms, P99 14-22 ms (max 33 ms)
+after:    back to 2-3 ms; repeats every 60 s
+\end{lstlisting}
+
+Four replicates (p3, p3b, p3c, p3d) give aggregate P99 13.1--22.6 ms, all violating. (ii) Phase control (Fig.\ 6): ten idle tenants with clustered phases give P99 10.2--17.3 ms, violating; fully randomized phases give 2.7--3.8 ms in two clean rounds. (iii) Randomized phases plus one pegged tenant give P99 14.0--20.8 ms over four rounds (p6, p6b, p6c, p6d), all violating.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig6.png}
+\caption{Phase-clustering experiment}
+\label{fig:6}
+\end{figure}
+
+\emph{Interpretation.} ``Mostly idle'' and ``clean tail'' are different properties. An idle population still has a nonzero probability of several members being awake at the same moment. Synchronization, whether from intentional alignment or an incidental co-start, turns that probability into a regular event. The realistic production mix is closer to ``randomized phases + a few persistent heavy tenants''. Combining this with the knee in Section 4.1 shows that one persistently pegged tenant plus random overlaps already breaks a strict SLO. That is the cold-start problem: at arrival time we cannot know whether a newcomer is idle or is that pegged tenant.
+
+\emph{Boundaries.} The aligned bursts are synthetic. Clustered phases arise from a simultaneous first boot; production tenants boot at dispersed times, so the fully randomized case is the optimistic, realistic one. Loads are synthetic duty-cycle loops rather than real applications.
+
+\subsection{Demand Censoring under CPU Quotas (Fig.\ 7)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig7.png}
+\caption{Censoring: usage panel vs true demand (both panels n=7 cycles)}
+\label{fig:7}
+\end{figure}
+
+\emph{Setup.} Five tenants are pegged, each with a true demand of 1.0 core, and capped at \texttt{cpu.max = 30000/\allowbreak{}100000}, which is 30\% on average. Two phases are measured: quota, with the caps in effect, and released, with the caps lifted to simulate an operator who trusts the usage dashboard. We ran seven cycles, three in c3 and two each in c4 and c5. Each phase probes both services for 30 s at 100 req/\allowbreak{}s and reads per-VM \texttt{cpu.stat} deltas.
+
+\emph{Results.} (i) Estimation: the observed combined usage under quota is 1.50 cores (0.30 each). Throttle evidence (\texttt{nr\_\allowbreak{}throttled} growing by \textasciitilde{}440--450 per 63 s window; throttled time fraction $\approx$ 0.3--0.7) reveals a true demand of 5.00 cores, a 3.3$\times$ underestimate that is identical in 7/\allowbreak{}7 runs. (ii) Services, in ms:
+
+\begin{table}[htbp]
+\centering
+\caption{Censoring under quota: service tails in the quota and released phases (7 cycles)}
+\label{tab:5}
+\small
+\begin{tabularx}{\textwidth}{@{}lXll@{}}
+\toprule
+Phase & HTTP P99 (range over 7 cycles) & Redis P99 (range) & Host busy \\
+\midrule
+quota & 9.2 -- 14.0 & 8.8 -- 13.8 & \textasciitilde{}57\% \\
+released & 16.7 -- 25.0 & 15.0 -- 20.9 & 100\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+After release, customer rates fall to about 27--32 M it/\allowbreak{}s, about half of full speed, and the host is instantaneously saturated. Service P99 violates in 7/\allowbreak{}7 runs, degrading 5--10 ms beyond the quota phase. (iii) The quota phase itself is not ``gentle''. Quotas slice load into pulses and hold service P99 near the SLO line, sometimes across it (9--14 ms).
+
+\emph{Interpretation.} Censoring has two stacked consequences. The first is estimation bias. The dashboard shows ``2.5 cores of headroom'' while the host is already 25\% over capacity, and decisions taken on that reading (release, expand, sell more) turn the hidden gap into a public incident. The second is a pulse tax: quotas protect averages while manufacturing periodic bursts that hurt tails by themselves, consistent with the quota comparisons in Section 4.4. The censoring-aware estimate turns throttle evidence plus the throttle fraction into the empirical estimate u/\allowbreak{}(1-t). That estimate is near-exact for saturated demand ($\leq$9\% in Section 7.3.2) and has a known bias for bursty patterns (see Section 3.3). On this run it yields 5.00 cores and correctly reports ``no headroom; capacity action required'', which avoids the self-inflicted release.
+
+The rework (v3cen, 30 rounds x 3 cycles = 90 cycles, five tenants @30\%) gives a naive mean of 1.54 cores against a truth of 5.59 cores, a 3.6x under-report. Throttle correction brings the |error| median to 0.55 cores, with 88/\allowbreak{}90 cycles within +-20\%, and the naive figure stays below 70\% of truth in 90/\allowbreak{}90 cycles. Direction and magnitude replicate in an independent batch. The correction is not exact, which is why Section 3.3.1 frames it as an empirical heuristic.
+
+\emph{Boundaries.} One quota level (30\%) and synthetic pegged tenants. The quota-phase SLO outcome fluctuates around the line and should be read as ``this host already sits at the overload boundary''. The correct next action (migrate/\allowbreak{}upgrade/\allowbreak{}refuse) is beyond the scope of online decision-making here.
+
+\subsubsection{Repeat: 90 Cycles (Fig.\ 8)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig8.png}
+\caption{Censoring 90-cycle repeat: 2x under-report, 90/\allowbreak{}90 release violations}
+\label{fig:8}
+\end{figure}
+
+\emph{Setup.} The v2 campaign reran the Section 4.3 procedure as 30 rounds $\times$ 3 cycles, 90 cycles in all, at a 50\% quota with 4 tenants actually running; the fourth was offline early in the batch. Tenants remain pegged, with a true demand of 1.0 core each. Each cycle probes both phases for 30 s.
+
+\emph{Results (Fig.\ 8).} (i) Estimation: in 90/\allowbreak{}90 cycles the usage panel reports 2.00 cores (4 $\times$ 0.50) while throttle evidence recovers 4.00 cores, which is exactly the truth. A half-size quota halves the reported demand, every cycle. (ii) Service: quota-phase HTTP P99 averages 11.4 ms (range 9.1--14.6; 98\% of cycles already across the 10 ms line). The released phase averages 24.7 ms (range 20.6--28.9) with 90/\allowbreak{}90 (100\%) violations. The lowest released-phase cycle is still above the quota phase's 95th percentile.
+
+\emph{Causal clarification.} Two statements need to be kept apart. The quota-kept phase already fluctuates around the SLO line (mean 11.4 ms; \textasciitilde{}98\% of cycles violate). A release decision therefore significantly worsens an existing overload condition rather than moving the host from compliant to first violation. The causal claim here is estimation error -> wrong release -> worse latency.
+
+\emph{Interpretation.} The direction matches the 7-cycle pilot (5 tenants @30\%: naive 1.50 vs aware 5.00), but the evidence is far harder. The underestimate factor equals the quota fraction exactly, throttle evidence restores the truth, and the naive release decision fails in 30 independent rounds, that is 90 time-correlated cycles clustered by round. The failure is independent of the quota level; the 30\% and 50\% variants agree.
+
+\emph{Boundaries.} As in 4.3. This batch runs 4 tenants, one of them offline.
+
+\subsection{Reliability of Control Levers (Figs.\ 9--12)}
+
+We test five candidate levers against the service tail: CPU quotas, CPU weights, core isolation, memory double-gates, and IO caps, with an IO-weight counterexample.
+
+\subsubsection{CPU quotas: bound averages, not boost safe packing (Fig.\ 9)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig9.png}
+\caption{CPU quota vs the safe knee (isolated arm tested to 5 neighbors, others 4 - a different-load-intensity comparison)}
+\label{fig:9}
+\end{figure}
+
+We re-ran the neighbor sweep with newcomers capped at 0.75 and 0.50 cores. Neither cap improves the safe knee, since the fourth tenant violates regardless (P99 14.0/\allowbreak{}11.2 and 15.2/\allowbreak{}11.3 ms; see Section 4.1 for the eps=0 bar and the batch drift). Customers do slow down, to \textasciitilde{}72--78\% and \textasciitilde{}48--53\% of full speed. The quota-pulse comparison (qp1) shows that extending the period from 100 ms to 1 s changes nothing (P99 12.0 ms), and staggered periods (100--300 ms) help marginally (10.7 ms) but stay non-compliant. Quotas buy no additional safe seats; they only slow customers and sharpen peaks.
+
+\subsubsection{CPU weights: 100$\times$ priority still fails (Fig.\ 10)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig10.png}
+\caption{Quota pulse: service P99}
+\label{fig:10}
+\end{figure}
+
+We raised the service VMs' \texttt{cpu.weight} to 1000 (10$\times$) and to 10000 (100$\times$, a verification run), against default-100 tenants under five pegged tenants. Service P99 came out at 25.4/\allowbreak{}22.8 and 24.0/\allowbreak{}22.7 ms, worse than no weights at all (historic five-pegged P99 21.6/\allowbreak{}19.5 ms) and opposite to the intuition that weights favor the service. IO weights (\texttt{io.weight} 50 vs 500) are equally inert. Soft priorities are not tail-latency protections; isolation is.
+
+\subsubsection{Core isolation: the only lever that survives storms on our testbed (Figs.\ 9 and 16)}
+
+Pinning services and probe to cores 0--1 and tenants to cores 2--3 yields zero violations at 1--5 pegged neighbors (P99 2.9--3.2 ms). Tenants share the remaining two cores as expected, about 44\% of full speed each at five tenants. The combined-stress synthesis (Section 7.5) reproduces this four times. The cost is explicitly relocated to the ``economy tier'': protected services no longer compete.
+
+\subsubsection{Memory: the double gate (Fig.\ 11)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig11.png}
+\caption{Memory double gate}
+\label{fig:11}
+\end{figure}
+
+With unbounded growth (10 tenants, progressive ballast), the host's 1 GB swap is exhausted at about 13.8 GB of combined tenant residency. Two customer VMs are OOM-killed and several tenants' SSH goes unresponsive; services, being small, survive. Adding \texttt{memory.high} (1000/\allowbreak{}800 MB) eliminates the deaths and stabilizes the host, but the reclaim triggered by capped tenants lands almost entirely on anonymous-page swap-out. The small swap drains within seconds and becomes a global bottleneck, and tenants experience brief unresponsiveness. Adding \texttt{memory.swap.max = 0} alongside forms the double gate and stops swap pollution: oversubscription is throttled in place. One further note: with ballooning disabled, memory a tenant ``has touched'' returns to the host only on VM restart. Dynamic return and the ``no compression'' stance are an explicit tradeoff.
+
+\subsubsection{Block IO: hard caps work, the offender pays (Fig.\ 12)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig12.png}
+\caption{Block-IO cap (io.max)}
+\label{fig:12}
+\end{figure}
+
+Ten tenants running 4K 70/\allowbreak{}30 random read/\allowbreak{}write (O\_DIRECT) push the host to about 16.5k IOPS and drag service P99 to 12.1 ms, a violation, although services perform almost no disk IO. This is a storm hitting ``over the mountain''. Applying \texttt{io.max = 300 riops /\allowbreak{} 150 wiops} per tenant caps exactly as configured, drops the host to 2.6k IOPS, and returns service P99 to 2.7 ms. The cost is that capped tenants' read completion P99 rises to \textasciitilde{}96 ms from queueing at the throttle. Two operational details matter here. IO accounting in cgroups keys to the whole-disk device (8:0), not the partition, and \texttt{io.weight} is a no-op because the host's IO scheduler is \texttt{none} (no BFQ).
+
+\emph{Section boundaries.} Service VMs being lightweight is a precondition of ``isolation works''. We leave the mechanism behind the weight failure, whether a host-side packet path or scheduling-credit dynamics, as an open question. The memory numbers are tied to the 1 GB swap environment.
+
+\section{Design: Risk-Calibrated Admission and a Shaping Playbook}
+
+\begin{quote}
+\noindent This section turns the measurement findings into a decision framework a small provider can execute. Two principles guide it. First, we do not rely on mechanisms our own measurements falsified: soft priorities, average utilization, uncorrected usage. Second, protection and business stay separate. Isolation guards the service SLO, and density is bought with evidence.
+\end{quote}
+
+\subsection{Overview}
+
+The framework has two layers, one for each operational action.
+
+\begin{itemize}
+  \item Shaping decides the competitive form of each admitted tenant, and in doing so defines the host's protection envelope: which resources are held, under what conditions, and to what degree. Section 4 condenses to one sentence. Isolation first, hard caps second, soft priorities never.
+  \item Admission decides whether an arriving tenant may enter. It estimates the headroom left inside the protection envelope from censoring-corrected demand evidence, and returns allow or defer with reasons.
+\end{itemize}
+
+Both layers share one set of monitors: service tail latency, host pressure, per-VM throttle and censoring evidence, and data quality. The same monitors act as the pause trigger for admission.
+
+\subsection{The Shaping Playbook}
+
+\emph{CPU.} Step one, the only step we validated under every storm on this testbed, is to carve out dedicated cores for sensitive services. Pin service and probe threads to $c_{\text{svc}}$ logical cores (2 on our testbed), and give the rest to tenants (\texttt{taskset}/\allowbreak{}cpuset; on Proxmox, \texttt{taskset -apc} on the qemu process). The lighter the services, the cheaper this step. Step two is optional: per-tenant \texttt{cpu.max} quotas, understood as business tiering and cost control, that is, what each tier sells. Quotas are not a way to admit more. They do not move the safe knee (Section 4.4.1), only the tenant's own speed. Do not use \texttt{cpu.weight} as a protection mechanism (Section 4.4.2: 100$\times$ weight fails). Monitors: service P99/\allowbreak{}P999 and scheduling delay where available.
+
+\emph{Memory.} Double gate plus reserve. For each tenant set \texttt{memory.high}, a hot-memory budget with $\sum \text{high} \le M_{\text{hot}}$, where $M_{\text{hot}}$ leaves room for host and service reserves. Also set \texttt{memory.swap.max = 0}, which forbids over-users from consuming host swap. Host swap is reserved for services or disabled. Section 4.4.4 shows that swap amplifies the reclaim tax, and the double gate converts overuse into in-place throttling. If the product promises ``no compression'', the sales language must state the rest as well: with ballooning off, touched tenant memory is not returned until the VM restarts. Dynamic return and no-compression are mutually exclusive. The hot-memory budget is then the memory a provider can actually deliver.
+
+\emph{Block IO.} Per-tenant \texttt{io.max} (riops/\allowbreak{}wiops or bandwidth per sold tier) \cite{kernel_cgroupv2_io} is the only remedy we measured against an IO explosion. Host IOPS and business latency snap back immediately, and the cost lands on the throttled tenant's own queueing delay (Section 4.4.5). Two implementation notes. cgroup accounting keys to the whole-disk device, so partition numbers may be inert. \texttt{io.weight}/\allowbreak{}\texttt{io.latency} depend on an IO scheduler honoring them, and the default \texttt{none} makes weights no-ops; do not rely on weights before enabling BFQ. (\texttt{io.cost}/\allowbreak{}iocost offers a scheduler-independent cost model. We did not evaluate it here and draw no conclusions about it.)
+
+\emph{Envelope language.} ``Selling 16 vCPU /\allowbreak{} 48 GiB /\allowbreak{} 400 GiB'' is the nominal sales envelope. The protection envelope is the SLO commitment on $c_{\text{svc}}$ dedicated cores for services, plus each tenant's $\text{high}$ bytes of hot memory, plus each tenant's IO cap. The difference between the two envelopes \emph{is} the economy-tier product space, and it is the basis for tiered pricing.
+
+\subsection{Risk-Calibrated Admission}
+
+\emph{Inputs (visible at decision time).} Per-VM history (usage series), censoring evidence (\texttt{nr\_\allowbreak{}throttled}/\allowbreak{}\texttt{throttled\_\allowbreak{}usec} deltas), cohort priors from same-configuration tenants, and the arrival batch size. Host state joins them: busy fraction, pressure signals, and the latest full service-tail window.
+
+\emph{Demand estimation (empirical censoring correction).} For each admitted tenant we first check for censoring evidence. Where it is present, compute $\hat d_i = \min(\text{vCPU},\, u_i/(1-t_i))$ from the observable throttle fraction $t_i$, that is $\Delta$\texttt{throttled\_\allowbreak{}usec} divided by the window. The estimator is empirical. It is near-unbiased for saturated demand ($\leq$9\% on the three cells of Section 7.3.2), it over-estimates bursty demand, and it may under-estimate intermittent saturation; assumptions and boundaries are in Section 3.3. ``At least full vCPU'' remains the fallback. Without censoring evidence we take a windowed history quantile, P95 over per-window $u/(1-t)$. An optional staggered relaxation probe, a bounded 2 s quota release one tenant at a time, supplies direct demand samples. For an arriving tenant ($T_{\text{hist}} = 0$) the prior is the censoring-corrected estimate of same-configuration tenants. When the cohort is too small, degrade to ``full vCPU'': cold-start risk is priced at worst case first and relaxed after an observation window.
+
+\emph{Decision rule (time-aligned aggregation).} Maintain 1 s per-VM history. For the admitted set we predict aggregate demand over the decision horizon from wall-clock phase profiles, with per-second demand envelopes that preserve synchronization. Capacity is reserved at a quantile of the measured aggregate demand. Each new candidate is charged the class prior pi, the median of the admitted tenants' mean rates, or 0.2 when there is no history. The quota is only a \emph{period-average} bound. \texttt{cpu.max} limits the CPU-time budget per quota period, not the instantaneous rate, so a throttled tenant can still reach a full vCPU until its period budget runs out. The per-second envelopes are therefore built from measured usage and capped at one full vCPU (min(vCPU, u*f)), which doubles as the full-vCPU fallback for continuously saturated tenants (Section 3.3.1). Admit only if reserve + candidate caps $\leq$ effective tenant-core capacity ($\times$ utilization budget). Batch arrivals reserve capacity first, and the same spare must not be promised twice.
+
+\emph{Calibration and pausing.} The safety margin is calibrated on independent validation windows against a measured violation budget. The calibration is empirical: we report measured coverage rather than distribution-free guarantees. New admission pauses on any of the following, and resumes with hysteresis. A breach of the service-tail monitor. A customer-side canary breach, in wakeup stall or work rate. Estimation uncertainty that is too large, because history is too short or the interval too wide. A data-quality event: missing data, counter resets, refresh-period changes. Drift, meaning a distribution shift or new configuration classes. Sustained host pressure. Resumption requires consecutive stable windows, and thresholds are fixed on training and validation sets only.
+
+\emph{Decision horizon.} The default is 5 minutes, with sensitivity runs at 1 and 15 minutes. The horizon is a controller refresh cadence, not a long-term service commitment.
+
+\subsubsection{Admission Algorithm: Pseudocode and Parameters}
+
+\begin{lstlisting}
+Algorithm A (risk-calibrated admission; runs on arrival or every Delta minutes)
+Input: admitted set S with 1-s usage history u_s(t) (last 120 s), throttle evidence t_s,
+       host busy counters, capacity C (tenant cores), utilization budget 0.9
+1  for each s in S:
+     f_s <- min(2.5, 1/(1 - t_s)) if t_s > 0.02 else 1.0   # censoring correction (no-censor arm: f_s = 1)
+     p_s[b] <- max over the last 120 s of min(vCPU_s, u_s(t) * f_s), bucket b = t mod 60
+2  peak <- max_b sum_{s in S} p_s[b]                       # phase-profile aggregate peak
+   residual <- host-busy cores (independent counter) - sum_s mean30(u_s)
+   bg <- max(0, Q95(last 20 residuals) - 0.2)              # measured background reserve (no double counting)
+3  pi <- median of admitted tenants' mean rates (0.2 if no history)   # class prior for new candidates
+   low-history guard: if more than a third of the admitted tenants (minimum 2) have < 30 samples: defer
+4  if peak + |B| * pi + bg <= 0.9 * C: allow; else defer (log which term binds)
+Guardrail (parallel): service P99 window violation OR canary wakeup stall > 250 ms OR customer P5 < 70%
+   => pause admission; hysteretic recovery after 3 stable windows
+Calibration: 0.9 and the hysteresis are fixed on a validation split; report one-sided Clopper-Pearson
+bounds and the trials required for a target bound (zero-failure: <=10% needs >=29 trials, <=1% needs
+>=299); present as an "empirical safety envelope", never as a 1% guarantee.
+\end{lstlisting}
+
+\emph{Accounting scale and residual risk.} Capacity reservation works at the 1-second scale, since the envelopes are per second and the quota bounds the 1-s mean. Sub-second quota pulses fall outside the accounting. They are covered by isolation plus the service-side guardrail, which triggers independently of prediction error. The two layers make no stacked promises.
+
+\subsubsection{Certification Protocol for Safety Statements (statistical scope)}
+
+\emph{Goal.} For any configuration/\allowbreak{}workload family, report a one-sided 95\% Clopper-Pearson upper bound on the round-level violation rate, and the minimum number of independent rounds the claimed bound requires.
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-failure budget: Clopper-Pearson upper bound vs independent rounds.}
+\label{tab:6}
+\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Independent rounds n & Violation-rate upper bound \\
+\midrule
+10 & 25.9\% \\
+30 & 9.5\% \\
+50 & 5.8\% \\
+90 & 3.3\% \\
+299 & 1.0\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Correlation correction.} Rounds share host state: long-run drift, caches, same-batch VM state. Independence is therefore an optimistic bound. The protocol asks for three things. The effective sample size is computed by time-block or round clustering, and reported as effective < nominal rounds. Block-level worst-window sensitivity is reported as well. Every ``zero-violation'' statement carries its round count and bound.
+
+\emph{Scope of the protocol.} This protocol defines how safety statements must be phrased and what evidence they carry. It is not itself a guarantee. The experiments reported in this paper state their round counts and measured bounds explicitly. For example, 29/\allowbreak{}30 envelope passes carry an optimistic one-sided bound of \textasciitilde{}14.9\%. They do not constitute a 1\% risk certificate.
+
+\subsection{Contrast with Naive Policies}
+
+\begin{table}[htbp]
+\centering
+\caption{Naive policies: what each cannot see and the measured consequence}
+\label{tab:7}
+\small
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+\toprule
+Policy & What it cannot see & Consequence (measured) \\
+\midrule
+Fixed oversubscription ratio & Any host/\allowbreak{}tenant state & Admits 5/\allowbreak{}5, four violation windows (Section 7.2) \\
+Average-utilization threshold & Instantaneous overlap; censoring & Signs off under phase-clustered/\allowbreak{}synchronized load (Sections 4.1--4.2) \\
+Uncorrected historical quantile & Censoring; synchronization & Throttled tenants read as ``idle'' (Section 4.3) \\
+This design & --- (manages both explicitly; pauses on uncertainty) & See Section 6 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Assumptions and Limitations}
+
+\begin{itemize}
+  \item There are no distribution-free risk guarantees. Under arbitrary drift or adversarial load we promise monitoring and conservative behavior only.
+  \item The demand estimator is empirical. A cross-pattern characterization (5 workload patterns $\times$ 3 quotas $\times$ 3 quota periods $\times$ multi-vCPU, 10 rounds each) is a v2 study. This paper commits only to empirical boundaries on the primary (saturated-heavy) workload family.
+  \item Calibration and pause ablations are re-measured in v2 as a four-policy fair comparison (naive /\allowbreak{} AUDIBLE-style /\allowbreak{} aware /\allowbreak{} time-aligned; $\times$10 rounds, with an 800/\allowbreak{}1920 MB memory-gate A/\allowbreak{}B).
+  \item The CPU quota remains optional. Providers without tiering needs can run ``isolation + memory double gate + IO caps'' alone.
+\end{itemize}
+
+\section{Implementation and Testbed}
+
+\subsection{Testbed}
+
+The testbed is a nested host, isomorphic to small-provider production. It runs Proxmox VE 8.4.21 (Debian 12 base) \cite{proxmox_ve_docs} inside a KVM guest (\texttt{systemd-detect-virt = kvm}; \texttt{/\allowbreak{}dev/\allowbreak{}kvm} and \texttt{vmx/\allowbreak{}svm} both available). It reports 4 vCPUs (AMD EPYC 9575F), 19.5 GiB of RAM, one 200 GB virtual disk (cgroup accounting device 8:0), and 1 GB of swap. Ballooning is off by default, which is the return-versus-no-compression tradeoff of Section 4.4.4. The host idles at 2--4\% busy. We remove all background noise during experiments: the local monitoring agent and the per-VM apt/\allowbreak{}man-db/\allowbreak{}fstrim timers are disabled.
+
+Load topology. There are 2 service VMs (HTTP/\allowbreak{}nginx and Redis, 1 vCPU /\allowbreak{} 1 GiB each), 1 probe VM, and 16 customer VMs (1 vCPU, 3072 MiB). Some earlier experiments used 1024/\allowbreak{}5120 MiB, noted per section. All VMs are clones of one Debian 12 cloud template, and cloud-init injects networking and keys. Customer VMs carry no persistent agents.
+
+\subsection{Toolchain (all scripts submitted with the paper)}
+
+\begin{table}[htbp]
+\centering
+\caption{Experiment drivers and analysis scripts shipped with the paper}
+\label{tab:8}
+\small
+\begin{tabularx}{\textwidth}{@{}XX@{}}
+\toprule
+Script & Purpose \\
+\midrule
+\texttt{tools/\allowbreak{}probe.py} & Open-loop fixed-rate probe: per-request planned/\allowbreak{}actual send times, connect and total latency, timeouts/\allowbreak{}errors; JSON summary + raw CSV \\
+\texttt{tools/\allowbreak{}burner.py} & Programmable tenant load: duty cycle /\allowbreak{} period /\allowbreak{} phase (random, wall-clock aligned); writes rate/\allowbreak{}state locally \\
+\texttt{tools/\allowbreak{}ballast.py} & Progressive memory allocation (step/\allowbreak{}interval/\allowbreak{}target), reports residency \\
+\texttt{tools/\allowbreak{}sweep.sh} & Neighbor sweep (0--5, randomized order, host busy + dual-service probes) \\
+\texttt{tools/\allowbreak{}analyze\_\allowbreak{}curve.py} /\allowbreak{} \texttt{analyze\_\allowbreak{}packing.py} /\allowbreak{} \texttt{analyze\_\allowbreak{}admission.py} /\allowbreak{} \texttt{analyze\_\allowbreak{}shaping.py} & Per-experiment summaries and timelines \\
+\texttt{tools/\allowbreak{}admission\_\allowbreak{}pilot.py} & Admission closed loop (arrivals, decisions, execution, measured windows) \\
+\texttt{tools/\allowbreak{}shaping\_\allowbreak{}pilot.py} /\allowbreak{} \texttt{shaping\_\allowbreak{}host.py} & Shaping comparison (quota/\allowbreak{}pin/\allowbreak{}weight; host-side direct version for robustness under load) \\
+\texttt{tools/\allowbreak{}packing\_\allowbreak{}host.py} & Mixed-group packing (class/\allowbreak{}phase combinations) \\
+\texttt{tools/\allowbreak{}mem\_\allowbreak{}phase\_\allowbreak{}host.py} & Memory ballast trials (wave growth, guards, double gate) \\
+\texttt{tools/\allowbreak{}disk\_\allowbreak{}phase\_\allowbreak{}host.py} & Disk storm (fio 4K random; io.max /\allowbreak{} io.weight) \\
+\texttt{tools/\allowbreak{}quota\_\allowbreak{}pulse\_\allowbreak{}host.py} & Quota-pulse remedies (period /\allowbreak{} staggering /\allowbreak{} weights) \\
+\texttt{tools/\allowbreak{}censor\_\allowbreak{}phase\_\allowbreak{}host.py} & Censoring experiment (quota/\allowbreak{}released phases; cpu.stat evidence) \\
+\texttt{tools/\allowbreak{}synthesis\_\allowbreak{}host.py} & Triple-storm synthesis (full protection envelope) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All control-plane operations use cgroup v2 primitives: \texttt{cpu.max}/\allowbreak{}\texttt{cpu.weight}, \texttt{memory.high}/\allowbreak{}\texttt{memory.swap.max}, and \texttt{io.max}/\allowbreak{}\texttt{io.weight} on \texttt{qemu.slice/\allowbreak{}<vmid>.scope}. Pinning applies \texttt{taskset -apc} to all threads of the qemu process. Host busy and memory figures come from \texttt{/\allowbreak{}proc/\allowbreak{}stat} and \texttt{/\allowbreak{}proc/\allowbreak{}meminfo}. Per-VM service volume and throttle evidence come from each scope's \texttt{cpu.stat} (\texttt{usage\_\allowbreak{}usec}, \texttt{nr\_\allowbreak{}throttled}, \texttt{throttled\_\allowbreak{}usec}).
+
+\subsection{Use of AI-Assisted Tools}
+
+AI assistants were used for language editing, code review, and manuscript organization during preparation. All experiment design and execution, data verification, and scientific claims are the author's own. Every reported number was checked against the archived raw logs (see Statements and Declarations).
+
+\subsection{Read-Only Production Telemetry}
+
+The two production hosts are monitored read-only and anonymously. PVE read-only interfaces (\texttt{pvesh get /\allowbreak{}nodes}, \texttt{/\allowbreak{}nodes/\allowbreak{}\{node\}/\allowbreak{}status}, \texttt{/\allowbreak{}cluster/\allowbreak{}resources}) and \texttt{/\allowbreak{}proc} provide CPU service volume, throttle counters, pressure signals, memory, and lifecycle events at 60-second granularity, for a 7-day target. The remote collector HMAC-pseudonymizes VM and node IDs in memory. It never collects VM names, IPs, business content, or disk data. It installs nothing, changes no customer quota, and applies no stress. Credentials are used once for key exchange and then discarded; keys live only on the researcher's workstation.
+
+\subsection{Reproducibility}
+
+Testbed scripts, all raw data (219 raw files, 34 JSONL logs, analysis scripts), and the experimental protocol are archived with the paper. The data dictionary (fields, units, semantics, quality flags) and an execution log of every environment change and anomaly are included. All violation determinations use the pre-registered SLO and window definitions. Rejected candidates are never started, and evaluation inputs retain their planned demand, so there is no post-hoc selection of runs.
+
+\section{Evaluation}
+
+\begin{quote}
+\noindent The evaluation runs in three groups: (A) admission-policy comparison, (B) shaping and protection-envelope comparison, and (C) combined-stress synthesis validation. Production telemetry and an explicit gap list follow. Common SLO: service P99 $\leq$ 10 ms.
+\end{quote}
+
+\subsection{Setup Recap}
+
+Testbed and metrics come from Sections 3--4 and 7. Admission comparisons run a closed loop: five candidate tenants arrive one at a time, a policy decides allow or defer from evidence visible at that moment, and allowed candidates are actually started and measured. Shaping comparisons use the neighbor sweep (0--5 tenants) plus the full combined-stress. Every key conclusion replicates at least twice (knee: 5 rounds; censoring: 7 cycles; synthesis: 4 passes).
+
+\subsection{Admission-Policy Comparison (companion to Fig.\ 6)}
+
+Four policies run over the same arrival sequence with the same evidence surface, in two rounds with different orders:
+
+\begin{table}[htbp]
+\centering
+\caption{Two-round admission pilot: seats admitted and violation windows per policy}
+\label{tab:9}
+\small
+\begin{tabularx}{\textwidth}{@{}XXlll@{}}
+\toprule
+Policy & Evidence & Admitted (round A /\allowbreak{} B) & Violation windows & Worst P99 (HTTP/\allowbreak{}Redis) \\
+\midrule
+Fixed ratio (2.0$\times$) & Configuration only & 5 /\allowbreak{} 5 & 4 /\allowbreak{} 4 & 23.7 /\allowbreak{} 25.8 \\
+Busy threshold (80\%) & Host busy fraction & 3 /\allowbreak{} 3 & 0 /\allowbreak{} 0 & 7.8 /\allowbreak{} 5.7 \\
+Historical demand budget & Per-VM usage quantile + budget & 3 /\allowbreak{} 3 & 0 /\allowbreak{} 0 & 6.1 /\allowbreak{} 4.8 \\
+Calibrated + tail pause (candidate) & Demand budget + single-window P999 pause & 3 /\allowbreak{} 2 & 0 /\allowbreak{} 0 & 4.3 /\allowbreak{} 3.3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Reading.} The fixed-ratio policy ignores all state and walks straight past the knee (Section 4). It produces four violation windows and is the cleanest counterexample. The three state-aware policies all stop at the knee (3 tenants) with zero violations, so the knee is reachable from evidence. The candidate is more conservative, but it exposes an implementation flaw. Single-window P999 (n $\approx$ 2 samples) is noisy, and one 16.3 ms spike falsely paused round B, giving up one safe tenant. That is direct evidence that pause mechanisms need smoothing, hysteresis or longer windows; it is already on the improvement list. Every policy used only information visible at decision time, and allowed or rejected candidates were actually started or withheld, so there is no post-hoc cherry-picking.
+
+\subsection{Censoring-Corrected Decisions (Direct Comparison of the Core Claim)}
+
+The scenario of Section 4.3 becomes a decision comparison over 7 cycles. The same state (5 tenants capped at 30\%, true demand 5.0 cores) goes to two estimators.
+
+\begin{table}[htbp]
+\centering
+\caption{Censoring-corrected decisions: evidence, action, outcome}
+\label{tab:10}
+\small
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+Decision & Evidence used & Action & Outcome \\
+\midrule
+Naive (trust usage) & 1.50 cores used, ``2.5 cores spare'' & Release the caps (believed to be an optimization) & P99 16.7--25.0 ms, 7/\allowbreak{}7 violating \\
+Censoring-aware & Throttle evidence $\to$ $\geq$ 5.00 cores & Refuse the release; report ``no headroom, capacity action required'' & No new load introduced; quota state holds (P99 9--14 ms, near the SLO line) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Reading.} Both decisions consume the same data and differ only in estimation. The naive one takes censored usage as demand and hallucinates half the host as empty. The aware one pins the demand lower bound above the quota from throttle evidence. The first action pushes the host into instantaneous saturation: tenants at 27--32 M it/\allowbreak{}s, host at 100\%. The second avoids the self-inflicted wound and emits the correct capacity signal. We keep the detail that the quota state itself sits near the SLO line. This host is already at the overload boundary, and the upper action (migrate or upgrade) is out of scope here.
+
+\subsubsection{Method Ablation and Cold Start (Preliminary, Fig.\ 13)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig13.png}
+\caption{Method evaluation: policy ablation and cold start}
+\label{fig:13}
+\end{figure}
+
+\emph{Ablation (censoring scenario).} Six candidates arrive one at a time, each shaped with a 50\% cap on admission. Four estimators run the same sequence:
+
+\begin{table}[htbp]
+\centering
+\caption{Cold-start pilot: seats admitted out of 6 candidates}
+\label{tab:11}
+\small
+\begin{tabularx}{\textwidth}{@{}XllX@{}}
+\toprule
+Policy & Admitted (of 6) & Violation windows & Notes \\
+\midrule
+naive (usage) & 6 & 3 & P99 17.8/\allowbreak{}15.6/\allowbreak{}20.7 ms from the 4th tenant \\
+AUDIBLE-style (MC convolution, uncorrected) & 6 & 4 & likewise sees only the 50\%-censored usage; 10.5 ms already at tenant 3 \\
+aware (censoring-fixed) & 3 & 0 & stops exactly at the knee (9.8 ms brushes the line) \\
+aware + calibration + tail pause & 1 & 0 & a single window with P999 = 12.2 ms falsely paused it with no recovery --- another instance of ``pausing needs smoothing/\allowbreak{}hysteresis'' \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Cold start (no history).} Two arrival populations and three priors:
+
+\begin{table}[htbp]
+\centering
+\caption{Cold-start estimator: all-heavy vs all-light arrivals}
+\label{tab:12}
+\small
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+\toprule
+Prior & All-heavy arrivals & All-light arrivals \\
+\midrule
+optimistic (0.2 core) & 6 admitted, 4 violation windows (11.7--17.2 ms) & 6 admitted, 0 violations (but a wrong bet breaks the SLO) \\
+conservative (charge configured 1.0 core) & 3 admitted, 1 violation window (at the line) & only 3 admitted --- 3 seats lost \\
+probe-and-relax (conservative first, relax after observation) & 3 admitted, 0 violations & 6 admitted, 0 violations --- safe and full-seat \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Reading.} The optimistic prior is unsafe under heavy arrivals. A static conservative prior is safe but halves the seats. ``probe first, relax on evidence'' wins on both sides. Together the two panels support the design principle of Section 5: priors are evidence-driven and must be cost-aware.
+
+\subsubsection{Empirical Validation of the Censoring-Corrected Estimator (b2, Fig.\ 14)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig14.png}
+\caption{Demand-recovery validation (b2)}
+\label{fig:14}
+\end{figure}
+
+Five pegged tenants are measured at quotas of 20/\allowbreak{}40/\allowbreak{}60\%. The estimate $\hat d = \min(1, u/(1-t))$ uses only observable counters, the quota and the throttled time fraction t. Ground truth is then measured by lifting one tenant's quota at a time and leaving the rest capped, so five-way contention cannot pollute the reference:
+
+\begin{table}[htbp]
+\centering
+\caption{Estimator validation (b2): quota, throttled fraction, estimate vs truth, error}
+\label{tab:13}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+quota & mean t & estimate & truth & error \\
+\midrule
+0.20 & 0.80 & 0.998 & 0.989 & +0.9\% \\
+0.40 & 0.58 & 0.955 & 0.988 & -3.3\% \\
+0.60 & 0.32 & 0.886 & 0.971 & -8.6\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Reading (empirical boundaries).} This table validates the estimator on the saturated-demand family. Host-side counters (quota plus throttle counters) recover the censored demand within 9\%. That is not a general guarantee. The same counters over-estimate bursty demand, with a counterexample in the unit tests (true 0.3, quota 0.2 $\to$ estimate 1.0), and they may under-estimate intermittent saturation. The ``conservative direction'' holds only on the saturated family. We therefore position the method as an empirical censoring-corrected estimator, with its assumptions and boundaries in Section 3.3 and a cross-pattern characterization (5 patterns $\times$ 3 quotas $\times$ 3 periods $\times$ multi-vCPU) left as a v2 study. It is integrated into the design (Section 5.3).
+
+\subsection{Shaping Comparison: Safe Packing Limit and Cost (Fig.\ 9)}
+
+The comparison uses the same knee protocol and the same service-SLO criterion.
+
+\begin{table}[htbp]
+\centering
+\caption{Shaping comparison: measured safe limit and customer cost per configuration}
+\label{tab:14}
+\small
+\begin{tabularx}{\textwidth}{@{}llXX@{}}
+\toprule
+Shaping & Safe limit (measured) & 4th tenant violates? & Customer rate (of full speed) \\
+\midrule
+No controls & 3 & yes (22.7/\allowbreak{}20.7 ms) & 100\% \\
+Quota 0.75 core & 3 & yes (14.0/\allowbreak{}11.2 ms) & \textasciitilde{}72--78\% \\
+Quota 0.50 core & 3 & yes (15.2/\allowbreak{}11.3 ms) & \textasciitilde{}48--53\% \\
+Core isolation & $\geq$5 (tested to 5) & no violations 1--5 (P99 2.9--3.2 ms) & shares remaining cores (\textasciitilde{}44\% at five) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Reading.} Only isolation raises the safe limit, to $\geq$5. Quotas change tenant speed, not the limit (Section 4.4.1). The cost relocation is visible: isolation moves the cost from the service SLO to economy-tier customers, while quotas satisfy neither side. The remaining defenses, the memory double gate and the IO caps, do not raise the CPU knee. They stop their own storms from dragging the service under, and they are necessary parts of the synthesis configuration.
+
+\subsubsection{Online Admission Comparison (Fig.\ 15)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig15.png}
+\caption{Online admission comparison: policy stops vs measured capacity brackets (14 rounds)}
+\label{fig:15}
+\end{figure}
+
+\emph{Protocol.} Seven policies run on the 8-core tenant pool: \texttt{worstcase} quota-conservative, \texttt{fixed} 2x, \texttt{util80} busy-80\%, \texttt{quantile} history-quantile, \texttt{audible}-style MC convolution, \texttt{ours} phase-profile, and \texttt{ours\_\allowbreak{}p} phase-profile plus pause guardrail. Each runs in two phases (random and aligned) on an identical arrival stream (+2 tenants per step, 25 s settle, 15 s dual-service probes), with identical available evidence and a tenant duty of 20\%/\allowbreak{}60 s. The quality bar is the primary bar of Section 8.4: service P99 $\leq$ 10 ms AND customer P5 $\geq$ 70\%. The capacity oracle is the measured bar-qualified capacity (random 28, aligned 8; fine-scan brackets [28,32) and [8,10)). We record seats at stop, the first violating step, safe VM-hours (the integral of n before the first violation), and the gap to the oracle.
+
+\emph{v1 preliminary (10 rounds, legacy sampling; labeled).} \texttt{fixed} stops at 16 and \texttt{quantile} at 8. \texttt{util80} never stops: it runs to the 40 experiment cap, and at the 50\% floor bar slow customers appear from n = 30. \texttt{audible} opens to 40 in the aligned phase, because the independence assumption erases phase correlation, which is its known failure mode. The fixed \texttt{ours} stops at 8 in the aligned phase; its profile peak counts 0 $\to$ 2.0 $\to$ 4.0 $\to$ 6.0, and it refuses the 10th tenant at 8.4 > 7.2. The first four random-phase rounds used the legacy format, without per-customer rates.
+
+\emph{v2 complete: all 14 rounds (Fig.\ 15).} Arrival streams, evidence and primary bar are identical (service P99 $\leq$ 10 ms AND customer P5 $\geq$ 70\%). Scope: 14 rounds = 7 policies x 2 phases, one round per cell; the show4/\allowbreak{}show5 repeat batches and the show6 arrival-order repeat are separate. ``Audible-style'' is a simplified Monte-Carlo re-implementation of the independence-convolution core, not the full AUDIBLE system. Its synchronized failure therefore indicts the independence assumption of that core, not the complete original method. A faithful re-implementation against the full system is future work.
+
+\begin{table}[htbp]
+\centering
+\caption{Online admission comparison: stops per policy and phase, with violation evidence}
+\label{tab:15}
+\small
+\begin{tabularx}{\textwidth}{@{}llXX@{}}
+\toprule
+policy & rand stop & sync stop & sync violation evidence \\
+\midrule
+worstcase & 8 OK & 8 OK (both bars: service + customer P5\textasciitilde{}99\% at N=8) & --- (vCPU-ceiling only) \\
+quantile & 8 OK & 8 OK (both bars: same as above) & --- \\
+fixed 2x & 16 OK & 16 VIOL (service OK; customer P5=48.6\% < 70\%) & beyond fine-scan bracket [8,10); 4-round ladder P5=48.6\% at N=16 \\
+audible-style & 16 OK & 40 (cap) VIOL & independence erases phase; P5=16\% from n=18; show5 rerun: 8/\allowbreak{}8 active customers <70\% at 40 \\
+ours (PPC) & 16 OK & 8 OK (both bars: customer P5\textasciitilde{}99\%) & stops inside the fine-scan bracket [8,10) \\
+ours\_p & 20 OK & 8 OK (both bars: same as above) & same \\
+util80 & 28 OK (P5=78\%) & 40 (cap) VIOL & P5=16\% from n=18; show5 rerun: 8/\allowbreak{}8 active customers <70\% at 40 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Implementation scope.} The \texttt{ours} policy in this table implements the phase-resolution gate of Algorithm A: one-second history into 60 phase buckets, peak counting, a fixed 10\% margin, plus the \texttt{ours\_\allowbreak{}p} customer-P5 pause. The full Algorithm A chain (censoring-aware demand correction, background-residual Q95 reserve, dual service/\allowbreak{}customer pause guards) is implemented as \texttt{ours\_\allowbreak{}full} (\texttt{tb\_\allowbreak{}admit.py}). The conclusions in the table are those of the gate; the full-chain end-to-end run and the component ablations are reported in Section 7.4.2.
+
+The attribution below gives the measured counterparts of Section 3.6:
+
+\begin{table}[htbp]
+\centering
+\caption{Observation-axis attribution: missing capability vs measured failure per policy}
+\label{tab:16}
+\small
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+\toprule
+Policy & Missing capability & Measured failure \\
+\midrule
+naive /\allowbreak{} quota-scaling (7.3) & (1) censoring identification & 90/\allowbreak{}90 release violations; 2--3x underestimate \\
+audible-style & (2) phase resolution (iid convolution) & sells 40 in sync (P5 = 16\%) \\
+util80 & (3) time resolution (single-point busy) & 28 vs 40 stop drift across identical runs; sells 40 in sync \\
+worstcase & (1)(2)(3), all-conservative & always 8 (wastes 2--3x in rand) \\
+ours /\allowbreak{} ours\_p & none (all three) & the only policies safe on both bars with rand 16-20 and aligned 8 (customer P5 $\approx$ 99\% at N=8) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Three conclusions.} (i) The phase-aware controller is the only policy that combines the aligned-phase 8-seat bracket with competitive random-phase capacity of 16--20. Worstcase and quantile stop at 8 in \emph{both} phases, and fixed at 16 in both. The fine scan pins the aligned boundary at [8,10): 10 seats give customer P5=62.2\%, which is the first fail. (ii) Utilization-based criteria turn out to be phase-dependent. util80 sells 28 (safe) under random phases and 40 under aligned phases, where customer P5 collapses to 16\%. Same policy, same hardware, opposite risk. Audible-style collapses likewise. (iii) Fixed and worstcase/\allowbreak{}quantile verify the other two corners. Safe VM-hours and round-level intervals from the show4/\allowbreak{}show5 repeats are reported above where available.
+
+\emph{Sampling caveat.} The earlier sync rounds have a probe-before-rates ordering defect that pushed rate sampling out of the burst window. Audible and util80 happen to have valid violation evidence through phase drift; fixed and the others lack the p5 column. The corrected seven-round rerun (show5) was completed, and the sync customer columns are reported through the four-round ladder.
+
+\subsubsection{Repeat, Ablation, and Sensitivity Checks (show6-show12)}
+
+Arrival-order repeat (show6 seed 42 + show12 seeds 101/\allowbreak{}202; 24 runs). show6 re-ran all seven policies under a second order and reproduced the aligned-phase stop column exactly: audible-style 32 with first violation 34, fixed 16, ours 8, ours\_p 8, quantile 8, util80 32 with first violation 34, worstcase 8. Random-phase stops stayed in a narrow band (ours 18 against 16; ours\_p 20; audible-style 16; util80 32 against 28; worstcase 8). show12 then re-ran the core three policies under two further orders. Worstcase, ours and ours\_p stop at 8 in the aligned phase in every order, while random-phase stops vary within a band rather than a point: ours 16/\allowbreak{}18/\allowbreak{}18/\allowbreak{}24 and ours\_p 20/\allowbreak{}20/\allowbreak{}18/\allowbreak{}14 across the four orders, and worstcase exactly 8 in all of them. The band (\textasciitilde{}+/\allowbreak{}-25\%) is the honest uncertainty of the random-phase operating point under arrival-order variation. The aligned safety stop is order-invariant.
+
+\emph{Full-chain end-to-end (show7).} The complete Algorithm A chain (\texttt{ours\_\allowbreak{}full}: censoring correction, background-residual Q95 reserve, dual pause guards) stops at 8 when aligned and 16 when random, with customer P5 = 100.2\% at stop. That matches the gate-only profiles, so on this workload the corrections preserve the operating point and close the chain end-to-end.
+
+\emph{Component ablations (show8, one round per cell).}
+
+\begin{table}[htbp]
+\centering
+\caption{Component ablations: aligned and random stops with evidence per arm}
+\label{tab:17}
+\small
+\begin{tabularx}{\textwidth}{@{}XllX@{}}
+\toprule
+arm & aligned stop & random stop & evidence \\
+\midrule
+admission under an 80\% quota cap & 10 & 18 & mild aligned oversell (10 = first-fail level of the fine scan); random P5 = 79.3\% at stop \\
+80\% cap without censoring correction & 10 & 14 & capacity bracket binds at n = 16 (peak 5.86 + prior + reserve 1.20 > 7.20); 14-seat stop within the run-to-run phase-placement band \\
+phase gate removed (full quota) & 32 -> 34 VIOL & 28 & phase blindness reproduces the aligned failure of audible/\allowbreak{}util80; random phases forgive it (P5 = 99.0\% at stop) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Reading.} The phase gate is the aligned-phase safety-critical component; removing it re-creates the 32-seat failure. The two 80\%-cap arms differ by four random-phase seats (18 vs 14). Both stops were capacity-bracket deferrals, not guard triggers, verified in the decision logs at n = 20 and n = 16 respectively. Each round re-randomizes tenant phases independently, so the difference is dominated by run-to-run phase placement, and the show12 band is about +/\allowbreak{}-25\%. At one round per arm the systematic effect of the censoring correction is therefore not separable. Capping admitted tenants at 80\% mildly oversells the aligned bracket, from 8 to 10, which is the first failing level.
+
+\begin{table}[htbp]
+\centering
+\caption{Unified customer-quality conventions at the boundary (70\% bar): safe capacity and first-alarm level per convention and sampling dataset.}
+\label{tab:18}
+\small
+\begin{tabularx}{\textwidth}{@{}llXX@{}}
+\toprule
+dataset & convention & aligned: safe /\allowbreak{} first alarm & random: safe /\allowbreak{} first alarm \\
+\midrule
+standard 18-sample & max (primary) & 8 /\allowbreak{} 10 (62.2\%) & 28 /\allowbreak{} 32 (69.1\%) \\
+standard 18-sample & median & 8 /\allowbreak{} 10 (58.2\%) & 28 /\allowbreak{} 32 (61.7\%) \\
+standard 18-sample & time-P5 & 8 /\allowbreak{} 10 (52.7\%) & 26 /\allowbreak{} 28 (68.6\%) \\
+dense 1-s & max & >=12 /\allowbreak{} no alarm <=12 (75.4\%) & >=32 /\allowbreak{} no alarm <=32 (90.6\%) \\
+dense 1-s & act-median & 10 /\allowbreak{} 12 (57.9\%) & >=32 /\allowbreak{} no alarm <=32 (76.7\%) \\
+dense 1-s & time-P5 & 8 /\allowbreak{} 10 (47.8\%) & 28 /\allowbreak{} 30 (58.3\%) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Dense-sampling confirmation of the boundary (show9, 1 s sampling). Re-running the sell ladders at one-second resolution confirms the aligned boundary: level 8 holds customer P5 at 97.3\% under the per-customer time-P5 with the median convention, while level 10 collapses to 47.8\%. Random 28 holds 75.7\% and 30 falls to 58.3\%, which tightens the dense random boundary to [28,30); the max-rate convention still reads 90.6\% at 32, the convention sensitivity quantified in Section 8.4. Service P99 stays at 0.70-0.75 ms at every level. The binding constraint is the customer rate, not the service tail.
+
+\emph{Guard-metric sensitivity (show10).} Switching the guard metric from max to median keeps the aligned stop at 8 but pulls the random stop down to 4. The pause monitor triggers on 6/\allowbreak{}6 checks, with P5 = 101.9\% at stop. The metric trades random-phase efficiency for conservatism.
+
+\emph{Guard semantics.} The customer guard consumes one number per admitted tenant. The tenant's rate series has six samples, ordered before the service probes so work phases are captured, and is summarized per tenant by max (the largest observed work-phase rate), med or min. The guard value is the cross-customer 5th percentile of that summary (p5\_max /\allowbreak{} p5\_med /\allowbreak{} p5\_min), and admission pauses when it falls below 70\%, or when the service or canary thresholds fire. The primary bar uses p5\_max because idle samples are not evidence of denial. A tenant's work capability is evidenced by its work-phase rate, and sustained contention lowers the max too, so a full-speed burst cannot survive sustained overload. Median and min conflate design-idle with contention-throttling and false alarm. In the show10 median arm every pause check in the random phase tripped (6/\allowbreak{}6 windows, because idle samples dilute each tenant's median) and the run stopped at 4 seats, while the aligned phase keeps tenants active and still stops at 8. The 70\% and service thresholds are the pre-declared constants of Section 8.4; the 0.9 budget and hysteresis are fixed on validation splits.
+
+\emph{Activity-conditioned cross-check (implemented mid-batch, show14).} To separate design-idle from denial without relying on the max convention, we also compute the customer metric over active samples only: a per-customer median over the samples where the workload itself reports a work phase (state flag), excluding design-idle samples, then a cross-customer P5 (\texttt{p5\_\allowbreak{}act}). The false-alarm mechanism is visible directly in the logs. Windows whose raw p5\_med /\allowbreak{} p5\_min read 0.0\% under idle-sample dilution read 102.6\% under the activity-conditioned rule, and across the integrated runs \texttt{p5\_\allowbreak{}act} tracks \texttt{p5\_\allowbreak{}max} at 101-103\% at every safe stop. The two conventions agree once design-idle samples are excluded.
+
+\emph{Unified convention table (offline, all ladders).} Customer quality near the boundary depends on the percentile convention and the sampling dataset, and Table 18 reports the alarm behavior under the unified 70\% bar. On the standard 18-sample ladders (pooled rounds) all conventions agree at the aligned boundary: safe 8, first alarm 10, with max 62.2\%, median 58.2\% and time-P5 52.7\%. They separate at the random end: safe capacities are max 28, median 28 and time-P5 26, and first alarms are max/\allowbreak{}median 32 at 69.1/\allowbreak{}61.7\% and time-P5 28 at 68.6\%. On the dense 1-s ladders the aligned 8/\allowbreak{}10/\allowbreak{}12 read 99.2/\allowbreak{}86.2/\allowbreak{}75.4 under max, 98.0/\allowbreak{}71.7/\allowbreak{}57.9 under activity-conditioned median, and 97.3/\allowbreak{}47.8/\allowbreak{}47.2 under time-P5. The random 28/\allowbreak{}30/\allowbreak{}32 read 95.1/\allowbreak{}94.3/\allowbreak{}90.6 under max, 90.6/\allowbreak{}84.3/\allowbreak{}76.7 under act-median, and 75.7/\allowbreak{}58.3/\allowbreak{}55.9 under time-P5. The conventions are nested by construction (time-P5 <= act-median <= max on the same samples), so the informative content is the alarm level, not cross-metric comparison. The strict time-P5 convention alarms at aligned 10 and random 30 on dense data, and at 28 on standard data, which is the early-warning bound. The primary max convention alarms at aligned 10 on standard data and not through 12/\allowbreak{}32 on dense data, because dense sampling recovers true peaks and raises max readings. The online guard intentionally follows the primary max convention plus throttle evidence and the service/\allowbreak{}canary guards (Section 8.4). The strict conventions quantify how much earlier a tightening would fire; adopting one, and its false-alarm rate at safe levels, is future work.
+
+\emph{Production observability (honest scope).} The activity flag used here is the workload's own work-phase indicator, which is available in experiments; on an opaque host without a guest agent it is not directly observable. The deployment path is therefore two-track. Online, the controller keeps p5\_max plus throttle evidence and the service and canary guards, all host-side. p5\_act is a validation-grade metric: it can be computed in production with an optional guest agent, or by host-side activity inference of the same kind the censoring analysis studies (Section 3.3.1), and its online use is future work.
+
+\emph{Phase-selective admission (show11, \texttt{ours\_\allowbreak{}sel}).} The probation mechanism observes candidates at 5\% quota for 40 s before the admission decision. It keeps the aligned stop at 8 and raises the random stop to 24 with no violation, the highest safe random-phase stop in the comparison (\texttt{ours\_\allowbreak{}full} 16, \texttt{ours\_\allowbreak{}p} 20). Phase evidence acquired before the decision therefore converts into measurable random-phase capacity at equal safety.
+
+\emph{Integrated re-validation (show13, \texttt{ours\_\allowbreak{}int} = probation + full-chain background reserve and low-history guards).} End-to-end, the integrated controller stops at random 12-16 across three arrival orders (14/\allowbreak{}12/\allowbreak{}16) and at aligned 6 in both repeated orders. All of these are capacity-bracket deferrals: subset peak 6.1-7.0 plus reserve 1.1-1.6 exceeds 7.20. The 24-seat random figure of the probation mechanism therefore does not survive equal-accounting integration. Its gain is consumed by the background-reserve term, which the probation-only decision omitted, and in the aligned phase the probation-priced candidates stop earlier than the class-prior-priced chain (6 vs 8). The unified operating point of the complete system remains \texttt{ours\_\allowbreak{}full} (random 16 /\allowbreak{} aligned 8). We report the three measured points (24/\allowbreak{}8 probation-only upper bound, 14/\allowbreak{}6 integrated, 16/\allowbreak{}8 full chain) and the accounting difference behind them as measured; reconciling candidate pricing with the reserve is future work.
+
+\emph{Why the integrated stop is lower (analysis).} Two accounting differences explain the drop. (i) The background-reserve term (1.56-1.62 cores against the 7.20-core budget) is charged in the integrated runs but absent from the probation-only decision. At the defer points the subset peak (6.15/\allowbreak{}6.03) plus reserve exceeds 7.20, while the same peak without reserve is admissible, so the reserve alone accounts for the gap. (ii) Candidate pricing differs roughly 3x between conventions. Probation prices each candidate by its own corrected measured profile, about 0.6-0.75 cores per aligned candidate at the stop point, while the full chain charges the class prior of about 0.2 cores, and the integrated configuration inherits the stricter convention. Reconciling the two (e.g., capping probation-derived candidate billing at the class prior, or explicitly folding the reserve into candidate pricing) and re-validating at equal accounting is future work.
+
+\subsection{Triple-Storm Synthesis (Fig.\ 16)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig16.png}
+\caption{Combined-stress validation (4 runs)}
+\label{fig:16}
+\end{figure}
+
+\emph{Configuration.} Services and the probe are pinned to cores 0--1, and 16 tenants to 2--3. Per tenant we set \texttt{memory.high = 800 MiB}, \texttt{memory.swap.max = 0} and \texttt{io.max = 200/\allowbreak{}100} IOPS; admission follows the censoring-aware rules, and this validation targets the protection envelope, so admission does not intervene. For storm composition we run a CPU mix (8 idle, 6 idle/\allowbreak{}bursty, 2 pegged), a memory ballast and 4K random-write fio all at once, with service probes at 100 req/\allowbreak{}s for 60 s each.
+
+\begin{table}[htbp]
+\centering
+\caption{Triple-storm synthesis: service percentiles, errors and host state per pass}
+\label{tab:19}
+\small
+\begin{tabularx}{\textwidth}{@{}llllX@{}}
+\toprule
+Pass & HTTP P50/\allowbreak{}P99/\allowbreak{}P999 & Redis P50/\allowbreak{}P99/\allowbreak{}P999 & Timeouts/\allowbreak{}errors & Host state \\
+\midrule
+syn1 & 1.38 /\allowbreak{} 2.54 /\allowbreak{} 4.90 & 1.09 /\allowbreak{} 2.07 /\allowbreak{} 3.92 & 0 /\allowbreak{} 0 & avail $\geq$ 3.0 GB, swap stable \\
+syn2 & 1.51 /\allowbreak{} 2.82 /\allowbreak{} 5.37 & 1.21 /\allowbreak{} 7.55 /\allowbreak{} 27.45 & 0 /\allowbreak{} 0 & same (pegged tenants survive the whole run) \\
+syn3 & --- /\allowbreak{} 3.01 /\allowbreak{} --- & --- /\allowbreak{} 2.70 /\allowbreak{} --- & 0 /\allowbreak{} 0 & completed cleanly (customer-side 13/\allowbreak{}16 collected) \\
+syn4 & --- /\allowbreak{} 3.46 /\allowbreak{} --- & --- /\allowbreak{} 3.35 /\allowbreak{} --- & 0 /\allowbreak{} 0 & same (pegged tenants alive throughout) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Reading.} All four passes hold ``service P99 $\leq$ 10 ms'', with an HTTP margin of about 3--4$\times$. Redis in syn2 shows a heavier tail (P999 27.5 ms, max 74 ms at single-response level, no timeouts), reported as measured. The suite defuses all three storms at once, against the unprotected cases of Section 4: a CPU storm at 21--23 ms, a disk storm at 12 ms and a memory storm that killed two customer VMs. The customer-side cost matches design expectations. Memory and IO caps throttle over-users first, so some tenants are briefly unresponsive over SSH, which is the normal operating state of the economy tier.
+
+\emph{Collection note.} Customer-side detail under hard throttling collects incompletely, 13/\allowbreak{}16 in syn3. Service-side metrics carry the protection conclusion, with customer-side work rates and throttle counters as corroborating evidence.
+
+\emph{Rework repeat (Fig.\ 17).} The rework reran the same storm end-to-end with 20 s probes and fresh state per round. 25 of 26 rounds pass. HTTP P99 has mean 4.82 ms (median 4.02, range 2.95--25.26), and Redis mean 3.34 ms (2.53--4.13, always compliant). One round, r24, violates at 25.3 ms; in that round 8 tenants returned no rate samples, a degraded state. The envelope has held across 29 of 30 passes (4 pilot + 26 rework). The optimistic independent-binomial one-sided 95\% bound for 29/\allowbreak{}30 is \textasciitilde{}14.9\%. The earlier 11.7\% for 24/\allowbreak{}24 was an optimistic pre-rework estimate, and rounds share host state and are time-correlated, so the bound is indicative. ``Near-zero violations'' is not a long-term guarantee.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig17.png}
+\caption{Combined-stress rework, 26 rounds: 25/\allowbreak{}26 pass, one degraded round at 25.3 ms}
+\label{fig:17}
+\end{figure}
+
+\subsubsection{Joint Admission + Shaping Validation (j1, Fig.\ 18)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig18.png}
+\caption{Joint admission + shaping validation (j1)}
+\label{fig:18}
+\end{figure}
+
+The protection envelope is fully active: services and the probe pinned to cores 0--1, customers to 2--3, a per-customer memory double gate at 800 MB with swap.max=0, and IO caps. Background load is four tenants (3 idle + 1 bursty). Six candidates arrive one at a time, each capped at 50\% on admission, and two admission policies decide within the same envelope:
+
+\begin{table}[htbp]
+\centering
+\caption{Joint admission + shaping (j1): committed seats and canary behavior}
+\label{tab:20}
+\small
+\begin{tabularx}{\textwidth}{@{}XllX@{}}
+\toprule
+policy & committed seats & service violations & customer-side canary (background idle VM) \\
+\midrule
+naive (usage) & 3 & 0 & max wakeup stall 3.8--4.4 s per 5 s window \\
+aware (throttle-corrected) & 1 & 0 & 3.8 s (same source) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Reading.} (i) Pinning and caps keep the service safe: zero violations under both policies. In joint operation the admission policy decides \emph{how many seats are committed}, not service safety. (ii) The dominant customer-side pain comes from the tight memory gate. The canary's multi-second stalls are nearly identical at 1 and 3 seats, which shows that \texttt{memory.high = 800 MB} is too tight for a 3 GB guest (cf. the soft-threshold semantics of Section 4.4.4); the economy tier's experience ceiling is a product parameter, not a policy defect. (iii) Throttle-corrected estimation carries a phase bias. With bursty background, instant sampling at decision time underestimates demand (estimates oscillated between 0.01 and 1.90 cores), which makes the aware policy over-conservative (1 seat against naive's 3). That is the design-to-implementation gap against the time-aligned aggregate upper quantile of Section 5.3, tracked as an improvement item. The revision implements the time-aligned aggregation and is re-measured as a four-policy comparison on the second testbed, with results merged as supplementary material.
+
+\subsection{Production Telemetry: Workload Portrait (Fig.\ 19)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig19.png}
+\caption{Production portrait: 72\% near-idle, 4268 short bursts, 5.76x oversubscription anchor}
+\label{fig:19}
+\end{figure}
+
+Both production hosts are infrastructure we operate ourselves and offer as free VPS to external users; telemetry runs on our own facility, read-only, with anonymized user VMs (no names, no IPs, no business content). This section quantifies the portrait from one of them (LEC-HK-1): Xeon Gold 6248 (50 cores, no SMT, single NUMA), 251.7 GiB RAM + 64 GiB swap, one 1.1 TB SSD (393 GB used), PVE 9.2.21. A one-shot read-only inventory (procfs + \texttt{*.conf} files, no PVE API) gives 285 VMs configured and 276 running, \emph{sum vCPU = 417 (8.3x)}, sum RAM = 500 GB (2.0x), and sum disk = 5.38 TB thin-allocated on a 1.1 TB volume (4.9x, 36\% actually used). Disks are qcow2 thin clones sharing base template images. The 60 s telemetry window saw 210 running VMs (sum vCPU = 288, 5.8x), and running counts fluctuate 210--276 over the lifecycle. Usage boundary: no training, no scheduling feedback, no active experiments.
+
+\emph{Unit check.} Sum of guest \texttt{cpu} x vCPUs gives 15.3 cores, close to the host counter busy value of 14.8 cores; the single-core reading gives only 10.2 cores. The guest \texttt{cpu} field is confirmed as fraction of allocated vCPU, consistent at host level.
+
+\emph{Portrait (Fig.\ 19).} The classes are idle (<5\%) at 71.9\%, light (5--30\%) at 27.1\% and heavy (>30\%) at 1.0\%, which matches the ``mostly idle, a few heavy'' modeling premise. The oversubscription anchors are 5.76x for vCPU (configured vCPUs over 50 cores), 1.12x for the memory limit, and about 95 GiB of actual memory in use; the testbed's 5x scale comes from real practice, not inflation. Burst structure: 4268 active runs (>=5\% consecutive) with median 1 minute, 3550 of them single-minute, so short bursts dominate. Value-level autocorrelation is \textasciitilde{}0 across 1--30 min, so there is no minute-scale persistence and no clock period, while the state layer persists (Markov self-transitions 0.85/\allowbreak{}0.37/\allowbreak{}0.26). Real bursts are therefore runs of varying length with drifting phase, neither i.i.d. nor clocked. Saturated instances (>=95\% vCPU) occupy 0.046\% of VM-samples: genuinely heavy tenants are rare but present.
+
+\emph{Implications.} (i) A 1\% heavy class plus instantaneous overlap is the entire risk source, which echoes the Sect.\ 4 result that a single pegged neighbor collapses the tail. (ii) Real bursts drift rather than tick. The synthetic ``strict 60 s alignment'' is a worst-case upper bound, so the mixed-phase model's $\varphi$ should be read low on production hosts and safe capacity sits near the random end, consistent with 5.76x oversubscription running in the field. (iii) The read-only interface lacks throttle counters, so the censoring share is proxied by the saturated-instance fraction as a lower bound. (iv) On inter-tenant correlation at minute granularity: 204 active VMs, 20706 pairs, mean Pearson r = 0.12, median 0.07, P95 0.45, and 15.7\% of pairs above 0.3, which is \emph{weakly positive, not independent}. Phase structure is not an artifact of synthetic loads, while the random-end assumption of the capacity model is only an approximation, and sub-minute synchrony stays invisible at this granularity. (v) For two-window representativeness, the 3-h dense excerpt is a night-time quiet segment (busy 30.1\%), while the 42-h light window covers day and night (busy 37.3\%, peak 66.1\%). The ``mostly idle'' portrait is a per-VM statement; host-level load follows a day/\allowbreak{}night rhythm, and capacity-model anchors taken from the quiet segment are labeled as such (the controlled experiments here align with that segment, and day/\allowbreak{}night peak regimes are future work).
+
+\emph{Second production host (OVH ns503701).} A 6-hour dense window (60 s samples, 344 points) on a second, independent production host: Xeon E5-1630 v4 (4 cores /\allowbreak{} 8 threads, 62.7 GiB RAM, swap nearly full at inventory time) with 66 running guests and sum vCPU 73 (9.1x). Host busy has mean 30.9\% and peak 44.6\%; CPU PSI (some) avg300 has mean 7.2 and peak 8.2, and PSI (full) is 0.0 throughout. Guest CPU consumption is 1.84 of 8 threads (23\%), node memory in use is 43.3 of 62.7 GiB (69\%), and the heavy share (>=30\% of a vCPU) is 2.2\%. The portrait reproduces the HK structure at similar density: 9-12x vCPU oversubscription coexisting with a mostly-idle host and zero full-stall pressure, corroborating that the testbed's scale and the ``mostly idle, a few heavy'' premise are drawn from field practice.
+
+\emph{Boundaries and the two-state anchor (Fig.\ 20).} The dense window is only 170 minutes and is a \emph{night-time quiet segment} (host busy 30.1\%, peak 47.2\%). The light stream has accumulated 42 hours of day/\allowbreak{}night coverage (as of 2026-10-14; 305 points at 5-minute intervals, with \textasciitilde{}39\% of samples missing to relay jitter): host busy mean 37.3\%, P95 55.3\%, peak 66.1\%, and guests consume 14.8\% of host CPU on average. Memory available never drops below 63.7 GB, CPU PSI avg300 has mean 5.2 and peak 14.0, and there is no reboot in the window. The two-state anchor holds: the quiet night dense segment, to which the controlled testbed experiments align, and the full day/\allowbreak{}night light segment together bracket the real load range. 1-minute granularity cannot resolve sub-minute synchrony.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig20.png}
+\caption{Production two-state anchor: 42-h light window vs the 3-h night excerpt}
+\label{fig:20}
+\end{figure}
+
+\section{Physical-Host Validation and the Density Law}
+
+\begin{quote}
+\noindent The concern behind this section is external validity: one nested testbed, too small to generalize. We therefore repeat the core conclusions of Sects. 4-6 on a bare-metal host (2x Xeon Platinum 8259CL, 48 cores /\allowbreak{} 96 threads, 991 GiB, PVE 9.2.20, no nesting) with a fleet of 64 customer VMs. On that host, ``safe sell capacity'' stops being a qualitative statement and becomes quantified curves plus a law (Sect.\ 8.5: N* $\approx$ C/\allowbreak{}($\rho$$\kappa$)).
+\end{quote}
+
+\subsection{Testbed}
+
+Host: 2x Xeon Platinum 8259CL (48 physical cores /\allowbreak{} 96 threads, dual NUMA), 8x128 GB DCPMM in Memory Mode (991 GiB usable, 520+520 GiB per node), 3x NVMe plus 2x SATA SSD, PVE 9.2.20 (kernel 7.0.14-19-pve, \texttt{systemd-detect-virt=none}), internal \texttt{vmbr0} 10.10.0.0/\allowbreak{}24 with NAT.
+
+Fleet: one HTTP (nginx), one Redis, one probe (open loop, 100 req/\allowbreak{}s) and 64 customer VMs (1 vCPU /\allowbreak{} 1 GiB, Debian 12 cloud template). Tenant load comes from the Sect.\ 4 duty-cycle burner (\texttt{burner.py}), and per-tenant rate logs give the per-customer experience metrics. Services and probe are core-isolated (cores 2/\allowbreak{}3/\allowbreak{}4), and the tenant pool is pinned with \texttt{taskset -apc} (2--32 cores configurable). The isolation claim is topology-verified. The SMT siblings of the service cores (50/\allowbreak{}51/\allowbreak{}52) do not intersect the sibling set of the tenant pool 8--23 (56--71), and both sets sit on NUMA node 0. That is physical-core isolation, not merely disjoint logical numbering.
+
+\begin{quote}
+\noindent Recorded incident. During setup the host took one kernel panic (\texttt{Attempted to kill init! exitcode=0x9}, with the log stopping near a batch VM start), and at the time its memory subsystem was degraded: only 7 of 8 DCPMM were online. A cold boot fixed the memory (8/\allowbreak{}8 online, 991 GiB), and after that batched starts of 48 VMs plus hours of saturated experiments ran clean. This is not part of the method. It is evidence that production hardware also runs sick, which makes monitoring and conservative design matter more, not less.
+\end{quote}
+
+\subsection{Multi-Scale Knee Replication (Fig.\ 21)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig21.png}
+\caption{Physical host multi-scale knee: isolation vs shared (4 rounds)}
+\label{fig:21}
+\end{figure}
+
+We repeat the knee experiment of Section 4.1 at five pool sizes (2/\allowbreak{}4/\allowbreak{}8/\allowbreak{}16/\allowbreak{}32 physical cores), once with services isolated on dedicated cores and once with services shared inside the pool. Pegged neighbors (1 core each) are added one step at a time, and service P99 is recorded (Fig.\ 21; x-axis = pegged tenants /\allowbreak{} pool cores).
+
+\emph{Results.}
+
+\begin{itemize}
+  \item Isolated: P99 stays at 0.68--0.78 ms across all five scales and oversubscription ratios 0--2.5x, including 48 pegged neighbors on a 32-core pool. The claim that isolation protects the tail survives the jump from a 4-vCPU nested bed to a 96-thread physical host.
+  \item Shared: every scale cliffs exactly at the pool saturation point (ratio = 1.0). A 2-core pool goes L2$\to$L4 (4.1$\to$10.2 ms), a 4-core pool L3$\to$L4 (1.5$\to$10.2 ms) and a 16-core pool L13$\to$L16 (1.0$\to$12.0 ms). The 4-round fine scan of the 16-core pool gives L15 = 2.13 ms [2.00--2.29] (still flat) and L16 = 10.95 ms [9.97--12.02], with 4/\allowbreak{}4 rounds jumping at L15$\to$L16; beyond saturation (L17--L18) P99 plateaus at 9.8--10.6 ms. It is the same shape as BeroHost's 3$\to$4.
+\end{itemize}
+
+\emph{Reading.} Scale changes the ticks, not the shape. The shared-pool knee always sits where peak demand meets pool capacity, and isolation flattens the whole curve. That answers the external-validity concern directly: on a 96-thread machine the phenomenon, its magnitude (0.7 ms $\to$ 10--12 ms) and the isolation result all replicate item by item.
+
+\subsection{Phase Structure: Synchronized vs Randomized (Fig.\ 22)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig22.png}
+\caption{64-tenant fleet: synchronized vs random (timeline + 3-round repeat)}
+\label{fig:22}
+\end{figure}
+
+We scale the Section 4.2 synchronized-burst experiment to 64 tenants (20\% duty /\allowbreak{} 60 s), half randomized and half aligned, all inside one 16-core pool with no isolation.
+
+\emph{Results.}
+
+\begin{table}[htbp]
+\centering
+\caption{Physical host, 64-tenant fleet: random vs aligned phase (Sect.\ 8.3)}
+\label{tab:21}
+\small
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+Metric & Random phase & Aligned phase \\
+\midrule
+Service P99 & 8.8 ms & 3.6 ms (mean) \\
+Hot-spot timing & scattered (gaps 20--40 s) & strict 60 s period \\
+Customer rate & slow erosion & cliff during bursts (quantified in Sect.\ 8.4) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\emph{Replication (Fig.\ 22 right).} We ran three rounds of each (r1--r3). All five hot-cluster gaps of the aligned rounds hit exactly 60 s, while random gaps scatter over 20--40 s with no fixed beat. The two damage signatures, periodic spikes and baseline lift, reproduce across repeats.
+
+\emph{Reading.} The two phases hurt differently. Synchronization gives a predictable periodic spike, with the whole group contending inside each 60 s window; randomization lifts the baseline. This refines Section 4.2: spikes are the signature of synchronization, not a monotone ordering in which sync is worse. It also motivates time-aligned admission. A periodic structure can be measured, exploited by avoiding peaks, or treated by anti-phase arrangement, while a random structure can only be absorbed by headroom.
+
+\subsection{Safe Sell Capacity (Fig.\ 23, core result)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig23.png}
+\caption{Sell capacity on the physical host: customer experience and service side}
+\label{fig:23}
+\end{figure}
+
+Safety definition (unified, pre-declared, applies to all sections). Every capacity statement is a triple of resource, quality constraint and risk budget epsilon.
+
+(i) Service side. With window W in [30,120] s, a violation is window P99 > 10 ms or any timeout/\allowbreak{}error. Failures are not excluded. A statement reads ``violation-window rate <= epsilon'' and carries independent-round counts with Clopper-Pearson bounds (Section 5.3.2). The epsilon budget counts the rate of violating rounds across an ensemble, and it never weakens the within-round bar: a configuration reported as safe at epsilon must meet the customer P5 >= 70\% gate in at least (1 - epsilon) of its rounds. The epsilon = 1 endpoint of the capacity-risk curve is a terminus, not a safe-admission point.
+
+(ii) Customer side. The primary bar is customer work-rate P5 >= 70\% of the solo baseline, a lower-tail quantile, not a worst decile.
+
+(iii) Capacity oracle. The largest step satisfying both at a given epsilon. Knee (mean cliff), zero-violation capacity (epsilon = 0) and risk-budgeted capacity (epsilon > 0) are three distinct notions, and every mention says which.
+
+Timeouts and errors always count as violations. They are never excluded to polish the successful-request P99.
+
+\emph{Question.} On an 8-core tenant pool with isolated services, and under a bar of service P99 $\leq$ 10 ms and no customer-experience degradation, how many 1-vCPU VPS can we sell?
+
+\emph{Quality bars (pre-declared, to prevent post-hoc selection).} The primary bar is service P99 $\leq$ 10 ms together with customer workout P5 $\geq$ 70\% of the solo baseline. That is the low tail: the 5th percentile customer keeps at least 70\% of solo, and P5 is a lower-tail quantile rather than the worst decile. Sensitivity bars P5 $\geq$ 90\%, P5 $\geq$ 50\% and median P50 $\geq$ 90\% are reported side by side on the same data. Quantiles are estimated after aggregating per customer and per round, so per-customer-per-time samples are never pooled as iid; round-level uncertainty is resampled by round.
+
+\emph{Method.} We use a step ladder, L8$\to$L64 for the random group and L4$\to$L32 for the aligned group. Each step collects 60 s: pool busy (2 s), per-customer burner rate (10 s) and both service probes. Rates are normalized by the solo single-core baseline (25.9 M it/\allowbreak{}s). The random group pools 2 rounds (r1+r2, 13--117 per-customer samples). The aligned group also pools 2 rounds (r1+r2); its shuffled-order r3 is void because of a level-labeling defect and is kept only for the record.
+
+\emph{Results (Fig.\ 23; left customer experience, right services).}
+
+\begin{itemize}
+  \item Services (right): P99 0.56--0.78 ms at every step in both groups, so under the isolation envelope even 8x oversubscription leaves the services untouched.
+  \item Customers (left): same load (20\% per tenant) and same pool. Safe capacity moves with the quality bar, from 3.5x to 4x:
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Quality-bar capacities on the physical host: random vs aligned}
+\label{tab:22}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Quality bar & Random safe N & Aligned safe N & Ratio \\
+\midrule
+P5 $\geq$ 90\% (strict) & 28 & 8 & 3.5x \\
+P5 $\geq$ 70\% (primary) & 28 & 8 & 3.5x \\
+P5 $\geq$ 50\% (floor) & 56 & 14 & 4x \\
+P50 $\geq$ 90\% (median) & 40 & 10 & 4x \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Random per-step P5 declines gradually, from 99.7\% at L16 to 42.8\% at L64: L24 93.8\%, L28 90.6\%, L32 69.1\%, L40 64.5\%, L48 50.6\% and L56 50.0\%. The aligned group is a cliff: L8 98.8\%, L10 62.2\%, L12 53.5\%, L14 54.2\%, L16 48.6\%. The four-round pools agree with Fig.\ 23, and the fine-scan boundary scans completed, which gives sync [8,10) and rand [28,32).
+
+Round-level ranges of the per-round P5 are as follows. Sync: N=8 98.6--101.8\% (4 rounds), N=10 61.0--70.8\% (3), N=16 47.0--49.6\% (4). Rand: N=28 88.7--99.4\% (2), N=32 62.2--90.8\% (4, a wide spread; the boundary statement takes the conservative round, 28). Formal intervals come from a customer-level bootstrap on the pooled samples (B=10,000, 95\% CI): sync N=8 [98.6, 99.0], N=10 [61.0, 68.6], N=16 [47.1, 48.9]; rand N=28 [82.5, 99.3], N=32 [62.2, 75.5]; mix50 N=13 [90.5, 99.6], mix75 N=10 [98.7, 100.5]. The artifacts are \texttt{tools/\allowbreak{}bootstrap\_\allowbreak{}ci.py} and \texttt{BOOTSTRAP\_\allowbreak{}CI.md}. One caveat on independence: the customer-level bootstrap understates uncertainty when samples share host state, since VMs within a round are correlated and consecutive samples of a tenant are autocorrelated. The round-level ranges reported alongside are therefore the primary uncertainty statement, and for configurations with only 2-4 rounds the per-round values stand on their own. A stricter hierarchical or clustered bootstrap is future work.
+
+\emph{Convention robustness.} The customer bar ``P5 $\geq$ 70\%'' depends on how per-customer samples are aggregated. We recompute it from the full 18-sample-per-VM series under four conventions: per-customer max, per-customer median, time-P5 or min, then cross-customer P5. This is structurally identical to the paper's per-round pooling. The sync boundary is identical under all four conventions at 8 seats, rand gives 28/\allowbreak{}28/\allowbreak{}26/\allowbreak{}26 and mix25 24/\allowbreak{}20/\allowbreak{}20/\allowbreak{}20, while mix50 and mix75 stay unchanged at 13 and 10. The aligned-end conclusion is convention-invariant, since all conventions give 98.8\% at N=8, while the random end tightens by one fine-scan step under the strictest time-domain convention. The artifacts are \texttt{tools/\allowbreak{}p5\_\allowbreak{}convention\_\allowbreak{}check.py} and \texttt{P5\_\allowbreak{}CONVENTION\_\allowbreak{}CHECK.md}.
+
+The capacity-risk curves (Fig.\ 24) use the round-level violation frequency as the risk measure, counting a round when its customer P5 < 70\%. Safe capacity rises monotonically with the budget: at eps=0, rand 28 /\allowbreak{} sync 8 /\allowbreak{} mix25 20 /\allowbreak{} mix50 13 /\allowbreak{} mix75 10; at eps=0.5, rand 40; at eps=1, rand 64 /\allowbreak{} sync 32. All safe policy stops sit on the eps=0 edge (ours/\allowbreak{}ours\_p: sync 8, rand 16-20), while the util80/\allowbreak{}audible sync stop (40) exceeds the curve's ceiling at any budget, since only 32 is available even at eps=1. No risk budget legitimizes it.
+
+Scope note: this curve is the workload-side empirical capacity-risk frontier. Complete per-policy frontiers at matched risk budgets (each policy x many N x multiple seeds) are future work, and the eps=1 endpoint is merely the curve's terminal point, carrying no safe-admission meaning.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig24.png}
+\caption{Capacity-risk curves (workload side; empirical risk: per-round violation frequency, n = rounds per level)}
+\label{fig:24}
+\end{figure}
+
+\emph{Four conclusions.}
+
+\begin{enumerate}
+  \item Average utilization alone oversells capacity badly. The aligned group at 32 tenants is only \textasciitilde{}35\% busy on average, so the pool looks empty, yet customers already collapse to 25\% during every burst.
+  \item At equal average load, phase structure sets capacity: 28 vs 8 at the primary bar (3.5x), and the ratio moves between 3.5x and 4x with the quality bar. Capacity has to be reported together with its quality bar, because ``not degraded'' must be measured at the tail (P5), which is exactly why this section re-calibrates.
+  \item The two failure modes have different shapes. Random failure is gradual, so a controller gets warning; aligned failure is a cliff (99\%$\to$49\%) with no warning window, which explains why average and median monitors fail against synchronized workloads.
+  \item Isolation decouples the two damage channels. Services stay flat (0.7 ms) and the entire cost lands explicitly on customer rates, consistent with the Sect.\ 5 cost-pricing framework; the economy tier literally sells this degradation budget.
+\end{enumerate}
+
+\subsection{A Safe-Capacity Approximation: Mixed-Phase Validation (Fig.\ 25)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig25.png}
+\caption{Safe-capacity approximation: mixed-phase validation (3 rounds)}
+\label{fig:25}
+\end{figure}
+
+This model is an approximation under explicit assumptions, not a universal law. We assume (A1) that tenant phases are stable within the decision span, and (A2) that the aligned group's bursts coincide while the overlap with random tenants follows duty. The aggregate concurrency peak is then $\approx$ aligned group $\varphi N$ + random group $\rho(1-\varphi)N$, which gives the median-bar capacity
+
+$$N^*_{\text{mid}} \;\approx\; \frac{C}{\varphi + (1-\varphi)\,\rho},$$
+
+i.e., the concentration form $N^*_{\text{mid}} = C/(\rho\kappa)$. The model describes the mean/\allowbreak{}median bar. At the pure-random end it is markedly optimistic for the P5 tail bar (model 40 vs measured 28). There the tail is governed by the upper quantile of overlap counts instead: require $Q_p(\varphi N + \mathrm{Bin}((1-\varphi)N, \rho)) \le C/\theta$, which sits numerically below the median bar. In practice we take the safe value directly from the measured bar-qualified capacity (Sect.\ 8.4) and use the model only for cross-configuration extrapolation and as the admission prior.
+
+Validation uses Fig.\ 25, an 8-core pool, $\rho$ = 0.20 and capmix pools of 3 rounds each:
+
+\begin{table}[htbp]
+\centering
+\caption{Density law: model prediction vs measured primary-bar capacity}
+\label{tab:23}
+\small
+\begin{tabularx}{\textwidth}{@{}llXl@{}}
+\toprule
+Configuration & Model prediction N*\_mid & Measured (primary P5 $\geq$ 70\% bar) & Deviation \\
+\midrule
+$\varphi=0.25$ & 20.0 & 24 passes (73\%), 28 fails (54\%) & conservative (half-step) \\
+$\varphi=0.50$ & 13.3 & 13 passes (90\%), 16 fails (49\%) & break point hit \\
+$\varphi=0.75$ & 10.0 & 10 passes (99\%), 13 fails (52\%) & break point hit \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Structural phases ($\varphi \ge 0.5$) hit the break point. The $\varphi=0.25$ prediction lands inside the passing region and is conservative, while the pure-random end is optimistic. The error directions match the tail-vs-median bar expectation.
+
+\emph{Boundaries.} (i) Each configuration pools three capmix rounds, and per-level P5 still carries non-monotone sampling noise, e.g. $\varphi=0.25$ L24 > L20. Larger round pools and a prediction-error distribution over more seeds are future work. (ii) The C5 anti-phase arrangement experiment, with the same tenants in two groups offset by 30 s and capacity x2, upgrades the claim that phase is arrangeable from observation to intervention. (iii) We claim a capacity approximation with explicit assumptions, used for extrapolation and admission priors under structural phases, with safe values taken from measured bars. No universal law is claimed.
+
+\subsection{Phase-Profile Convolution and the Marginal Illusion (Fig.\ 26)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig26.png}
+\caption{Phase-Profile Convolution: iid blind vs PPC varying with phase structure}
+\label{fig:26}
+\end{figure}
+
+\emph{Proposition (marginal illusion).} The two experiments of Section 8.4 are a constructive proof. Two fleets with identical per-tenant demand marginals, same burner and same 20\%/\allowbreak{}60 s duty and window shape, differ in safe capacity by 3.5x at the primary bar (28 vs 8; 40 vs 10 at the median bar). Any capacity method that consumes only per-tenant marginals, plus an independence assumption, therefore cannot distinguish the two fleets. For AUDIBLE-style independent convolution of marginals this is a provable blind spot, because the input is non-identifiable on exactly the axis that matters. It is the capacity-side analogue of the Section 3.3.1 estimation non-identifiability.
+
+\emph{Method (PPC).} The inputs are per-tenant phase profiles at one-second or one-minute resolution. PPC has three modes, each tied to a concrete artifact.
+
+The first is parametric simulation (\texttt{ppc\_\allowbreak{}sim.py}): synthetic (phi, duty) configurations in which the joint structure holds by construction, used for mixed-phase validation and extrapolation.
+
+The second is the empirical joint block bootstrap (\texttt{ppc\_\allowbreak{}bootstrap.py}) on real traces, with a strict three-way split. The first third trains, the middle third selects the block length by KS distance (B=1), and the last third is used for scoring only. Predictive blocks are drawn from the training third alone, never from validation or test, so this is not a self-resampling of the test segment. Blocks are resampled jointly across tenants to preserve co-occurrence, with an iid-shuffle control that keeps the marginals and destroys the joint.
+
+Forward prediction is scored against the test third: joint predicted peaks P50/\allowbreak{}P95/\allowbreak{}max = 14/\allowbreak{}14/\allowbreak{}14 with P(peak>8)=99\%, iid predicted 12/\allowbreak{}13/\allowbreak{}16 with P=100\%, and the observed test peak is 12 with 8\% of seconds above the pool. On this production schedule both predictors get the risk direction right, and the minute-level joint-vs-iid gap is small, which is consistent with the fleet's drifting-phase profile; the extreme-phase evidence lives in the synthetic experiments. Scope: the inputs are one-minute production duties plus an in-period activity model and contain no sub-minute phase structure, so this supports a minute-granularity replay model, not measured sub-minute structure.
+
+Real-trace measurements over the 64-VM x 30-min replay schedules give a joint peak of 14 cores (P50=P95=max=14) against iid peaks of 12-15. On this low-correlation drifting fleet the two differ little, and the iid risk grows with phase alignment (extremes in C5 and the synchronized sells). Block-length selection chose B=1 with KS\textasciitilde{}0.16, and the spread across B in \{1,2,5,10,15\} is 0.16-0.21, weakly resolvable.
+
+The online replay (replay1) drove the 64-tenant schedule for 30 minutes on the 8-core pool: mean pool busy 42.0\% (3.4 cores), peak saturation 100\% (>=8 cores concurrent), service P99 0.706-0.729 ms across five probes with one 1.599 ms tail. The predicted over-pool risk materializes at the peak while the isolation envelope keeps the service flat. The multi-window recheck sliced the same telemetry into five non-overlapping 30-minute windows, each with an independent forward prediction. Direction hit 5/\allowbreak{}5 (predicted P(peak>8)=98-100\% versus observed over-pool 3.5-8.3\%), and the peak magnitudes were of the same order (predicted P50 11-19 versus observed 12-16; per-window offsets +5/\allowbreak{}$\pm$1/\allowbreak{}-2/\allowbreak{}-1/\allowbreak{}0, variance reported). Scope: the second-level series is reconstructed from minute-level duties plus a within-period phase model, so this validates model-replay consistency, not independently measured second-level production truth.
+
+Both methods predict over-pool on this deliberately low-correlation fleet, so the discrimination evidence lives in the synthetic configurations (iid blind versus PPC separating five structures) and in the online comparison (util80/\allowbreak{}audible collapsing in sync). Independent second-level truth, false-positive and false-negative rates, and multi-threshold behavior are future work.
+
+The third mode is the online actuator: a Taligned-style peak envelope (60 one-second phase buckets plus a class prior), a low-cost online approximation of PPC rather than a resampler. Its comparison behavior (Section 7.4.1) is the evidence for that approximation. All three share one principle, accounting on the joint phase structure, at different resolutions and for different purposes, and the paper labels them separately.
+
+\emph{Results (Fig.\ 26).} With identical parameters, iid convolution predicts the same 24 for all five structures, which is total blindness, while PPC predicts 24 /\allowbreak{} 16 /\allowbreak{} 13 /\allowbreak{} 12 /\allowbreak{} 10 for rand /\allowbreak{} mix25 /\allowbreak{} mix50 /\allowbreak{} mix75 /\allowbreak{} sync, with 4/\allowbreak{}5 falling inside the measured coarse brackets. One caveat: falling inside a bracket is not hitting the exact oracle. The sync prediction of 10 sits exactly at the fine-scan first-fail step (boundary [8,10): 8 seats P5=98.8\%, 10 seats P5=62.2\%), and it is the online peak gate, not the offline prediction, that stops at 8; rand 24 is conservative by 4 once the fine scan pinned the bracket at [28,32). The random-end tail optimism matches Section 8.5 and is corrected by the measured bar.
+
+We also report prediction-quality metrics, which are stricter than inside-the-bracket. For each configuration: over-admission (prediction >= first-fail; a safety veto, so it must be 0), unverified stretch (prediction - last-pass; >0 means the prediction reaches into unsurveyed steps), fail margin (first-fail - prediction) and conservatism (last-pass - prediction). Multi-round values: rand 24 vs [28,32), over 0 and conservative 4; mix25 16 vs [24,28), over 0 and conservative 8; mix50 13 vs [13,16), over 0 with margin 3; mix75 12 vs [10,13), over 0 with stretch +2 and margin 1; sync 10 vs [8,10), over 1 (first-fail) and vetoed online. That gives 4/\allowbreak{}5 zero over-admission, and the sync case is exactly why the online peak gate rather than the offline predictor carries the safety argument.
+
+\emph{Boundaries.} PPC needs phase history, and cold start degrades to priors or observation windows. The random end still needs the measured bar. Validation is offline forward prediction, with train-only resampling scored on the held-out third, plus the online comparison, in which the \texttt{ours} policy is the PPC actuator and stops on the synchronized oracle.
+
+\subsection{Consistency with BeroHost}
+
+\begin{table}[htbp]
+\centering
+\caption{Cross-testbed summary: nested bed vs physical host}
+\label{tab:24}
+\small
+\begin{tabularx}{\textwidth}{@{}XXX@{}}
+\toprule
+Result & BeroHost (4-vCPU nested) & Physical host (96 threads) \\
+\midrule
+Knee at shared-pool saturation & 3$\to$4 tenants (2-core pool) & all pools at saturation (fine scan L15$\to$L16) \\
+Isolation protects the tail & P99 $\approx$ 2.9--3.2 ms & P99 0.68--0.78 ms (0--2.5x oversubscription) \\
+Sync $\to$ periodic spikes & 60 s period (6 tenants) & 60 s period (64 tenants, 3 rounds, gaps exactly 60 s) \\
+Soft levers fail /\allowbreak{} hard caps work & verified & (runs on the physical host planned) \\
+Safe sell capacity & qualitative (3 seats in budget) & quantified: 3.5x primary bar (28 vs 8), 3.5x--4x across bars \\
+Density law predicts N*($\varphi$) & --- (nested bed) & three points hit (Fig.\ 25) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Data and Artifacts}
+
+\begin{itemize}
+  \item Data: \texttt{research\_\allowbreak{}data/\allowbreak{}phys8269\_\allowbreak{}pilot/\allowbreak{}} (multi-scale sweeps, 4-round fine scan, 3-round sync raw, sell ladders, mixed-phase ladders, analysis docs).
+  \item Figures: \texttt{figs/\allowbreak{}fig14\_\allowbreak{}phys\_\allowbreak{}knee.png}, \texttt{fig15\_\allowbreak{}phys\_\allowbreak{}sync.png} (with 3-round gap panel), \texttt{fig16\_\allowbreak{}phys\_\allowbreak{}sell.png}, \texttt{fig21\_\allowbreak{}density\_\allowbreak{}law.png} (one-click: \texttt{figs/\allowbreak{}make\_\allowbreak{}phys\_\allowbreak{}figs.py}, \texttt{figs/\allowbreak{}make\_\allowbreak{}law\_\allowbreak{}figs.py}).
+  \item Tools: \texttt{tools/\allowbreak{}tb\_\allowbreak{}sweep.py} (knee), \texttt{tools/\allowbreak{}tb\_\allowbreak{}sync.py} (phase), \texttt{tools/\allowbreak{}tb\_\allowbreak{}sell.py} (sell ladder), \texttt{tools/\allowbreak{}tb\_\allowbreak{}capmix.py} (mixed-phase), \texttt{tools/\allowbreak{}tb\_\allowbreak{}c5.py} (anti-phase arrangement); all host-side.
+\end{itemize}
+
+\section{Resource-Efficiency Modules}
+
+\begin{quote}
+\noindent This section covers the no-regression resource-efficiency pillar (skeleton Sect.\ 9): per-resource precision control measured under three no-regression constraints, namely service P99 $\leq$ 10 ms, no customer-rate degradation and no reduction of tenant-visible memory. The Phase C experiments are complete (zram3b/\allowbreak{}ioctl2/\allowbreak{}FPR/\allowbreak{}canary3), and the sections below are filled (Figs.\ 27--31). Positioning: this section is a supporting extension. The main line is the Identify/\allowbreak{}Predict/\allowbreak{}Actuate chain of Sections 3/\allowbreak{}5/\allowbreak{}7/\allowbreak{}8; this section verifies that the no-regression principle extends across resources and provides density-ceiling context.
+\end{quote}
+
+\subsection{CPU: Micro-Period Quotas --- a Self-Audit Correction (Fig.\ 27)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig27.png}
+\caption{Micro-period self-audit: 2 ms and 1 s deliver identically (+35\% withdrawn)}
+\label{fig:27}
+\end{figure}
+
+\emph{Background.} An early batch (qp2c: five pegged tenants at 50\% quota, periods of 2/\allowbreak{}4/\allowbreak{}10/\allowbreak{}100 ms/\allowbreak{}1 s) reported that shrinking the period raised the tenant rate from 59\% to 80\%, a gain of +35\%. That number entered the summary table.
+
+\emph{Audit and correction (qp2v1).} A pre-submission measurement audit found that qp2c's rate readings come from the burner's cumulative average within the current work phase, which is rewritten every \textasciitilde{}2 s, while configs were only \textasciitilde{}30 s apart. Later configs therefore read windows contaminated by earlier, faster ones, and the uncapped segment at 25.6M inflated the early readings. We re-measured cleanly with a fresh burner window per config, synchronized 60 s windows and guest \texttt{cpu.stat} delivery as ground truth:
+
+\begin{table}[htbp]
+\centering
+\caption{Micro-period self-audit: delivered CPU, throttled time, rate per configuration}
+\label{tab:25}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Config & Delivered CPU & Throttled & Rate & Rate/\allowbreak{}core \\
+\midrule
+uncapped & 1.000 cores & 0\% & 25.8M & 25.8M \\
+2 ms (50\% quota) & 0.500 cores & 50\% & 13.2--13.4M & 26.4--26.8M \\
+1 s (50\% quota) & 0.500 cores & \textasciitilde{}50\% & 13.3M & 26.6M \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Corrected conclusion.} At 50\% quota, 2 ms and 1 s deliver identically: 0.500 cores each, \textasciitilde{}52\% of baseline, with a difference below 1\%. The +35\% claim is withdrawn, and the summary table is corrected in step. Services are unaffected by the period (0.73--0.75 ms), and the qp2c service data remain valid. Two lessons are now fixed in \texttt{tb\_\allowbreak{}qp2v.py}: throughput comparisons must (i) reset the cumulative window per config and (ii) cross-check against cgroup delivery rather than the rate file.
+
+\emph{Boundaries.} Pure CPU-pegged busy loops. Period effects on latency-sensitive or mixed workloads are untested; future work.
+
+\subsection{Memory: Balloon-Free Reclaim Trio (Figs.\ 29--31) --- partial}
+
+\emph{Done so far.}
+
+\begin{itemize}
+  \item (i) KSM fleet dedup (ksm1; see the kernel documentation \cite{kernel_ksm_zram}): 64 same-image VMs share 21.4 GiB, 33.4\% of fleet RAM, at ksmd $\approx$ 0.16 core, with service P99 0.73$\to$0.76 ms and zero regression. Cost boundaries: write-CoW latency is untested, and cross-tenant dedup carries known side-channel concerns, so enable it per trust domain in production.
+  \item (ii) Free-page reporting \cite{qemu_free_page_reporting} (manual verification, 300 MB): host \texttt{memory.current} goes 315$\to$629 MB with the guest allocation and returns 6--12 s after free, while guest \texttt{MemTotal} stays 973 MB throughout. Side finding: an idle ``1 GB'' VM holds only 156--315 MB of host RAM, so FPR has been returning free pages all along.
+  \item (iii) Automated FPR (fpr5, 300 MB): host \texttt{memory.current} 571$\to$875$\to$570 MB (vm312) and 581$\to$878$\to$575 MB (vm313), with 303 MB reclaimed and guest \texttt{MemTotal} unchanged at 973 MB. This matches the manual result; fpr4 had failed because the balloc call lacked the \texttt{debian@} user prefix, and the fixed rerun is the one reported.
+  \item (iv) zram absorption (zram3b, after a unit fix): allocation reached the 1120 GB target, with 176.8 GB of overflow fully absorbed by zram (3.1 GB physical memory after compression, \texttt{mem\_\allowbreak{}used} 3.5 GB); these are compressible cold pages, and real workloads would compress less. Mid-storm service P99 stayed flat at 0.745 ms. The disk-swap arm aborted at 1044 GB, the 96 GB swapfile exhausting first, so the zram-absorbs /\allowbreak{} disk-insufficient contrast holds.
+  \item (v) QoE canary (canary3): two independent canary VMs running a 200 ms wakeup loop show a max gap of 0.1 ms and zero >250 ms stalls across baseline /\allowbreak{} rand40 /\allowbreak{} sync32 /\allowbreak{} mix50\_40. No scheduling stalls appear under either density or phase arrangement.
+\end{itemize}
+
+\subsection{IO: Tenant Storms vs Service (Fig.\ 28)}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig28.png}
+\caption{Tenant 4K random storm: \textasciitilde{}66k IOPS, service untouched (P99 0.74-0.76 ms)}
+\label{fig:28}
+\end{figure}
+
+\emph{Completed (ioc2, after fixing deployment).} Eight storm tenants run 4K random 70/\allowbreak{}30 O\_DIRECT for 60 s per arm. Host \textasciitilde{}98k IOPS, aggregate tenant \textasciitilde{}66k IOPS (n=8), tenant per-op P99max 8.3 ms. Across the three arms (none /\allowbreak{} static /\allowbreak{} adaptive) the service HTTP P99 stays at 0.743--0.756 ms, so the tenant storm does not touch the service (isolation envelope). Arm differences are below 1\%, so adaptive shows no advantage under this load.
+
+\subsection{Relation to the (Domain-Scoped) No-Regression Constraint}
+
+The per-mechanism ledger tracks density gain, hidden cost and tenant-visible regression. KSM, FPR and isolation are zero-visible-regression: customer rate distribution and visible configuration unchanged. The cost of zram is host-side compression work, so the service is unaffected, and the compression ratio is reported for compressible cold pages. Quotas and IO caps are explicitly priced on the throttled tenants, in rate and queueing, which closes the loop with Sect.\ 5's ``economy tier = a priced degradation budget''. Data sources: ksm1 (21.4 GiB = 33.4\% dedup, ksmd \textasciitilde{}0.16 core, service P99 0.73$\to$0.76 ms); fpr1/\allowbreak{}fpr5 (idle ``1 GB'' VMs hold 156--315 MB, and a 300 MB allocation reclaims 303 MB with the guest-visible memory unchanged); zram3b (three arms: none aborts \textasciitilde{}940 GB without swap /\allowbreak{} zram reaches 1120 GB with 176.8 GB absorbed and a flat P99 /\allowbreak{} the disk swapfile exhausts at 96 GB and aborts).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig29.png}
+\caption{KSM fleet dedup: 21.4 GiB shared (33.4\%), ksmd \textasciitilde{}0.16 core}
+\label{fig:29}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig30.png}
+\caption{Free-page reporting: 300 MB allocated, 303 MB reclaimed, guest memory unchanged}
+\label{fig:30}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth,height=0.40\textheight,keepaspectratio]{figures/Fig31.png}
+\caption{Swap arms: zram absorbs 176.8 GB (P99 flat) vs the disk swapfile exhausting}
+\label{fig:31}
+\end{figure}
+
+\section{Discussion and Limitations}
+
+\subsection{What transfers and what is environment-bound}
+
+Three findings should hold elsewhere. Tail latency is governed by instantaneous overlap rather than average utilization, and that argument depends only on the runnable set periodically exceeding capacity, not on core count or on virtualization depth. The censoring mechanism is equally portable: any platform that protects itself with quotas makes usage underestimate demand, and throttle counters are a portable detector. The ordering of the control primitives, isolation before hard caps before soft priorities, also has mechanism-level explanations (lock-holder preemption, scheduling-credit dynamics, upstream dispatch) rather than being an accident of our testbed.
+
+The absolute numbers are bound to the equipment. The 3$\to$4 knee belongs to 4 logical cores with 1-core pegged tenants as the worst case; the memory cliff (about 13.8 GB of tenant residency with 1 GB of swap) belongs to 19.5 GiB of physical memory and to our swap layout; the IO figures belong to the virtual disk and to the host's \texttt{none} scheduler, with no BFQ available. What transfers is the mechanism and the shape of the limit-cost relation; readers should recompute the constants for their own cores and reserves.
+
+\subsection{SLO tiers and the capacity-quality curve}
+
+Every experiment here holds the strict tier, service P99 at or below 10 ms. Real cheap-VPS customers have no formal SLO and tolerate tens of milliseconds, and our own data show that the ten-tenant mix which violates the 10 ms tier would mostly be fine at about 30 ms. Sellable density is therefore a function of the tier rather than a constant, a relation worth making explicit in the product, for instance an economy tier at a P99 of 50 ms and a standard tier at 20 ms, instead of holding every customer to the strictest tier and paying for it with idle cores. The sensitivity analysis is on our pre-submission list; the mechanism and the initial data are in place.
+
+\subsection{Design implications}
+
+For a provider, isolation comes before density: one dedicated core for sensitive workloads does more than any parameter tuning, and memory and IO are backed by the double gate and by caps. The nominal sales envelope should be stated separately from the protection envelope, which is also the basis for tiered pricing, and admission should be fed with evidence (throttle counters, time-aligned demand quantiles) rather than with dashboard numbers.
+
+For platform builders, several intuitive cgroup v2 semantics need empirical calibration. IO accounting binds to the whole disk rather than to the mounted partition. \texttt{io.weight} only distributes bandwidth under an IO scheduler that honors it; the IO-cost route \texttt{io.cost.*} exists but we did not exercise it. \texttt{memory.high} spills reclaim pressure into host swap unless it is paired with \texttt{memory.swap.max} or with swap disabled, and as a soft threshold it confers no OOM exemption. CPU weight is not a latency-protection tool. These gaps deserve documentation and better default configurations.
+
+\subsection{Validity and threats}
+
+\emph{Construct validity.} The business services are lightweight HTTP and Redis stand-ins. Real services such as databases or gateways have longer and more syscall-dependent paths, which changes absolute numbers but not the structure of overlap-driven tails. Tenant loads are synthetic duty-cycle loops without application slow paths such as lock contention or garbage collection; replication with real application images is future work.
+
+\emph{Internal validity.} Nested virtualization adds a scheduling layer; randomized orders and replicates suppress noise, and service-side metrics are stable across synthesis passes. The weight-failure mechanism is not yet localized, a host-side packet-path hypothesis being unverified, and we keep it as an open question. The joint validation exposed a further issue: instant sampling of a bursty background carries a phase bias. The full controller, with phase profiles, censoring correction and pause guardrail, is implemented and evaluated in the online comparison (Section 7.4.1); the j1 joint pilot is kept as a record of a design-implementation gap. The customer-side canary shows that a tight \texttt{memory.high} gate can cause multi-second stalls, so gate sizing has to be an explicitly calibrated product parameter.
+
+\emph{Control-history boundary (preliminary pilot).} The observation set validated here is sufficient for capacity decisions in the tested workload family, but it does not identify work-preservation semantics. In a paired pilot, one replaceable latest-state tenant against one persistent-queue tenant, with matched baseline telemetry of 0.80 against 0.83 cores and an identical 20\% quota for 3 min followed by release, the throttled phase is indistinguishable from the host's point of view (0.200 against 0.200 cores, throttled 143.2 against 143.2 s). The released futures differ sharply. The replaceable tenant returns to baseline immediately, with a recovery ratio $\kappa = E/D = 0.004$, because discarded work never returns; the persistent tenant stays saturated for about 12 min while it drains the accumulated debt, $\kappa = 0.975$. Host-side history collected before a control action therefore cannot predict the post-action load under both semantics. Evidence validity after control actions is an open boundary of the argument, and a multi-workload, multi-run study is future work (artifacts: \texttt{research\_\allowbreak{}data/\allowbreak{}debt\_\allowbreak{}pilot/\allowbreak{}}; model-level counterexamples in \texttt{tools/\allowbreak{}control\_\allowbreak{}history\_\allowbreak{}tests.py}).
+
+\emph{External validity.} Two testbeds, a 4-vCPU nested host and a 96-thread bare-metal machine, with production telemetry as an anchor. The production-schedule replay uses 64 real per-minute duty traces, a 30-minute excerpt and five-window forward validation (Section 8.6). Production telemetry is minute-level, so the multi-window phase-profile validation uses reconstructed second-level series, which is a model-replay consistency check rather than independent truth; second-level ground truth and false-positive and negative rates remain future work, as does extrapolation across hardware vendors.
+
+\emph{Statistics.} The key conclusions carry mass repeats: 50 rounds for the knee, 90 cycles in 30 rounds for censoring, 24 for the combined stress. The admission comparison v2 covers 14 rounds, the boundary fine scans use 2 rounds per step, and the mixed-phase repeats are still running. Zero-failure claims are reported with Clopper-Pearson bounds and explicit trial counts, never as long-term guarantees.
+
+\subsection{Boundary to hyperscale approaches}
+
+This work does not replace AUDIBLE- or Coach-class methods at hyperscale, which solve capacity optimization given long histories and scheduling freedom. It addresses how a host without history or migration freedom avoids incidents when its measurement interface is structurally biased. The two compose: censoring correction can produce clean demand evidence at the small-host edge before a platform-scale predictor does the global planning.
+
+\section{Conclusion}
+
+Small VPS hosts sit outside the operating range that large-scale cloud research assumes. They pack cheap, mostly idle, occasionally bursty tenants into a few physical cores, and they must decide capacity from censored counters, short histories and no migration. This paper argues that the binding constraint is observational rather than algorithmic, and it identifies the observation set that is necessary for a safe decision and sufficient for the workload family we measured.
+
+Two testbeds carry the evidence, a 4-vCPU nested host and a 96-thread bare-metal machine whose 64-VM fleet reproduces the core results with isolation verified against the SMT and NUMA topology. Mass repeats at the 50, 90 and 24 round scale and read-only telemetry from two production hosts we operate anchor the numbers. Of the three capabilities we identify, censoring identification and phase resolution are measured directly, and time resolution is a construction with indirect evidence.
+
+On identification, quota censoring makes demand unobservable in aggregate counters. The point estimate equals the mean over the running stretch, exact if and only if the two stretch means agree, constant demand being sufficient but not necessary; the floor $q(1+t)$ is conditional and, following the counterexample above, an empirical conservative heuristic rather than a certified bound; aggregate non-identifiability is constructed. Across 90 cycles in 30 independent clustered rounds, throttle-corrected estimates match the truth while naive release decisions violate in 90 of 90. The mixed-occupancy ablation quantifies all five estimators (naive -2.31, quota scaling +0.01 by coincidence, throttle correction -0.20, full-vCPU +2.70, uncapped -0.16) and isolates the window-dilution effect that multi-resolution throttle sequences are meant to fix.
+
+On prediction, capacity is set by phase structure rather than by average utilization: 28 seats against 8 at the primary bar of P5 at or above 70\%, a ratio of 3.5x to 4x across bars, with the utilization counterexample and the measured inversion in which the safe fleet reports 66.4-68.0\% busy and the collapsing fleet 30.4\%. The approximation $N^* = C/(\varphi + (1-\varphi)\rho)$ is stated with its assumptions and with the direction of the measured error. Phase-profile convolution exists in three artifact-backed modes: parametric simulation, a strict three-way joint block bootstrap with a held-out third, and an online peak-envelope approximation. Convolution over marginals is provably blind to the axis that decides safety, and the anti-phase intervention shows that the axis is controllable, capacity changing 2x to 4x by phase arrangement alone.
+
+On actuation, the 14-round comparison under identical arrival streams and evidence leaves the phase-aware admission as the only policy that combines the verified aligned-phase bracket (8 seats, customer P5 about 99\%) with competitive random-phase capacity (16-20). The audible-style and busy-threshold baselines sell 40 in the aligned phase and collapse customer P5 to 16\%, and the fixed-oversubscription baseline violates the primary bar at 16. The resource-efficiency modules, a supporting extension in Section 9, show that balloon-free reclaim (KSM at 33.4\% of fleet RAM, free-page reporting returning 303 MB, zram absorbing 176.8 GB of overflow) raises density without shrinking tenant-visible resources under the domain-scoped no-regression definition, and that micro-period quotas, IO storms and the quality-of-experience canary each come with a gain, a hidden cost and a visible regression to account for.
+
+The limitations are those of the equipment. Two testbeds, one bare-metal host, synthetic duty-cycle loads as the dominant workload, with the production-schedule replay (a 30-minute real schedule plus five-window forward validation) as a scenario anchor. Real mixed application workloads and more arrival-order repeats remain future work. Round-level ranges are reported throughout, and formal bootstrap intervals will be refreshed on the frozen dataset. Joint sufficiency is an empirical statement for our workload family, not a theorem. What the study offers small providers is a reproducible starting point for observation design, capacity estimation and admission control, and two questions worth pursuing: which identifiability boundaries apply to other control actions, and how far phase structure can be engineered at placement time.
+
+\appendix
+\section{Formal Statements and Executable Checks}
+\begin{quote}
+\noindent Companion to Sections 3.3.1 (Proposition A) and 3.6 (Propositions B1/\allowbreak{}B2/\allowbreak{}C). All constructions are numerically re-checked by \texttt{tools/\allowbreak{}theory\_\allowbreak{}tests.py} (output archived in \texttt{research\_\allowbreak{}data/\allowbreak{}theory\_\allowbreak{}checks.txt}; reruns in seconds, no external dependencies).
+\end{quote}
+
+\subsection{Proposition A (Censoring Impossibility)}
+
+\emph{Model.} A single cgroup with bandwidth quota (period $P$, budget $qP$), observation window $W = P$; observed quantities $(u, t)$.
+
+\emph{Construction.} $q = 0.2$. Process A: $d \equiv 5/9$; process B: $d = 1.0$ for 84\% of the period, 0 otherwise. \emph{A:} the budget exhausts after $(q/d)P = 0.36P$; $t = 1 - q/d = 0.64$, $u = q = 0.2$, mean $5/9$. \emph{B:} inside the active stretch the budget exhausts after $0.2P$; throttling continues until the active stretch ends ($0.84P$); $t = 0.64$, $u = 0.2$, mean $0.84$. Hence $(u,t) = (0.2, 0.64)$ for both processes while the means differ by $0.284$: no estimator that sees only the aggregate counters can be correct for both. This is an identifiability impossibility --- it holds for any deterministic function of the observations --- and is stronger than statistical unbiasedness. $\blacksquare$
+
+\subsection{Proposition B1 (Capacity Is Not Determined by Marginals)}
+
+\emph{Construction.} $N$ tenants, each active for $w$ seconds per period (identical per-tenant marginals), pool $C = 8$, $\rho = w/P$. Aligned: peak concurrency $= N$, so the capacity is exactly $C$. Random: the mean concurrency is $\rho N$, and any reasonable safety bar requires the time-average not to overload, i.e. $\rho N \le C$; hence $N \le C/\rho$ is an upper bound (peak constraints only tighten it). Therefore the capacity ratio is at most $1/\rho$ (i.e. 5 at $\rho = 0.2$) for the zero-loss notion. Scope of the bound. This bound assumes zero performance loss: it requires the time-average delivered demand not to overload the pool ($\rho N \le C$). The operational bar used in this paper (customer work-rate P5 $\ge$ 70\% of the solo baseline) explicitly permits QoE degradation, so the measured primary-bar capacities are a different, bar-dependent object; $C/\rho$ bounds only the zero-loss notion and is cited as such. The measured primary-bar capacities are 28 vs 8 (3.5x) --- inside that bound (\textasciitilde{}70\% of it); stricter tail bars shrink the ratio further. $\blacksquare$
+
+\subsection{Proposition B2 (Threshold Impossibility; Theorem, Any Window Length)}
+
+\emph{Theorem.} For an aligned fleet, the window-mean delivered utilization over any window of length $L$ (possibly spanning multiple periods) is at most $U(L) = \big[w\lfloor L/P \rfloor + \min(L \bmod P, w)\big]/L$.
+
+\emph{Proof.} The activity set is periodic with period $P$ and $w$ active seconds per period. Any $L$-second window contains $\lfloor L/P \rfloor$ full periods (each contributing $w$ seconds of overlap) plus one residual window of length $r = L \bmod P$ (overlap at most $\min(r, w)$). Delivery rate is at most $C$, so the window utilization is at most $U(L)$. $\blacksquare$
+
+\emph{Special cases and corollary.} For $L \le P$, $U(L) = \min(w,L)/L$ (the 30-s rolling window used by util80: $12/30 = 40\%$); for $L$ an integer multiple of $P$, $U = \rho$; for $L = kP + r$ with $r > 0$, $U$ can slightly exceed $\rho$ (e.g. $L = 90$ s: $24/90 = 26.7\%$). Any rule ``admit while windowed utilization $< \theta$'' with $\theta > U(L)$ admits unbounded $N$ on aligned fleets whose safe capacity is only $C$ (util80: $40\% < \theta = 80\%$; it sold to the experiment cap of 40 --- Section 7.4.1).
+
+\emph{Executable checks.} T-B3 (single-period caps) and T-B4 (multi-period formula verified numerically by sliding windows; the earlier single-period formula is demonstrably wrong for $L \in \{90, 120, 150\}$).
+
+\subsection{Proposition C (Sampling Insufficiency)}
+
+\emph{Construction.} Sampler interval $\Delta$, burst width $w < \Delta$, burst window placed between two samples (e.g. $\Delta = 30$ s, sample phase 3 s, burst $[15, 27)$): the bursty fleet and a benign (all-idle) fleet produce identical all-zero sample sequences. Positive control: at $\Delta = 10$ s a sample necessarily lands inside the burst. $\blacksquare$ \emph{Corollary.} The sampling rate must be at least $1/w$ (this paper's online history uses 1 s for 12-s bursts --- a 12x margin).
+
+\subsection{Scope of the Formal Results}
+
+The sufficiency of the minimal observation set is an empirical statement over the target workload family (the 14-round comparison plus the C5 intervention), not a theorem; its direct checks (aligned-phase customer evidence, anti-aliasing sampling comparison) are reported where available, with the anti-aliasing experiment listed as future work.
+
+\section*{Statements and Declarations}
+\textbf{Funding.} Not applicable. This work received no external funding.
+
+\textbf{Competing interests.} The author declares no competing interests.
+
+\textbf{Ethics approval.} Not applicable. The study involved no human participants and no animals. The production telemetry was collected read-only on infrastructure operated by the author, with pseudonymized identifiers, and is reported only in aggregate form.
+
+\textbf{Consent to participate.} Not applicable.
+
+\textbf{Consent for publication.} Not applicable.
+
+\textbf{Data availability.} All code, raw traces and analysis scripts are released in the paper repository (github.com/\allowbreak{}3257085208/\allowbreak{}Paper) under artifacts/\allowbreak{}: experiment drivers and analysis scripts, raw JSONL and per-request probe files, figure-generation scripts, and REPRODUCTION.md. Production telemetry was collected read-only on infrastructure we operate, anonymized (HMAC'd identifiers), and is released only in aggregate form.
+
+\textbf{Code availability.} The same repository holds every experiment driver and analysis script that produced the reported results, including the executable counterexample checks for the formal statements of Appendix A.
+
+\textbf{Author contributions.} Single-author work: conceptualization, methodology, software, experiments, analysis, writing -- Kaixiang Nie.
+
+\textbf{Use of AI-assisted tools.} AI assistants were used for language editing, code review and manuscript organization during preparation. All experiment design and execution, data verification and scientific claims are the author's own; every reported number was checked against the archived raw logs.
+
+\begin{thebibliography}{22}
+\bibitem{jandaghi2024audible} Jandaghi, S.J., Mahdaviani, K., Mirhosseini, A., Elnikety, S., Amza, C., Schroeder, B.: AUDIBLE: a convolution-based resource allocator for oversubscribing burstable virtual machines. In: Proceedings of the 29th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS '24), vol. 3, pp. 119–132. ACM, New York, NY (2024). \url{https://doi.org/10.1145/3620666.3651376}
+\bibitem{reidys2025coach} Reidys, B., Zardoshti, P., Goiri, Í., Irvene, C., Berger, D.S., Ma, H., Arya, K., Cortez, E., Stark, T., Bak, E., Iyigun, M., Novaković, S., Hsu, L., Trueba, K., Pan, A., Bansal, C., Rajmohan, S., Huang, J., Bianchini, R.: Coach: exploiting temporal patterns for all-resource oversubscription in cloud platforms. In: Proceedings of the 30th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS '25), vol. 1, pp. 164–181. ACM, New York, NY (2025). \url{https://doi.org/10.1145/3669940.3707226}
+\bibitem{wang2026hestia} Wang, B., Zhao, G., Xu, H., Wu, S., Yu, Z., Liu, J., Lu, J., Xu, S., Meng, F.: Rethinking cloud optimization: volatility-driven for better outcomes (the Hestia framework; MCV volatility metric). In: Proceedings of the ACM SIGCOMM 2026 Conference (SIGCOMM '26), pp. 491–504. ACM, New York, NY (2026). \url{https://doi.org/10.1145/3789240.3829141}
+\bibitem{sajal2023kerveros} Sajal, S.M., Marshall, L., Li, B., Zhou, S., Pan, A., Mellou, K., Narayanan, D., Zhu, T., Dion, D., Moscibroda, T., Menache, I.: Kerveros: efficient and scalable cloud admission control. In: Proceedings of the USENIX Symposium on Operating Systems Design and Implementation (OSDI '23), pp. 227–245. USENIX Association, Berkeley, CA (2023)
+\bibitem{wang2025protorail} Wang, L., Das, M., Yang, F., Sheng, J., Qiao, B., Dong, H., Qin, S., Rühle, V., Bansal, C., Cortez, E., Goiri, Í., Rajmohan, S., Lin, Q., Zhang, D.: ProtoRAIL: a risk-cognizant imitation agent for adaptive vCPU oversubscription in the cloud. In: Proceedings of Machine Learning and Systems, vol. 7. MLSys (2025). Preprint: ProtoHAIL, arXiv:2401.07033. \url{https://proceedings.mlsys.org/paper\_files/paper/2025/hash/42e2b24104bc92d724ce45c0c2f91e1d-Abstract-Conference.html}
+\bibitem{jacquet2024scroogevm} Jacquet, P., Ledoux, T., Rouvoy, R.: SCROOGEVM: boosting cloud resource utilization with dynamic oversubscription. IEEE Trans. Sustain. Comput. 9(5), 754–765 (2024)
+\bibitem{chen2024riskgpu} Chen, S., He, S., Sun, E.: Risk-bounded GPU resource oversubscription via conformal demand envelopes in production AI clusters. J. Adv. Comput. Syst. 4(5), 119–134 (2024)
+\bibitem{majd2025rsr} Majd, M., Cheng, F., Pahlevan, A.: Right-sizing recommendations (RSR): cloud workload conformal prediction for virtual machines in data center operations. In: Proceedings of the IEEE/WIC/ACM International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT 2025). IEEE, Piscataway, NJ (2025). arXiv:2607.24773. \url{https://arxiv.org/abs/2607.24773}
+\bibitem{he2021metior} He, S., Liu, T., Lama, P., Lee, J., Kim, I.K., Wang, W.: Performance testing for cloud computing with dependent data bootstrapping (the Metior methodology). In: Proceedings of the IEEE/ACM International Conference on Automated Software Engineering (ASE 2021), pp. 666–678. IEEE, Piscataway, NJ (2021)
+\bibitem{inditex_k8s_overcommit_operator} InditexTech: k8s-overcommit-operator: Kubernetes oversubscription-class operator (Apache-2.0, v1.3.4). GitHub. \url{https://github.com/InditexTech/k8s-overcommit-operator}. Accessed 3 December 2026
+\bibitem{redhat_clusterresourceoverride} Red Hat: ClusterResourceOverride: OpenShift admission plug-in controlling node density via request/limit ratios. OpenShift Container Platform documentation. \url{https://docs.openshift.com/}. Accessed 3 December 2026
+\bibitem{kubevirt_issue15710} KubeVirt: Per-VM CPU overcommitment configuration in KubeVirt (issue 15710; opened September 2025, closed February 2026: per-VM oversubscription ratios remain unsupported; global cpuAllocationRatio documentation). GitHub. \url{https://github.com/kubevirt/kubevirt/issues/15710} (2026). Accessed 3 December 2026
+\bibitem{jacquet2024sweetspotvm} Jacquet, P., Ledoux, T., Rouvoy, R.: SweetSpotVM: oversubscribing CPU without sacrificing VM performance. In: Proceedings of the IEEE/ACM International Symposium on Cluster, Cloud and Internet Computing (CCGrid 2024), pp. 148–157. IEEE, Piscataway, NJ (2024). Companion paper by the same authors: SlackVM: packing virtual machines in oversubscribed cloud infrastructures, HAL hal-04636648 / IEEE Xplore 10740881. \url{https://hal.science/hal-04636648}
+\bibitem{calabi_host_memory} Calabi: Host resource management / host memory oversubscription: Gold/Silver/Bronze slices, zram/KSM/THP combination, measured CPU oversubscription of 1.72:1. Engineering documentation. \url{https://gprocunier.github.io/calabi/}. Accessed 3 December 2026
+\bibitem{kernel_cgroupv2} Linux Kernel Documentation: Control group v2. \url{https://docs.kernel.org/admin-guide/cgroup-v2.html}. Accessed 3 December 2026
+\bibitem{kernel_psi} Linux Kernel Documentation: Pressure stall information (PSI). \url{https://docs.kernel.org/accounting/psi.html}. Accessed 3 December 2026
+\bibitem{kernel_cgroupv2_io} Linux Kernel Documentation: Control group v2: IO controller (io.max, io.weight, io.cost, io.latency; see the IO chapter of reference 15). \url{https://docs.kernel.org/admin-guide/cgroup-v2.html\#io}. Accessed 3 December 2026
+\bibitem{kvmforum2021_vcpu_scheduling} KVM Forum and Linux Kernel Mailing List: KVM scheduling under oversubscription: lock-holder preemption and vCPU spinning (KVM Forum 2021); and the kernel patch series "[PATCH v2 0/9] sched/kvm: semantics-aware vCPU scheduling for oversubscribed KVM" (vCPU debooster, IPI-aware directed yield). Linux Kernel Mailing List. \url{https://lore.kernel.org/all/?q=\%22Semantics-aware+vCPU+scheduling\%22} (2026). Accessed 3 December 2026
+\bibitem{proxmox_ve_docs} Proxmox Server Solutions: Proxmox VE documentation: QEMU/KVM configuration and external metric server interface. \url{https://pve.proxmox.com/pve-docs/}. Accessed 3 December 2026
+\bibitem{qemu_free_page_reporting} QEMU Project: Virtio-balloon free page reporting. \url{https://wiki.qemu.org/Features/FreePageReporting}. Accessed 3 December 2026
+\bibitem{kernel_ksm_zram} Linux Kernel Documentation: Kernel samepage merging (KSM). \url{https://docs.kernel.org/admin-guide/mm/ksm.html}; zram: compressed RAM-based block devices. \url{https://docs.kernel.org/admin-guide/blockdev/zram.html}. Accessed 3 December 2026
+\bibitem{lambert2026orca} Lambert, S., Caron, E., Lefèvre, L., Grivel, R.: Consolidation of virtual machines to reduce energy consumption of data centers by using ballooning, sharing and swapping mechanisms (ORCA). Future Gener. Comput. Syst. 174, 107968 (2026). \url{https://doi.org/10.1016/j.future.2025.107968}
+\end{thebibliography}
+\end{document}

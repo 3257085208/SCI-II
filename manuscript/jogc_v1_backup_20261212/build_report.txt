@@ -1,0 +1,14 @@
+JoGC build report
+=================
+markdown      : JGOC_manuscript.md (156753 bytes)
+latex         : main.tex (177515 bytes)
+tables        : 25 (main 25 / appendix 0)
+figures       : 31 (main 31 / appendix 0)
+citations seen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+unused refs   : []
+abstract words: 232
+keywords      : 6
+bib keys      : 22
+undefined terms left: none
+figure map    : 
+heading depth : max 3
