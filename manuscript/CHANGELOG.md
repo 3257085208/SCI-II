@@ -333,3 +333,15 @@
 ## v0.1 — 2026-10-12
 
 - 九章初稿（中文）+ 英文镜像骨架；pilot 实验数据（膝点/同步/截断/控制手段/三风暴/联合验证）。
+
+## v2.0.0 — 2026-12-12（JoGC 修稿：49 页→24 页 + 相位编排新贡献）
+
+- **编辑决定**：JoGC 投稿 4aaa863e 于 2026-12-12 desk reject，意见：篇幅过长、小节过多、第 7 节斜体滥用、引用随意不准确（点名 Hestia [3]、Metior [9]）。
+- **重构压缩**：`manuscript/jogc/source/body.md` 重写为 11 节 + 附录 A，49 页→**24 页**（图 31→9、表 25→9、摘要 248 词）；全部数字/轮次/统计口径保持不变；形式化证明集中到附录 A。
+- **去斜体**：移除全文中 `*Setup.*` 一类斜体 run-in 标题与强调斜体。
+- **引用修订**：22 条文献逐条核对（Crossref/arXiv/DOI），参考文献条目去口语化括注，正文改为纯数字引用（删除 “Hestia [3] (SIGCOMM 2026)” 一类写法）。
+- **新贡献（第 6 节）**：Phase Arrangement as a Control Knob —— C5 受控干预：同租户/同占空比/同 8 核池，仅改反相分组：P5 50.3%→101.5%（两组，容量 ×2.02）、32 台四组容量 ×4.01；对照（32 台两组、64 台四组）保持 50% → 容量 N*=kC 随组数而非台数；新图 figures/Fig3.png（双面板）。
+- **数据核对**：C5 数字从 `research_data/phys8269_pilot/c5_c5_*.jsonl` 复算；弃用旧 “8/8 组命中” 口径，改用 “160/160 活跃样本落在名义 12 s 窗内、组中心偏差 ≤2.39 s”。
+- **产物**：main.pdf（24 页）、JGOC_manuscript.docx（9 表/9 图/22 文献）、JGOC_manuscript.md、main.tex；新增 `Cover_Letter_Resubmission_JGOC.md`、`REVISION_NOTES.md`；旧版完整保留在 `manuscript/jogc_v1_backup_20261212/`。
+- **门禁**：`check_jogc.py` PROBLEMS: none（图表编号/引用/摘要/标题深度全部通过）。
+

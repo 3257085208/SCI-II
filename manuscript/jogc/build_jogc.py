@@ -282,7 +282,7 @@ PREAMBLE = r"""%% --------------------------------------------------------------
 \usepackage[utf8]{inputenc}
 \usepackage{textcomp}
 \usepackage{newtxtext,newtxmath}
-\usepackage[a4paper,left=18mm,right=18mm,top=20mm,bottom=22mm,headheight=14pt]{geometry}
+\usepackage[a4paper,left=17mm,right=17mm,top=18mm,bottom=20mm,headheight=14pt]{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}

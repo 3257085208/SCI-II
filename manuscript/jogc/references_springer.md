@@ -6,37 +6,37 @@ Journal of Grid Computing (Springer), Basic reference style. Reference numbers f
 
 2. Reidys, B., Zardoshti, P., Goiri, Í., Irvene, C., Berger, D.S., Ma, H., Arya, K., Cortez, E., Stark, T., Bak, E., Iyigun, M., Novaković, S., Hsu, L., Trueba, K., Pan, A., Bansal, C., Rajmohan, S., Huang, J., Bianchini, R.: Coach: exploiting temporal patterns for all-resource oversubscription in cloud platforms. In: Proceedings of the 30th ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS '25), vol. 1, pp. 164–181. ACM, New York, NY (2025). https://doi.org/10.1145/3669940.3707226
 
-3. Wang, B., Zhao, G., Xu, H., Wu, S., Yu, Z., Liu, J., Lu, J., Xu, S., Meng, F.: Rethinking cloud optimization: volatility-driven for better outcomes (the Hestia framework; MCV volatility metric). In: Proceedings of the ACM SIGCOMM 2026 Conference (SIGCOMM '26), pp. 491–504. ACM, New York, NY (2026). https://doi.org/10.1145/3789240.3829141
+3. Wang, B., Zhao, G., Xu, H., Wu, S., Yu, Z., Liu, J., Lu, J., Xu, S., Meng, F.: Rethinking cloud optimization: volatility-driven for better outcomes. In: Proceedings of the ACM SIGCOMM 2026 Conference (SIGCOMM '26), pp. 491–504. ACM, New York, NY (2026). https://doi.org/10.1145/3789240.3829141
 
 4. Sajal, S.M., Marshall, L., Li, B., Zhou, S., Pan, A., Mellou, K., Narayanan, D., Zhu, T., Dion, D., Moscibroda, T., Menache, I.: Kerveros: efficient and scalable cloud admission control. In: Proceedings of the USENIX Symposium on Operating Systems Design and Implementation (OSDI '23), pp. 227–245. USENIX Association, Berkeley, CA (2023)
 
-5. Wang, L., Das, M., Yang, F., Sheng, J., Qiao, B., Dong, H., Qin, S., Rühle, V., Bansal, C., Cortez, E., Goiri, Í., Rajmohan, S., Lin, Q., Zhang, D.: ProtoRAIL: a risk-cognizant imitation agent for adaptive vCPU oversubscription in the cloud. In: Proceedings of Machine Learning and Systems, vol. 7. MLSys (2025). Preprint: ProtoHAIL, arXiv:2401.07033. https://proceedings.mlsys.org/paper_files/paper/2025/hash/42e2b24104bc92d724ce45c0c2f91e1d-Abstract-Conference.html
+5. Wang, L., Das, M., Yang, F., Sheng, J., Qiao, B., Dong, H., Qin, S., Rühle, V., Bansal, C., Cortez, E., Goiri, Í., Rajmohan, S., Lin, Q., Zhang, D.: ProtoRAIL: a risk-cognizant imitation agent for adaptive vCPU oversubscription in the cloud. In: Proceedings of Machine Learning and Systems, vol. 7. MLSys (2025). https://proceedings.mlsys.org/paper_files/paper/2025/hash/42e2b24104bc92d724ce45c0c2f91e1d-Abstract-Conference.html
 
 6. Jacquet, P., Ledoux, T., Rouvoy, R.: SCROOGEVM: boosting cloud resource utilization with dynamic oversubscription. IEEE Trans. Sustain. Comput. 9(5), 754–765 (2024)
 
 7. Chen, S., He, S., Sun, E.: Risk-bounded GPU resource oversubscription via conformal demand envelopes in production AI clusters. J. Adv. Comput. Syst. 4(5), 119–134 (2024)
 
-8. Majd, M., Cheng, F., Pahlevan, A.: Right-sizing recommendations (RSR): cloud workload conformal prediction for virtual machines in data center operations. In: Proceedings of the IEEE/WIC/ACM International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT 2025). IEEE, Piscataway, NJ (2025). arXiv:2607.24773. https://arxiv.org/abs/2607.24773
+8. Majd, M., Cheng, F., Pahlevan, A.: Right-sizing recommendations (RSR): cloud workload conformal prediction for virtual machines in data center operations. In: Proceedings of the IEEE/WIC/ACM International Conference on Web Intelligence and Intelligent Agent Technology (WI-IAT 2025). IEEE, Piscataway, NJ (2025). https://arxiv.org/abs/2607.24773
 
-9. He, S., Liu, T., Lama, P., Lee, J., Kim, I.K., Wang, W.: Performance testing for cloud computing with dependent data bootstrapping (the Metior methodology). In: Proceedings of the IEEE/ACM International Conference on Automated Software Engineering (ASE 2021), pp. 666–678. IEEE, Piscataway, NJ (2021)
+9. He, S., Liu, T., Lama, P., Lee, J., Kim, I.K., Wang, W.: Performance testing for cloud computing with dependent data bootstrapping . In: Proceedings of the IEEE/ACM International Conference on Automated Software Engineering (ASE 2021), pp. 666–678. IEEE, Piscataway, NJ (2021)
 
 10. InditexTech: k8s-overcommit-operator: Kubernetes oversubscription-class operator (Apache-2.0, v1.3.4). GitHub. https://github.com/InditexTech/k8s-overcommit-operator. Accessed 3 December 2026
 
 11. Red Hat: ClusterResourceOverride: OpenShift admission plug-in controlling node density via request/limit ratios. OpenShift Container Platform documentation. https://docs.openshift.com/. Accessed 3 December 2026
 
-12. KubeVirt: Per-VM CPU overcommitment configuration in KubeVirt (issue 15710; opened September 2025, closed February 2026: per-VM oversubscription ratios remain unsupported; global cpuAllocationRatio documentation). GitHub. https://github.com/kubevirt/kubevirt/issues/15710 (2026). Accessed 3 December 2026
+12. KubeVirt: Per-VM CPU overcommitment configuration in KubeVirt (issue 15710; per-VM oversubscription ratios remain unsupported). GitHub. https://github.com/kubevirt/kubevirt/issues/15710 (2026). Accessed 3 December 2026
 
-13. Jacquet, P., Ledoux, T., Rouvoy, R.: SweetSpotVM: oversubscribing CPU without sacrificing VM performance. In: Proceedings of the IEEE/ACM International Symposium on Cluster, Cloud and Internet Computing (CCGrid 2024), pp. 148–157. IEEE, Piscataway, NJ (2024). Companion paper by the same authors: SlackVM: packing virtual machines in oversubscribed cloud infrastructures, HAL hal-04636648 / IEEE Xplore 10740881. https://hal.science/hal-04636648
+13. Jacquet, P., Ledoux, T., Rouvoy, R.: SweetSpotVM: oversubscribing CPU without sacrificing VM performance. In: Proceedings of the IEEE/ACM International Symposium on Cluster, Cloud and Internet Computing (CCGrid 2024), pp. 148–157. IEEE, Piscataway, NJ (2024). https://hal.science/hal-04636648
 
-14. Calabi: Host resource management / host memory oversubscription: Gold/Silver/Bronze slices, zram/KSM/THP combination, measured CPU oversubscription of 1.72:1. Engineering documentation. https://gprocunier.github.io/calabi/. Accessed 3 December 2026
+14. Calabi: Host resource management and host memory oversubscription. Engineering documentation. https://gprocunier.github.io/calabi/. Accessed 3 December 2026
 
 15. Linux Kernel Documentation: Control group v2. https://docs.kernel.org/admin-guide/cgroup-v2.html. Accessed 3 December 2026
 
 16. Linux Kernel Documentation: Pressure stall information (PSI). https://docs.kernel.org/accounting/psi.html. Accessed 3 December 2026
 
-17. Linux Kernel Documentation: Control group v2: IO controller (io.max, io.weight, io.cost, io.latency; see the IO chapter of reference 15). https://docs.kernel.org/admin-guide/cgroup-v2.html#io. Accessed 3 December 2026
+17. Linux Kernel Documentation: Control group v2: IO controller (io.max, io.weight, io.cost, io.latency). https://docs.kernel.org/admin-guide/cgroup-v2.html#io. Accessed 3 December 2026
 
-18. KVM Forum and Linux Kernel Mailing List: KVM scheduling under oversubscription: lock-holder preemption and vCPU spinning (KVM Forum 2021); and the kernel patch series "[PATCH v2 0/9] sched/kvm: semantics-aware vCPU scheduling for oversubscribed KVM" (vCPU debooster, IPI-aware directed yield). Linux Kernel Mailing List. https://lore.kernel.org/all/?q=%22Semantics-aware+vCPU+scheduling%22 (2026). Accessed 3 December 2026
+18. KVM Forum and Linux Kernel Mailing List: KVM scheduling under oversubscription: lock-holder preemption and vCPU spinning; and the kernel patch series "[PATCH v2 0/9] sched/kvm: semantics-aware vCPU scheduling for oversubscribed KVM". https://lore.kernel.org/all/?q=%22Semantics-aware+vCPU+scheduling%22 (2026). Accessed 3 December 2026
 
 19. Proxmox Server Solutions: Proxmox VE documentation: QEMU/KVM configuration and external metric server interface. https://pve.proxmox.com/pve-docs/. Accessed 3 December 2026
 
@@ -44,7 +44,7 @@ Journal of Grid Computing (Springer), Basic reference style. Reference numbers f
 
 21. Linux Kernel Documentation: Kernel samepage merging (KSM). https://docs.kernel.org/admin-guide/mm/ksm.html; zram: compressed RAM-based block devices. https://docs.kernel.org/admin-guide/blockdev/zram.html. Accessed 3 December 2026
 
-22. Lambert, S., Caron, E., Lefèvre, L., Grivel, R.: Consolidation of virtual machines to reduce energy consumption of data centers by using ballooning, sharing and swapping mechanisms (ORCA). Future Gener. Comput. Syst. 174, 107968 (2026). https://doi.org/10.1016/j.future.2025.107968
+22. Lambert, S., Caron, E., Lefèvre, L., Grivel, R.: Consolidation of virtual machines to reduce energy consumption of data centers by using ballooning, sharing and swapping mechanisms. Future Gener. Comput. Syst. 174, 107968 (2026). https://doi.org/10.1016/j.future.2025.107968
 
 ---
 

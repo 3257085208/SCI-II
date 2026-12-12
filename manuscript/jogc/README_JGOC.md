@@ -3,9 +3,11 @@
 Journal: **Journal of Grid Computing** (Springer, hybrid; "From Grids to Cloud Federations").
 Manuscript: *Observation-Calibrated Safe Capacity for Oversubscribed Cloud Hosts* — Kaixiang Nie.
 
-The body now lives in `source/body.md`, which started as the frozen JNSM text and has since been edited
-for journal house style and for voice (title, abstract, introduction, discussion and conclusion were
-rewritten; emphasis markup was removed). No number, claim or experiment was changed. `build_jogc.py`
+The body lives in `source/body.md`. Version 2 of the manuscript (24 pages, 9 figures, 9 tables) was
+rewritten for the resubmission: the previous 49-page text was restructured and shortened, italic
+emphasis and run-in italic headings were removed, the formal proofs moved to a compact appendix, and a
+new interventional section on phase arrangement was added. See `REVISION_NOTES.md` for the point-by-point
+response to the editor's decision. No number, claim or experiment was changed. `build_jogc.py`
 falls back to `../submission/JNSM_manuscript.md` if that file is absent, so the JNSM original is still
 recoverable as the origin of every sentence.
 
@@ -13,9 +15,9 @@ recoverable as the origin of every sentence.
 
 | File | Role |
 |---|---|
-| `JGOC_manuscript.docx` | **primary submission file** (Word, editable, 25 real tables, 31 embedded figures) |
+| `JGOC_manuscript.docx` | **primary submission file** (Word, editable, 9 real tables, 9 embedded figures) |
 | `main.tex` + `figures/` + `references.bib` | LaTeX route, compiles to `main.pdf` |
-| `main.pdf` | typeset copy for review (49 pages) |
+| `main.pdf` | typeset copy for review (24 pages) |
 | `Cover_Letter_JGOC.md` | cover letter |
 | `Declarations_JGOC.md` | statements for the submission interface |
 | `FIGURES_JGOC.md` | figure manifest, artwork checks, optional Online-Resource split |

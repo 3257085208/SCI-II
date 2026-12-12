@@ -194,7 +194,7 @@ class Renderer:
         caption = re.sub(r"^Fig\.?\s*\d+\s*", "", caption).strip()
         return "\n".join([
             "\\begin{figure}[htbp]", "\\centering",
-            "\\includegraphics[width=0.92\\linewidth,height=0.40\\textheight,keepaspectratio]{" + path + "}",
+            "\\includegraphics[width=0.85\\linewidth,height=0.32\\textheight,keepaspectratio]{" + path + "}",
             "\\caption{" + caption + "}", "\\label{fig:%d}" % num, "\\end{figure}"])
 
 
