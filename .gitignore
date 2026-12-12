@@ -1,0 +1,12 @@
+# --- 构建产物与无关目录（不入库） ---
+manuscript/submission/日常/
+**/target/
+**/__pycache__/
+*.pyc
+.DS_Store
+
+# --- 独立仓库（site 有自己的 git，见 github.com/3257085208/Paper） ---
+site/
+
+# --- 可再生的超大中间件 ---
+manuscript/论文全文_v1_单文件.html
