@@ -1,5 +1,7 @@
 # SCI-II 论文与数据
 
+[原始数据归集与复算](RECOVERY.md) · [归集工具](SCI-II-collect.zip) · [逐文件清单](missing.csv)
+
 最新工作稿 [v0.4 PDF](v04/paper.pdf) · [工程包](v04/SCI-II-v0.4.zip) · [复现说明](v04/) · [实验数据与缺包清单](evidence/)
 
 以下为早期版本说明。
