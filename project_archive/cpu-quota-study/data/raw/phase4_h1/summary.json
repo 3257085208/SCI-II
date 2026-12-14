@@ -1,0 +1,223 @@
+{
+ "plan": {
+  "name": "history",
+  "seed": 424242,
+  "cpu": 0,
+  "monitor_cpu": 1,
+  "repeat": 1,
+  "cases": [
+   {
+    "case": "idle000",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 0,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle001",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 1,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle002",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 2,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle005",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 5,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle010",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 10,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle015",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 15,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle020",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 20,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle023",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 23,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle024",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 24,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle025",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 25,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle026",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 26,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle027",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 27,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle030",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 30,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle040",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 40,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle050",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 50,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle075",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 75,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle100",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 100,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "idle200",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 200,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "H1_direct_continuous",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 0,
+    "measure_ms": 5000,
+    "mode": "direct"
+   },
+   {
+    "case": "H2_run_then_idle10",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 10,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "H3_idle3s_then_run",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 0,
+    "idle_ms": 3000,
+    "measure_ms": 5000,
+    "mode": "idle"
+   },
+   {
+    "case": "H4_bursty_then_continuous",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 0,
+    "measure_ms": 5000,
+    "mode": "bursty",
+    "burst_on_ms": 10,
+    "burst_off_ms": 10
+   },
+   {
+    "case": "H5_pause_one_parent_period",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "warmup_ms": 3000,
+    "idle_ms": 100,
+    "measure_ms": 5000,
+    "mode": "idle"
+   }
+  ]
+ },
+ "n_ok": 23,
+ "n_fail": 0,
+ "finished_wall": "2026-12-13T14:29:03+0800"
+}
