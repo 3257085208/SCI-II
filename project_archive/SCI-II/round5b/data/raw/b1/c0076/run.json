@@ -1,0 +1,21 @@
+{
+ "run_id": "c0076",
+ "index": 76,
+ "spec": {
+  "case": "T0_B_51",
+  "parent_max": "50000 100000",
+  "child_max": "25500 50000",
+  "warmup_ms": 3000,
+  "measure_ms": 10000
+ },
+ "kernel": "6.18.37-x64v3-xanmod1",
+ "started_wall": "2026-12-13T21:23:32+0800",
+ "effective": {
+  "parent_cpu_max": "50000 100000",
+  "child_cpu_max": "25500 50000"
+ },
+ "pid": 3697598,
+ "affinity": "",
+ "status": "rejected",
+ "duration_s": 2.86
+}
