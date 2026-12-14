@@ -1,0 +1,15 @@
+{
+ "ext": "round7plus",
+ "frozen_utc": "2026-12-13T17:13:43Z",
+ "frozen_local": "2026-12-14T01:13:43+0800",
+ "monotonic_ns": 199420961834583,
+ "local": {
+  "preregistration_extension.md": "4466634fcfa568b09faccecbc94526b2de9354c95041aed24bf01253e7fd7444",
+  "../round7/scripts/runner7.py": "4562ec024f291af5f0fab388abef30a92e538e425d7e0ba3b9c7158ddb3be196",
+  "plans/e1_blocks.json": "fc2d8099537c36012752453f7e8b7d98576d2cebc9bf5a0003d66e25ca352a70",
+  "plans/e2_phase.json": "029caf270390e3d88f82b5a83e6397d1fcb8fb86b28ee58a1ff28ccca0d9fcc3",
+  "plans/e3_matrix.json": "4f9b47848b97ae960840a2f55b25fad67735dfdcb71ae7b278e3ab7c747d4dee",
+  "plans/e4_intermittent.json": "c1164616c820720d5f1fa0c4ad493b6106d868e36eb97eb2ba416e13b015faec"
+ },
+ "note": "extension of round7; original frozen files untouched; launch after this freeze"
+}

@@ -1,0 +1,126 @@
+{
+ "name": "E5",
+ "seed": 84001,
+ "runs": [
+  {
+   "run_id": "lt_0T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 0,
+   "pos": 0,
+   "warmup_ms": 5000,
+   "measure_ms": 300000
+  },
+  {
+   "run_id": "lt_0T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 0,
+   "pos": 1,
+   "warmup_ms": 5000,
+   "measure_ms": 300000
+  },
+  {
+   "run_id": "lt_0T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 0,
+   "pos": 2,
+   "warmup_ms": 5000,
+   "measure_ms": 300000
+  },
+  {
+   "run_id": "lt_1T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 1,
+   "pos": 0,
+   "warmup_ms": 5000,
+   "measure_ms": 300000
+  },
+  {
+   "run_id": "lt_1T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 1,
+   "pos": 1,
+   "warmup_ms": 5000,
+   "measure_ms": 300000
+  },
+  {
+   "run_id": "lt_1T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 1,
+   "pos": 2,
+   "warmup_ms": 5000,
+   "measure_ms": 300000
+  },
+  {
+   "run_id": "lt_2T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 2,
+   "pos": 0,
+   "warmup_ms": 5000,
+   "measure_ms": 300000
+  },
+  {
+   "run_id": "lt_2T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 2,
+   "pos": 1,
+   "warmup_ms": 5000,
+   "measure_ms": 300000
+  },
+  {
+   "run_id": "lt_2T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 2,
+   "pos": 2,
+   "warmup_ms": 5000,
+   "measure_ms": 300000
+  },
+  {
+   "run_id": "lt_3T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 3,
+   "pos": 0,
+   "warmup_ms": 5000,
+   "measure_ms": 300000
+  },
+  {
+   "run_id": "lt_3T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 3,
+   "pos": 1,
+   "warmup_ms": 5000,
+   "measure_ms": 300000
+  },
+  {
+   "run_id": "lt_3T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 3,
+   "pos": 2,
+   "warmup_ms": 5000,
+   "measure_ms": 300000
+  }
+ ]
+}
