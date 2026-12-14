@@ -1,0 +1,19 @@
+{
+  "mode": "local",
+  "version": "v=6.2.14",
+  "kernel": "6.18.64",
+  "seconds": 2,
+  "origin_ns": 49491049499315,
+  "plan": {
+    "block": 0,
+    "order": 2,
+    "work": "get",
+    "offset_us": 0,
+    "split": "check",
+    "case": "free",
+    "parent_cpu_max": "max 100000",
+    "child_cpu_max": "max 100000"
+  },
+  "before": [],
+  "after": []
+}

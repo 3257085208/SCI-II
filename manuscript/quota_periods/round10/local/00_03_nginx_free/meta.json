@@ -1,0 +1,19 @@
+{
+  "mode": "local",
+  "version": "nginx/1.31.3",
+  "kernel": "6.18.64",
+  "seconds": 2,
+  "origin_ns": 49494505562132,
+  "plan": {
+    "block": 0,
+    "order": 3,
+    "work": "nginx",
+    "offset_us": 0,
+    "split": "check",
+    "case": "free",
+    "parent_cpu_max": "max 100000",
+    "child_cpu_max": "max 100000"
+  },
+  "before": [],
+  "after": []
+}
