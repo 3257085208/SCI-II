@@ -1,0 +1,56 @@
+{
+ "case": "T0",
+ "parent": "50000 100000",
+ "child": "25500 50000",
+ "client": "/root/r7/scripts/bench_burst.py",
+ "client_args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 7001",
+ "warm": 5.0,
+ "duration": 30.0,
+ "wall_s": 36.24146162113175,
+ "parent_before": {
+  "usage_usec": 0,
+  "user_usec": 0,
+  "system_usec": 0,
+  "nice_usec": 0,
+  "nr_periods": 2,
+  "nr_throttled": 0,
+  "throttled_usec": 0,
+  "nr_bursts": 0,
+  "burst_usec": 0
+ },
+ "parent_after": {
+  "usage_usec": 11758230,
+  "user_usec": 10387639,
+  "system_usec": 1370591,
+  "nice_usec": 0,
+  "nr_periods": 364,
+  "nr_throttled": 203,
+  "throttled_usec": 4829007,
+  "nr_bursts": 0,
+  "burst_usec": 0
+ },
+ "child_before": {
+  "usage_usec": 0,
+  "user_usec": 0,
+  "system_usec": 0,
+  "nice_usec": 0,
+  "nr_periods": 2,
+  "nr_throttled": 0,
+  "throttled_usec": 0,
+  "nr_bursts": 0,
+  "burst_usec": 0
+ },
+ "child_after": {
+  "usage_usec": 11758230,
+  "user_usec": 10387639,
+  "system_usec": 1370591,
+  "nice_usec": 0,
+  "nr_periods": 726,
+  "nr_throttled": 214,
+  "throttled_usec": 1943649,
+  "nr_bursts": 0,
+  "burst_usec": 0
+ },
+ "client_stdout": "sent 90000 rate_avg 3000.0 per_burst 600\n",
+ "client_stderr": ""
+}
