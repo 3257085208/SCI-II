@@ -1,0 +1,26 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,amsmath,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{183044}
+\pagestyle{fancy}\fancyhf{}\lhead{\small SCI-II \quad / \quad Systems measurement}\rhead{\small Supplement 1.0 \quad 14 December 2026}\cfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.06}
+\newcommand{\plotfile}[1]{\centering\includegraphics[width=\linewidth]{figures/Page00#1.pdf}}
+\begin{document}
+\color{ink}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+{\Large\bfseries Supplementary material\\[4pt] When Shorter CPU Quota Periods Increase Redis Tail Latency under Periodic Bursts\par}
+\medskip
+The initial study compared a 50 ms child period (T0) with a 5 ms child period (T6) under the same 100 ms parent period. The primary and second guests are LEC-069 and LEC-058. Each complete burst contains 600 requests scheduled over 40 ms. We use $s_i$ for recorded dispatch time and $c_i$ for completion time. Unless stated otherwise, the unit of analysis is a block containing two executions of the same request schedule.
+\input{sensitivity}
+\input{match}
+\section{Uncertainty in the interval-order experiment}
+The main paper uses the planned percentile bootstrap over ten pairs of consecutive blocks. For each pair, we averaged its two log interactions. We checked three alternative interval calculations on those ten values, retaining the original point estimate of 0.808.
+
+A two-sided Student interval on the log scale with nine degrees of freedom gave 0.690 to 0.947 after exponentiation. This calculation treats pair means as independent with approximately normal errors. To examine sensitivity to serial dependence, we also resampled contiguous circular segments of two or five pair means, drawing enough segments with replacement to reconstruct a sequence of length ten. We repeated each procedure 50,000 times. The respective percentile ranges were 0.718 to 0.914 and 0.730 to 0.894. The point estimates in the first and second halves of the sequence were 0.8082 and 0.8077.
+
+These are post hoc diagnostics on the same observations. The overlapping circular segments reuse observations and the wraparound joins the last pair to the first. With only ten pair means, these checks do not establish coverage of a nominal confidence level or generalization across machines.
+\input{appendix}
+\end{document}

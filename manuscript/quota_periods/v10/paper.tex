@@ -1,0 +1,142 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,amsmath,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{183044}
+\pagestyle{fancy}\fancyhf{}\lhead{\small SCI-II \quad / \quad Systems measurement}\rhead{\small Review draft 1.0 \quad 14 December 2026}\cfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.06}
+\newcommand{\plotfile}[1]{\centering\includegraphics[width=\linewidth]{figures/Page00#1.pdf}}
+\begin{document}
+\color{ink}
+{\LARGE\bfseries When Shorter CPU Quota Periods Increase Redis Tail Latency under Periodic Bursts\par}
+\smallskip
+{\large A measurement study of hierarchical Linux CPU bandwidth control\par}
+\medskip
+\textbf{Abstract.}
+How should a cloud operator choose a CPU quota period when a service receives requests in bursts? We compared 50 ms and 5 ms child periods under a common parent limit of half a CPU. On one virtual machine the shorter period eliminated observed execution gaps above 35 ms in a continuously runnable worker. Yet for periodic Redis bursts, the geometric mean ratio of scheduled-to-completion p99 at 5 ms versus 50 ms was 1.33 across 40 paired blocks and 1.24 across 20 blocks on a second guest. Median reply counts at the end of the 40 ms active interval fell in all 60 blocks. On the primary guest the ratio for Poisson arrivals at the same target mean rate was 0.93, with an exploratory 95\% interval of 0.81 to 1.02. In a separate experiment, changing the order of the same 199 and 201 ms intervals from alternating to grouped changed the p99 ratio from 2.02 to 1.63, primarily because long-period p99 increased. The timing of demand affected the size of the penalty even when the interval counts and average rate were fixed.
+
+\textbf{Keywords}\quad Linux cgroups, CPU bandwidth control, tail latency, Redis, workload generation
+\section{Introduction}
+An operator can change the period of a CPU limit without changing its quota fraction. This setting determines how much computation a service can perform before its next replenishment. The choice matters when many requests arrive together. A thread with a small budget may resume promptly each time it exhausts its allocation, yet require several replenishments to finish a batch.
+
+We examine a concrete operational question. If a shorter child period removes most long gaps in a continuously runnable thread, can an operator use that observation to predict the direction of a change in request latency? Our study follows the same two settings from a CPU microbenchmark to a Redis workload. We distinguish the time a request waits in a client backlog from the time it spends after dispatch. We then examine how the comparison changes when the arrival process varies at a fixed mean rate.
+
+We use the end of the active arrival interval as a common observation time. The same generator had dispatched nearly the same number of requests by then under both period settings. Yet fewer replies had arrived under the short period in every primary block. The difference persisted across a range of observation times and disappeared at the median before the next batch arrived. On the primary guest, all complete batches finished before the next burst. The second guest occasionally carried outstanding requests into the following cycle.
+
+We then tested whether the latency penalty required exact repetition of the 200 ms schedule. We held the number and sizes of batches fixed and changed how the same set of short and long intervals was ordered. The penalty persisted. Its magnitude changed primarily because the longer CPU period lost some of its low-latency trials. This distinction matters when a smaller relative penalty might otherwise be read as an improvement in the shorter-period configuration.
+
+\section{CPU budgets and request arrivals}
+\subsection{Two levels of bandwidth control}
+Linux exposes a CPU budget and period through \texttt{cpu.max} in cgroup v2 \cite{cgroup}. A runnable task can be throttled when either its own group or its parent exhausts the available runtime \cite{bandwidth}. For a single continuously runnable thread and no competing descendants, we use the nominal ceiling
+\[
+ U=\min\{Q_p/P_p, Q_c/P_c\}.
+\]
+Here $Q$ denotes budget, $P$ denotes period, and subscripts $p$ and $c$ identify the parent and child. The expression gives a ceiling on sustained CPU time. It does not specify the amount of CPU time available in an arbitrary short interval.
+
+\begin{table}[ht]
+\centering
+\caption{CPU settings in milliseconds. Each child runs under the same parent.}
+\begin{tabular}{lrrr}
+\toprule
+Group & Budget & Period & Budget fraction\\
+\midrule
+Parent &50&100&0.50\\
+Child T0 &25.50&50&0.51\\
+Child T3 &12.75&25&0.51\\
+Child T6 &2.55&5&0.51\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Consider a batch requiring 20 ms of CPU time. Assume a fresh child budget, sufficient parent runtime, one available core, and no other delay. T0 can cover the batch with one budget. T6 requires eight allocations, including the first. If the batch begins at a replenishment boundary, seven subsequent replenishments span 35 ms and the last 2.15 ms of work finish at 37.15 ms. This calculation illustrates a possible source of delay. It is not a reconstruction of kernel events in a measured trial. Local runtime accounting, phase, execution overhead and parent throttling can change the timeline.
+
+\subsection{What the client measures}
+Let $a_i$ be the planned arrival time of request $i$, $s_i$ its recorded dispatch timestamp and $c_i$ the time the client reads the response. For a scheduled workload,
+\[
+ L_i=c_i-a_i=(s_i-a_i)+(c_i-s_i).
+\]
+The first component includes client delay. The second includes transport, queueing, execution and response handling. The asynchronous implementation timestamps dispatch after a stream drain call. That timestamp does not establish when Redis received the request. We compute each percentile from its own request-level observations. Adding component percentiles need not recover the percentile of their sum.
+
+The distinction between open and closed workloads is established in systems evaluation \cite{open}. In a closed workload a response releases a client to issue its next request. A scheduled generator can also impose feedback if it waits for a response before sending the next planned request. Our measurements retain such a serial client as a diagnostic control.
+\input{related}
+\section{Experimental design}
+\subsection{Platforms and CPU measurements}
+The CPU comparisons use LEC-005, a two-vCPU x86 guest running Linux 6.18.37 XanMod, and LEC-069, a two-vCPU AMD guest running Debian Linux 6.12.107. The application data also include LEC-058, a two-vCPU Intel guest running Debian Linux 6.12.105. Node labels identify guests. We cannot establish physical host independence from these labels.
+
+A pinned, continuously runnable worker samples elapsed time and thread CPU time. For adjacent samples we compute
+\[
+ G_i=(w_i-w_{i-1})-(u_i-u_{i-1}),\qquad
+ R_{35}=\frac{\sum_i\mathbf{1}(G_i>35\,\mathrm{ms})}{w_{\mathrm{last}}-w_{\mathrm{first}}},
+\]
+where the denominator is in seconds. The worker warms up for three seconds and measures for ten seconds. We retain the full measurement stream. The 35 ms threshold separates gaps near 25 and 50 ms in the initial experiments. It is a diagnostic threshold for these configurations. This signal includes time lost to preemption and virtual-machine scheduling and cannot identify a specific throttling event.
+
+\subsection{Application protocols}
+On LEC-069, the primary scheduled workload runs a fixed 10,000-iteration Lua operation in Redis. The asynchronous client uses 16 persistent connections. The periodic workload schedules 600 operations over the first 40 ms of each 200 ms cycle. The active rate is 15,000 requests per second, with a mean of 3,000. The initial offset varies by block. Each run includes five seconds of warm-up followed by 30 seconds of scheduled measurement. A second workload uses exponential interarrival times at the same target mean. These protocols share a node and client, making them the most informative comparison of arrival patterns in this dataset.
+
+The client assigns requests to connections in rotation and reads replies independently. A per-connection pending limit can delay dispatch. Scheduled and observed times therefore both matter. In the serial control, a single client waits for each reply. Closed clients on LEC-058 issue their next request upon completion. Their latency clock starts at dispatch. They do not supply the counterfactual scheduled arrival times used for the burst experiment.
+
+\subsection{Analysis populations and estimands}
+For this initial experiment we select scheduled arrivals in $[5,35)$ seconds relative to client start and retain their eventual completions. For closed trials we select requests by send time. We reconstruct asynchronous scheduled times from the recorded seed, request identifier and generator parameters, checking identifier coverage against the plan. The empirical p99 uses the zero-based order statistic at $\lfloor0.99n\rfloor$, matching the experiment code.
+
+The primary contrast pairs trials by block. Let $q_{bj}$ denote a trial p99 in block $b$ under configuration $j$. We report the geometric mean of $r_b=q_{b6}/q_{b0}$ and resample complete blocks 50,000 times for percentile intervals. Individual requests share CPU budgets and queue state, so treating all requests as independent would overstate precision.
+
+For an exploratory contrast between burst and Poisson arrivals, we exponentiate the difference in mean log ratios. We resample blocks independently across these two experiments. A value above one indicates a larger relative latency cost of the shorter period under bursts. The contrast does not identify which part of the burst schedule causes that cost.
+\section{From execution gaps to service latency}
+\subsection{Execution gaps under sustained demand}
+\begin{figure}[ht]
+\plotfile{1}
+\caption{CPU measurements by child period. Each point represents one trial. Horizontal offsets separate observations. Bars show means. The parent budget is constant.}
+\end{figure}
+The baseline produced 4.42 long gaps per second on LEC-005 and 4.25 on LEC-069. No gap above 35 ms was recorded under either the 25 ms or the 5 ms period in these two sets of blocks. On LEC-069 the mean of trial maximum gaps fell from 39.87 to 10.42 ms between the two endpoint settings. This reduction concerns the largest interruptions observed by a continuously runnable thread. An application waiting for a batch of work may experience a different cost.
+\subsection{Tail latency under scheduled demand}
+In the primary burst experiment we reconstructed 7.2 million scheduled requests across 80 trials after warm-up. The trial p99 rose in 36 of 40 pairs. Its median across trials increased from 62.94 to 86.80 ms. The geometric mean of within-block ratios was 1.333 (95\% interval 1.227 to 1.437). The arithmetic mean was 1.373. The two means summarize the same paired observations using different weights on large ratios.
+
+The mean paired increase in the fraction exceeding 35 ms was 46.43 percentage points. No measured Poisson request exceeded this threshold. Under Poisson arrivals the median trial p99 changed from 1.94 to 1.97 ms. The geometric mean ratio was 0.926 (0.806 to 1.016). The difference between the two arrival patterns is more informative than either comparison alone. Dividing the burst ratio by the Poisson ratio gives 1.439 (1.263 to 1.683). This exploratory interval accounts for sampling variation across blocks within each protocol. It cannot account for systematic changes in background load between experiments.
+
+\begin{figure}[ht]
+\plotfile{2}
+\caption{Paired p99 ratios and exploratory 95\% block bootstrap intervals on a logarithmic axis. Values above one indicate higher p99 at 5 ms. Closed labels give the number of clients. The vertical line marks equal p99.}
+\end{figure}
+
+On a second guest, 15 of 20 paired trials had higher p99 under the shorter period. The geometric mean ratio was 1.237 (1.032 to 1.465). Median trial p99 rose from 137.35 to 148.99 ms. The two guests have substantially different baseline latencies. We report separate estimates because two guests cannot establish a population distribution across hosts.
+
+The serial client also recorded higher scheduled latency in 19 of 20 pairs, with a geometric mean ratio of 1.282. Since the client waits for each reply before dispatching again, delays may accumulate upstream of the server. Agreement in direction between clients provides limited information about where requests waited.
+\input{contrast}
+\subsection{Closed workloads and data quality}
+The closed experiment on LEC-058 shows a different direction at high concurrency. With 16 clients, median trial p99 decreased from 34.52 to 18.40 ms. The geometric mean ratio was 0.542 (0.444 to 0.660) across 39 complete pairs. With 32 clients the corresponding ratio was 0.450 (0.415 to 0.481) across ten pairs. The intervals for one and four clients included one. With one client the upper endpoint exceeded six, making a trend claim across concurrency levels premature.
+
+We excluded two blocks from the intended closed design. At concurrency one, the short-period file for block 00 contained no requests. At concurrency 16, the baseline file for block 36 lacked one completion timestamp. We discarded both arms of each affected pair without imputing a latency. Closed clients determine their offered load through feedback. Neither the achieved rate nor the latency origin is held constant across closed and scheduled experiments. These comparisons cannot isolate the effect of concurrency or establish throughput noninferiority.
+
+The native GET traces pose a separate measurement problem. Of 2,098,810 recorded rows across 20 files, only 1,914,875 carried the bulk-string header marker. A Redis bulk reply spans a length line and a payload \cite{resp}. A line-oriented reader can attribute a payload to another request. We exclude this workload from latency comparisons. The Lua operation returns a single integer line.
+
+\input{burst}
+For individual batch pairs at the same scheduled position, the shorter period yielded fewer replies by 40 ms in 5,633 of 5,992 comparisons on the primary guest and 2,200 of 2,994 on the second. The direction of the trial median difference does not depend on how batches are matched. The individual comparison frequencies do, especially on the second guest. Supplementary analyses examine alternative alignments, observation times, counter totals and the influence of individual blocks.
+\input{experiment}
+\input{discuss}
+\section{Scope and limitations}
+The contrast between burst and Poisson traffic concerns one offered rate, a synthetic CPU-intensive Lua operation and a specific period pair. The initial burst cycle is twice the parent period. The timing experiment changes the interval order on only one guest. No kernel timer traces establish the relative contributions of budget replenishment, local runtime accounting and host scheduling. Earlier work on periodic resource supply provides a framework for reasoning about budgets \cite{periodic}, but the simple batch example here assumes an idealized replenishment state.
+The supplied closed client and launcher differ from their frozen versions in metadata reporting and startup checks. The archive does not establish the exact executable version for each run. We developed the within-burst measures after examining two blocks and applied them to all complete batches in the 60 initial burst pairs. Those two blocks remain in the analysis. Excluding both leaves 38 primary pairs with a geometric mean p99 ratio of 1.322. The intervals are exploratory and unadjusted for multiple comparisons.
+
+
+\section{Conclusion}
+The shift in trial medians was consistent across both guests, although the frequency of individual batch delays on the second guest depended on matching. Changing the order of intervals altered the size of the period penalty on the primary guest without reversing its direction. A CPU gap count alone would have favored the shorter child period. At the same nominal CPU ceiling, periodic Redis bursts experienced higher tail latency, while the Poisson comparison remained inconclusive. Measuring both the fraction of work completed by the burst deadline and the latency of the final replies can help operators assess a period change under their own arrival schedule.
+\section*{Data and code availability}
+The accompanying analysis package contains trial summaries, batch counts, figure files and scripts. The supplement documents the inclusion rules and integrity checks. Full request traces are retained in a private project archive. The results reported here were computed from those traces.
+\begin{thebibliography}{14}
+\bibitem{cgroup} Linux kernel contributors. Control Group v2. Linux v6.18 documentation, CPU interface files. \url{https://docs.kernel.org/6.18/admin-guide/cgroup-v2.html}
+\bibitem{bandwidth} Linux kernel contributors. CFS Bandwidth Control. Linux v6.18 documentation, hierarchical considerations and caveats. \url{https://docs.kernel.org/6.18/scheduler/sched-bwc.html}
+\bibitem{open} B. Schroeder, A. Wierman, and M. Harchol-Balter. Open versus closed: A cautionary tale. In \emph{3rd USENIX Symposium on Networked Systems Design and Implementation}, 2006.
+\bibitem{periodic} I. Shin and I. Lee. Periodic resource model for compositional real-time guarantees. In \emph{24th IEEE International Real-Time Systems Symposium}, pp. 2--13, 2003. \url{https://doi.org/10.1109/REAL.2003.1253249}
+\bibitem{resp} Redis. Redis serialization protocol specification. Bulk strings and integers. \url{https://redis.io/docs/latest/develop/reference/protocol-spec/}
+\bibitem{source} Linux kernel contributors. Linux v6.18, kernel/sched/fair.c, function \texttt{init\_cfs\_bandwidth}. \url{https://github.com/torvalds/linux/blob/v6.18/kernel/sched/fair.c#L6543-L6548}
+\bibitem{ugedal} O. Ugedal and R. Kumar. Mitigating Unnecessary Throttling in Linux CFS Bandwidth Control. IEEE SBAC-PAD, 2022. \url{https://doi.org/10.1109/SBAC-PAD55451.2022.00044}
+\bibitem{tail} J. Dean and L. A. Barroso. The Tail at Scale. Communications of the ACM, 56(2), 74--80, 2013. \url{https://doi.org/10.1145/2408776.2408794}
+\bibitem{lipari} G. Lipari and S. Baruah. A hierarchical extension to the constant bandwidth server framework. IEEE Real-Time Technology and Applications Symposium, 2001. \url{https://doi.org/10.1109/RTTAS.2001.929863}
+\bibitem{qcsf} J. Lee and H. Baek. Q-CSF: Quantum-Aware Compositional Scheduling Framework for Hierarchical Real-Time Systems. IEEE Access, 2021. \url{https://doi.org/10.1109/ACCESS.2021.3120743}
+\bibitem{auto} M. P. J. Kuranage, E. Hanser, A. Bouabdallah, L. Nuaymi, and P. Bertin. CPU throttling-aware AI-based autoscaling for Kubernetes. IEEE PIMRC, 2024. \url{https://doi.org/10.1109/PIMRC59610.2024.10817283}
+\bibitem{cedule} A. Z. E. Ali, R. Pinciroli, F. Yan, and E. Smirni. CEDULE: A Scheduling Framework for Burstable Performance in Cloud Computing. IEEE ICAC, 2018. \url{https://doi.org/10.1109/ICAC.2018.00024}
+\bibitem{autothrottle} Z. Wang, P. Li, C.-J. M. Liang, F. Wu, and F. Y. Yan. Autothrottle: A Practical Bi-Level Approach to Resource Management for SLO-Targeted Microservices. Preprint, 2022. \url{https://arxiv.org/abs/2212.12180}
+\bibitem{issue} Kubernetes contributors. CFS quotas can lead to unnecessary throttling. Issue 67577, opened 2018. \url{https://github.com/kubernetes/kubernetes/issues/67577}
+\end{thebibliography}
+\end{document}

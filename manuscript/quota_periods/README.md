@@ -1,5 +1,5 @@
 # SCI-II 论文与数据
-最新工作稿 [v0.9 PDF](v09/paper.pdf) · [工程包](v09/SCI-II-v0.9.zip) · [Round 9 复核](v09/REVIEW.md) · [分解结果](v09/data/r9_estimates.csv)
+最新审阅稿 [主文](v10/paper.pdf) · [补充材料](v10/supplement.pdf) · [工程包](v10/SCI-II-v1.0.zip) · [投稿前审查](v10/REVIEW.md)
 [Round 9 实验包与联调说明](round9/) · [执行提示词](round9/AGENT_PROMPT.md)
 
 > 已核验第二节点 20/20 对。此前 6 对的结果仅作历史记录。

@@ -1,0 +1,57 @@
+\section{Progress within a burst}
+The p99 comparison leaves two explanations open. The generator could fall behind its schedule and submit fewer requests during the active interval. Alternatively, similar numbers of requests could pass the dispatch timestamp while different numbers of replies return. To distinguish these possibilities we count both events at the same point in each batch. The schedule itself supplies a reference time. After 40 ms the generator stops offering new requests for 160 ms. The boundary is observable without choosing a service-level objective.
+
+\subsection{Reconstructing complete batches}
+For each zero-based request identifier $i$, the batch number is $\lfloor i/600\rfloor$ and its scheduled position is $1+(i\bmod 600)$. We recover the start $b$ of a burst by subtracting half the spacing between successive arrivals from the first scheduled arrival. That spacing is $40/600$ ms. A burst enters the analysis only if all 600 scheduled arrivals fall in the formal measurement window. This restriction avoids treating a batch clipped at either boundary as a smaller burst. The p99 analysis retains individual requests from these boundary batches.
+
+For a complete batch $B$, we use three statistics, with time expressed in milliseconds.
+\begin{align*}
+ S_{40}(B)&=\sum_{i\in B}\mathbf{1}\{s_i\leq b+40\},\\
+ C_{40}(B)&=\sum_{i\in B}\mathbf{1}\{c_i\leq b+40\},\\
+ F(B)&=\max_{i\in B} c_i-b.
+\end{align*}
+The difference $S_{40}-C_{40}$ counts requests that crossed the dispatch timestamp without an observed reply by the boundary. It includes time in buffers and client-side processing. Interpreting this number as Redis queue length would require observations inside the server.
+
+For each statistic we compute the median across complete bursts within a trial. A block contributes the difference between its two trial medians, regardless of the number of complete bursts. We average these differences over blocks and bootstrap blocks for percentile intervals. In particular, the time of the last reply is a batch statistic. It differs from the latency of the last scheduled request because replies on different connections can arrive out of order.
+
+\subsection{What changed by the end of the active interval?}
+The primary guest contributed 5,992 matched burst pairs across 40 blocks. All complete batches finished before the next scheduled burst. The largest time to the last reply was 159.86 ms. This observation distinguishes a delay within the cycle from an accumulating backlog across cycles in these trials.
+
+\begin{table}[ht]
+\centering\small
+\caption{Progress on the primary guest. Entries are means of trial medians. Changes subtract the 50 ms configuration from the 5 ms configuration. Intervals are exploratory 95\% block bootstrap intervals.}
+\begin{tabular}{lrrrr}
+\toprule
+Measure & 50 ms & 5 ms & Change & Interval\\
+\midrule
+Dispatches at 40 ms &591.66&591.60&$-0.06$&$[-0.59,0.48]$\\
+Replies at 40 ms &270.06&117.01&$-153.05$&$[-168.98,-137.00]$\\
+Last reply (ms)&74.50&97.39&22.89&$[18.62,27.11]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The average change in dispatch count was less than one request in magnitude. By contrast, the typical batch had about 153 fewer replies by the end of the active interval, a quarter of the 600 scheduled operations. All 40 block differences in reply count were negative. Time to the last reply increased in 37 blocks. These findings describe different features of the response curve. A block can have fewer replies early and still catch up before the final reply.
+
+\begin{figure}[ht]
+\plotfile{3}
+\caption{Each thin line connects two trial medians from one block. Orange lines show means across blocks. Panels A and B share a scale of requests per batch. Panel C measures elapsed time from the scheduled batch origin.}
+\end{figure}
+
+\subsection{A check on the second guest}
+The 20 blocks on LEC-058 contain 2,994 matched complete batches. The mean of median dispatch counts was 588.63 at 50 ms and 589.00 at 5 ms. The corresponding reply counts were 104.78 and 50.40. The shorter period reduced the median reply count in every block. The lower starting count on this guest left less room for further deterioration.
+
+Time to the last reply rose in 19 of 20 blocks. In block 02 the median reply count fell by 19, yet the median time to the last reply decreased by 36.67 ms. The second guest also showed occasional carry-over. In 40 long-period batches and 63 short-period batches at least one reply remained outstanding 200 ms after the batch origin. The largest observed completion time was 665.54 ms. We retain these batches because removing them would selectively discard slow responses.
+
+\subsection{Which requests experienced the delay?}
+We divide scheduled ranks into groups of 30. For each trial and rank group we calculate the fraction exceeding 35 ms and then average those fractions across trials. Rank tracks position in the offered stream. It does not imply a global execution order across connections.
+
+\begin{figure}[ht]
+\plotfile{4}
+\caption{Fraction above 35 ms by scheduled rank among complete bursts. Each point summarizes 30 adjacent ranks. The primary guest contributes 40 pairs and the second guest contributes 20.}
+\end{figure}
+
+Under the longer period on the primary guest, the first 30 requests rarely exceeded 35 ms (0.1\% on average). Under the shorter period the corresponding fraction was 0.5\%. The difference became much larger for ranks 271 through 300, where the fractions were 30.7\% and 88.6\%. For the final 30 requests the values reached 38.6\% and 91.0\%. Thus a probe sent only at the start of a burst could miss much of the change.
+
+The second guest had a high baseline exceedance fraction even at intermediate ranks. For the final 30 requests the fraction rose from 92.6\% to 96.7\%. A threshold close to saturation on one platform has little ability to distinguish two slow configurations. Time to the last reply remains informative in that case, subject to sensitivity to individual late responses.
+
