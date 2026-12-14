@@ -1,0 +1,4 @@
+experiment,run,reason,action
+D1,d1_?T6,trial 缺失（1/20）,保留 19 个区组，未插补
+E3,全部,子级配额计算错误（未按周期缩放），周期维度无效,作废，改用 E3b
+C1-b,c1b_00P40base,缺 run.json（INCOMPLETE_METADATA）,不参与分析

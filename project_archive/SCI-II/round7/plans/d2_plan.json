@@ -1,0 +1,206 @@
+{
+ "name": "D2",
+ "seed": 73001,
+ "runs": [
+  {
+   "run_id": "d2_00T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 0,
+   "pos": 0,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_00T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 0,
+   "pos": 1,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_01T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 1,
+   "pos": 0,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_01T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 1,
+   "pos": 1,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_02T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 2,
+   "pos": 0,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_02T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 2,
+   "pos": 1,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_03T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 3,
+   "pos": 0,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_03T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 3,
+   "pos": 1,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_04T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 4,
+   "pos": 0,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_04T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 4,
+   "pos": 1,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_05T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 5,
+   "pos": 0,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_05T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 5,
+   "pos": 1,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_06T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 6,
+   "pos": 0,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_06T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 6,
+   "pos": 1,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_07T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 7,
+   "pos": 0,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_07T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 7,
+   "pos": 1,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_08T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 8,
+   "pos": 0,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_08T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 8,
+   "pos": 1,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_09T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 9,
+   "pos": 0,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  },
+  {
+   "run_id": "d2_09T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 9,
+   "pos": 1,
+   "client": "scripts/bench_closed.py",
+   "args": "--workers 16 --mode lua --lua-iters 10000"
+  }
+ ]
+}
