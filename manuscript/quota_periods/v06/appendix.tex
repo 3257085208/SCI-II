@@ -1,0 +1,32 @@
+\appendix
+\section{Reconstructing the analysis population}
+The raw archive contains multiple generations of summaries and two sets of second-guest burst files. We identify a run by workload, block number and period setting. We do not count another copy of the same archive as a second observation. Table~\ref{tab:coverage} records the counts after joining the two settings within each workload.
+
+\begin{table}[ht]
+\centering\small
+\caption{Coverage of the Redis request archive. A pair requires two usable trials. Excluded rows still contribute to the file count.}
+\label{tab:coverage}
+\begin{tabular}{lrrl}
+\toprule
+Workload & Files & Pairs used & Selection time\\
+\midrule
+Primary burst &80&40&Scheduled arrival\\
+Second guest burst &40&20&Scheduled arrival\\
+Poisson &40&20&Scheduled arrival\\
+Serial burst &40&20&Scheduled arrival\\
+Closed, 1 client &20&9&Dispatch\\
+Closed, 4 clients &20&10&Dispatch\\
+Closed, 16 clients &80&39&Dispatch\\
+Closed, 32 clients &20&10&Dispatch\\
+Native GET &20&0&Excluded\\
+\midrule
+Total&360&168&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the two asynchronous burst cohorts, each pair uses the same seed for its two schedules. We check the parent and child settings, client parameters, request identifiers and reply markers. Each of the 120 trials contains 90,000 scheduled requests in the formal window. The 10.8 million requests yield 8,986 complete matched batch pairs after clipping. Each of these pairs contains two batches of 600 requests. The remaining 16,800 requests belong to partial batches. They enter the request percentiles but do not enter the complete-batch analysis.
+
+As an independent check on population selection we also computed the second guest's p99 over the entire recorded invocation. The arithmetic mean ratio was 1.417668 and the geometric mean was 1.304323, matching the archived summary to six decimal places. Sixteen pairs showed an increase. Restricting the population to the formal window reduced the geometric mean to 1.237 and the number of increases to 15. Agreement with the earlier summary verifies that the two estimates can be reproduced from the same files.
+
+The scripts preserve one row per run for the request analysis and one row per complete batch for the progress analysis. The analysis package includes the plot sources, summary tables and checksums. The raw records remain in a private repository. Public release would require a separate review of the archive for infrastructure metadata.
