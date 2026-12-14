@@ -1,0 +1,37 @@
+{
+ "period": "PILOT",
+ "seed": 0,
+ "monitor_cpu": 1,
+ "runs": [
+  {
+   "run_id": "p000",
+   "case": "A_50",
+   "block": 0,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000,
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000"
+  },
+  {
+   "run_id": "p001",
+   "case": "B_51",
+   "block": 0,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000,
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000"
+  },
+  {
+   "run_id": "p002",
+   "case": "F_parent_only",
+   "block": 0,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000,
+   "parent_max": "50000 100000",
+   "child_max": "max 100000"
+  }
+ ]
+}

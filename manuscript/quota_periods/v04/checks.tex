@@ -1,0 +1,36 @@
+\section{Order and throttling checks}
+\subsection{Does the planned order account for the burst result?}
+Repeated runs on a virtual machine can encounter changes in available CPU service. If the shorter period always ran second, a slowdown over time could resemble a period effect. We linked each trial identifier to its position in the frozen plan and split the paired estimates by which configuration was scheduled first. This check uses planned order. Actual launch timestamps are unavailable for most trials.
+
+\begin{figure}[ht]
+\plotfile{6}
+\caption{Paired p99 ratios by planned order. Values above one indicate a higher p99 under the 5 ms period. The asynchronous summaries include warm-up. Each marker represents a block.}
+\end{figure}
+
+Among the 16 burst blocks scheduled to start with the 5 ms period, 14 had a higher p99 at 5 ms. The mean paired ratio was 1.388. Among the 24 blocks scheduled to start with the 50 ms period, 22 had a higher p99 at 5 ms, with a mean ratio of 1.368. Thus the observed increase appears in both planned sequences. This comparison leaves open changes in host conditions within a block and deviations from planned order.
+
+The Poisson estimates were less stable across the two smaller subsets. The mean ratios were 0.911 when the shorter period was scheduled first (seven blocks) and 1.007 when it was scheduled second (13 blocks). We treat these splits as diagnostics. They were selected after inspecting the cohort and are too small to support a scheduling-order recommendation.
+
+\subsection{What does a throttling count measure?}
+The kernel exposes the number of throttling occurrences and accumulated throttled time separately \cite{cgroup}. The controller took snapshots around the client process, including warm-up and startup overhead. Table~\ref{tab:counters} therefore reports observations per client invocation. These totals cannot be assigned to individual requests or interpreted as measurements from exactly 30 seconds.
+
+\begin{table}[ht]
+\centering
+\caption{Mean counter increments per invocation. The rightmost column divides the sum of child throttled time by the sum of child count increments in each row.}
+\label{tab:counters}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Traffic & Period & Parent count & Child count & Child time (s) & ms/count\\
+\midrule
+Burst & 50 ms &68.03&237.03&3.212&13.55\\
+Burst & 5 ms &6.75&2917.43&7.712&2.64\\
+Poisson & 50 ms &0.05&0.20&0.0002&1.00\\
+Poisson & 5 ms &0.00&116.05&0.0486&0.42\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under bursts, the shorter period increased the mean child count by a factor of 12.3 while accumulated child time increased by a factor of 2.4. The pooled time per count fell from 13.55 to 2.64 ms. A smaller time per count can therefore coexist with substantially more accumulated throttling. The parent count moved in the opposite direction. Adding parent and child times would risk counting overlapping intervals twice.
+
+Under Poisson arrivals the short-period child registered 116.05 counts per invocation on average, yet the accumulated time averaged only 48.6 ms over the entire invocation. In this cohort no recorded request exceeded 35 ms. An alert based only on the number of throttled periods would omit both the duration of throttling and the timing of demand. The pooled statistic is an accounting ratio, not a measurement of the duration of an individual scheduling gap. Establishing that a particular throttling event delayed a given response would require synchronized event traces.

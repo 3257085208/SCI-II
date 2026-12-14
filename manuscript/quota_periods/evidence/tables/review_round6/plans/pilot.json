@@ -1,0 +1,21 @@
+{
+ "name": "pilot",
+ "runs": [
+  {
+   "run_id": "p0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "p1",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  }
+ ]
+}

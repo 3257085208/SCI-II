@@ -1,0 +1,806 @@
+{
+ "name": "F1",
+ "seed": 9100,
+ "runs": [
+  {
+   "run_id": "f1_00T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 0,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9100"
+  },
+  {
+   "run_id": "f1_00T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 0,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9100"
+  },
+  {
+   "run_id": "f1_01T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 1,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9101"
+  },
+  {
+   "run_id": "f1_01T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 1,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9101"
+  },
+  {
+   "run_id": "f1_02T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 2,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9102"
+  },
+  {
+   "run_id": "f1_02T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 2,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9102"
+  },
+  {
+   "run_id": "f1_03T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 3,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9103"
+  },
+  {
+   "run_id": "f1_03T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 3,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9103"
+  },
+  {
+   "run_id": "f1_04T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 4,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9104"
+  },
+  {
+   "run_id": "f1_04T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 4,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9104"
+  },
+  {
+   "run_id": "f1_05T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 5,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9105"
+  },
+  {
+   "run_id": "f1_05T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 5,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9105"
+  },
+  {
+   "run_id": "f1_06T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 6,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9106"
+  },
+  {
+   "run_id": "f1_06T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 6,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9106"
+  },
+  {
+   "run_id": "f1_07T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 7,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9107"
+  },
+  {
+   "run_id": "f1_07T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 7,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9107"
+  },
+  {
+   "run_id": "f1_08T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 8,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9108"
+  },
+  {
+   "run_id": "f1_08T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 8,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9108"
+  },
+  {
+   "run_id": "f1_09T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 9,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9109"
+  },
+  {
+   "run_id": "f1_09T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 9,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9109"
+  },
+  {
+   "run_id": "f1_10T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 10,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9110"
+  },
+  {
+   "run_id": "f1_10T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 10,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9110"
+  },
+  {
+   "run_id": "f1_11T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 11,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9111"
+  },
+  {
+   "run_id": "f1_11T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 11,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9111"
+  },
+  {
+   "run_id": "f1_12T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 12,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9112"
+  },
+  {
+   "run_id": "f1_12T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 12,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9112"
+  },
+  {
+   "run_id": "f1_13T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 13,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9113"
+  },
+  {
+   "run_id": "f1_13T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 13,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9113"
+  },
+  {
+   "run_id": "f1_14T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 14,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9114"
+  },
+  {
+   "run_id": "f1_14T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 14,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9114"
+  },
+  {
+   "run_id": "f1_15T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 15,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9115"
+  },
+  {
+   "run_id": "f1_15T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 15,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9115"
+  },
+  {
+   "run_id": "f1_16T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 16,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9116"
+  },
+  {
+   "run_id": "f1_16T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 16,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9116"
+  },
+  {
+   "run_id": "f1_17T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 17,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9117"
+  },
+  {
+   "run_id": "f1_17T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 17,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9117"
+  },
+  {
+   "run_id": "f1_18T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 18,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9118"
+  },
+  {
+   "run_id": "f1_18T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 18,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9118"
+  },
+  {
+   "run_id": "f1_19T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 19,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9119"
+  },
+  {
+   "run_id": "f1_19T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 19,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9119"
+  },
+  {
+   "run_id": "f1_20T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 20,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9120"
+  },
+  {
+   "run_id": "f1_20T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 20,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9120"
+  },
+  {
+   "run_id": "f1_21T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 21,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9121"
+  },
+  {
+   "run_id": "f1_21T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 21,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9121"
+  },
+  {
+   "run_id": "f1_22T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 22,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9122"
+  },
+  {
+   "run_id": "f1_22T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 22,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9122"
+  },
+  {
+   "run_id": "f1_23T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 23,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9123"
+  },
+  {
+   "run_id": "f1_23T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 23,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9123"
+  },
+  {
+   "run_id": "f1_24T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 24,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9124"
+  },
+  {
+   "run_id": "f1_24T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 24,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9124"
+  },
+  {
+   "run_id": "f1_25T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 25,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9125"
+  },
+  {
+   "run_id": "f1_25T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 25,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9125"
+  },
+  {
+   "run_id": "f1_26T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 26,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9126"
+  },
+  {
+   "run_id": "f1_26T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 26,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9126"
+  },
+  {
+   "run_id": "f1_27T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 27,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9127"
+  },
+  {
+   "run_id": "f1_27T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 27,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9127"
+  },
+  {
+   "run_id": "f1_28T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 28,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9128"
+  },
+  {
+   "run_id": "f1_28T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 28,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9128"
+  },
+  {
+   "run_id": "f1_29T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 29,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9129"
+  },
+  {
+   "run_id": "f1_29T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 29,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9129"
+  },
+  {
+   "run_id": "f1_30T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 30,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9130"
+  },
+  {
+   "run_id": "f1_30T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 30,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9130"
+  },
+  {
+   "run_id": "f1_31T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 31,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9131"
+  },
+  {
+   "run_id": "f1_31T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 31,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9131"
+  },
+  {
+   "run_id": "f1_32T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 32,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9132"
+  },
+  {
+   "run_id": "f1_32T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 32,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9132"
+  },
+  {
+   "run_id": "f1_33T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 33,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9133"
+  },
+  {
+   "run_id": "f1_33T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 33,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9133"
+  },
+  {
+   "run_id": "f1_34T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 34,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9134"
+  },
+  {
+   "run_id": "f1_34T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 34,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9134"
+  },
+  {
+   "run_id": "f1_35T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 35,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9135"
+  },
+  {
+   "run_id": "f1_35T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 35,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9135"
+  },
+  {
+   "run_id": "f1_36T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 36,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9136"
+  },
+  {
+   "run_id": "f1_36T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 36,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9136"
+  },
+  {
+   "run_id": "f1_37T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 37,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9137"
+  },
+  {
+   "run_id": "f1_37T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 37,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9137"
+  },
+  {
+   "run_id": "f1_38T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 38,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9138"
+  },
+  {
+   "run_id": "f1_38T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 38,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9138"
+  },
+  {
+   "run_id": "f1_39T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 39,
+   "pos": 0,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9139"
+  },
+  {
+   "run_id": "f1_39T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 39,
+   "pos": 1,
+   "client": "scripts/bench_async.py",
+   "args": "--rate-avg 3000 --pattern burst --period-ms 200 --active-ms 40 --conns 16 --lua-iters 10000 --seed 9139"
+  }
+ ]
+}

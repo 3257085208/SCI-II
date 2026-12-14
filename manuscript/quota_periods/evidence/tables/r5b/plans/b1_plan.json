@@ -1,0 +1,11 @@
+{
+ "name": "B1",
+ "template": {
+  "case": "T0_B_51",
+  "parent_max": "50000 100000",
+  "child_max": "25500 50000",
+  "warmup_ms": 3000,
+  "measure_ms": 10000
+ },
+ "runs": []
+}

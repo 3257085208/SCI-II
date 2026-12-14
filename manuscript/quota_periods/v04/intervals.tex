@@ -1,0 +1,44 @@
+\section{What the full cohort establishes despite warm-up}
+\subsection{A bound from the request counts}
+A trial-level percentile is insufficient to recover a percentile for a shorter interval. A threshold count retains more information for this purpose. We use that distinction to ask whether the initial five seconds could explain the observed increase in slow requests. This is a post hoc sensitivity analysis. The prespecified p99 comparison still requires the complete request traces.
+
+For each trial, let $N$ be the recorded count, $W$ the number of arrivals scheduled before five seconds and $M=N-W$ the number scheduled during measurement. We replayed the burst and Poisson generators using the frozen parameters and seeds. All 120 scheduled counts matched the reported counts. For each burst trial $M=90{,}000$ because the measurement window covers 150 cycles of 600 requests. The initial offset can affect the number of arrivals in the partial burst at the end of the full schedule.
+
+For threshold $t$, let $Y$ count requests with $L_i>t$ over the full trace. Multiplying the stored fraction by $N$ recovered an integer within $10^{-6}$ requests in the comparisons below. At most $W$ of these slow requests could fall in warm-up. The formal-window fraction $p$ must therefore satisfy
+\[
+  \ell=\frac{\max(0,Y-W)}{M}\ \leq\ p\ \leq\
+  \frac{\min(Y,M)}{M}=u .
+\]
+For each block the change under the shorter period is bounded by
+\[
+  \ell_6-u_0\ \leq\ p_6-p_0\ \leq\ u_6-\ell_0 .
+\]
+The lower endpoint assigns as many slow requests as possible to warm-up under T6 and as few as possible under T0. We apply the opposite assignments for the upper endpoint. Averaging these endpoints gives bounds on the equally weighted mean change across observed blocks. No stationarity assumption is needed.
+
+These bounds assume each planned request has one valid record and the reported indicators use the planned arrival clock. Count agreement alone would miss a duplicate replacing a missing record. We checked identifier coverage for the four asynchronous traces in the audit sample. For the remaining trials this assumption awaits verification.
+
+\subsection{Sensitivity to the latency threshold}
+For the 35 ms threshold the mean burst exceedance fraction lies between 16.78 and 31.14\% under T0 and between 68.78 and 85.37\% under T6. Even the most adverse assignment leaves a mean increase of 37.64 percentage points. Dropping any single block leaves a lower endpoint of at least 36.87 points. These are bounds for these observations, not confidence limits for a population of servers.
+
+\begin{table}[ht]
+\centering
+\caption{Possible mean changes in the measured fraction of requests above a threshold, in percentage points. Positive blocks have a strictly positive lower endpoint.}
+\begin{tabular}{lrrr}
+\toprule
+Arrival process & Threshold & Mean change range & Positive blocks\\
+\midrule
+Periodic burst &35 ms & $[37.64,68.58]$ &39/40\\
+Periodic burst &50 ms & $[43.67,68.29]$ &40/40\\
+Poisson &35 ms & $[0,0]$ &0/20\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\plotfile{4}
+\caption{Possible changes in exceedance fraction under the shorter period. Orange points mark the lowest possible change and blue points the highest. These ranges reflect unknown warm-up membership only. The same block order is used in both panels.}
+\end{figure}
+
+Block 25 is the sole ambiguous comparison at 35 ms, with an interval from $-8.52$ to $+24.82$ points. At 50 ms all 40 lower endpoints are positive. In contrast, the largest recorded latency in the Poisson cohort was 12.68 ms. Removing any observations from those traces cannot introduce a 35 ms exceedance. This finding applies to the recorded workload, with no implication that future Poisson trials have zero risk.
+
+Four burst blocks had a lower full-trace p99 under T6. This is compatible with more requests exceeding 50 ms. One setting can delay much of a batch while the other delays a smaller fraction for longer. For a service with a deadline, the fraction of missed deadlines and the severity of the slowest requests answer different operational questions.

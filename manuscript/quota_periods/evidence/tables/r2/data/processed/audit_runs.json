@@ -1,0 +1,3233 @@
+[
+ {
+  "phase": "phase4_h1",
+  "run": "r0006",
+  "case": "idle200",
+  "idle_ms": 200.0,
+  "warmup_ms": 3000.0,
+  "samples": 12629,
+  "wall_ms": 5002.0,
+  "cpu_ms": 2501.1,
+  "util": 0.500016,
+  "iter_per_cpu_s": 330917118.3,
+  "n_stalls": 101,
+  "max_stall_ms": 36.95,
+  "mean_stall_ms": 24.562,
+  "median_stall_ms": 13.991,
+  "total_off_ms": 2480.8,
+  "arrival_mean_ms": 49.39,
+  "arrival_median_ms": 39.33,
+  "first_stall_ms": 26.31,
+  "last_stall_end_ms": 5002.03,
+  "drift_ms_per_stall": 0.0135,
+  "ac_peaks": [
+   {
+    "lag_ms": 100,
+    "acf": 0.962
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.942
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 20.0195,
+    "period_ms": 49.95,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 19.8975,
+    "period_ms": 50.26,
+    "power_rel": 0.3994
+   },
+   {
+    "freq_hz": 10.0098,
+    "period_ms": 99.9,
+    "power_rel": 0.3978
+   },
+   {
+    "freq_hz": 30.0293,
+    "period_ms": 33.3,
+    "power_rel": 0.345
+   },
+   {
+    "freq_hz": 29.9072,
+    "period_ms": 33.44,
+    "power_rel": 0.1643
+   },
+   {
+    "freq_hz": 0.2441,
+    "period_ms": 4096.0,
+    "power_rel": 0.1385
+   }
+  ],
+  "phase_mod100_mean": 45.83,
+  "phase_mod100_sd": 19.49,
+  "buckets_off_ms": [
+   49.9,
+   49.6,
+   49.8,
+   49.5,
+   49.6,
+   49.5,
+   49.4,
+   49.6,
+   49.7,
+   49.8,
+   49.7,
+   49.7,
+   49.8,
+   50.3,
+   46.9,
+   49.5,
+   49.8,
+   49.5,
+   49.7,
+   49.6,
+   49.7,
+   49.7,
+   49.4,
+   49.7,
+   49.7,
+   50.0,
+   49.6,
+   49.8,
+   49.7,
+   49.7,
+   49.6,
+   49.7,
+   49.7,
+   49.6,
+   49.7,
+   49.6,
+   49.2,
+   49.5,
+   49.7,
+   49.6,
+   49.9,
+   49.7,
+   49.8,
+   49.6,
+   49.7,
+   49.7,
+   49.8,
+   49.6,
+   49.7,
+   49.7,
+   0.0
+  ],
+  "long_stall_pairs": [
+   {
+    "i": 1,
+    "dur": 35.93,
+    "prev": 13.99,
+    "next": 13.48
+   },
+   {
+    "i": 3,
+    "dur": 36.08,
+    "prev": 13.48,
+    "next": 13.62
+   },
+   {
+    "i": 5,
+    "dur": 36.18,
+    "prev": 13.62,
+    "next": 13.54
+   },
+   {
+    "i": 7,
+    "dur": 36.01,
+    "prev": 13.54,
+    "next": 13.48
+   },
+   {
+    "i": 9,
+    "dur": 36.14,
+    "prev": 13.48,
+    "next": 13.39
+   },
+   {
+    "i": 11,
+    "dur": 36.12,
+    "prev": 13.39,
+    "next": 13.38
+   },
+   {
+    "i": 13,
+    "dur": 36.06,
+    "prev": 13.38,
+    "next": 13.49
+   },
+   {
+    "i": 15,
+    "dur": 36.07,
+    "prev": 13.49,
+    "next": 13.52
+   },
+   {
+    "i": 17,
+    "dur": 36.16,
+    "prev": 13.52,
+    "next": 13.65
+   },
+   {
+    "i": 19,
+    "dur": 36.12,
+    "prev": 13.65,
+    "next": 13.52
+   },
+   {
+    "i": 21,
+    "dur": 36.21,
+    "prev": 13.52,
+    "next": 13.37
+   },
+   {
+    "i": 23,
+    "dur": 36.35,
+    "prev": 13.37,
+    "next": 13.49
+   }
+  ],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4035911,
+    "user_usec": 3994459,
+    "system_usec": 41451,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 82,
+    "nr_throttled": 50,
+    "throttled_usec": 1804967,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4035911,
+    "user_usec": 3994457,
+    "system_usec": 41454,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 165,
+    "nr_throttled": 161,
+    "throttled_usec": 3420361,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257172,
+  "ctxt": 1480201494,
+  "n_gt_5ms": 100,
+  "n_gt_10ms": 99,
+  "n_gt_20ms": 50,
+  "n_gt_25ms": 50,
+  "n_gt_30ms": 50,
+  "n_gt_35ms": 50,
+  "n_gt_40ms": 0,
+  "n_gt_45ms": 0,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": true
+ },
+ {
+  "phase": "phase4_h1",
+  "run": "r0012",
+  "case": "H1_direct_continuous",
+  "idle_ms": 0.0,
+  "warmup_ms": 3000.0,
+  "samples": 13007,
+  "wall_ms": 4999.9,
+  "cpu_ms": 2500.0,
+  "util": 0.500006,
+  "iter_per_cpu_s": 340976319.5,
+  "n_stalls": 100,
+  "max_stall_ms": 44.761,
+  "mean_stall_ms": 24.838,
+  "median_stall_ms": 24.907,
+  "total_off_ms": 2483.8,
+  "arrival_mean_ms": 50.19,
+  "arrival_median_ms": 68.9,
+  "first_stall_ms": 24.91,
+  "last_stall_end_ms": 4999.86,
+  "drift_ms_per_stall": -0.0121,
+  "ac_peaks": [
+   {
+    "lag_ms": 100,
+    "acf": 0.964
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.947
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 10.0098,
+    "period_ms": 99.9,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 30.0293,
+    "period_ms": 33.3,
+    "power_rel": 0.3799
+   },
+   {
+    "freq_hz": 9.8877,
+    "period_ms": 101.14,
+    "power_rel": 0.3205
+   },
+   {
+    "freq_hz": 29.9072,
+    "period_ms": 33.44,
+    "power_rel": 0.1932
+   },
+   {
+    "freq_hz": 10.1318,
+    "period_ms": 98.7,
+    "power_rel": 0.1765
+   },
+   {
+    "freq_hz": 20.0195,
+    "period_ms": 49.95,
+    "power_rel": 0.1659
+   }
+  ],
+  "phase_mod100_mean": 59.41,
+  "phase_mod100_sd": 34.62,
+  "buckets_off_ms": [
+   49.5,
+   49.8,
+   49.4,
+   49.8,
+   49.8,
+   49.9,
+   49.6,
+   49.6,
+   49.6,
+   49.8,
+   49.7,
+   49.8,
+   49.6,
+   49.6,
+   49.9,
+   49.6,
+   49.9,
+   49.7,
+   49.6,
+   49.7,
+   49.7,
+   49.7,
+   49.6,
+   49.7,
+   49.7,
+   49.8,
+   49.6,
+   49.7,
+   49.8,
+   49.7,
+   49.7,
+   49.8,
+   49.6,
+   49.7,
+   49.6,
+   49.8,
+   49.6,
+   49.5,
+   49.5,
+   49.6,
+   49.7,
+   49.7,
+   49.7,
+   49.8,
+   49.5,
+   49.7,
+   49.8,
+   49.8,
+   48.6,
+   49.8
+  ],
+  "long_stall_pairs": [
+   {
+    "i": 0,
+    "dur": 43.9,
+    "prev": null,
+    "next": 5.59
+   },
+   {
+    "i": 2,
+    "dur": 43.99,
+    "prev": 5.59,
+    "next": 5.86
+   },
+   {
+    "i": 4,
+    "dur": 43.99,
+    "prev": 5.86,
+    "next": 5.43
+   },
+   {
+    "i": 6,
+    "dur": 44.12,
+    "prev": 5.43,
+    "next": 5.7
+   },
+   {
+    "i": 8,
+    "dur": 43.93,
+    "prev": 5.7,
+    "next": 5.89
+   },
+   {
+    "i": 10,
+    "dur": 43.96,
+    "prev": 5.89,
+    "next": 5.92
+   },
+   {
+    "i": 12,
+    "dur": 43.92,
+    "prev": 5.92,
+    "next": 5.71
+   },
+   {
+    "i": 14,
+    "dur": 43.9,
+    "prev": 5.71,
+    "next": 5.7
+   },
+   {
+    "i": 16,
+    "dur": 43.95,
+    "prev": 5.7,
+    "next": 5.61
+   },
+   {
+    "i": 18,
+    "dur": 44.07,
+    "prev": 5.61,
+    "next": 5.72
+   },
+   {
+    "i": 20,
+    "dur": 43.93,
+    "prev": 5.72,
+    "next": 5.82
+   },
+   {
+    "i": 22,
+    "dur": 44.11,
+    "prev": 5.82,
+    "next": 5.73
+   }
+  ],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4025099,
+    "user_usec": 3982065,
+    "system_usec": 43034,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 81,
+    "nr_throttled": 80,
+    "throttled_usec": 3517194,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4025099,
+    "user_usec": 3982063,
+    "system_usec": 43036,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 162,
+    "nr_throttled": 160,
+    "throttled_usec": 2443271,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257180,
+  "ctxt": 1480297699,
+  "n_gt_5ms": 98,
+  "n_gt_10ms": 50,
+  "n_gt_20ms": 50,
+  "n_gt_25ms": 50,
+  "n_gt_30ms": 50,
+  "n_gt_35ms": 50,
+  "n_gt_40ms": 50,
+  "n_gt_45ms": 0,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": true
+ },
+ {
+  "phase": "phase6_verify",
+  "run": "r0053",
+  "case": "D_idle050",
+  "idle_ms": 50.0,
+  "warmup_ms": 3000.0,
+  "samples": 13126,
+  "wall_ms": 4999.7,
+  "cpu_ms": 2501.1,
+  "util": 0.500258,
+  "iter_per_cpu_s": 343933706.4,
+  "n_stalls": 100,
+  "max_stall_ms": 46.261,
+  "mean_stall_ms": 24.816,
+  "median_stall_ms": 24.666,
+  "total_off_ms": 2481.6,
+  "arrival_mean_ms": 49.77,
+  "arrival_median_ms": 28.89,
+  "first_stall_ms": 25.8,
+  "last_stall_end_ms": 4999.69,
+  "drift_ms_per_stall": 0.0129,
+  "ac_peaks": [
+   {
+    "lag_ms": 100,
+    "acf": 0.969
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.95
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 10.0098,
+    "period_ms": 99.9,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 9.8877,
+    "period_ms": 101.14,
+    "power_rel": 0.3184
+   },
+   {
+    "freq_hz": 30.0293,
+    "period_ms": 33.3,
+    "power_rel": 0.298
+   },
+   {
+    "freq_hz": 10.1318,
+    "period_ms": 98.7,
+    "power_rel": 0.1764
+   },
+   {
+    "freq_hz": 29.9072,
+    "period_ms": 33.44,
+    "power_rel": 0.1484
+   },
+   {
+    "freq_hz": 0.2441,
+    "period_ms": 4096.0,
+    "power_rel": 0.1074
+   }
+  ],
+  "phase_mod100_mean": 38.84,
+  "phase_mod100_sd": 14.22,
+  "buckets_off_ms": [
+   48.3,
+   49.8,
+   49.8,
+   49.7,
+   49.7,
+   49.5,
+   49.8,
+   49.5,
+   49.9,
+   49.7,
+   49.8,
+   49.5,
+   49.9,
+   49.6,
+   49.9,
+   49.7,
+   49.5,
+   49.8,
+   49.5,
+   49.8,
+   49.7,
+   49.7,
+   49.6,
+   49.6,
+   48.6,
+   50.0,
+   49.9,
+   49.7,
+   49.7,
+   49.7,
+   49.7,
+   49.6,
+   49.9,
+   49.7,
+   49.6,
+   49.7,
+   49.7,
+   49.7,
+   49.5,
+   49.7,
+   49.7,
+   49.8,
+   49.8,
+   49.8,
+   48.6,
+   49.7,
+   49.8,
+   49.7,
+   49.5,
+   49.4
+  ],
+  "long_stall_pairs": [
+   {
+    "i": 1,
+    "dur": 46.03,
+    "prev": 2.3,
+    "next": 3.58
+   },
+   {
+    "i": 3,
+    "dur": 46.26,
+    "prev": 3.58,
+    "next": 3.53
+   },
+   {
+    "i": 5,
+    "dur": 46.23,
+    "prev": 3.53,
+    "next": 3.47
+   },
+   {
+    "i": 7,
+    "dur": 46.25,
+    "prev": 3.47,
+    "next": 3.41
+   },
+   {
+    "i": 9,
+    "dur": 46.25,
+    "prev": 3.41,
+    "next": 3.32
+   },
+   {
+    "i": 11,
+    "dur": 46.18,
+    "prev": 3.32,
+    "next": 3.56
+   },
+   {
+    "i": 13,
+    "dur": 46.22,
+    "prev": 3.56,
+    "next": 3.59
+   },
+   {
+    "i": 15,
+    "dur": 45.96,
+    "prev": 3.59,
+    "next": 3.67
+   },
+   {
+    "i": 17,
+    "dur": 46.21,
+    "prev": 3.67,
+    "next": 3.51
+   },
+   {
+    "i": 19,
+    "dur": 46.19,
+    "prev": 3.51,
+    "next": 3.58
+   },
+   {
+    "i": 21,
+    "dur": 46.18,
+    "prev": 3.58,
+    "next": 3.58
+   },
+   {
+    "i": 23,
+    "dur": 45.95,
+    "prev": 3.58,
+    "next": 3.65
+   }
+  ],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4030038,
+    "user_usec": 3964311,
+    "system_usec": 65727,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 81,
+    "nr_throttled": 80,
+    "throttled_usec": 2371148,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4030038,
+    "user_usec": 3964310,
+    "system_usec": 65727,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 163,
+    "nr_throttled": 126,
+    "throttled_usec": 1994864,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257372,
+  "ctxt": 1482503813,
+  "n_gt_5ms": 50,
+  "n_gt_10ms": 50,
+  "n_gt_20ms": 50,
+  "n_gt_25ms": 50,
+  "n_gt_30ms": 50,
+  "n_gt_35ms": 50,
+  "n_gt_40ms": 50,
+  "n_gt_45ms": 50,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": true
+ },
+ {
+  "phase": "phase6_verify",
+  "run": "r0017",
+  "case": "D_idle050",
+  "idle_ms": 50.0,
+  "warmup_ms": 3000.0,
+  "samples": 12128,
+  "wall_ms": 4999.8,
+  "cpu_ms": 2501.3,
+  "util": 0.500279,
+  "iter_per_cpu_s": 317766094.8,
+  "n_stalls": 100,
+  "max_stall_ms": 25.066,
+  "mean_stall_ms": 24.795,
+  "median_stall_ms": 24.858,
+  "total_off_ms": 2479.5,
+  "arrival_mean_ms": 49.99,
+  "arrival_median_ms": 49.99,
+  "first_stall_ms": 25.76,
+  "last_stall_end_ms": 4999.44,
+  "drift_ms_per_stall": 0.0018,
+  "ac_peaks": [
+   {
+    "lag_ms": 50,
+    "acf": 0.988
+   },
+   {
+    "lag_ms": 100,
+    "acf": 0.978
+   },
+   {
+    "lag_ms": 150,
+    "acf": 0.968
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.958
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 20.0195,
+    "period_ms": 49.95,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 19.8975,
+    "period_ms": 50.26,
+    "power_rel": 0.4009
+   },
+   {
+    "freq_hz": 20.1416,
+    "period_ms": 49.65,
+    "power_rel": 0.1304
+   },
+   {
+    "freq_hz": 60.0586,
+    "period_ms": 16.65,
+    "power_rel": 0.0842
+   },
+   {
+    "freq_hz": 59.9365,
+    "period_ms": 16.68,
+    "power_rel": 0.0796
+   },
+   {
+    "freq_hz": 0.2441,
+    "period_ms": 4096.0,
+    "power_rel": 0.0768
+   }
+  ],
+  "phase_mod100_mean": 49.33,
+  "phase_mod100_sd": 24.95,
+  "buckets_off_ms": [
+   48.4,
+   49.5,
+   49.8,
+   49.5,
+   49.6,
+   49.6,
+   49.7,
+   49.8,
+   49.7,
+   49.6,
+   49.7,
+   49.8,
+   48.1,
+   49.2,
+   49.7,
+   48.9,
+   49.8,
+   49.8,
+   49.7,
+   49.8,
+   49.7,
+   49.8,
+   49.7,
+   49.5,
+   49.6,
+   48.8,
+   49.7,
+   49.7,
+   49.8,
+   49.7,
+   49.7,
+   49.6,
+   49.6,
+   49.8,
+   49.2,
+   49.7,
+   49.9,
+   49.5,
+   49.8,
+   49.7,
+   49.8,
+   49.8,
+   49.6,
+   49.8,
+   49.6,
+   49.4,
+   49.8,
+   50.0,
+   49.6,
+   49.8
+  ],
+  "long_stall_pairs": [],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4027234,
+    "user_usec": 3985654,
+    "system_usec": 41580,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 81,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4027234,
+    "user_usec": 3985662,
+    "system_usec": 41572,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 164,
+    "nr_throttled": 161,
+    "throttled_usec": 3978783,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257327,
+  "ctxt": 1481937134,
+  "n_gt_5ms": 100,
+  "n_gt_10ms": 100,
+  "n_gt_20ms": 100,
+  "n_gt_25ms": 10,
+  "n_gt_30ms": 0,
+  "n_gt_35ms": 0,
+  "n_gt_40ms": 0,
+  "n_gt_45ms": 0,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": false
+ },
+ {
+  "phase": "phase6_verify",
+  "run": "r0029",
+  "case": "D_idle000",
+  "idle_ms": 0.0,
+  "warmup_ms": 3000.0,
+  "samples": 12116,
+  "wall_ms": 4999.9,
+  "cpu_ms": 2499.8,
+  "util": 0.499983,
+  "iter_per_cpu_s": 317633825.5,
+  "n_stalls": 101,
+  "max_stall_ms": 27.285,
+  "mean_stall_ms": 24.624,
+  "median_stall_ms": 24.874,
+  "total_off_ms": 2487.0,
+  "arrival_mean_ms": 49.5,
+  "arrival_median_ms": 50.0,
+  "first_stall_ms": 24.65,
+  "last_stall_end_ms": 4999.62,
+  "drift_ms_per_stall": 0.0109,
+  "ac_peaks": [
+   {
+    "lag_ms": 50,
+    "acf": 0.981
+   },
+   {
+    "lag_ms": 100,
+    "acf": 0.971
+   },
+   {
+    "lag_ms": 150,
+    "acf": 0.961
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.951
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 20.0195,
+    "period_ms": 49.95,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 19.8975,
+    "period_ms": 50.26,
+    "power_rel": 0.3956
+   },
+   {
+    "freq_hz": 20.1416,
+    "period_ms": 49.65,
+    "power_rel": 0.1346
+   },
+   {
+    "freq_hz": 60.0586,
+    "period_ms": 16.65,
+    "power_rel": 0.0829
+   },
+   {
+    "freq_hz": 59.9365,
+    "period_ms": 16.68,
+    "power_rel": 0.0787
+   },
+   {
+    "freq_hz": 0.2441,
+    "period_ms": 4096.0,
+    "power_rel": 0.0775
+   }
+  ],
+  "phase_mod100_mean": 49.16,
+  "phase_mod100_sd": 25.22,
+  "buckets_off_ms": [
+   49.6,
+   49.9,
+   49.8,
+   49.8,
+   49.8,
+   52.2,
+   47.3,
+   49.8,
+   49.7,
+   49.7,
+   49.7,
+   49.8,
+   49.8,
+   49.9,
+   49.7,
+   49.8,
+   49.9,
+   49.5,
+   49.7,
+   49.8,
+   49.6,
+   49.6,
+   49.7,
+   49.9,
+   49.7,
+   49.8,
+   49.8,
+   49.7,
+   49.6,
+   49.4,
+   49.3,
+   49.9,
+   49.8,
+   49.8,
+   49.9,
+   49.8,
+   49.8,
+   49.8,
+   49.7,
+   49.8,
+   49.8,
+   49.7,
+   49.7,
+   50.0,
+   49.6,
+   49.9,
+   49.7,
+   49.5,
+   49.8,
+   49.8
+  ],
+  "long_stall_pairs": [],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4026417,
+    "user_usec": 3984117,
+    "system_usec": 42299,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 81,
+    "nr_throttled": 80,
+    "throttled_usec": 907781,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4026417,
+    "user_usec": 3984117,
+    "system_usec": 42299,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 162,
+    "nr_throttled": 161,
+    "throttled_usec": 3971316,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257343,
+  "ctxt": 1482127790,
+  "n_gt_5ms": 100,
+  "n_gt_10ms": 100,
+  "n_gt_20ms": 99,
+  "n_gt_25ms": 7,
+  "n_gt_30ms": 0,
+  "n_gt_35ms": 0,
+  "n_gt_40ms": 0,
+  "n_gt_45ms": 0,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": false
+ },
+ {
+  "phase": "phase6_verify",
+  "run": "r0079",
+  "case": "D_idle025",
+  "idle_ms": 25.0,
+  "warmup_ms": 3000.0,
+  "samples": 12353,
+  "wall_ms": 5003.5,
+  "cpu_ms": 2503.8,
+  "util": 0.500409,
+  "iter_per_cpu_s": 323337104.1,
+  "n_stalls": 102,
+  "max_stall_ms": 28.382,
+  "mean_stall_ms": 24.345,
+  "median_stall_ms": 24.84,
+  "total_off_ms": 2483.2,
+  "arrival_mean_ms": 49.01,
+  "arrival_median_ms": 49.96,
+  "first_stall_ms": 28.67,
+  "last_stall_end_ms": 5003.47,
+  "drift_ms_per_stall": 0.0055,
+  "ac_peaks": [
+   {
+    "lag_ms": 50,
+    "acf": 0.971
+   },
+   {
+    "lag_ms": 100,
+    "acf": 0.961
+   },
+   {
+    "lag_ms": 150,
+    "acf": 0.951
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.941
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 20.0195,
+    "period_ms": 49.95,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 19.8975,
+    "period_ms": 50.26,
+    "power_rel": 0.3984
+   },
+   {
+    "freq_hz": 20.1416,
+    "period_ms": 49.65,
+    "power_rel": 0.1275
+   },
+   {
+    "freq_hz": 60.0586,
+    "period_ms": 16.65,
+    "power_rel": 0.0829
+   },
+   {
+    "freq_hz": 59.9365,
+    "period_ms": 16.68,
+    "power_rel": 0.0791
+   },
+   {
+    "freq_hz": 0.2441,
+    "period_ms": 4096.0,
+    "power_rel": 0.0775
+   }
+  ],
+  "phase_mod100_mean": 53.86,
+  "phase_mod100_sd": 24.99,
+  "buckets_off_ms": [
+   49.4,
+   49.7,
+   49.6,
+   49.8,
+   49.6,
+   49.1,
+   49.8,
+   49.7,
+   49.6,
+   49.8,
+   49.5,
+   49.6,
+   49.8,
+   49.8,
+   49.6,
+   49.7,
+   49.6,
+   49.2,
+   49.7,
+   49.7,
+   49.7,
+   49.6,
+   49.7,
+   49.6,
+   49.6,
+   49.5,
+   49.8,
+   49.9,
+   49.6,
+   49.7,
+   49.7,
+   49.8,
+   50.2,
+   49.0,
+   49.7,
+   49.7,
+   49.7,
+   49.7,
+   49.7,
+   49.6,
+   49.9,
+   49.8,
+   49.9,
+   49.6,
+   49.8,
+   49.7,
+   49.8,
+   49.7,
+   49.6,
+   49.7,
+   0.0
+  ],
+  "long_stall_pairs": [],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4036618,
+    "user_usec": 3970296,
+    "system_usec": 66321,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 81,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4036618,
+    "user_usec": 3970301,
+    "system_usec": 66316,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 163,
+    "nr_throttled": 160,
+    "throttled_usec": 3959259,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257404,
+  "ctxt": 1482908032,
+  "n_gt_5ms": 100,
+  "n_gt_10ms": 100,
+  "n_gt_20ms": 99,
+  "n_gt_25ms": 7,
+  "n_gt_30ms": 0,
+  "n_gt_35ms": 0,
+  "n_gt_40ms": 0,
+  "n_gt_45ms": 0,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": false
+ },
+ {
+  "phase": "phase6_verify",
+  "run": "r0057",
+  "case": "D_idle025",
+  "idle_ms": 25.0,
+  "warmup_ms": 3000.0,
+  "samples": 12444,
+  "wall_ms": 5011.5,
+  "cpu_ms": 2511.5,
+  "util": 0.501148,
+  "iter_per_cpu_s": 324715355.7,
+  "n_stalls": 100,
+  "max_stall_ms": 25.232,
+  "mean_stall_ms": 24.839,
+  "median_stall_ms": 24.851,
+  "total_off_ms": 2483.9,
+  "arrival_mean_ms": 50.0,
+  "arrival_median_ms": 50.0,
+  "first_stall_ms": 36.24,
+  "last_stall_end_ms": 5011.54,
+  "drift_ms_per_stall": -0.0007,
+  "ac_peaks": [
+   {
+    "lag_ms": 50,
+    "acf": 0.984
+   },
+   {
+    "lag_ms": 100,
+    "acf": 0.974
+   },
+   {
+    "lag_ms": 150,
+    "acf": 0.964
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.954
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 20.0195,
+    "period_ms": 49.95,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 19.8975,
+    "period_ms": 50.26,
+    "power_rel": 0.4035
+   },
+   {
+    "freq_hz": 20.1416,
+    "period_ms": 49.65,
+    "power_rel": 0.1294
+   },
+   {
+    "freq_hz": 60.0586,
+    "period_ms": 16.65,
+    "power_rel": 0.0835
+   },
+   {
+    "freq_hz": 59.9365,
+    "period_ms": 16.68,
+    "power_rel": 0.0804
+   },
+   {
+    "freq_hz": 0.2441,
+    "period_ms": 4096.0,
+    "power_rel": 0.0773
+   }
+  ],
+  "phase_mod100_mean": 61.4,
+  "phase_mod100_sd": 25.03,
+  "buckets_off_ms": [
+   49.8,
+   49.8,
+   49.7,
+   49.8,
+   49.7,
+   49.8,
+   49.7,
+   49.9,
+   49.8,
+   49.6,
+   49.9,
+   49.7,
+   49.9,
+   49.6,
+   49.8,
+   49.7,
+   49.7,
+   49.3,
+   49.4,
+   49.8,
+   49.7,
+   49.7,
+   49.7,
+   49.6,
+   49.9,
+   49.5,
+   49.2,
+   49.7,
+   50.0,
+   49.6,
+   49.6,
+   49.9,
+   49.5,
+   49.6,
+   49.7,
+   49.7,
+   49.7,
+   49.5,
+   49.4,
+   49.7,
+   49.5,
+   49.6,
+   49.8,
+   49.6,
+   49.7,
+   49.9,
+   49.6,
+   49.8,
+   49.6,
+   49.6,
+   0.0
+  ],
+  "long_stall_pairs": [],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4050222,
+    "user_usec": 4016913,
+    "system_usec": 33309,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 82,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4050222,
+    "user_usec": 4016910,
+    "system_usec": 33312,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 164,
+    "nr_throttled": 161,
+    "throttled_usec": 3993782,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257378,
+  "ctxt": 1482565949,
+  "n_gt_5ms": 100,
+  "n_gt_10ms": 100,
+  "n_gt_20ms": 100,
+  "n_gt_25ms": 10,
+  "n_gt_30ms": 0,
+  "n_gt_35ms": 0,
+  "n_gt_40ms": 0,
+  "n_gt_45ms": 0,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": false
+ },
+ {
+  "phase": "phase6_verify",
+  "run": "r0048",
+  "case": "D_idle025",
+  "idle_ms": 25.0,
+  "warmup_ms": 3000.0,
+  "samples": 12635,
+  "wall_ms": 5024.5,
+  "cpu_ms": 2524.5,
+  "util": 0.502451,
+  "iter_per_cpu_s": 327998511.0,
+  "n_stalls": 100,
+  "max_stall_ms": 25.137,
+  "mean_stall_ms": 24.864,
+  "median_stall_ms": 24.872,
+  "total_off_ms": 2486.4,
+  "arrival_mean_ms": 49.99,
+  "arrival_median_ms": 49.99,
+  "first_stall_ms": 49.77,
+  "last_stall_end_ms": 5024.46,
+  "drift_ms_per_stall": -0.0,
+  "ac_peaks": [
+   {
+    "lag_ms": 50,
+    "acf": 0.98
+   },
+   {
+    "lag_ms": 100,
+    "acf": 0.97
+   },
+   {
+    "lag_ms": 150,
+    "acf": 0.96
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.95
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 20.0195,
+    "period_ms": 49.95,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 19.8975,
+    "period_ms": 50.26,
+    "power_rel": 0.4025
+   },
+   {
+    "freq_hz": 20.1416,
+    "period_ms": 49.65,
+    "power_rel": 0.1297
+   },
+   {
+    "freq_hz": 60.0586,
+    "period_ms": 16.65,
+    "power_rel": 0.0838
+   },
+   {
+    "freq_hz": 59.9365,
+    "period_ms": 16.68,
+    "power_rel": 0.0801
+   },
+   {
+    "freq_hz": 0.2441,
+    "period_ms": 4096.0,
+    "power_rel": 0.0769
+   }
+  ],
+  "phase_mod100_mean": 74.4,
+  "phase_mod100_sd": 24.96,
+  "buckets_off_ms": [
+   49.4,
+   49.9,
+   49.6,
+   49.7,
+   49.8,
+   49.9,
+   49.6,
+   49.8,
+   49.8,
+   49.6,
+   49.7,
+   49.9,
+   49.7,
+   49.8,
+   49.9,
+   49.7,
+   49.7,
+   50.0,
+   49.6,
+   49.5,
+   49.8,
+   49.8,
+   49.7,
+   49.8,
+   49.9,
+   49.7,
+   49.5,
+   49.6,
+   49.6,
+   49.8,
+   49.8,
+   49.7,
+   49.6,
+   49.7,
+   49.6,
+   49.7,
+   49.8,
+   49.8,
+   49.6,
+   49.6,
+   49.8,
+   49.6,
+   49.9,
+   49.6,
+   49.8,
+   49.7,
+   49.7,
+   49.8,
+   49.5,
+   49.8,
+   0.0
+  ],
+  "long_stall_pairs": [],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4057093,
+    "user_usec": 4028508,
+    "system_usec": 28584,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 82,
+    "nr_throttled": 25,
+    "throttled_usec": 556861,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4057093,
+    "user_usec": 4028507,
+    "system_usec": 28585,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 164,
+    "nr_throttled": 161,
+    "throttled_usec": 3996238,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257365,
+  "ctxt": 1482426241,
+  "n_gt_5ms": 100,
+  "n_gt_10ms": 100,
+  "n_gt_20ms": 100,
+  "n_gt_25ms": 9,
+  "n_gt_30ms": 0,
+  "n_gt_35ms": 0,
+  "n_gt_40ms": 0,
+  "n_gt_45ms": 0,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": false
+ },
+ {
+  "phase": "phase6_verify",
+  "run": "r0069",
+  "case": "D_idle000",
+  "idle_ms": 0.0,
+  "warmup_ms": 3000.0,
+  "samples": 12093,
+  "wall_ms": 4999.9,
+  "cpu_ms": 2499.8,
+  "util": 0.499976,
+  "iter_per_cpu_s": 317031411.0,
+  "n_stalls": 100,
+  "max_stall_ms": 27.029,
+  "mean_stall_ms": 24.879,
+  "median_stall_ms": 24.88,
+  "total_off_ms": 2487.9,
+  "arrival_mean_ms": 50.0,
+  "arrival_median_ms": 50.02,
+  "first_stall_ms": 19.51,
+  "last_stall_end_ms": 4994.81,
+  "drift_ms_per_stall": 0.0005,
+  "ac_peaks": [
+   {
+    "lag_ms": 50,
+    "acf": 0.98
+   },
+   {
+    "lag_ms": 100,
+    "acf": 0.971
+   },
+   {
+    "lag_ms": 150,
+    "acf": 0.962
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.953
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 20.0195,
+    "period_ms": 49.95,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 19.8975,
+    "period_ms": 50.26,
+    "power_rel": 0.4046
+   },
+   {
+    "freq_hz": 20.1416,
+    "period_ms": 49.65,
+    "power_rel": 0.1296
+   },
+   {
+    "freq_hz": 60.0586,
+    "period_ms": 16.65,
+    "power_rel": 0.0826
+   },
+   {
+    "freq_hz": 59.9365,
+    "period_ms": 16.68,
+    "power_rel": 0.0797
+   },
+   {
+    "freq_hz": 0.2441,
+    "period_ms": 4096.0,
+    "power_rel": 0.0773
+   }
+  ],
+  "phase_mod100_mean": 44.6,
+  "phase_mod100_sd": 25.02,
+  "buckets_off_ms": [
+   49.8,
+   49.8,
+   49.8,
+   49.6,
+   49.1,
+   49.6,
+   49.8,
+   50.0,
+   49.7,
+   49.6,
+   50.1,
+   49.9,
+   49.6,
+   49.6,
+   49.7,
+   49.9,
+   49.5,
+   49.8,
+   49.8,
+   49.8,
+   49.6,
+   49.8,
+   49.7,
+   49.9,
+   49.5,
+   49.9,
+   49.8,
+   49.7,
+   49.8,
+   49.9,
+   49.8,
+   49.6,
+   49.7,
+   49.9,
+   49.8,
+   49.9,
+   49.6,
+   49.8,
+   49.6,
+   50.0,
+   49.8,
+   49.7,
+   49.9,
+   49.9,
+   49.7,
+   49.9,
+   49.7,
+   49.7,
+   49.8,
+   49.8
+  ],
+  "long_stall_pairs": [],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4031008,
+    "user_usec": 3992627,
+    "system_usec": 38380,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 81,
+    "nr_throttled": 80,
+    "throttled_usec": 802861,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4031008,
+    "user_usec": 3992628,
+    "system_usec": 38379,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 163,
+    "nr_throttled": 161,
+    "throttled_usec": 3991069,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257392,
+  "ctxt": 1482753396,
+  "n_gt_5ms": 100,
+  "n_gt_10ms": 100,
+  "n_gt_20ms": 100,
+  "n_gt_25ms": 15,
+  "n_gt_30ms": 0,
+  "n_gt_35ms": 0,
+  "n_gt_40ms": 0,
+  "n_gt_45ms": 0,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": false
+ },
+ {
+  "phase": "phase6_verify",
+  "run": "r0046",
+  "case": "D_idle050",
+  "idle_ms": 50.0,
+  "warmup_ms": 3000.0,
+  "samples": 12157,
+  "wall_ms": 4999.7,
+  "cpu_ms": 2501.0,
+  "util": 0.500236,
+  "iter_per_cpu_s": 318560347.7,
+  "n_stalls": 100,
+  "max_stall_ms": 25.29,
+  "mean_stall_ms": 24.8,
+  "median_stall_ms": 24.857,
+  "total_off_ms": 2480.0,
+  "arrival_mean_ms": 49.99,
+  "arrival_median_ms": 50.02,
+  "first_stall_ms": 25.78,
+  "last_stall_end_ms": 4999.47,
+  "drift_ms_per_stall": -0.0014,
+  "ac_peaks": [
+   {
+    "lag_ms": 50,
+    "acf": 0.987
+   },
+   {
+    "lag_ms": 100,
+    "acf": 0.976
+   },
+   {
+    "lag_ms": 150,
+    "acf": 0.966
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.956
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 20.0195,
+    "period_ms": 49.95,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 19.8975,
+    "period_ms": 50.26,
+    "power_rel": 0.4049
+   },
+   {
+    "freq_hz": 20.1416,
+    "period_ms": 49.65,
+    "power_rel": 0.1285
+   },
+   {
+    "freq_hz": 60.0586,
+    "period_ms": 16.65,
+    "power_rel": 0.0831
+   },
+   {
+    "freq_hz": 59.9365,
+    "period_ms": 16.68,
+    "power_rel": 0.0806
+   },
+   {
+    "freq_hz": 0.2441,
+    "period_ms": 4096.0,
+    "power_rel": 0.0756
+   }
+  ],
+  "phase_mod100_mean": 49.48,
+  "phase_mod100_sd": 25.05,
+  "buckets_off_ms": [
+   48.4,
+   49.8,
+   49.7,
+   49.7,
+   49.6,
+   49.8,
+   49.7,
+   49.8,
+   50.0,
+   49.7,
+   49.8,
+   49.7,
+   49.6,
+   49.8,
+   49.9,
+   49.7,
+   49.8,
+   49.6,
+   49.7,
+   49.6,
+   49.7,
+   49.6,
+   49.5,
+   49.7,
+   49.6,
+   49.5,
+   49.9,
+   49.8,
+   49.6,
+   49.6,
+   49.8,
+   49.6,
+   49.6,
+   49.8,
+   49.5,
+   49.6,
+   49.7,
+   49.3,
+   49.4,
+   49.6,
+   49.6,
+   49.8,
+   49.7,
+   49.8,
+   48.6,
+   47.4,
+   49.7,
+   49.8,
+   49.7,
+   49.7
+  ],
+  "long_stall_pairs": [],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4029518,
+    "user_usec": 3975742,
+    "system_usec": 53775,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 82,
+    "nr_throttled": 80,
+    "throttled_usec": 1917978,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4029518,
+    "user_usec": 3975743,
+    "system_usec": 53774,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 164,
+    "nr_throttled": 141,
+    "throttled_usec": 3484762,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257364,
+  "ctxt": 1482395529,
+  "n_gt_5ms": 100,
+  "n_gt_10ms": 100,
+  "n_gt_20ms": 100,
+  "n_gt_25ms": 10,
+  "n_gt_30ms": 0,
+  "n_gt_35ms": 0,
+  "n_gt_40ms": 0,
+  "n_gt_45ms": 0,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": false
+ },
+ {
+  "phase": "phase6_verify",
+  "run": "r0072",
+  "case": "D_idle050",
+  "idle_ms": 50.0,
+  "warmup_ms": 3000.0,
+  "samples": 12957,
+  "wall_ms": 5000.1,
+  "cpu_ms": 2505.3,
+  "util": 0.501058,
+  "iter_per_cpu_s": 338939254.4,
+  "n_stalls": 149,
+  "max_stall_ms": 25.159,
+  "mean_stall_ms": 16.652,
+  "median_stall_ms": 20.964,
+  "total_off_ms": 2481.2,
+  "arrival_mean_ms": 33.41,
+  "arrival_median_ms": 32.91,
+  "first_stall_ms": 25.28,
+  "last_stall_end_ms": 4995.3,
+  "drift_ms_per_stall": 0.0012,
+  "ac_peaks": [
+   {
+    "lag_ms": 50,
+    "acf": 0.617
+   },
+   {
+    "lag_ms": 100,
+    "acf": 0.954
+   },
+   {
+    "lag_ms": 150,
+    "acf": 0.604
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.934
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 20.0195,
+    "period_ms": 49.95,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 19.8975,
+    "period_ms": 50.26,
+    "power_rel": 0.4034
+   },
+   {
+    "freq_hz": 20.1416,
+    "period_ms": 49.65,
+    "power_rel": 0.1253
+   },
+   {
+    "freq_hz": 60.0586,
+    "period_ms": 16.65,
+    "power_rel": 0.1161
+   },
+   {
+    "freq_hz": 59.9365,
+    "period_ms": 16.68,
+    "power_rel": 0.1146
+   },
+   {
+    "freq_hz": 0.2441,
+    "period_ms": 4096.0,
+    "power_rel": 0.1101
+   }
+  ],
+  "phase_mod100_mean": 32.37,
+  "phase_mod100_sd": 28.02,
+  "buckets_off_ms": [
+   44.4,
+   49.7,
+   49.7,
+   49.8,
+   49.8,
+   49.2,
+   48.6,
+   49.4,
+   49.9,
+   49.9,
+   49.6,
+   49.8,
+   49.7,
+   49.9,
+   49.7,
+   49.8,
+   49.6,
+   49.7,
+   49.9,
+   49.8,
+   49.8,
+   49.7,
+   49.8,
+   49.9,
+   49.6,
+   49.8,
+   49.5,
+   49.8,
+   49.9,
+   49.8,
+   49.9,
+   49.9,
+   49.7,
+   49.7,
+   49.7,
+   49.8,
+   49.8,
+   49.7,
+   49.8,
+   49.9,
+   49.6,
+   49.9,
+   49.7,
+   50.0,
+   49.7,
+   49.9,
+   49.6,
+   49.8,
+   49.8,
+   49.7,
+   0.0
+  ],
+  "long_stall_pairs": [],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4036082,
+    "user_usec": 3984674,
+    "system_usec": 51407,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 82,
+    "nr_throttled": 79,
+    "throttled_usec": 1295925,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4036082,
+    "user_usec": 3984674,
+    "system_usec": 51407,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 163,
+    "nr_throttled": 161,
+    "throttled_usec": 3428247,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257395,
+  "ctxt": 1482799875,
+  "n_gt_5ms": 100,
+  "n_gt_10ms": 100,
+  "n_gt_20ms": 99,
+  "n_gt_25ms": 10,
+  "n_gt_30ms": 0,
+  "n_gt_35ms": 0,
+  "n_gt_40ms": 0,
+  "n_gt_45ms": 0,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": false
+ },
+ {
+  "phase": "phase4_h1",
+  "run": "r0013",
+  "case": "idle002",
+  "idle_ms": 2.0,
+  "warmup_ms": 3000.0,
+  "samples": 12343,
+  "wall_ms": 4999.8,
+  "cpu_ms": 2502.0,
+  "util": 0.500411,
+  "iter_per_cpu_s": 323308531.0,
+  "n_stalls": 100,
+  "max_stall_ms": 25.053,
+  "mean_stall_ms": 24.809,
+  "median_stall_ms": 24.826,
+  "total_off_ms": 2480.9,
+  "arrival_mean_ms": 49.98,
+  "arrival_median_ms": 50.0,
+  "first_stall_ms": 21.29,
+  "last_stall_end_ms": 4994.41,
+  "drift_ms_per_stall": 0.0011,
+  "ac_peaks": [
+   {
+    "lag_ms": 50,
+    "acf": 0.989
+   },
+   {
+    "lag_ms": 100,
+    "acf": 0.979
+   },
+   {
+    "lag_ms": 150,
+    "acf": 0.969
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.959
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 20.0195,
+    "period_ms": 49.95,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 19.8975,
+    "period_ms": 50.26,
+    "power_rel": 0.4007
+   },
+   {
+    "freq_hz": 20.1416,
+    "period_ms": 49.65,
+    "power_rel": 0.1304
+   },
+   {
+    "freq_hz": 60.0586,
+    "period_ms": 16.65,
+    "power_rel": 0.0842
+   },
+   {
+    "freq_hz": 59.9365,
+    "period_ms": 16.68,
+    "power_rel": 0.0794
+   },
+   {
+    "freq_hz": 0.2441,
+    "period_ms": 4096.0,
+    "power_rel": 0.0763
+   }
+  ],
+  "phase_mod100_mean": 44.26,
+  "phase_mod100_sd": 25.0,
+  "buckets_off_ms": [
+   47.5,
+   49.6,
+   49.9,
+   49.7,
+   49.7,
+   49.8,
+   49.5,
+   49.7,
+   49.9,
+   49.7,
+   49.7,
+   49.6,
+   49.6,
+   49.7,
+   49.7,
+   49.7,
+   49.6,
+   49.3,
+   49.6,
+   49.9,
+   49.6,
+   49.5,
+   49.8,
+   49.5,
+   49.6,
+   49.6,
+   49.4,
+   49.8,
+   49.8,
+   49.8,
+   49.6,
+   49.7,
+   49.6,
+   49.7,
+   49.7,
+   49.7,
+   49.8,
+   49.7,
+   49.6,
+   49.7,
+   49.7,
+   49.7,
+   49.5,
+   49.6,
+   49.8,
+   49.6,
+   49.7,
+   49.8,
+   49.5,
+   49.7
+  ],
+  "long_stall_pairs": [],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4031070,
+    "user_usec": 4000294,
+    "system_usec": 30776,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 81,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4031070,
+    "user_usec": 4000295,
+    "system_usec": 30774,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 163,
+    "nr_throttled": 161,
+    "throttled_usec": 3988629,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257181,
+  "ctxt": 1480313857,
+  "n_gt_5ms": 100,
+  "n_gt_10ms": 100,
+  "n_gt_20ms": 100,
+  "n_gt_25ms": 5,
+  "n_gt_30ms": 0,
+  "n_gt_35ms": 0,
+  "n_gt_40ms": 0,
+  "n_gt_45ms": 0,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": false
+ },
+ {
+  "phase": "base_b1",
+  "run": "r0005",
+  "case": "D",
+  "idle_ms": 0.0,
+  "warmup_ms": 3000.0,
+  "samples": 48992,
+  "wall_ms": 19999.9,
+  "cpu_ms": 9999.8,
+  "util": 0.499991,
+  "iter_per_cpu_s": 321081378.4,
+  "n_stalls": 400,
+  "max_stall_ms": 29.032,
+  "mean_stall_ms": 24.853,
+  "median_stall_ms": 24.862,
+  "total_off_ms": 9941.3,
+  "arrival_mean_ms": 50.0,
+  "arrival_median_ms": 50.0,
+  "first_stall_ms": 14.83,
+  "last_stall_end_ms": 19990.0,
+  "drift_ms_per_stall": -0.0001,
+  "ac_peaks": [
+   {
+    "lag_ms": 50,
+    "acf": 0.972
+   },
+   {
+    "lag_ms": 100,
+    "acf": 0.971
+   },
+   {
+    "lag_ms": 150,
+    "acf": 0.968
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.966
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 19.989,
+    "period_ms": 50.03,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 20.0195,
+    "period_ms": 49.95,
+    "power_rel": 0.689
+   },
+   {
+    "freq_hz": 59.9976,
+    "period_ms": 16.67,
+    "power_rel": 0.1173
+   },
+   {
+    "freq_hz": 0.061,
+    "period_ms": 16384.0,
+    "power_rel": 0.0919
+   },
+   {
+    "freq_hz": 0.1221,
+    "period_ms": 8192.0,
+    "power_rel": 0.055
+   },
+   {
+    "freq_hz": 19.928,
+    "period_ms": 50.18,
+    "power_rel": 0.0548
+   }
+  ],
+  "phase_mod100_mean": 39.92,
+  "phase_mod100_sd": 25.0,
+  "buckets_off_ms": [
+   49.9,
+   49.8,
+   49.6,
+   49.8,
+   49.9,
+   49.7,
+   49.7,
+   49.5,
+   49.7,
+   49.7,
+   49.6,
+   49.8,
+   49.8,
+   49.8,
+   49.7,
+   49.7,
+   49.7,
+   49.9,
+   49.7,
+   49.3,
+   49.6,
+   49.7,
+   49.7,
+   49.9,
+   49.7,
+   50.0,
+   49.6,
+   49.6,
+   49.6,
+   49.9,
+   49.6,
+   49.7,
+   49.6,
+   49.8,
+   49.7,
+   49.8,
+   49.9,
+   49.6,
+   49.7,
+   50.0,
+   49.6,
+   49.7,
+   49.8,
+   49.7,
+   49.6,
+   49.7,
+   49.7,
+   49.8,
+   49.9,
+   49.7,
+   49.8,
+   49.8,
+   49.6,
+   49.8,
+   49.7,
+   49.7,
+   49.8,
+   49.5,
+   49.6,
+   49.9,
+   49.8,
+   49.9,
+   49.7,
+   49.7,
+   49.7,
+   49.7,
+   49.6,
+   49.4,
+   49.8,
+   49.6,
+   49.9,
+   49.8,
+   49.7,
+   49.9,
+   49.7,
+   49.7,
+   49.9,
+   49.6,
+   49.8,
+   49.9,
+   49.7,
+   49.8,
+   49.6,
+   49.1,
+   49.8,
+   49.8,
+   49.1,
+   49.8,
+   49.6,
+   49.7,
+   49.7,
+   49.7,
+   49.9,
+   49.9,
+   49.5,
+   49.9,
+   49.6,
+   49.8,
+   49.7,
+   49.7,
+   49.7,
+   49.8,
+   49.7,
+   49.8,
+   49.8,
+   49.8,
+   49.6,
+   49.7,
+   49.7,
+   49.7,
+   49.7,
+   49.7,
+   49.9,
+   49.8,
+   49.7,
+   49.8,
+   49.8,
+   49.8,
+   49.8,
+   49.7,
+   49.7,
+   49.8,
+   49.8,
+   49.7,
+   49.9,
+   49.7,
+   49.7,
+   49.9,
+   48.7,
+   49.7,
+   49.8,
+   49.7,
+   49.6,
+   49.8,
+   49.7,
+   49.8,
+   49.6,
+   49.5,
+   49.7,
+   49.6,
+   49.9,
+   49.6,
+   49.7,
+   49.3,
+   49.1,
+   49.4,
+   49.7,
+   49.5,
+   49.8,
+   49.8,
+   49.6,
+   49.8,
+   49.9,
+   49.7,
+   49.8,
+   49.7,
+   49.7,
+   49.5,
+   49.8,
+   49.6,
+   49.7,
+   49.8,
+   49.7,
+   49.7,
+   49.7,
+   49.6,
+   49.7,
+   49.6,
+   49.8,
+   49.7,
+   49.8,
+   49.5,
+   49.8,
+   49.5,
+   49.7,
+   49.7,
+   49.8,
+   49.6,
+   49.7,
+   49.8,
+   49.7,
+   49.8,
+   49.7,
+   49.8,
+   49.5,
+   49.6,
+   49.9,
+   49.8,
+   49.1,
+   49.7,
+   49.8,
+   49.5,
+   49.8,
+   49.7,
+   49.8,
+   49.9,
+   49.7,
+   49.7,
+   49.5,
+   49.8
+  ],
+  "long_stall_pairs": [],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 11537528,
+    "user_usec": 11422733,
+    "system_usec": 114795,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 231,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 11537528,
+    "user_usec": 11422733,
+    "system_usec": 114795,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 462,
+    "nr_throttled": 461,
+    "throttled_usec": 11432692,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257017,
+  "ctxt": 1478323602,
+  "n_gt_5ms": 400,
+  "n_gt_10ms": 400,
+  "n_gt_20ms": 400,
+  "n_gt_25ms": 24,
+  "n_gt_30ms": 0,
+  "n_gt_35ms": 0,
+  "n_gt_40ms": 0,
+  "n_gt_45ms": 0,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": false
+ },
+ {
+  "phase": "phase6_verify",
+  "run": "r0027",
+  "case": "D_idle050",
+  "idle_ms": 50.0,
+  "warmup_ms": 3000.0,
+  "samples": 12045,
+  "wall_ms": 4999.9,
+  "cpu_ms": 2508.1,
+  "util": 0.501636,
+  "iter_per_cpu_s": 314727297.9,
+  "n_stalls": 100,
+  "max_stall_ms": 25.088,
+  "mean_stall_ms": 24.756,
+  "median_stall_ms": 24.842,
+  "total_off_ms": 2475.6,
+  "arrival_mean_ms": 49.92,
+  "arrival_median_ms": 49.99,
+  "first_stall_ms": 25.91,
+  "last_stall_end_ms": 4992.88,
+  "drift_ms_per_stall": 0.0047,
+  "ac_peaks": [
+   {
+    "lag_ms": 50,
+    "acf": 0.987
+   },
+   {
+    "lag_ms": 100,
+    "acf": 0.977
+   },
+   {
+    "lag_ms": 150,
+    "acf": 0.967
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.957
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 20.0195,
+    "period_ms": 49.95,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 19.8975,
+    "period_ms": 50.26,
+    "power_rel": 0.3975
+   },
+   {
+    "freq_hz": 20.1416,
+    "period_ms": 49.65,
+    "power_rel": 0.1334
+   },
+   {
+    "freq_hz": 60.0586,
+    "period_ms": 16.65,
+    "power_rel": 0.0831
+   },
+   {
+    "freq_hz": 59.9365,
+    "period_ms": 16.68,
+    "power_rel": 0.0788
+   },
+   {
+    "freq_hz": 0.2441,
+    "period_ms": 4096.0,
+    "power_rel": 0.0748
+   }
+  ],
+  "phase_mod100_mean": 42.62,
+  "phase_mod100_sd": 24.9,
+  "buckets_off_ms": [
+   41.5,
+   49.7,
+   49.5,
+   49.8,
+   49.7,
+   49.8,
+   49.7,
+   49.5,
+   49.7,
+   49.6,
+   49.8,
+   49.8,
+   49.5,
+   49.9,
+   49.6,
+   49.6,
+   49.8,
+   49.7,
+   49.7,
+   49.9,
+   49.5,
+   49.6,
+   49.6,
+   49.8,
+   49.7,
+   49.5,
+   49.7,
+   49.7,
+   49.9,
+   49.5,
+   49.7,
+   49.7,
+   49.7,
+   49.7,
+   49.5,
+   49.8,
+   49.8,
+   49.7,
+   49.6,
+   49.8,
+   49.4,
+   49.5,
+   49.7,
+   49.7,
+   49.7,
+   49.6,
+   49.7,
+   49.7,
+   49.6,
+   49.6
+  ],
+  "long_stall_pairs": [],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4040722,
+    "user_usec": 3993883,
+    "system_usec": 46838,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 81,
+    "nr_throttled": 80,
+    "throttled_usec": 407224,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4040722,
+    "user_usec": 3992467,
+    "system_usec": 48255,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 163,
+    "nr_throttled": 160,
+    "throttled_usec": 3955915,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257341,
+  "ctxt": 1482096077,
+  "n_gt_5ms": 100,
+  "n_gt_10ms": 100,
+  "n_gt_20ms": 99,
+  "n_gt_25ms": 8,
+  "n_gt_30ms": 0,
+  "n_gt_35ms": 0,
+  "n_gt_40ms": 0,
+  "n_gt_45ms": 0,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": false
+ },
+ {
+  "phase": "phase6_verify",
+  "run": "r0003",
+  "case": "D_idle025",
+  "idle_ms": 25.0,
+  "warmup_ms": 3000.0,
+  "samples": 12781,
+  "wall_ms": 5026.4,
+  "cpu_ms": 2524.8,
+  "util": 0.502308,
+  "iter_per_cpu_s": 331754317.8,
+  "n_stalls": 100,
+  "max_stall_ms": 27.215,
+  "mean_stall_ms": 24.827,
+  "median_stall_ms": 25.055,
+  "total_off_ms": 2482.7,
+  "arrival_mean_ms": 49.98,
+  "arrival_median_ms": 48.63,
+  "first_stall_ms": 51.26,
+  "last_stall_end_ms": 5026.42,
+  "drift_ms_per_stall": 0.0015,
+  "ac_peaks": [
+   {
+    "lag_ms": 50,
+    "acf": 0.82
+   },
+   {
+    "lag_ms": 100,
+    "acf": 0.963
+   },
+   {
+    "lag_ms": 150,
+    "acf": 0.803
+   },
+   {
+    "lag_ms": 200,
+    "acf": 0.944
+   }
+  ],
+  "spectrum_peaks": [
+   {
+    "freq_hz": 20.0195,
+    "period_ms": 49.95,
+    "power_rel": 1.0
+   },
+   {
+    "freq_hz": 19.8975,
+    "period_ms": 50.26,
+    "power_rel": 0.4021
+   },
+   {
+    "freq_hz": 20.1416,
+    "period_ms": 49.65,
+    "power_rel": 0.1295
+   },
+   {
+    "freq_hz": 0.2441,
+    "period_ms": 4096.0,
+    "power_rel": 0.0786
+   },
+   {
+    "freq_hz": 60.0586,
+    "period_ms": 16.65,
+    "power_rel": 0.0726
+   },
+   {
+    "freq_hz": 59.9365,
+    "period_ms": 16.68,
+    "power_rel": 0.0693
+   }
+  ],
+  "phase_mod100_mean": 75.42,
+  "phase_mod100_sd": 24.09,
+  "buckets_off_ms": [
+   49.6,
+   49.8,
+   49.8,
+   49.7,
+   49.6,
+   49.6,
+   49.7,
+   49.7,
+   49.7,
+   49.8,
+   49.2,
+   49.8,
+   49.9,
+   49.8,
+   49.8,
+   49.8,
+   49.2,
+   49.6,
+   49.8,
+   49.8,
+   49.9,
+   49.6,
+   49.7,
+   50.1,
+   48.7,
+   49.7,
+   49.9,
+   46.2,
+   49.8,
+   50.4,
+   49.0,
+   49.8,
+   49.8,
+   49.9,
+   49.7,
+   49.8,
+   49.8,
+   49.8,
+   49.7,
+   49.8,
+   49.7,
+   49.8,
+   49.7,
+   49.9,
+   49.6,
+   49.7,
+   49.9,
+   49.9,
+   49.9,
+   49.6,
+   0.0
+  ],
+  "long_stall_pairs": [],
+  "parent_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4050640,
+    "user_usec": 4018283,
+    "system_usec": 32356,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 81,
+    "nr_throttled": 80,
+    "throttled_usec": 2120219,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "child_stat": {
+   "before": {
+    "usage_usec": 0,
+    "user_usec": 0,
+    "system_usec": 0,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 0,
+    "nr_throttled": 0,
+    "throttled_usec": 0,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   },
+   "after": {
+    "usage_usec": 4050640,
+    "user_usec": 4018283,
+    "system_usec": 32356,
+    "nice_usec": 0,
+    "core_sched.force_idle_usec": 0,
+    "nr_periods": 163,
+    "nr_throttled": 158,
+    "throttled_usec": 3783094,
+    "nr_bursts": 0,
+    "burst_usec": 0
+   }
+  },
+  "sys_steal": 257304,
+  "ctxt": 1481716604,
+  "n_gt_5ms": 100,
+  "n_gt_10ms": 100,
+  "n_gt_20ms": 99,
+  "n_gt_25ms": 50,
+  "n_gt_30ms": 0,
+  "n_gt_35ms": 0,
+  "n_gt_40ms": 0,
+  "n_gt_45ms": 0,
+  "n_gt_50ms": 0,
+  "n_gt_55ms": 0,
+  "is_anomaly": false
+ }
+]

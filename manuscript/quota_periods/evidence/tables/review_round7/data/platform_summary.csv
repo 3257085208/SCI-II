@@ -1,0 +1,6 @@
+node,arch,cpu,kernel,vcpu,experiments
+LEC-005,x86_64,Xeon 8168,6.18.37-xanmod,2,5A/5B/6/E1/E2
+LEC-069,x86_64,AMD,6.12.107,2,6B-C4/D1/D2
+LEC-058,x86_64,Intel,6.12.105,2,6B-C4/D3/D4
+LEC-039,x86_64,QEMU,6.1.0-50,1,6B-C4/E1/E4/E5
+LEC-018,aarch64,Neoverse-N1,6.1.0-47,1,6B-C4/E1/E3b

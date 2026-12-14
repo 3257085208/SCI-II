@@ -1,0 +1,7 @@
+item,planned,actual,reason
+D2S 泊松,10 区组,未执行,时间预算优先 D1/D2/D3/D4
+D1 第二/第三到达率,0.60/0.85 x C_ref,仅 0.75,时间
+C1-b,60 runs,1 run,Round 6 预算
+D2 其他并发度,1/4/32,仅 16,时间
+E5 长时间,5/config,1-2/config,300 s x 15 不可行
+K4 affinity 单核,执行,未执行,需 1 vCPU 6.12 节点

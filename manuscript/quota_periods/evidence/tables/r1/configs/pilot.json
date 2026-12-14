@@ -1,0 +1,59 @@
+{
+ "name": "pilot",
+ "seed": 7,
+ "cpu": 0,
+ "monitor_cpu": 1,
+ "repeat": 1,
+ "cases": [
+  {
+   "case": "A",
+   "parent_max": "max 100000",
+   "child_max": "max 100000",
+   "warmup_ms": 2000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "mode": "direct",
+   "sample_us": 250
+  },
+  {
+   "case": "B",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "warmup_ms": 2000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "mode": "direct",
+   "sample_us": 250
+  },
+  {
+   "case": "C",
+   "parent_max": "max 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 2000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "mode": "direct",
+   "sample_us": 250
+  },
+  {
+   "case": "D",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 2000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "mode": "direct",
+   "sample_us": 250
+  },
+  {
+   "case": "E",
+   "parent_max": "50000 100000",
+   "child_max": "50000 100000",
+   "warmup_ms": 2000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "mode": "direct",
+   "sample_us": 250
+  }
+ ]
+}

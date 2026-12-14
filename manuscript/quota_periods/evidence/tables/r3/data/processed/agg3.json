@@ -1,0 +1,314 @@
+{
+ "P1": {
+  "n": 60,
+  "by_case": {
+   "A_50": {
+    "n": 15,
+    "rate35_mean": 0.0,
+    "rate35_median": 0.0,
+    "rate35_ci": [
+     0.0,
+     0.0
+    ],
+    "frac_ge6": 0.0,
+    "max_mean": 25.95,
+    "max_max": 28.39,
+    "layers": {
+     "parent": 0,
+     "child": 12,
+     "balanced": 3,
+     "none": 0
+    },
+    "util_mean": 0.0,
+    "nsi_mean": 4.131
+   },
+   "B_51": {
+    "n": 15,
+    "rate35_mean": 3.253,
+    "rate35_median": 0.0,
+    "rate35_ci": [
+     1.431,
+     5.075
+    ],
+    "frac_ge6": 0.467,
+    "max_mean": 36.62,
+    "max_max": 52.3,
+    "layers": {
+     "parent": 2,
+     "child": 0,
+     "balanced": 13,
+     "none": 0
+    },
+    "util_mean": 0.0,
+    "nsi_mean": 4.659
+   },
+   "C_parent_only": {
+    "n": 15,
+    "rate35_mean": 6.993,
+    "rate35_median": 7.0,
+    "rate35_ci": [
+     6.98,
+     7.006
+    ],
+    "frac_ge6": 1.0,
+    "max_mean": 51.73,
+    "max_max": 53.58,
+    "layers": {
+     "parent": 15,
+     "child": 0,
+     "balanced": 0,
+     "none": 0
+    },
+    "util_mean": 0.0,
+    "nsi_mean": 3.851
+   },
+   "D_child_only": {
+    "n": 15,
+    "rate35_mean": 0.0,
+    "rate35_median": 0.0,
+    "rate35_ci": [
+     0.0,
+     0.0
+    ],
+    "frac_ge6": 0.0,
+    "max_mean": 25.67,
+    "max_max": 28.04,
+    "layers": {
+     "parent": 0,
+     "child": 15,
+     "balanced": 0,
+     "none": 0
+    },
+    "util_mean": 0.0,
+    "nsi_mean": 4.81
+   }
+  },
+  "paired_AB": {
+   "n_pairs": 15,
+   "d_rate35_mean": 3.253,
+   "d_rate35_ci_t": [
+    1.431,
+    5.075
+   ],
+   "d_rate35_ci_boot": [
+    1.4,
+    5.107
+   ],
+   "d_rate35_positive": 7,
+   "d_rate35_zero": 8,
+   "d_max_mean": 10.68,
+   "d_max_ci_t": [
+    6.61,
+    14.75
+   ]
+  }
+ },
+ "P2": {
+  "n": 60,
+  "by_case": {
+   "A_50": {
+    "n": 15,
+    "rate35_mean": 0.0,
+    "rate35_median": 0.0,
+    "rate35_ci": [
+     0.0,
+     0.0
+    ],
+    "frac_ge6": 0.0,
+    "max_mean": 25.72,
+    "max_max": 27.93,
+    "layers": {
+     "parent": 0,
+     "child": 9,
+     "balanced": 6,
+     "none": 0
+    },
+    "util_mean": 0.0,
+    "nsi_mean": 4.792
+   },
+   "B_51": {
+    "n": 15,
+    "rate35_mean": 4.68,
+    "rate35_median": 6.8,
+    "rate35_ci": [
+     3.022,
+     6.338
+    ],
+    "frac_ge6": 0.667,
+    "max_mean": 43.07,
+    "max_max": 53.39,
+    "layers": {
+     "parent": 6,
+     "child": 0,
+     "balanced": 9,
+     "none": 0
+    },
+    "util_mean": 0.0,
+    "nsi_mean": 4.867
+   },
+   "C_parent_only": {
+    "n": 15,
+    "rate35_mean": 7.0,
+    "rate35_median": 7.0,
+    "rate35_ci": [
+     7.0,
+     7.0
+    ],
+    "frac_ge6": 1.0,
+    "max_mean": 52.44,
+    "max_max": 53.77,
+    "layers": {
+     "parent": 15,
+     "child": 0,
+     "balanced": 0,
+     "none": 0
+    },
+    "util_mean": 0.0,
+    "nsi_mean": 4.321
+   },
+   "D_child_only": {
+    "n": 15,
+    "rate35_mean": 0.0,
+    "rate35_median": 0.0,
+    "rate35_ci": [
+     0.0,
+     0.0
+    ],
+    "frac_ge6": 0.0,
+    "max_mean": 25.97,
+    "max_max": 30.81,
+    "layers": {
+     "parent": 0,
+     "child": 15,
+     "balanced": 0,
+     "none": 0
+    },
+    "util_mean": 0.0,
+    "nsi_mean": 4.208
+   }
+  },
+  "paired_AB": {
+   "n_pairs": 15,
+   "d_rate35_mean": 4.68,
+   "d_rate35_ci_t": [
+    3.022,
+    6.338
+   ],
+   "d_rate35_ci_boot": [
+    3.007,
+    6.107
+   ],
+   "d_rate35_positive": 11,
+   "d_rate35_zero": 4,
+   "d_max_mean": 17.35,
+   "d_max_ci_t": [
+    13.03,
+    21.66
+   ]
+  }
+ },
+ "ALL": {
+  "n": 120,
+  "by_case": {
+   "A_50": {
+    "n": 30,
+    "rate35_mean": 0.0,
+    "rate35_median": 0.0,
+    "rate35_ci": [
+     0.0,
+     0.0
+    ],
+    "frac_ge6": 0.0,
+    "max_mean": 25.84,
+    "max_max": 28.39,
+    "layers": {
+     "parent": 0,
+     "child": 21,
+     "balanced": 9,
+     "none": 0
+    },
+    "util_mean": 0.0,
+    "nsi_mean": 4.462
+   },
+   "B_51": {
+    "n": 30,
+    "rate35_mean": 3.967,
+    "rate35_median": 6.8,
+    "rate35_ci": [
+     2.729,
+     5.205
+    ],
+    "frac_ge6": 0.567,
+    "max_mean": 39.85,
+    "max_max": 53.39,
+    "layers": {
+     "parent": 8,
+     "child": 0,
+     "balanced": 22,
+     "none": 0
+    },
+    "util_mean": 0.0,
+    "nsi_mean": 4.763
+   },
+   "C_parent_only": {
+    "n": 30,
+    "rate35_mean": 6.997,
+    "rate35_median": 7.0,
+    "rate35_ci": [
+     6.99,
+     7.003
+    ],
+    "frac_ge6": 1.0,
+    "max_mean": 52.08,
+    "max_max": 53.77,
+    "layers": {
+     "parent": 30,
+     "child": 0,
+     "balanced": 0,
+     "none": 0
+    },
+    "util_mean": 0.0,
+    "nsi_mean": 4.086
+   },
+   "D_child_only": {
+    "n": 30,
+    "rate35_mean": 0.0,
+    "rate35_median": 0.0,
+    "rate35_ci": [
+     0.0,
+     0.0
+    ],
+    "frac_ge6": 0.0,
+    "max_mean": 25.82,
+    "max_max": 30.81,
+    "layers": {
+     "parent": 0,
+     "child": 30,
+     "balanced": 0,
+     "none": 0
+    },
+    "util_mean": 0.0,
+    "nsi_mean": 4.509
+   }
+  },
+  "paired_AB": {
+   "n_pairs": 30,
+   "d_rate35_mean": 3.967,
+   "d_rate35_ci_t": [
+    2.729,
+    5.205
+   ],
+   "d_rate35_ci_boot": [
+    2.76,
+    5.127
+   ],
+   "d_rate35_positive": 18,
+   "d_rate35_zero": 12,
+   "d_max_mean": 14.01,
+   "d_max_ci_t": [
+    10.85,
+    17.17
+   ]
+  }
+ }
+}

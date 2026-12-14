@@ -1,0 +1,406 @@
+{
+ "name": "F2",
+ "seed": 9200,
+ "runs": [
+  {
+   "run_id": "f2_00T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 0,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9200"
+  },
+  {
+   "run_id": "f2_00T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 0,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9200"
+  },
+  {
+   "run_id": "f2_01T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 1,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9201"
+  },
+  {
+   "run_id": "f2_01T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 1,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9201"
+  },
+  {
+   "run_id": "f2_02T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 2,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9202"
+  },
+  {
+   "run_id": "f2_02T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 2,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9202"
+  },
+  {
+   "run_id": "f2_03T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 3,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9203"
+  },
+  {
+   "run_id": "f2_03T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 3,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9203"
+  },
+  {
+   "run_id": "f2_04T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 4,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9204"
+  },
+  {
+   "run_id": "f2_04T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 4,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9204"
+  },
+  {
+   "run_id": "f2_05T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 5,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9205"
+  },
+  {
+   "run_id": "f2_05T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 5,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9205"
+  },
+  {
+   "run_id": "f2_06T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 6,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9206"
+  },
+  {
+   "run_id": "f2_06T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 6,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9206"
+  },
+  {
+   "run_id": "f2_07T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 7,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9207"
+  },
+  {
+   "run_id": "f2_07T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 7,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9207"
+  },
+  {
+   "run_id": "f2_08T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 8,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9208"
+  },
+  {
+   "run_id": "f2_08T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 8,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9208"
+  },
+  {
+   "run_id": "f2_09T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 9,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9209"
+  },
+  {
+   "run_id": "f2_09T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 9,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9209"
+  },
+  {
+   "run_id": "f2_10T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 10,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9210"
+  },
+  {
+   "run_id": "f2_10T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 10,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9210"
+  },
+  {
+   "run_id": "f2_11T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 11,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9211"
+  },
+  {
+   "run_id": "f2_11T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 11,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9211"
+  },
+  {
+   "run_id": "f2_12T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 12,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9212"
+  },
+  {
+   "run_id": "f2_12T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 12,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9212"
+  },
+  {
+   "run_id": "f2_13T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 13,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9213"
+  },
+  {
+   "run_id": "f2_13T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 13,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9213"
+  },
+  {
+   "run_id": "f2_14T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 14,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9214"
+  },
+  {
+   "run_id": "f2_14T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 14,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9214"
+  },
+  {
+   "run_id": "f2_15T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 15,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9215"
+  },
+  {
+   "run_id": "f2_15T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 15,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9215"
+  },
+  {
+   "run_id": "f2_16T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 16,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9216"
+  },
+  {
+   "run_id": "f2_16T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 16,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9216"
+  },
+  {
+   "run_id": "f2_17T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 17,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9217"
+  },
+  {
+   "run_id": "f2_17T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 17,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9217"
+  },
+  {
+   "run_id": "f2_18T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 18,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9218"
+  },
+  {
+   "run_id": "f2_18T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 18,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9218"
+  },
+  {
+   "run_id": "f2_19T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "block": 19,
+   "pos": 0,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9219"
+  },
+  {
+   "run_id": "f2_19T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "block": 19,
+   "pos": 1,
+   "client": "scripts/bench_burst_serial.py",
+   "args": "--rate-avg 3000 --period-ms 200 --active-ms 40 --mode lua --lua-iters 10000 --phase-seed 9219"
+  }
+ ]
+}

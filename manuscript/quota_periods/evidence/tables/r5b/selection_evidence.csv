@@ -1,0 +1,6 @@
+case,child_max,throughput_loss,rate35,rate45,eligible_2pct,rule_order,selected_actual,selected_rule_intended
+T2,51000 100000,-0.0659,9.965,9.885,True,5,,
+T3,12750 25000,0.0163,0.0,0.0,True,1,,yes
+T4,10200 20000,0.0056,0.0,0.0,True,2,,
+T5,5100 10000,-0.0556,0.0,0.0,True,3,,
+T6,2550 5000,-0.0415,0.0,0.0,True,4,yes,

@@ -1,0 +1,1606 @@
+{
+ "name": "B4",
+ "seed": 20261213,
+ "runs": [
+  {
+   "run_id": "b4_00T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 0,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_00T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 0,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_00T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 0,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_00T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 0,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_00T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 0,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_00T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 0,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_00T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 0,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_00T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 0,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_01T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 1,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_01T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 1,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_01T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 1,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_01T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 1,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_01T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 1,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_01T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 1,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_01T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 1,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_01T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 1,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_02T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 2,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_02T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 2,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_02T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 2,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_02T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 2,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_02T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 2,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_02T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 2,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_02T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 2,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_02T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 2,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_03T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 3,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_03T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 3,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_03T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 3,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_03T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 3,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_03T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 3,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_03T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 3,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_03T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 3,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_03T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 3,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_04T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 4,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_04T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 4,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_04T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 4,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_04T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 4,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_04T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 4,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_04T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 4,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_04T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 4,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_04T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 4,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_05T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 5,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_05T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 5,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_05T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 5,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_05T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 5,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_05T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 5,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_05T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 5,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_05T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 5,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_05T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 5,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_06T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 6,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_06T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 6,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_06T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 6,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_06T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 6,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_06T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 6,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_06T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 6,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_06T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 6,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_06T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 6,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_07T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 7,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_07T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 7,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_07T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 7,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_07T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 7,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_07T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 7,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_07T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 7,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_07T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 7,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_07T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 7,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_08T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 8,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_08T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 8,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_08T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 8,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_08T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 8,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_08T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 8,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_08T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 8,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_08T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 8,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_08T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 8,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_09T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 9,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_09T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 9,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_09T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 9,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_09T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 9,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_09T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 9,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_09T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 9,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_09T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 9,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_09T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 9,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_10T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 10,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_10T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 10,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_10T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 10,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_10T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 10,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_10T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 10,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_10T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 10,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_10T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 10,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_10T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 10,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_11T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 11,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_11T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 11,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_11T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 11,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_11T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 11,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_11T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 11,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_11T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 11,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_11T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 11,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_11T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 11,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_12T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 12,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_12T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 12,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_12T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 12,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_12T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 12,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_12T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 12,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_12T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 12,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_12T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 12,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_12T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 12,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_13T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 13,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_13T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 13,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_13T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 13,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_13T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 13,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_13T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 13,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_13T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 13,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_13T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 13,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_13T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 13,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_14T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 14,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_14T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 14,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_14T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 14,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_14T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 14,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_14T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 14,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_14T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 14,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_14T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 14,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_14T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 14,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_15T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 15,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_15T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 15,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_15T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 15,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_15T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 15,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_15T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 15,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_15T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 15,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_15T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 15,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_15T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 15,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_16T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 16,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_16T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 16,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_16T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 16,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_16T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 16,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_16T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 16,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_16T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 16,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_16T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 16,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_16T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 16,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_17T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 17,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_17T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 17,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_17T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 17,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_17T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 17,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_17T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 17,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_17T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 17,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_17T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 17,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_17T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 17,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_18T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 18,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_18T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 18,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_18T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 18,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_18T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 18,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_18T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 18,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_18T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 18,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_18T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 18,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_18T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 18,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_19T1",
+   "case": "T1",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "block": 19,
+   "pos": 0,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_19T7",
+   "case": "T7",
+   "parent_max": "50000 100000",
+   "child_max": "max 100000",
+   "block": 19,
+   "pos": 1,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_19T3",
+   "case": "T3",
+   "parent_max": "50000 100000",
+   "child_max": "12750 25000",
+   "block": 19,
+   "pos": 2,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_19T6",
+   "case": "T6",
+   "parent_max": "50000 100000",
+   "child_max": "2550 5000",
+   "block": 19,
+   "pos": 3,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_19T2",
+   "case": "T2",
+   "parent_max": "50000 100000",
+   "child_max": "51000 100000",
+   "block": 19,
+   "pos": 4,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_19T5",
+   "case": "T5",
+   "parent_max": "50000 100000",
+   "child_max": "5100 10000",
+   "block": 19,
+   "pos": 5,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_19T4",
+   "case": "T4",
+   "parent_max": "50000 100000",
+   "child_max": "10200 20000",
+   "block": 19,
+   "pos": 6,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  },
+  {
+   "run_id": "b4_19T0",
+   "case": "T0",
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000",
+   "block": 19,
+   "pos": 7,
+   "warmup_ms": 3000,
+   "measure_ms": 10000
+  }
+ ]
+}
