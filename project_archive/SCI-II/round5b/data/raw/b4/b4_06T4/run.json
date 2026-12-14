@@ -1,0 +1,115 @@
+{
+ "run_id": "b4_06T4",
+ "index": 55,
+ "spec": {
+  "run_id": "b4_06T4",
+  "case": "T4",
+  "parent_max": "50000 100000",
+  "child_max": "10200 20000",
+  "block": 6,
+  "pos": 7,
+  "warmup_ms": 3000,
+  "measure_ms": 10000
+ },
+ "kernel": "6.18.37-x64v3-xanmod1",
+ "started_wall": "2026-12-13T21:37:21+0800",
+ "effective": {
+  "parent_cpu_max": "50000 100000",
+  "child_cpu_max": "10200 20000"
+ },
+ "pid": 3698245,
+ "affinity": "",
+ "proc_stat": {
+  "before": {
+   "user": 20286776,
+   "nice": 4646,
+   "system": 30019237,
+   "idle": 1169438182,
+   "iowait": 6666100,
+   "irq": 3188473,
+   "softirq": 4739808,
+   "steal": 260263,
+   "guest": 0,
+   "guest_nice": 0,
+   "ctxt": 1509809436
+  },
+  "after": {
+   "user": 20287684,
+   "nice": 4646,
+   "system": 30019321,
+   "idle": 1169439819,
+   "iowait": 6666110,
+   "irq": 3188492,
+   "softirq": 4739817,
+   "steal": 260266,
+   "guest": 0,
+   "guest_nice": 0,
+   "ctxt": 1509834677
+  }
+ },
+ "nr_migrations": 2,
+ "parent_stat": {
+  "before": {
+   "usage_usec": 0,
+   "user_usec": 0,
+   "system_usec": 0,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "after": {
+   "usage_usec": 6546212,
+   "user_usec": 6492127,
+   "system_usec": 54084,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 132,
+   "nr_throttled": 129,
+   "throttled_usec": 2626073,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  }
+ },
+ "child_stat": {
+  "before": {
+   "usage_usec": 0,
+   "user_usec": 0,
+   "system_usec": 0,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "after": {
+   "usage_usec": 6546212,
+   "user_usec": 6492127,
+   "system_usec": 54084,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 656,
+   "nr_throttled": 415,
+   "throttled_usec": 3850107,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  }
+ },
+ "beacon": {
+  "mono_start_ns": 6180424860231590,
+  "mono_meas_start_ns": 6180427921638872,
+  "raw_start": 6180424883460489,
+  "raw_meas_start": 6180427883591588
+ },
+ "phase": null,
+ "phase_concentration": null,
+ "n_events_parent": null,
+ "n_events_child": null,
+ "status": "ok",
+ "duration_s": 13.14
+}
