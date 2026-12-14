@@ -1,0 +1,29 @@
+import matplotlib.pyplot as plt,numpy as np,pandas as pd
+plt.rcParams.update({'font.family':'Liberation Sans','font.size':9,'axes.spines.right':False,'axes.spines.top':False,'svg.fonttype':'none','pdf.fonttype':42,'text.color':'#183044','axes.labelcolor':'#183044','axes.edgecolor':'#9caab2','xtick.color':'#415364','ytick.color':'#415364'})
+navy,orange,teal='#254a72','#b84a22','#087870'
+def save(i):
+ for ext in ('pdf','svg'):plt.savefig('figures/Page%03d.%s'%(i,ext))
+ plt.close()
+d=pd.read_csv('data/cpu.csv');r=pd.read_csv('data/redis.csv');a=pd.read_csv('data/formal.csv')
+fig,ax=plt.subplots(1,2,figsize=(6.25,2.65),layout='constrained')
+for k,(b,title) in enumerate([('c1','A   LEC-005   /   30 blocks'),('c4b','B   LEC-069   /   20 blocks')]):
+ u=d[d.batch==b].pivot(index='block',columns='case',values='rate35')[['T0','T3','T6']]
+ p=ax[k];p.set_title(title,loc='left',fontsize=10,fontweight='bold');p.set_xticks(range(3),['50 ms','25 ms','5 ms']);p.set_xlabel('Child period');p.set_ylim(-.7,11.2);p.set_xlim(-.5,2.5);p.grid(axis='y',alpha=.2)
+ for j,c in enumerate(u):
+  v=u[c];p.scatter(j+np.linspace(-.14,.14,len(v)),v,s=10,color=navy,alpha=.7)
+  p.plot([j-.23,j+.23],[v.mean()]*2,color=orange,lw=2)
+  p.text(j,v.mean()+.6,'%.2f'%v.mean(),ha='center',color=orange)
+ax[0].set_ylabel('Gaps over 35 ms per second');save(1)
+fig,ax=plt.subplots(1,2,figsize=(6.25,2.8),layout='constrained')
+for p,g,title in zip(ax,['F1','F4'],['A   Periodic bursts','B   Poisson arrivals']):
+ u=r[r.experiment==g].copy();u['block']=u.run.str[:-2];u=u.pivot(index='block',columns='case',values='total_p99')
+ p.set_title(title,loc='left',fontsize=10,fontweight='bold');p.set_xticks([0,1],['50 ms','5 ms']);p.set_xlim(-.22,1.22);p.set_xlabel('Child period');p.grid(axis='y',alpha=.2)
+ for x,y in u.values:p.plot([0,1],[x,y],'.-',color=orange if y>x else teal,alpha=.61,lw=.8)
+ print(g,u.median().tolist(),u.min().tolist(),u.max().tolist())
+ax[0].set_ylabel('Scheduled-to-completion p99 (ms)');save(3)
+fig,p=plt.subplots(figsize=(6.25,2.8),layout='constrained')
+for y,(name,t) in enumerate(a.groupby(a.run.str[:-2],sort=False)):
+ x,z=t.total_ms
+ p.plot([x,z],[y,y],lw=2,color='#c8d5dd')
+ for val,col,marker in [(x,navy,'o'),(z,orange,'D')]:p.scatter(val,y,color=col,marker=marker,s=25,label=('50 ms' if col==navy else '5 ms') if y==0 else None,zorder=3)
+p.set_yticks(range(5),['Burst 00','Burst 20','Serial 00','Closed 16 / 00','Closed 16 / 20']);p.invert_yaxis();p.set_xlim(0,160);p.grid(axis='x',alpha=.25);p.set_xlabel('Trial p99 (ms)');p.legend(loc='lower right',frameon=False,ncol=2);save(2)

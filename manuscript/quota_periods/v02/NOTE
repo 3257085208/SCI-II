@@ -1,0 +1,13 @@
+# v0.2 审计说明
+paper.pdf 共 10 页。第 7 节与 Page004 是新增的事后敏感性分析。v0.1 的原始文件保持不变。未补跑 VPS 实验。正式写作仍需全量请求、版本追溯和逐篇文献复核。USENIX 全文访问返回 403，Ugedal 与 Kumar 仅据已有查新摘要作背景定位，不声称首创。
+
+在 v02 目录用 Python 3、pandas、NumPy、Matplotlib、Liberation Sans 和 TeX Live 重建：
+    
+    python bounds.py
+    python figures.py
+    pdflatex paper.tex
+    pdflatex paper.tex
+
+冻结计划在 data/f1_async_burst.json 和 data/f4_poisson.json。data/counts.csv 列出每次试验计划数、预热数和超过 35 ms 的记录数。data/bounds.csv 为 40 对的差值范围，单位百分点。先以全部记录数乘以报告比例并核验整数，再将所有可能的预热慢请求分配到使 T6 与 T0 差异最小或最大的方向。区间刻画预热归属不明的影响，不代表统计置信区间。bound_stats.txt 的重采样分位数只供诊断。样本中任一请求缺失、重复或被误计时，必须用实际请求重新核对前提。两个审计区组已通过上下界一致性断言。
+
+阈值结果无法恢复 p99。请保留未修正的表 2 标志。全量到齐后，先按节点和协议分别运行 window.py，再比较实测比例是否落入对应范围。重算 p99 后替换探索性表图。第 7 节可保留为审计附录。参考文献尚未完成投稿级查新。
