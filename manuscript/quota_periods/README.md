@@ -1,10 +1,12 @@
 # SCI-II 论文与数据
+最新工作稿 [v0.5 PDF](v05/paper.pdf) · [工程包](v05/SCI-II-v0.5.zip) · [正式窗口结果](v05/results.csv)
+
 > 更新：历史缺包清单 177 项均已收到。第二节点仅能复核 6/20 对。见[最新核验记录](formal/)。
 
 
 [原始数据归集与复算](RECOVERY.md) · [归集工具](SCI-II-collect.zip) · [逐文件清单](missing.csv)
 
-最新工作稿 [v0.4 PDF](v04/paper.pdf) · [工程包](v04/SCI-II-v0.4.zip) · [复现说明](v04/) · [实验数据与缺包清单](evidence/)
+历史工作稿 [v0.4 PDF](v04/paper.pdf) · [工程包](v04/SCI-II-v0.4.zip) · [复现说明](v04/) · [实验数据与缺包清单](evidence/)
 
 以下为早期版本说明。
 

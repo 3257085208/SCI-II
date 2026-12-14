@@ -1,0 +1,38 @@
+\section{How a burst drains}
+A request percentile describes one point in a distribution. An operator deciding how much work a service can absorb may instead ask how many replies have arrived by the time a burst ends. We reconstruct that count in four asynchronous burst traces from the original audit sample. These traces represent two paired blocks selected after data collection. All comparisons in this section are descriptive.
+
+\subsection{Matching scheduled batches}
+We identify each burst by integer division of the zero-based request identifier by 600. The remainder gives the request's position in scheduled order. This order need not match completion order across connections. Within each trial we retain only bursts for which all 600 scheduled arrivals lie in the formal window. This leaves 150 matched bursts in block 00 and 149 in block 20. A burst cut by a measurement boundary contributes to the request-level analysis but cannot supply a complete batch for this comparison.
+
+The schedule places the first arrival half a request spacing after the start of the active interval. We subtract that offset from the first planned timestamp to recover the burst origin. For the 600 members of each batch we count dispatch timestamps and completions at or before 40 ms after this origin. We also record the time from the origin to the last completion, even if that completion falls outside the active interval. A request that was dispatched but had no observed reply by 40 ms could be waiting in a socket buffer, in Redis or in the client's response handling path.
+
+\begin{table}[ht]
+\centering
+\caption{Within-burst progress in the audit traces. Each column gives a median over complete bursts. A half-integer results from averaging the two central counts.}
+\begin{tabular}{lrrrr}
+\toprule
+Block & Child period & Sent by 40 ms & Replies by 40 ms & Last reply (ms)\\
+\midrule
+00 & 50 ms & 592 & 227.5 & 79.62\\
+00 & 5 ms & 593 & 99.5 & 100.70\\
+20 & 50 ms & 592 & 343 & 70.87\\
+20 & 5 ms & 592 & 138 & 91.52\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The median number dispatched by 40 ms differed by at most one request between settings. At that same deadline the median number of replies fell by 128 in block 00 and 205 in block 20. In 141 of 150 matched bursts in block 00 and all 149 in block 20, the last response arrived later under the shorter period. The slowest complete batch in either block finished within 111 ms of its origin. Since the next burst starts at 200 ms, none of the complete batches we examined extended into the next burst. A large delay within a burst can thus coexist with a queue that clears before the next burst begins.
+
+\begin{figure}[ht]
+\plotfile{3}
+\caption{Latency by planned position within a complete burst. Each point pools 30 consecutive positions across bursts in one trial. Lines show medians and shading spans the 10th to 90th percentiles. The dashed line marks 35 ms.}
+\end{figure}
+
+For the last 30 positions in block 20, median latency rose from 11.87 to 51.17 ms. The fraction above 35 ms rose from 4.2\% to 85.7\%. In block 00, even the 50 ms configuration crossed 35 ms for many late requests. Its median for the last 30 positions was 39.36 ms, compared with 57.41 ms at 5 ms. Comparing positions helps explain why the threshold change differs between blocks even when the median last-reply time increases by about 21 ms in both.
+
+A smaller allocation per replenishment is consistent with slower progress through a backlogged batch. These observations do not locate a kernel timer event, determine how much runtime remained at burst arrival, or measure pure server execution time. Bursts from a given trial share a process, configuration and timing history. The 299 matches therefore supply two block-level comparisons, not 299 independent replications.
+
+\subsection{Influence of individual blocks}
+We separately examined whether any one block drives the exploratory contrast between the asynchronous protocols. Starting from the trial summaries that include warm-up, we omitted one complete pair at a time within each protocol and recalculated the geometric mean p99 ratio. For periodic bursts, the estimate of 1.336 ranged from 1.323 to 1.363 across the 40 omissions. For Poisson arrivals, the estimate of 0.965 ranged from 0.961 to 0.992 across the 20 omissions. These ranges quantify sensitivity to a single block. They do not estimate sampling uncertainty or remove warm-up bias.
+
+Changing the timestamp origin to the recorded dispatch time gave geometric mean ratios of 1.339 for bursts and 0.963 for Poisson arrivals in the same summaries. Thus the relative difference between arrival processes persisted under both clocks. Dispatch-to-completion still includes client response handling. A separate server-side trace would be needed to isolate the time spent in Redis.
