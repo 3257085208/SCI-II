@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,amsmath,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{183044}
+\pagestyle{fancy}\fancyhf{}\lhead{\small SCI-II \quad / \quad Systems measurement}\rhead{\small Supplement 1.0 \quad 14 December 2026}\cfoot{\small\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\linespread{1.06}
+\newcommand{\plotfile}[1]{\centering\includegraphics[width=\linewidth]{figures/Page00#1.pdf}}
+\begin{document}
+\color{ink}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+{\Large\bfseries Supplementary material\\[4pt] When Shorter CPU Quota Periods Increase Redis Tail Latency under Periodic Bursts\par}
+\medskip
+The initial study compared a 50 ms child period (T0) with a 5 ms child period (T6) under the same 100 ms parent period. The primary and second guests are LEC-069 and LEC-058. Each complete burst contains 600 requests scheduled over 40 ms. We use $s_i$ for recorded dispatch time and $c_i$ for completion time. Unless stated otherwise, the unit of analysis is a block containing two executions of the same request schedule.
+\input{sensitivity}
+\input{match}
+\section{Uncertainty in the interval-order experiment}
+The main paper uses the planned percentile bootstrap over ten pairs of consecutive blocks. For each pair, we averaged its two log interactions. We checked three alternative interval calculations on those ten values, retaining the original point estimate of 0.808.
+
+A two-sided Student interval on the log scale with nine degrees of freedom gave 0.690 to 0.947 after exponentiation. This calculation treats pair means as independent with approximately normal errors. To examine sensitivity to serial dependence, we also resampled contiguous circular segments of two or five pair means, drawing enough segments with replacement to reconstruct a sequence of length ten. We repeated each procedure 50,000 times. The respective percentile ranges were 0.718 to 0.914 and 0.730 to 0.894. The point estimates in the first and second halves of the sequence were 0.8082 and 0.8077.
+
+These are post hoc diagnostics on the same observations. The overlapping circular segments reuse observations and the wraparound joins the last pair to the first. With only ten pair means, these checks do not establish coverage of a nominal confidence level or generalization across machines.
+\section{Round 10 protocol and contrasts}
+Round 10 ran on LEC-069 (2 vCPU, Linux 6.12.107, Redis 8.0.2, local web server 1.26.3). Each run used 16 connections, a 5 s warm-up, a drain, and a 200 ms wait plus the planned offset before the measurement origin. Open workloads scheduled 600 requests in the first 40 ms of every 200 ms cycle for 30 s (90,000 requests); closed workloads ran 16 clients for 30 s. Every reply was checked for the expected 1024-byte body (GET and static file) or the integer result (Lua). Twelve of the 400 runs were unconstrained controls, one per workload at the start of each block with no quota; they are reported separately and not used in the contrasts.
+
+The hierarchy contrast used three configurations: $H$ (parent 50 ms per 100 ms, child 25.5 per 50 or 2.55 per 5), $E$ (parent and child both at 50\% of their period) and $S$ (child constrained, parent unlimited). The reported quantities are ratios of ratios: $(E_5/E_{50})/(S_5/S_{50})$ for the parent interaction and $(H_5/H_{50})/(E_5/E_{50})$ for the one-percentage-point headroom. Intervals resample adjacent reversed double-blocks 50,000 times.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lccc}
+\toprule
+Quantity & Estimate & Low & High \\
+\midrule
+Burst $H_5/H_{50}$ & 1.691 & 1.535 & 1.889 \\
+Burst $E_5/E_{50}$ & 1.877 & 1.673 & 2.169 \\
+Burst $S_5/S_{50}$ & 1.977 & 1.796 & 2.184 \\
+Parent interaction $E/S$ & 0.950 & 0.827 & 1.096 \\
+Headroom interaction $H/E$ & 0.901 & 0.750 & 1.075 \\
+Closed $H_5/H_{50}$ & 0.269 & 0.244 & 0.295 \\
+GET $H_5/H_{50}$ & 1.006 & 0.991 & 1.021 \\
+Static file $H_5/H_{50}$ & 0.967 & 0.745 & 1.232 \\
+\bottomrule
+\end{tabular}
+\caption{Round 10 contrasts. All intervals are exploratory percentile intervals from double-block resampling.}
+\end{table}
+
+The selection screen used five periods (5, 10, 25, 50 and 100 ms) for the burst and closed modes, 20 blocks of 20 configurations (400 runs). The training rule minimised the mean log p99 per mode and, separately, the equal-weight mean over both modes; ties went to the smaller period. The first ten blocks trained and the last ten were held out. Throughput is the number of replies received inside the measurement window divided by its length; replies arriving after the window are counted in latency but not in throughput. The screen required different periods for the two modes, a combined held-out ratio at most 0.95 with an interval upper bound below one, each mode's ratio at most 1.05, and both throughput interval lower bounds at least 0.98. All conditions held, with 100 ms selected for bursts, 5 ms for closed clients and 5 ms for the fixed rule.
+
+These are five held-out double-blocks, the labels were supplied rather than inferred, and no switch cost was paid. The screen therefore bounds what a perfect mode oracle could have gained in this setting; it is not an online controller evaluation.
+\input{appendix}
+\end{document}

@@ -1,0 +1,40 @@
+round9_LEC-069_part01.zip 7
+round9_LEC-069_part02.zip 14
+round9_LEC-069_part03.zip 21
+round9_LEC-069_part04.zip 28
+round9_LEC-069_part05.zip 35
+round9_LEC-069_part06.zip 42
+round9_LEC-069_part07.zip 49
+round9_LEC-069_part08.zip 56
+round9_LEC-069_part09.zip 63
+round9_LEC-069_part10.zip 70
+round9_LEC-069_part11.zip 77
+round9_LEC-069_part12.zip 84
+round9_LEC-069_part13.zip 91
+round9_LEC-069_part14.zip 98
+round9_LEC-069_part15.zip 105
+round9_LEC-069_part16.zip 112
+round9_LEC-069_part17.zip 119
+round9_LEC-069_part18.zip 120
+min interval 46.678095378
+   contrast   ratio   lower   upper  above1_blocks  above1_double  leave_min  leave_max
+      fixed 2.04501 1.81961 2.28084             20             10    2.00039    2.12506
+alternating 2.01912 1.76639 2.30241             20             10    1.95588    2.09215
+      sweep 1.63136 1.60679 1.65816             20             10    1.62335    1.63710
+         T0 1.23149 1.09356 1.38603             13              7    1.19408    1.26829
+         T6 0.99499 0.96425 1.02273              9              5    0.98829    1.00698
+interaction 0.80796 0.70986 0.91988              8              1    0.77923    0.83467
+double [0.973, 0.603, 0.863, 0.98, 0.695, 0.995, 1.119, 0.658, 0.637, 0.736]
+                     p99_ms  sent40  done40
+schedule    case                           
+alternating T0    44.753812   592.0  359.75
+            T6    74.989912   592.0  128.50
+fixed       T0    40.647706   592.0  325.00
+            T6    75.132160   592.0  132.50
+sweep       T0    46.040273   592.0  339.75
+            T6    76.007128   592.0  136.25
+max {'dispatch99_ms': 1.476015, 'backlog_cycles': 0.0, 'late_end': 0.0}
+fixed 20 -197.475
+alternating 20 -205.3
+sweep 20 -200.225
+dispatch-clock contrast 0.8042675311333172
