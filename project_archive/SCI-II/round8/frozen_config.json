@@ -1,0 +1,25 @@
+{
+ "round": "8",
+ "frozen_utc": "2026-12-14T01:06:58Z",
+ "frozen_local": "2026-12-14T09:06:58+0800",
+ "monotonic_ns": 227815629606916,
+ "local": {
+  "preregistration.md": "3405014360f6d391f7e570903f54677b745f691bd8cbe458333dc40ef9c4447f",
+  "scripts/bench_async.py": "264412cf1b60885d2dc4e4d49074d32efd2e35ad679070424ac7405693551e04",
+  "scripts/bench_burst_serial.py": "dfe4f63598979e2ddf19a2beedf97779d9f8f15e68f03273db3a798dd8a8421d",
+  "scripts/bench_closed.py": "72dce48e7995eeb928aaf55456b7daebb5280fb1e90f984114744f94d4b2964a",
+  "scripts/r8_redis.py": "0040c2fbaca4da54ba8a7da5b85307aec1087f0ad4caacf6aaf99703ff787c17",
+  "plans/f1_async_burst.json": "7692f6d5d74c629c725db1f9e15f24ae5234382ca62ab484c49e7194b8089415",
+  "plans/f2_serial.json": "15efe8ff1b3dde0f40f5e938c30f0a9b57b8b4aa0c9299527ba974c5e3267f70",
+  "plans/f3_closed.json": "3b411036eb2ab023964261534a3234938600be22c147a9961daca5dae37905d0",
+  "plans/f4_poisson.json": "ffac35e37d7ae38aabf4c895412a31df36e163c7f788399a7ea2dd09fbb777f5",
+  "plans/f5_sensitivity.json": "f0f88b07c24487891d4893077f43887a37304371dc87825c64bbaa38c38ee113",
+  "plans/f6_native.json": "2f75d37c1aba337fcb7c417a1118087fdf4bf35384b387b5233528ba6b41599e"
+ },
+ "server": {
+  "scripts/bench_async.py": "264412cf1b60885d2dc4e4d49074d32efd2e35ad679070424ac7405693551e04",
+  "scripts/bench_burst_serial.py": "dfe4f63598979e2ddf19a2beedf97779d9f8f15e68f03273db3a798dd8a8421d",
+  "scripts/r8_redis.py": "0040c2fbaca4da54ba8a7da5b85307aec1087f0ad4caacf6aaf99703ff787c17"
+ },
+ "note": "F1..F6 launch after this freeze; pilot TA/TB/TC/TD excluded"
+}
