@@ -1,0 +1,24 @@
+{"rate": 60.0, "duration": 20.0, "iters": 1800000, "late_ms": -1, "wall_s": 20.07, "gen_stdout": "sent=1200 ok=1200 timeout=0 p50=6.0 p99=12.1 max=16.0", "gen_stderr": "", "server_stderr": ""}
+[p11b] normal 60 rep1 done
+{"rate": 60.0, "duration": 20.0, "iters": 1800000, "late_ms": -1, "wall_s": 20.06, "gen_stdout": "sent=1200 ok=1200 timeout=0 p50=6.0 p99=12.2 max=19.1", "gen_stderr": "", "server_stderr": ""}
+[p11b] normal 60 rep2 done
+{"rate": 100.0, "duration": 20.0, "iters": 1800000, "late_ms": -1, "wall_s": 20.72, "gen_stdout": "sent=2000 ok=2000 timeout=0 p50=26.2 p99=116.0 max=130.4", "gen_stderr": "", "server_stderr": ""}
+[p11b] normal 100 rep1 done
+{"rate": 100.0, "duration": 20.0, "iters": 1800000, "late_ms": -1, "wall_s": 20.15, "gen_stdout": "sent=2000 ok=2000 timeout=0 p50=61.6 p99=148.6 max=163.9", "gen_stderr": "", "server_stderr": ""}
+[p11b] normal 100 rep2 done
+{"rate": 140.0, "duration": 20.0, "iters": 1800000, "late_ms": -1, "wall_s": 27.54, "gen_stdout": "sent=2800 ok=2800 timeout=0 p50=3595.6 p99=7397.9 max=7473.2", "gen_stderr": "", "server_stderr": ""}
+[p11b] normal 140 rep1 done
+{"rate": 140.0, "duration": 20.0, "iters": 1800000, "late_ms": -1, "wall_s": 27.65, "gen_stdout": "sent=2800 ok=2800 timeout=0 p50=4050.6 p99=7490.9 max=7583.7", "gen_stderr": "", "server_stderr": ""}
+[p11b] normal 140 rep2 done
+{"rate": 60.0, "duration": 20.0, "iters": 1800000, "late_ms": 10, "wall_s": 20.07, "gen_stdout": "sent=1200 ok=1200 timeout=0 p50=6.0 p99=12.0 max=12.6", "gen_stderr": "", "server_stderr": ""}
+[p11b] shifted 60 rep1 done
+{"rate": 60.0, "duration": 20.0, "iters": 1800000, "late_ms": 10, "wall_s": 20.05, "gen_stdout": "sent=1200 ok=1200 timeout=0 p50=6.1 p99=12.2 max=14.8", "gen_stderr": "", "server_stderr": ""}
+[p11b] shifted 60 rep2 done
+{"rate": 100.0, "duration": 20.0, "iters": 1800000, "late_ms": 10, "wall_s": 20.08, "gen_stdout": "sent=2000 ok=2000 timeout=0 p50=28.5 p99=172.4 max=186.0", "gen_stderr": "", "server_stderr": ""}
+[p11b] shifted 100 rep1 done
+{"rate": 100.0, "duration": 20.0, "iters": 1800000, "late_ms": 10, "wall_s": 20.07, "gen_stdout": "sent=2000 ok=2000 timeout=0 p50=65.6 p99=145.7 max=165.4", "gen_stderr": "", "server_stderr": ""}
+[p11b] shifted 100 rep2 done
+{"rate": 140.0, "duration": 20.0, "iters": 1800000, "late_ms": 10, "wall_s": 27.54, "gen_stdout": "sent=2800 ok=2800 timeout=0 p50=3813.1 p99=7446.6 max=7488.2", "gen_stderr": "", "server_stderr": ""}
+[p11b] shifted 140 rep1 done
+{"rate": 140.0, "duration": 20.0, "iters": 1800000, "late_ms": 10, "wall_s": 27.86, "gen_stdout": "sent=2800 ok=2800 timeout=0 p50=3900.6 p99=7714.7 max=7791.1", "gen_stderr": "", "server_stderr": ""}
+[p11b] shifted 140 rep2 done

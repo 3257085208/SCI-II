@@ -1,0 +1,25 @@
+{
+ "period": "SMOKE",
+ "seed": 1,
+ "monitor_cpu": 1,
+ "runs": [
+  {
+   "case": "A_50",
+   "block": 0,
+   "pos": 0,
+   "warmup_ms": 1000,
+   "measure_ms": 2000,
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000"
+  },
+  {
+   "case": "B_51",
+   "block": 0,
+   "pos": 1,
+   "warmup_ms": 1000,
+   "measure_ms": 2000,
+   "parent_max": "50000 100000",
+   "child_max": "25500 50000"
+  }
+ ]
+}

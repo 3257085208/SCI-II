@@ -1,0 +1,29 @@
+{
+ "run_id": "r0003",
+ "index": 3,
+ "spec": {
+  "case": "E_smoke",
+  "strategy": "E",
+  "parent_max": "50000 100000",
+  "child_max": "25000 50000",
+  "warmup_ms": 500,
+  "idle_ms": 0,
+  "measure_ms": 1000,
+  "repeat": 1,
+  "run_in_parent_ms": 130,
+  "rep": 0,
+  "order": 3
+ },
+ "strategy": "E",
+ "kernel": "6.18.37-x64v3-xanmod1",
+ "started_wall": "2026-12-13T15:28:09+0800",
+ "cgroup_reused": false,
+ "effective": {
+  "parent_cpu_max": "50000 100000",
+  "child_cpu_max": "25000 50000"
+ },
+ "pid": 3681845,
+ "status": "error",
+ "error": "OSError(95, 'Operation not supported')",
+ "duration_s": 0.14
+}

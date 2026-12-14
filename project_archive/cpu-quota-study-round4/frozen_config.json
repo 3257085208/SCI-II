@@ -1,0 +1,60 @@
+{
+ "round": 4,
+ "created_wall": "2026-12-13T18:30:21+0800",
+ "rule": {
+  "period_ms": 50.0,
+  "lo_ms": 10.0,
+  "hi_ms": 30.0,
+  "window_ms": [
+   500.0,
+   2800.0
+  ],
+  "min_events": 8,
+  "high_rate35": 6.0,
+  "stall_ms": 35.0,
+  "label": "HIGH if rate35 >= 6 else LOW",
+  "prediction": "HIGH_STALL if 10 <= delta_phase_ms <= 30 else LOW_STALL"
+ },
+ "counts": {
+  "A_50": 50,
+  "B_51": 100,
+  "C_50p5": 30,
+  "D_52": 30,
+  "E_55": 30,
+  "F_parent_only": 10,
+  "G_child_only": 10,
+  "total": 260,
+  "periods": [
+   90,
+   90,
+   80
+  ]
+ },
+ "seeds": {
+  "plan": 5001
+ },
+ "baselines": {
+  "B1_always_low": "predict LOW for every run",
+  "B2_always_high": "predict HIGH for every run",
+  "B3_quota_ratio": "HIGH if child_quota/parent_quota > 1 else LOW (unbounded counts as infinite)",
+  "B4_warm_parent_dominance": "HIGH if parent throttled_usec in the last warm-up second >= 1.5 x child throttled_usec, else LOW",
+  "B5_warm_long_stall": "HIGH if any warm-up off-CPU interval > 35 ms, else LOW",
+  "B6_warm_child_throttle": "HIGH if child throttled time per warm-up second < 200 ms, else LOW"
+ },
+ "exclusions": [
+  "failed runs",
+  "predictions written after measurement start",
+  "UNAVAILABLE predictions"
+ ],
+ "files": {
+  "predictor.py": "3068b8e7df75c4224c42596124ca6bdd0c506450d3005937a82f8d06fbd9bd18",
+  "scripts/controller4.py": "f3e4d03308ba9651a2646b8f103295efee47f67ebd50bdea279f2a4b02f0fd24",
+  "src/cpu_load4.elf": "5442fa512c31dc8fada37da6026b7b5e4fd78ea4e71bda48f6e636316d2a2627",
+  "configs/plan_p1.json": "6ad9de9f76a139e057e7d8dd6899742bed26248c31df053054d3912a05d42019",
+  "configs/plan_p2.json": "e2673a0eccdefa46405daade2d57c10bdc9052ce16014a2fa9e1fbdfbdde60c6",
+  "configs/plan_p3.json": "dd27e6441e49717fb915f2f94faa7bab7a83a715efd5c9379373a3388bcb2eff",
+  "scripts/build_plan4.py": "c728a47fc1ec19dbcc105d3bf3f1c91b78d6728505493bad1420ceb0642e19ee",
+  "analysis/eval4.py": "0b08ba4a5ac48242dda89e3072308daf71bee3c6ef46ee1d2cb93d65f28b12ba"
+ },
+ "predictor_sha256": "3068b8e7df75c4224c42596124ca6bdd0c506450d3005937a82f8d06fbd9bd18"
+}

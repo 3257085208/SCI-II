@@ -1,0 +1,37 @@
+1797148972.808 plan=configs/phase10_layers.json seed=10003 runs=35
+1797148980.902 run r0000 strat=A case=single_50_100 status=ok dur=8.1s
+1797148988.994 run r0001 strat=A case=double_50_100__25_50 status=ok dur=8.1s
+1797148997.113 run r0002 strat=A case=single_5_10 status=ok dur=8.1s
+1797149005.231 run r0003 strat=A case=double_50_100__25_50 status=ok dur=8.1s
+1797149013.348 run r0004 strat=A case=single_5_10 status=ok dur=8.1s
+1797149021.465 run r0005 strat=A case=single_25_50 status=ok dur=8.1s
+1797149029.712 run r0006 strat=A case=double_50_100__10_20 status=ok dur=8.2s
+1797149037.854 run r0007 strat=A case=single_50_100 status=ok dur=8.1s
+1797149045.962 run r0008 strat=A case=double_50_100__5_10 status=ok dur=8.1s
+1797149054.113 run r0009 strat=A case=double_50_100__5_10 status=ok dur=8.2s
+1797149062.243 run r0010 strat=A case=single_25_50 status=ok dur=8.1s
+1797149070.336 run r0011 strat=A case=single_25_50 status=ok dur=8.1s
+1797149078.468 run r0012 strat=A case=double_50_100__10_20 status=ok dur=8.1s
+1797149086.602 run r0013 strat=A case=double_50_100__5_10 status=ok dur=8.1s
+1797149094.721 run r0014 strat=A case=single_10_20 status=ok dur=8.1s
+1797149102.836 run r0015 strat=A case=single_5_10 status=ok dur=8.1s
+1797149110.940 run r0016 strat=A case=double_50_100__25_50 status=ok dur=8.1s
+1797149119.052 run r0017 strat=A case=double_50_100__25_50 status=ok dur=8.1s
+1797149127.176 run r0018 strat=A case=double_50_100__10_20 status=ok dur=8.1s
+1797149135.274 run r0019 strat=A case=double_50_100__25_50 status=ok dur=8.1s
+1797149143.437 run r0020 strat=A case=double_50_100__5_10 status=ok dur=8.2s
+1797149151.535 run r0021 strat=A case=single_50_100 status=ok dur=8.1s
+1797149159.776 run r0022 strat=A case=single_5_10 status=ok dur=8.2s
+1797149167.886 run r0023 strat=A case=double_50_100__10_20 status=ok dur=8.1s
+1797149176.037 run r0024 strat=A case=single_50_100 status=ok dur=8.2s
+1797149184.154 run r0025 strat=A case=single_5_10 status=ok dur=8.1s
+1797149192.289 run r0026 strat=A case=single_25_50 status=ok dur=8.1s
+1797149200.411 run r0027 strat=A case=single_10_20 status=ok dur=8.1s
+1797149208.512 run r0028 strat=A case=single_25_50 status=ok dur=8.1s
+1797149216.633 run r0029 strat=A case=double_50_100__5_10 status=ok dur=8.1s
+1797149224.741 run r0030 strat=A case=single_10_20 status=ok dur=8.1s
+1797149232.858 run r0031 strat=A case=single_10_20 status=ok dur=8.1s
+1797149240.987 run r0032 strat=A case=double_50_100__10_20 status=ok dur=8.1s
+1797149249.130 run r0033 strat=A case=single_50_100 status=ok dur=8.1s
+1797149257.256 run r0034 strat=A case=single_10_20 status=ok dur=8.1s
+1797149257.256 DONE ok=35 fail=0

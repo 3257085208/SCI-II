@@ -1,0 +1,272 @@
+{
+ "n_total": 260,
+ "n_ok": 260,
+ "n_usable": 240,
+ "coverage": 0.9231,
+ "proposed": {
+  "all": {
+   "tp": 72,
+   "tn": 149,
+   "fp": 19,
+   "fn": 0,
+   "n": 240,
+   "accuracy": 0.9208,
+   "balanced_accuracy": 0.9435,
+   "precision": 0.7912,
+   "recall": 1.0,
+   "specificity": 0.8869,
+   "f1": 0.8834,
+   "mcc": 0.8377,
+   "accuracy_ci": [
+    0.8797,
+    0.9487
+   ]
+  },
+  "B_51": {
+   "tp": 41,
+   "tn": 56,
+   "fp": 3,
+   "fn": 0,
+   "n": 100,
+   "accuracy": 0.97,
+   "balanced_accuracy": 0.9746,
+   "precision": 0.9318,
+   "recall": 1.0,
+   "specificity": 0.9492,
+   "f1": 0.9647,
+   "mcc": 0.9404,
+   "accuracy_ci": [
+    0.9155,
+    0.9897
+   ]
+  }
+ },
+ "b1_always_low": {
+  "all": {
+   "tp": 0,
+   "tn": 168,
+   "fp": 0,
+   "fn": 72,
+   "n": 240,
+   "accuracy": 0.7,
+   "balanced_accuracy": 0.5,
+   "precision": null,
+   "recall": 0.0,
+   "specificity": 1.0,
+   "f1": null,
+   "mcc": 0.0,
+   "accuracy_ci": [
+    0.6392,
+    0.7545
+   ]
+  },
+  "B_51": {
+   "tp": 0,
+   "tn": 59,
+   "fp": 0,
+   "fn": 41,
+   "n": 100,
+   "accuracy": 0.59,
+   "balanced_accuracy": 0.5,
+   "precision": null,
+   "recall": 0.0,
+   "specificity": 1.0,
+   "f1": null,
+   "mcc": 0.0,
+   "accuracy_ci": [
+    0.492,
+    0.6813
+   ]
+  }
+ },
+ "b2_always_high": {
+  "all": {
+   "tp": 72,
+   "tn": 0,
+   "fp": 168,
+   "fn": 0,
+   "n": 240,
+   "accuracy": 0.3,
+   "balanced_accuracy": 0.5,
+   "precision": 0.3,
+   "recall": 1.0,
+   "specificity": 0.0,
+   "f1": 0.4615,
+   "mcc": 0.0,
+   "accuracy_ci": [
+    0.2455,
+    0.3608
+   ]
+  },
+  "B_51": {
+   "tp": 41,
+   "tn": 0,
+   "fp": 59,
+   "fn": 0,
+   "n": 100,
+   "accuracy": 0.41,
+   "balanced_accuracy": 0.5,
+   "precision": 0.41,
+   "recall": 1.0,
+   "specificity": 0.0,
+   "f1": 0.5816,
+   "mcc": 0.0,
+   "accuracy_ci": [
+    0.3187,
+    0.508
+   ]
+  }
+ },
+ "b3_quota_ratio": {
+  "all": {
+   "tp": 0,
+   "tn": 168,
+   "fp": 0,
+   "fn": 72,
+   "n": 240,
+   "accuracy": 0.7,
+   "balanced_accuracy": 0.5,
+   "precision": null,
+   "recall": 0.0,
+   "specificity": 1.0,
+   "f1": null,
+   "mcc": 0.0,
+   "accuracy_ci": [
+    0.6392,
+    0.7545
+   ]
+  },
+  "B_51": {
+   "tp": 0,
+   "tn": 59,
+   "fp": 0,
+   "fn": 41,
+   "n": 100,
+   "accuracy": 0.59,
+   "balanced_accuracy": 0.5,
+   "precision": null,
+   "recall": 0.0,
+   "specificity": 1.0,
+   "f1": null,
+   "mcc": 0.0,
+   "accuracy_ci": [
+    0.492,
+    0.6813
+   ]
+  }
+ },
+ "b4_parent_dominance": {
+  "all": {
+   "tp": 62,
+   "tn": 137,
+   "fp": 31,
+   "fn": 10,
+   "n": 240,
+   "accuracy": 0.8292,
+   "balanced_accuracy": 0.8383,
+   "precision": 0.6667,
+   "recall": 0.8611,
+   "specificity": 0.8155,
+   "f1": 0.7515,
+   "mcc": 0.6364,
+   "accuracy_ci": [
+    0.7765,
+    0.8715
+   ]
+  },
+  "B_51": {
+   "tp": 39,
+   "tn": 53,
+   "fp": 6,
+   "fn": 2,
+   "n": 100,
+   "accuracy": 0.92,
+   "balanced_accuracy": 0.9248,
+   "precision": 0.8667,
+   "recall": 0.9512,
+   "specificity": 0.8983,
+   "f1": 0.907,
+   "mcc": 0.8399,
+   "accuracy_ci": [
+    0.85,
+    0.9589
+   ]
+  }
+ },
+ "b5_warm_stall": {
+  "all": {
+   "tp": 67,
+   "tn": 142,
+   "fp": 26,
+   "fn": 5,
+   "n": 240,
+   "accuracy": 0.8708,
+   "balanced_accuracy": 0.8879,
+   "precision": 0.7204,
+   "recall": 0.9306,
+   "specificity": 0.8452,
+   "f1": 0.8121,
+   "mcc": 0.7297,
+   "accuracy_ci": [
+    0.8225,
+    0.9075
+   ]
+  },
+  "B_51": {
+   "tp": 41,
+   "tn": 49,
+   "fp": 10,
+   "fn": 0,
+   "n": 100,
+   "accuracy": 0.9,
+   "balanced_accuracy": 0.9153,
+   "precision": 0.8039,
+   "recall": 1.0,
+   "specificity": 0.8305,
+   "f1": 0.8913,
+   "mcc": 0.8171,
+   "accuracy_ci": [
+    0.8256,
+    0.9448
+   ]
+  }
+ },
+ "b6_child_throttle": {
+  "all": {
+   "tp": 35,
+   "tn": 150,
+   "fp": 18,
+   "fn": 37,
+   "n": 240,
+   "accuracy": 0.7708,
+   "balanced_accuracy": 0.6895,
+   "precision": 0.6604,
+   "recall": 0.4861,
+   "specificity": 0.8929,
+   "f1": 0.56,
+   "mcc": 0.4187,
+   "accuracy_ci": [
+    0.7136,
+    0.8195
+   ]
+  },
+  "B_51": {
+   "tp": 15,
+   "tn": 58,
+   "fp": 1,
+   "fn": 26,
+   "n": 100,
+   "accuracy": 0.73,
+   "balanced_accuracy": 0.6745,
+   "precision": 0.9375,
+   "recall": 0.3659,
+   "specificity": 0.9831,
+   "f1": 0.5263,
+   "mcc": 0.4681,
+   "accuracy_ci": [
+    0.6357,
+    0.8073
+   ]
+  }
+ }
+}

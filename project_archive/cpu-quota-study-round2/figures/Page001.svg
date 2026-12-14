@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="24" y="34" font-size="19" font-weight="bold" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" fill="#111">Figure 1. Experiment system structure (round 2)</text>
+<text x="24" y="55" font-size="12" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" fill="#555">One workload thread pinned to vCPU0 inside a two-level cgroup; controller, stat monitor and tracing stay outside the limited cgroup.</text>
+<rect x="40" y="90" width="250" height="70" rx="6" fill="#e8eef7" stroke="#33415c" stroke-width="1.2"/>
+<text x="165" y="112" font-size="13" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#10233b">Host: KVM vCPU0</text>
+<text x="165" y="130" font-size="11" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3d5a80">single thread, pinned</text>
+<rect x="40" y="200" width="250" height="80" rx="6" fill="#dbe7f3" stroke="#33415c" stroke-width="1.2"/>
+<text x="165" y="222" font-size="13" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#10233b">cgroup v2  /cqstudy2</text>
+<text x="165" y="240" font-size="11" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3d5a80">parent: 50000 100000</text>
+<rect x="40" y="310" width="250" height="80" rx="6" fill="#cfe0f2" stroke="#33415c" stroke-width="1.2"/>
+<text x="165" y="332" font-size="13" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#10233b">child cgroup</text>
+<text x="165" y="350" font-size="11" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3d5a80">25000 50000</text>
+<rect x="40" y="420" width="250" height="80" rx="6" fill="#c3d9ee" stroke="#33415c" stroke-width="1.2"/>
+<text x="165" y="442" font-size="13" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#10233b">cpu_load2 process</text>
+<text x="165" y="460" font-size="11" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3d5a80">warmup 3 s + measure 5 s</text>
+<line x1="165" y1="160" x2="165" y2="200" stroke="#33415c" stroke-width="1.4"/>
+<line x1="165" y1="280" x2="165" y2="310" stroke="#33415c" stroke-width="1.4"/>
+<line x1="165" y1="390" x2="165" y2="420" stroke="#33415c" stroke-width="1.4"/>
+<rect x="360" y="90" width="260" height="90" rx="6" fill="#fff3d6" stroke="#33415c" stroke-width="1.2"/>
+<text x="490" y="112" font-size="13" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#10233b">controller2.py</text>
+<text x="490" y="130" font-size="11" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3d5a80">creates cgroups, sets cpu.max</text>
+<rect x="360" y="210" width="260" height="90" rx="6" fill="#fff3d6" stroke="#33415c" stroke-width="1.2"/>
+<text x="490" y="232" font-size="13" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#10233b">stat monitor (1 ms)</text>
+<text x="490" y="250" font-size="11" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3d5a80">reads parent/child cpu.stat</text>
+<rect x="360" y="330" width="260" height="90" rx="6" fill="#fff3d6" stroke="#33415c" stroke-width="1.2"/>
+<text x="490" y="352" font-size="13" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#10233b">tracefs instance</text>
+<text x="490" y="370" font-size="11" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3d5a80">sched_switch / sched_wakeup</text>
+<rect x="360" y="450" width="260" height="90" rx="6" fill="#fff3d6" stroke="#33415c" stroke-width="1.2"/>
+<text x="490" y="472" font-size="13" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#10233b">loadgen (Phase 11)</text>
+<text x="490" y="490" font-size="11" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3d5a80">open-loop, runs on vCPU1</text>
+<rect x="680" y="90" width="270" height="130" rx="6" fill="#eef2f7" stroke="#33415c" stroke-width="1.2"/>
+<text x="815" y="112" font-size="13" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#10233b">vCPU1</text>
+<text x="815" y="130" font-size="11" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3d5a80">controller / monitor / generator</text>
+<rect x="680" y="260" width="270" height="130" rx="6" fill="#eef2f7" stroke="#33415c" stroke-width="1.2"/>
+<text x="815" y="282" font-size="12" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#10233b">Sample record</text>
+<text x="815" y="300" font-size="11" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3d5a80">CLOCK_MONOTONIC_RAW + thread CPU time</text>
+<rect x="680" y="430" width="270" height="110" rx="6" fill="#eef2f7" stroke="#33415c" stroke-width="1.2"/>
+<text x="815" y="452" font-size="12" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#10233b">Phase timeline</text>
+<text x="815" y="470" font-size="11" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" text-anchor="middle" fill="#3d5a80">warmup 3 s -> idle 0 ms -> measure 5 s</text>
+<text x="40" y="560" font-size="12" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" fill="#333">Strategies A-F/G change how the two cgroups and the workload are (re)created; strategy G writes the parent quota late to shift the refill phase.</text>
+<text x="40" y="582" font-size="12" font-family="DejaVu Sans, Helvetica, Arial, sans-serif" fill="#333">All limits are applied only to /sys/fs/cgroup/cqstudy2/*; no system-wide setting is modified.</text>
+</svg>

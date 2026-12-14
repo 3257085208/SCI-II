@@ -1,0 +1,11 @@
+stab_keep_parent_00 keep_parent rc=0 pred=HIGH_STALL lead=280615694
+stab_keep_parent_01 keep_parent rc=0 pred=LOW_STALL lead=242829504
+stab_keep_parent_02 keep_parent rc=0 pred=LOW_STALL lead=238417466
+stab_keep_parent_03 keep_parent rc=0 pred=LOW_STALL lead=242236389
+stab_keep_parent_04 keep_parent rc=0 pred=LOW_STALL lead=243092764
+stab_keep_parent_05 keep_parent rc=0 pred=LOW_STALL lead=251881332
+stab_keep_parent_06 keep_parent rc=0 pred=HIGH_STALL lead=286215034
+stab_keep_parent_07 keep_parent rc=0 pred=HIGH_STALL lead=242272218
+stab_keep_parent_08 keep_parent rc=0 pred=LOW_STALL lead=265641612
+stab_keep_parent_09 keep_parent rc=0 pred=LOW_STALL lead=271042571
+DONE keep_parent 10 / 10

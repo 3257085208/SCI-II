@@ -1,0 +1,104 @@
+{
+ "name": "p8_screen",
+ "seed": 8001,
+ "cpu": 0,
+ "monitor_cpu": 1,
+ "cases": [
+  {
+   "case": "A_fresh",
+   "strategy": "A",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 10
+  },
+  {
+   "case": "B_keep_parent",
+   "strategy": "B",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 10
+  },
+  {
+   "case": "C_keep_all",
+   "strategy": "C",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 10
+  },
+  {
+   "case": "D_cycles",
+   "strategy": "D",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "cycles": 2,
+   "repeat": 10
+  },
+  {
+   "case": "F_wait0",
+   "strategy": "F",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 10,
+   "wait_ms": 0
+  },
+  {
+   "case": "F_wait50",
+   "strategy": "F",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 10,
+   "wait_ms": 50
+  },
+  {
+   "case": "G_late10",
+   "strategy": "G",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 10,
+   "late_ms": 10
+  },
+  {
+   "case": "G_late30",
+   "strategy": "G",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 10,
+   "late_ms": 30
+  },
+  {
+   "case": "G_late60",
+   "strategy": "G",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 10,
+   "late_ms": 60
+  }
+ ]
+}

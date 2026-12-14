@@ -1,0 +1,6 @@
+1797155035.396 plan=configs/phase4_periods.json runs=3 period=P4T
+1797155158.560 run r0000 case=T49p9 block=0 pos=0 status=ok dur=123.2s
+1797155281.741 run r0001 case=T50 block=0 pos=1 status=ok dur=123.2s
+1797155404.904 run r0002 case=T50p1 block=0 pos=2 status=ok dur=123.2s
+1797155404.905 DONE ok=3 fail=0
+runs 3 seconds 372

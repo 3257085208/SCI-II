@@ -1,0 +1,11 @@
+stab_fresh_00 fresh rc=0 pred=HIGH_STALL lead=234945009
+stab_fresh_01 fresh rc=0 pred=HIGH_STALL lead=267459934
+stab_fresh_02 fresh rc=0 pred=HIGH_STALL lead=264493710
+stab_fresh_03 fresh rc=0 pred=LOW_STALL lead=241892827
+stab_fresh_04 fresh rc=0 pred=HIGH_STALL lead=269014072
+stab_fresh_05 fresh rc=0 pred=LOW_STALL lead=245967171
+stab_fresh_06 fresh rc=0 pred=LOW_STALL lead=237845222
+stab_fresh_07 fresh rc=0 pred=LOW_STALL lead=264883647
+stab_fresh_08 fresh rc=0 pred=LOW_STALL lead=239618631
+stab_fresh_09 fresh rc=0 pred=LOW_STALL lead=256528510
+DONE fresh 10 / 10

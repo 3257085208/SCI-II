@@ -1,0 +1,5 @@
+1797150135.743 plan=configs/phase10_long.json seed=10004 runs=3
+1797150168.851 run r0000 strat=D case=long030 status=ok dur=33.1s
+1797150231.974 run r0001 strat=D case=long060 status=ok dur=63.1s
+1797150355.206 run r0002 strat=D case=long120 status=ok dur=123.2s
+1797150355.206 DONE ok=3 fail=0

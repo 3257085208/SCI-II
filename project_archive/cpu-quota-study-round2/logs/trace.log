@@ -1,0 +1,70 @@
+{"id": "nt1", "pid": 3686371, "tracing": false, "mono_minus_raw_start_ns": 38046274, "mono_minus_raw_end_ns": 38046196, "rc": 0, "stderr": ""}
+{"id": "nt2", "pid": 3686379, "tracing": false, "mono_minus_raw_start_ns": 38046320, "mono_minus_raw_end_ns": 38046500, "rc": 0, "stderr": ""}
+{"id": "nt3", "pid": 3686397, "tracing": false, "mono_minus_raw_start_ns": 38046212, "mono_minus_raw_end_ns": 38045633, "rc": 0, "stderr": ""}
+{"id": "tr1", "pid": 3686400, "tracing": true, "mono_minus_raw_start_ns": 38045740, "late_ms": 0, "mono_minus_raw_end_ns": 38045038, "rc": 0, "stderr": ""}
+{"id": "tr2", "pid": 3686414, "tracing": true, "mono_minus_raw_start_ns": 38044682, "late_ms": 0, "mono_minus_raw_end_ns": 38045659, "rc": 0, "stderr": ""}
+{"id": "tr3", "pid": 3686421, "tracing": true, "mono_minus_raw_start_ns": 38044018, "late_ms": 10, "mono_minus_raw_end_ns": 38045397, "rc": 0, "stderr": ""}
+{"id": "tr4", "pid": 3686430, "tracing": true, "mono_minus_raw_start_ns": 38045939, "late_ms": 10, "mono_minus_raw_end_ns": 38045852, "rc": 0, "stderr": ""}
+{"id": "tr5", "pid": 3686432, "tracing": true, "mono_minus_raw_start_ns": 38045452, "late_ms": 20, "mono_minus_raw_end_ns": 38044607, "rc": 0, "stderr": ""}
+{"id": "tr6", "pid": 3686439, "tracing": true, "mono_minus_raw_start_ns": 38045960, "late_ms": 20, "mono_minus_raw_end_ns": 38046082, "rc": 0, "stderr": ""}
+Traceback (most recent call last):
+  File "/root/cpu-quota-study-round2/analysis/trace_analyze.py", line 58, in <module>
+    main()
+  File "/root/cpu-quota-study-round2/analysis/trace_analyze.py", line 38, in main
+    _, tr, tc, mk = load(os.path.join(rd, 'load'))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cpu-quota-study-round2/analysis/patterns.py", line 15, in load
+    for line in open(os.path.join(rd, 'load.meta')):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'traces/trace_1/load/load.meta'
+Traceback (most recent call last):
+  File "/root/cpu-quota-study-round2/analysis/trace_analyze.py", line 58, in <module>
+    main()
+  File "/root/cpu-quota-study-round2/analysis/trace_analyze.py", line 38, in main
+    _, tr, tc, mk = load(os.path.join(rd, 'load'))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cpu-quota-study-round2/analysis/patterns.py", line 15, in load
+    for line in open(os.path.join(rd, 'load.meta')):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'traces/trace_2/load/load.meta'
+Traceback (most recent call last):
+  File "/root/cpu-quota-study-round2/analysis/trace_analyze.py", line 58, in <module>
+    main()
+  File "/root/cpu-quota-study-round2/analysis/trace_analyze.py", line 38, in main
+    _, tr, tc, mk = load(os.path.join(rd, 'load'))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cpu-quota-study-round2/analysis/patterns.py", line 15, in load
+    for line in open(os.path.join(rd, 'load.meta')):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'traces/trace_3/load/load.meta'
+Traceback (most recent call last):
+  File "/root/cpu-quota-study-round2/analysis/trace_analyze.py", line 58, in <module>
+    main()
+  File "/root/cpu-quota-study-round2/analysis/trace_analyze.py", line 38, in main
+    _, tr, tc, mk = load(os.path.join(rd, 'load'))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cpu-quota-study-round2/analysis/patterns.py", line 15, in load
+    for line in open(os.path.join(rd, 'load.meta')):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'traces/trace_4/load/load.meta'
+Traceback (most recent call last):
+  File "/root/cpu-quota-study-round2/analysis/trace_analyze.py", line 58, in <module>
+    main()
+  File "/root/cpu-quota-study-round2/analysis/trace_analyze.py", line 38, in main
+    _, tr, tc, mk = load(os.path.join(rd, 'load'))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cpu-quota-study-round2/analysis/patterns.py", line 15, in load
+    for line in open(os.path.join(rd, 'load.meta')):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'traces/trace_5/load/load.meta'
+Traceback (most recent call last):
+  File "/root/cpu-quota-study-round2/analysis/trace_analyze.py", line 58, in <module>
+    main()
+  File "/root/cpu-quota-study-round2/analysis/trace_analyze.py", line 38, in main
+    _, tr, tc, mk = load(os.path.join(rd, 'load'))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/cpu-quota-study-round2/analysis/patterns.py", line 15, in load
+    for line in open(os.path.join(rd, 'load.meta')):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'traces/trace_6/load/load.meta'
+TRACEDONE

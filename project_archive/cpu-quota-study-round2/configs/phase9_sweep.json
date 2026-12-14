@@ -1,0 +1,118 @@
+{
+ "name": "p9_sweep",
+ "seed": 9001,
+ "cpu": 0,
+ "monitor_cpu": 1,
+ "cases": [
+  {
+   "case": "late00ms",
+   "strategy": "G",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 6,
+   "late_ms": 0
+  },
+  {
+   "case": "late05ms",
+   "strategy": "G",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 6,
+   "late_ms": 5
+  },
+  {
+   "case": "late10ms",
+   "strategy": "G",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 6,
+   "late_ms": 10
+  },
+  {
+   "case": "late15ms",
+   "strategy": "G",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 6,
+   "late_ms": 15
+  },
+  {
+   "case": "late20ms",
+   "strategy": "G",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 6,
+   "late_ms": 20
+  },
+  {
+   "case": "late25ms",
+   "strategy": "G",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 6,
+   "late_ms": 25
+  },
+  {
+   "case": "late30ms",
+   "strategy": "G",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 6,
+   "late_ms": 30
+  },
+  {
+   "case": "late35ms",
+   "strategy": "G",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 6,
+   "late_ms": 35
+  },
+  {
+   "case": "late40ms",
+   "strategy": "G",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 6,
+   "late_ms": 40
+  },
+  {
+   "case": "late45ms",
+   "strategy": "G",
+   "parent_max": "50000 100000",
+   "child_max": "25000 50000",
+   "warmup_ms": 3000,
+   "idle_ms": 0,
+   "measure_ms": 5000,
+   "repeat": 6,
+   "late_ms": 45
+  }
+ ]
+}

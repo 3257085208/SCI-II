@@ -1,0 +1,7 @@
+1797146883.828 plan=configs/smoke.json seed=1 runs=4
+1797146886.427 run r0000 strat=D case=D_smoke status=ok dur=2.6s
+1797146888.028 run r0001 strat=A case=A_smoke status=ok dur=1.6s
+1797146889.652 run r0002 strat=G case=G_smoke status=ok dur=1.6s
+1797146889.794 ERROR r0003 E: OSError(95, 'Operation not supported')
+1797146889.794 run r0003 strat=E case=E_smoke status=error dur=0.1s
+1797146889.794 DONE ok=3 fail=1

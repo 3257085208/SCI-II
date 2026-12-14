@@ -1,0 +1,5 @@
+runs=60
+  G asym: 2
+  G long: 2
+  G normal: 41
+  G triple: 15

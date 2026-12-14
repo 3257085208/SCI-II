@@ -1,0 +1,110 @@
+{
+ "run_id": "r0018",
+ "index": 18,
+ "spec": {
+  "case": "child51pct",
+  "strategy": "A",
+  "parent_max": "50000 100000",
+  "child_max": "25500 50000",
+  "warmup_ms": 3000,
+  "idle_ms": 0,
+  "measure_ms": 5000,
+  "repeat": 3,
+  "rep": 1,
+  "order": 18
+ },
+ "strategy": "A",
+ "kernel": "6.18.37-x64v3-xanmod1",
+ "started_wall": "2026-12-13T15:58:24+0800",
+ "cgroup_reused": false,
+ "effective": {
+  "parent_cpu_max": "50000 100000",
+  "child_cpu_max": "25500 50000"
+ },
+ "pid": 3683822,
+ "stdout": "{\"ok\":1,\"samples\":14224,\"work\":1485045760,\"iters\":65536,\"ns_per_iter\":2.1910,\"meas_wall_ns\":5000068854,\"meas_cpu_ns\":2499418785,\"timer_avg_ns\":1021,\"checksum\":8946606487746901466}",
+ "stderr": "",
+ "returncode": 0,
+ "parent_stat": {
+  "before": {
+   "usage_usec": 0,
+   "user_usec": 0,
+   "system_usec": 0,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "after": {
+   "usage_usec": 4033953,
+   "user_usec": 3990815,
+   "system_usec": 43137,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 83,
+   "nr_throttled": 80,
+   "throttled_usec": 3691205,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  }
+ },
+ "child_stat": {
+  "before": {
+   "usage_usec": 0,
+   "user_usec": 0,
+   "system_usec": 0,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "after": {
+   "usage_usec": 4033953,
+   "user_usec": 3990814,
+   "system_usec": 43138,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 164,
+   "nr_throttled": 20,
+   "throttled_usec": 319906,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  }
+ },
+ "proc_stat": {
+  "before": {
+   "user": 19608229,
+   "nice": 418,
+   "system": 29943875,
+   "idle": 1166229368,
+   "iowait": 6620749,
+   "irq": 3166496,
+   "softirq": 4722313,
+   "steal": 257849,
+   "guest": 0,
+   "guest_nice": 0,
+   "ctxt": 1487031321
+  },
+  "after": {
+   "user": 19608739,
+   "nice": 418,
+   "system": 29943928,
+   "idle": 1166230359,
+   "iowait": 6620810,
+   "irq": 3166508,
+   "softirq": 4722319,
+   "steal": 257850,
+   "guest": 0,
+   "guest_nice": 0,
+   "ctxt": 1487046788
+  }
+ },
+ "status": "ok",
+ "duration_s": 8.32
+}

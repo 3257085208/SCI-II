@@ -1,0 +1,8 @@
+{"id": "a1", "pid": 3690376, "tracing": true, "mono_minus_raw_start_ns": 38045633, "mono_minus_raw_end_ns": 38044884, "rc": 0, "stderr": ""}
+{"id": "a2", "pid": 3690380, "tracing": true, "mono_minus_raw_start_ns": 38045550, "mono_minus_raw_end_ns": 38044182, "rc": 0, "stderr": ""}
+{"id": "b1", "pid": 3690391, "tracing": true, "mono_minus_raw_start_ns": 38045532, "mono_minus_raw_end_ns": 38044683, "rc": 0, "stderr": ""}
+{"id": "b2", "pid": 3690401, "tracing": true, "mono_minus_raw_start_ns": 38045822, "mono_minus_raw_end_ns": 38045563, "rc": 0, "stderr": ""}
+{"id": "b3", "pid": 3690404, "tracing": true, "mono_minus_raw_start_ns": 38045055, "mono_minus_raw_end_ns": 38044748, "rc": 0, "stderr": ""}
+{"id": "c1", "pid": 3690409, "tracing": true, "mono_minus_raw_start_ns": 38045296, "mono_minus_raw_end_ns": 38044506, "rc": 0, "stderr": ""}
+{"id": "c2", "pid": 3690412, "tracing": true, "mono_minus_raw_start_ns": 38044949, "mono_minus_raw_end_ns": 38045072, "rc": 0, "stderr": ""}
+TRACE3DONE

@@ -1,0 +1,84 @@
+{
+ "window": {
+  "inside_n": 91,
+  "inside_high": 72,
+  "inside_rate": 0.7912,
+  "outside_n": 149,
+  "outside_high": 0,
+  "outside_rate": 0.0,
+  "diff": 0.7912,
+  "rr": Infinity,
+  "rr_ci": [
+   Infinity,
+   Infinity
+  ],
+  "fisher_p": 1.3914442401856228e-12
+ },
+ "periods_B": {
+  "P1": {
+   "n": 26,
+   "high": 12,
+   "accuracy": 1.0
+  },
+  "P2": {
+   "n": 38,
+   "high": 15,
+   "accuracy": 1.0
+  },
+  "P3": {
+   "n": 36,
+   "high": 14,
+   "accuracy": 0.9167
+  }
+ },
+ "mcnemar_B": {
+  "b1_always_low": {
+   "proposed_only_correct": 41,
+   "baseline_only_correct": 3,
+   "p": 0.0
+  },
+  "b2_always_high": {
+   "proposed_only_correct": 56,
+   "baseline_only_correct": 0,
+   "p": 0.0
+  },
+  "b3_quota_ratio": {
+   "proposed_only_correct": 41,
+   "baseline_only_correct": 3,
+   "p": 0.0
+  },
+  "b4_parent_dominance": {
+   "proposed_only_correct": 8,
+   "baseline_only_correct": 3,
+   "p": 0.22656
+  },
+  "b5_warm_stall": {
+   "proposed_only_correct": 9,
+   "baseline_only_correct": 2,
+   "p": 0.06543
+  },
+  "b6_child_throttle": {
+   "proposed_only_correct": 27,
+   "baseline_only_correct": 3,
+   "p": 1e-05
+  }
+ },
+ "thresholds_note": "rate30/rate40/rate45 are stored per run; label flips are reported in the CSV",
+ "threshold_label_flips_B": {
+  "30.0": {
+   "agree": 91,
+   "n": 100,
+   "rate": 0.91
+  },
+  "40.0": {
+   "agree": 90,
+   "n": 100,
+   "rate": 0.9
+  },
+  "45.0": {
+   "agree": 83,
+   "n": 100,
+   "rate": 0.83
+  }
+ }
+}

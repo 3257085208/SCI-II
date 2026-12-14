@@ -1,0 +1,281 @@
+{
+ "P1": {
+  "n": 60,
+  "regimes": {
+   "pure_parent": {
+    "n": 17,
+    "rate35_mean": 6.99,
+    "max_mean": 51.3,
+    "stalls_mean": 6.9
+   },
+   "parent_leaning": {
+    "n": 8,
+    "rate35_mean": 3.48,
+    "max_mean": 36.2,
+    "stalls_mean": 13.3
+   },
+   "balanced": {
+    "n": 2,
+    "rate35_mean": 3.5,
+    "max_mean": 35.7,
+    "stalls_mean": 12.7
+   },
+   "child_leaning": {
+    "n": 33,
+    "rate35_mean": 0.0,
+    "max_mean": 26.3,
+    "stalls_mean": 13.6
+   }
+  },
+  "by_case": {
+   "A_50": {
+    "n": 15,
+    "rate35_mean": 0.0,
+    "rate35_median": 0.0,
+    "max_mean": 25.9,
+    "regimes": {
+     "pure_parent": 0,
+     "parent_leaning": 1,
+     "balanced": 0,
+     "child_leaning": 14
+    }
+   },
+   "B_51": {
+    "n": 15,
+    "rate35_mean": 3.25,
+    "rate35_median": 0.0,
+    "max_mean": 36.6,
+    "regimes": {
+     "pure_parent": 2,
+     "parent_leaning": 7,
+     "balanced": 2,
+     "child_leaning": 4
+    }
+   },
+   "C_parent_only": {
+    "n": 15,
+    "rate35_mean": 6.99,
+    "rate35_median": 7.0,
+    "max_mean": 51.7,
+    "regimes": {
+     "pure_parent": 15,
+     "parent_leaning": 0,
+     "balanced": 0,
+     "child_leaning": 0
+    }
+   },
+   "D_child_only": {
+    "n": 15,
+    "rate35_mean": 0.0,
+    "rate35_median": 0.0,
+    "max_mean": 25.7,
+    "regimes": {
+     "pure_parent": 0,
+     "parent_leaning": 0,
+     "balanced": 0,
+     "child_leaning": 15
+    }
+   }
+  },
+  "switch": {
+   "n": 56,
+   "in_warmup": 56,
+   "in_measure": 0,
+   "never": 4
+  },
+  "predict": {
+   "tp": 22,
+   "fp": 0,
+   "fn": 0,
+   "tn": 38,
+   "sensitivity": 1.0,
+   "specificity": 1.0
+  }
+ },
+ "P2": {
+  "n": 60,
+  "regimes": {
+   "pure_parent": {
+    "n": 21,
+    "rate35_mean": 6.98,
+    "max_mean": 51.8,
+    "stalls_mean": 7.5
+   },
+   "parent_leaning": {
+    "n": 6,
+    "rate35_mean": 4.58,
+    "max_mean": 37.9,
+    "stalls_mean": 12.9
+   },
+   "balanced": {
+    "n": 4,
+    "rate35_mean": 0.28,
+    "max_mean": 35.7,
+    "stalls_mean": 14.2
+   },
+   "child_leaning": {
+    "n": 29,
+    "rate35_mean": 0.0,
+    "max_mean": 25.9,
+    "stalls_mean": 14.0
+   }
+  },
+  "by_case": {
+   "A_50": {
+    "n": 15,
+    "rate35_mean": 0.0,
+    "rate35_median": 0.0,
+    "max_mean": 25.7,
+    "regimes": {
+     "pure_parent": 0,
+     "parent_leaning": 0,
+     "balanced": 1,
+     "child_leaning": 14
+    }
+   },
+   "B_51": {
+    "n": 15,
+    "rate35_mean": 4.68,
+    "rate35_median": 6.8,
+    "max_mean": 43.1,
+    "regimes": {
+     "pure_parent": 6,
+     "parent_leaning": 6,
+     "balanced": 3,
+     "child_leaning": 0
+    }
+   },
+   "C_parent_only": {
+    "n": 15,
+    "rate35_mean": 7.0,
+    "rate35_median": 7.0,
+    "max_mean": 52.4,
+    "regimes": {
+     "pure_parent": 15,
+     "parent_leaning": 0,
+     "balanced": 0,
+     "child_leaning": 0
+    }
+   },
+   "D_child_only": {
+    "n": 15,
+    "rate35_mean": 0.0,
+    "rate35_median": 0.0,
+    "max_mean": 26.0,
+    "regimes": {
+     "pure_parent": 0,
+     "parent_leaning": 0,
+     "balanced": 0,
+     "child_leaning": 15
+    }
+   }
+  },
+  "switch": {
+   "n": 58,
+   "in_warmup": 53,
+   "in_measure": 5,
+   "never": 2
+  },
+  "predict": {
+   "tp": 25,
+   "fp": 0,
+   "fn": 0,
+   "tn": 35,
+   "sensitivity": 1.0,
+   "specificity": 1.0
+  }
+ },
+ "ALL": {
+  "n": 120,
+  "regimes": {
+   "pure_parent": {
+    "n": 38,
+    "rate35_mean": 6.99,
+    "max_mean": 51.6,
+    "stalls_mean": 7.2
+   },
+   "parent_leaning": {
+    "n": 14,
+    "rate35_mean": 3.95,
+    "max_mean": 36.9,
+    "stalls_mean": 13.1
+   },
+   "balanced": {
+    "n": 6,
+    "rate35_mean": 1.35,
+    "max_mean": 35.7,
+    "stalls_mean": 13.7
+   },
+   "child_leaning": {
+    "n": 62,
+    "rate35_mean": 0.0,
+    "max_mean": 26.1,
+    "stalls_mean": 13.8
+   }
+  },
+  "by_case": {
+   "A_50": {
+    "n": 30,
+    "rate35_mean": 0.0,
+    "rate35_median": 0.0,
+    "max_mean": 25.8,
+    "regimes": {
+     "pure_parent": 0,
+     "parent_leaning": 1,
+     "balanced": 1,
+     "child_leaning": 28
+    }
+   },
+   "B_51": {
+    "n": 30,
+    "rate35_mean": 3.97,
+    "rate35_median": 6.8,
+    "max_mean": 39.8,
+    "regimes": {
+     "pure_parent": 8,
+     "parent_leaning": 13,
+     "balanced": 5,
+     "child_leaning": 4
+    }
+   },
+   "C_parent_only": {
+    "n": 30,
+    "rate35_mean": 7.0,
+    "rate35_median": 7.0,
+    "max_mean": 52.1,
+    "regimes": {
+     "pure_parent": 30,
+     "parent_leaning": 0,
+     "balanced": 0,
+     "child_leaning": 0
+    }
+   },
+   "D_child_only": {
+    "n": 30,
+    "rate35_mean": 0.0,
+    "rate35_median": 0.0,
+    "max_mean": 25.8,
+    "regimes": {
+     "pure_parent": 0,
+     "parent_leaning": 0,
+     "balanced": 0,
+     "child_leaning": 30
+    }
+   }
+  },
+  "switch": {
+   "n": 114,
+   "in_warmup": 109,
+   "in_measure": 5,
+   "never": 6
+  },
+  "predict": {
+   "tp": 47,
+   "fp": 0,
+   "fn": 0,
+   "tn": 73,
+   "sensitivity": 1.0,
+   "specificity": 1.0
+  }
+ }
+}
