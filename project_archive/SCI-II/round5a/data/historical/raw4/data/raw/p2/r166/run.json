@@ -1,0 +1,118 @@
+{
+ "run_id": "r166",
+ "index": 76,
+ "spec": {
+  "case": "F_parent_only",
+  "parent_max": "50000 100000",
+  "child_max": "max 100000",
+  "run_id": "r166",
+  "block": 7,
+  "pos": 6,
+  "period": "P2",
+  "warmup_ms": 3000,
+  "measure_ms": 10000
+ },
+ "kernel": "6.18.37-x64v3-xanmod1",
+ "started_wall": "2026-12-13T18:58:53+0800",
+ "effective": {
+  "parent_cpu_max": "50000 100000",
+  "child_cpu_max": "max 100000",
+  "parent_burst": "0",
+  "child_burst": "0"
+ },
+ "pid": 3692974,
+ "stdout": "{\"ok\":1,\"samples\":28598,\"work\":2443444224,\"iters\":65536,\"ns_per_iter\":3.3755,\"meas_wall_ns\":10000067293,\"meas_cpu_ns\":4998584027,\"timer_avg_ns\":1143,\"checksum\":8954115862401611913}",
+ "stderr": "",
+ "returncode": 0,
+ "proc_stat": {
+  "before": {
+   "user": 20046792,
+   "nice": 4646,
+   "system": 29992200,
+   "idle": 1167846021,
+   "iowait": 6646304,
+   "irq": 3179185,
+   "softirq": 4731714,
+   "steal": 259262,
+   "guest": 0,
+   "guest_nice": 0,
+   "ctxt": 1500947802
+  },
+  "after": {
+   "user": 20047649,
+   "nice": 4646,
+   "system": 29992281,
+   "idle": 1167847645,
+   "iowait": 6646318,
+   "irq": 3179204,
+   "softirq": 4731722,
+   "steal": 259263,
+   "guest": 0,
+   "guest_nice": 0,
+   "ctxt": 1500971621
+  }
+ },
+ "nr_migrations": 2,
+ "parent_stat": {
+  "before": {
+   "usage_usec": 0,
+   "user_usec": 0,
+   "system_usec": 0,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "after": {
+   "usage_usec": 6526418,
+   "user_usec": 6450170,
+   "system_usec": 76248,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 131,
+   "nr_throttled": 130,
+   "throttled_usec": 6452701,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  }
+ },
+ "child_stat": {
+  "before": {
+   "usage_usec": 0,
+   "user_usec": 0,
+   "system_usec": 0,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  },
+  "after": {
+   "usage_usec": 6526418,
+   "user_usec": 6450170,
+   "system_usec": 76248,
+   "nice_usec": 0,
+   "core_sched.force_idle_usec": 0,
+   "nr_periods": 0,
+   "nr_throttled": 0,
+   "throttled_usec": 0,
+   "nr_bursts": 0,
+   "burst_usec": 0
+  }
+ },
+ "beacon": {
+  "mono_start_ns": 6170916084386855,
+  "mono_meas_start_ns": 6170919108538852,
+  "raw_start": 6170916070459297,
+  "raw_meas_start": 6170919070491421
+ },
+ "prediction_status": "early",
+ "prediction_lead_ns": 233731809,
+ "status": "ok",
+ "duration_s": 13.09
+}
