@@ -1,0 +1,14 @@
+[2026-12-13T02:12:49+08:00] === RECHECK GROUP B cpu=host ===
+8:bash /mnt/vb/linux_bench2.sh
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+[2026-12-13T02:20:10+08:00] qemu exited rc=0
+[2026-12-13T02:20:10+08:00] collected 19 files
+[2026-12-13T02:20:25+08:00] === RECHECK GROUP C cpu=host,kvm=off,hypervisor=off ===
+8:bash /mnt/vb/linux_bench2.sh
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+[2026-12-13T02:28:03+08:00] qemu exited rc=0
+[2026-12-13T02:28:03+08:00] collected 19 files
+[2026-12-13T02:28:03+08:00] === RECHECK DONE ===
+RECHECK_ALL_DONE

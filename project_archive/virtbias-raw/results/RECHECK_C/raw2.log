@@ -1,0 +1,64 @@
+[2026-12-12T18:22:40+00:00] === RECHECK tag=C ===
+nproc=4 virt=qemu hvflag=0
+hv_leaf:       hypervisor guest status                 = false
+dmi=QEMU Standard PC (Q35 + ICH9, 2009)
+7z: 7-Zip (z) 25.01 (x64) : Copyright (c) 1999-2025 Igor Pavlov : 2025-08-03
+0.13 0.07 0.02 1/162 848
+### WARMUP (discarded)
+[2026-12-12T18:24:08+00:00] warmup done steal=0 idle=69473 user=13520 sys=1368
+### 7Z BENCH mmt1 (Tot=MIPS rating) x3
+  rep1 mmt1_Tot=4379 full=Tot:             100   4379   4379
+[2026-12-12T18:24:48+00:00]   r1 1 steal=0 idle=81327 user=17442 sys=1390
+  rep2 mmt1_Tot=4387 full=Tot:             100   4388   4387
+[2026-12-12T18:25:27+00:00]   r1 2 steal=0 idle=93165 user=21360 sys=1414
+  rep3 mmt1_Tot=4490 full=Tot:             100   4499   4490
+[2026-12-12T18:26:06+00:00]   r1 3 steal=0 idle=104693 user=25170 sys=1441
+### 7Z BENCH mmt4 x3
+  rep1 mmt4_Tot=20738 full=Tot:             372   5564  20738
+[2026-12-12T18:26:29+00:00]   r4 1 steal=0 idle=105879 user=32916 sys=1520
+  rep2 mmt4_Tot=21108 full=Tot:             378   5567  21108
+[2026-12-12T18:26:51+00:00]   r4 2 steal=0 idle=106856 user=40665 sys=1585
+  rep3 mmt4_Tot=21603 full=Tot:             378   5699  21603
+[2026-12-12T18:27:13+00:00]   r4 3 steal=0 idle=107785 user=48279 sys=1634
+### COMPRESS 128MiB -mx=5 -mmt=4 x3
+  rep1 COMPRESS_WALL_MS=9391
+[2026-12-12T18:27:22+00:00]   cmp 1 steal=0 idle=110222 user=49492 sys=1690
+  rep2 COMPRESS_WALL_MS=9436
+[2026-12-12T18:27:32+00:00]   cmp 2 steal=0 idle=112681 user=50699 sys=1758
+  rep3 COMPRESS_WALL_MS=9316
+[2026-12-12T18:27:41+00:00]   cmp 3 steal=0 idle=115112 user=51851 sys=1833
+### ENCRYPT AES-256 -mx=1 x3
+  rep1 ENCRYPT_WALL_MS=354
+[2026-12-12T18:27:41+00:00]   enc 1 steal=0 idle=115133 user=51970 sys=1839
+  rep2 ENCRYPT_WALL_MS=342
+[2026-12-12T18:27:42+00:00]   enc 2 steal=0 idle=115146 user=52091 sys=1846
+  rep3 ENCRYPT_WALL_MS=345
+[2026-12-12T18:27:42+00:00]   enc 3 steal=0 idle=115160 user=52212 sys=1852
+### FIXED COMPUTE 1 proc x3
+  rep1 COMPUTE_WALL_MS=527
+[2026-12-12T18:27:43+00:00]   fc 1 steal=0 idle=115320 user=52264 sys=1855
+  rep2 COMPUTE_WALL_MS=472
+[2026-12-12T18:27:43+00:00]   fc 2 steal=0 idle=115464 user=52310 sys=1856
+  rep3 COMPUTE_WALL_MS=472
+[2026-12-12T18:27:44+00:00]   fc 3 steal=0 idle=115607 user=52356 sys=1858
+### OPENSSL AES-256-CBC t=1 x3
+  rep1 Doing AES-256-CBC ops for 3s on 16384 size blocks: 198771 AES-256-CBC ops in 2.99s
+  rep1 AES-256-CBC    1089185.31k
+[2026-12-12T18:27:47+00:00]   aes 1 steal=0 idle=116515 user=52657 sys=1862
+  rep2 Doing AES-256-CBC ops for 3s on 16384 size blocks: 197309 AES-256-CBC ops in 3.00s
+  rep2 AES-256-CBC    1077570.22k
+[2026-12-12T18:27:50+00:00]   aes 2 steal=0 idle=117418 user=52958 sys=1864
+  rep3 Doing AES-256-CBC ops for 3s on 16384 size blocks: 197626 AES-256-CBC ops in 3.00s
+  rep3 AES-256-CBC    1079301.46k
+[2026-12-12T18:27:53+00:00]   aes 3 steal=0 idle=118320 user=53259 sys=1864
+### OPENSSL SHA256 t=1 x3
+  rep1 Doing sha256 ops for 3s on 16384 size blocks: 333551 sha256 ops in 3.00s
+  rep1 sha256         1821633.19k
+[2026-12-12T18:27:56+00:00]   sha 1 steal=0 idle=119221 user=53560 sys=1865
+  rep2 Doing sha256 ops for 3s on 16384 size blocks: 336246 sha256 ops in 3.00s
+  rep2 sha256         1836351.49k
+[2026-12-12T18:27:59+00:00]   sha 2 steal=0 idle=120124 user=53860 sys=1866
+  rep3 Doing sha256 ops for 3s on 16384 size blocks: 327945 sha256 ops in 3.00s
+  rep3 sha256         1791016.96k
+[2026-12-12T18:28:02+00:00]   sha 3 steal=0 idle=121027 user=54162 sys=1867
+[2026-12-12T18:28:02+00:00] === RECHECK END tag=C ===

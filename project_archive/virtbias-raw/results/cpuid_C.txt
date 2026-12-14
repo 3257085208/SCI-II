@@ -1,0 +1,41 @@
+SSH_FAIL after 300s
+[  137.417637] cloud-init[557]: Your identification has been saved in /etc/ssh/ssh_host_ecdsa_key
+[  137.418183] cloud-init[557]: Your public key has been saved in /etc/ssh/ssh_host_ecdsa_key.pub
+[  137.418971] cloud-init[557]: The key fingerprint is:
+[  137.419682] cloud-init[557]: SHA256:hQpqxFxFxjWv+KMd6fQENM0miN+zNx/3myXRnV6vPzs root@vbprobe
+[  137.421660] cloud-init[557]: The key's randomart image is:
+[  137.422514] cloud-init[557]: +---[ECDSA 256]---+
+[  137.423166] cloud-init[557]: |    .++.o        |
+[  137.423208] cloud-init[557]: | o . o.. *       |
+[  137.423224] cloud-init[557]: |  + o . = *      |
+[  137.423237] cloud-init[557]: | . . o = *     .o|
+[  137.423250] cloud-init[557]: |  o   + S     ..+|
+[  137.423265] cloud-init[557]: | .     . =    ..o|
+[  137.423331] cloud-init[557]: |        B + . o.o|
+[  137.423376] cloud-init[557]: |       = * o o Eo|
+[  137.423393] cloud-init[557]: |      . o . . .=B|
+[  137.423408] cloud-init[557]: +----[SHA256]-----+
+[  137.423422] cloud-init[557]: Generating public/private ed25519 key pair.
+[  137.423437] cloud-init[557]: Your identification has been saved in /etc/ssh/ssh_host_ed25519_key
+[  137.423451] cloud-init[557]: Your public key has been saved in /etc/ssh/ssh_host_ed25519_key.pub
+[  137.423464] cloud-init[557]: The key fingerprint is:
+[  137.423577] cloud-init[557]: SHA256:UwwfvAA6esW4++2iz14yHN7/0EhAKiiTs2mRo+Yxp2o root@vbprobe
+[  137.423621] cloud-init[557]: The key's randomart image is:
+[  137.423814] cloud-init[557]: +--[ED25519 256]--+
+[  137.423853] cloud-init[557]: |      ..o..      |
+[  137.423882] cloud-init[557]: | ... + o.+..     |
+[  137.423897] cloud-init[557]: |=+. = + ..+.     |
+[  137.423910] cloud-init[557]: |.*o. =   o.      |
+[  137.423924] cloud-init[557]: |+=..o . S .      |
+[  137.423939] cloud-init[557]: |+ =. + o o o     |
+[  137.423952] cloud-init[557]: | o  . = o o .    |
+[  137.423965] cloud-init[557]: |.E   o.= . .     |
+[  137.423977] cloud-init[557]: |o   .+=oo ...    |
+[  137.423990] cloud-init[557]: +----[SHA256]-----+
+[  137.424634] sh[787]: Completed socket interaction for boot stage final
+[[0;32m  OK  [0m] Reached target [0;1;39mcloud-init.target[0m - Cloud-init target.
+[!p]104[?7h[6n[32766;32766H[6n[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 vbprobe ttyS0
+
+vbprobe login: [  531.015187] clocksource: timekeeping watchdog on CPU1: hpet wd-wd read-back delay of 1625550ns
+[  531.026752] clocksource: wd-tsc-wd read-back delay of 1394150ns, clock-skew test skipped!

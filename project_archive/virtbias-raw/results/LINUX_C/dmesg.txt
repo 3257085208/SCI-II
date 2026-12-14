@@ -1,0 +1,7 @@
+[   12.839573] kvm_amd: TSC scaling supported
+[   12.844249] kvm_amd: Nested Virtualization enabled
+[   12.852221] kvm_amd: Nested Paging enabled
+[   12.860916] kvm_amd: LBR virtualization supported
+[   12.866234] kvm_amd: Virtual VMLOAD VMSAVE supported
+[   12.876300] kvm_amd: Virtual GIF supported
+[   12.876303] kvm_amd: Virtual NMI enabled

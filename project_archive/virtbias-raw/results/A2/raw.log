@@ -1,0 +1,67 @@
+[2026-12-13T02:28:56+08:00] === A RECHECK (warmup) ===
+CPU(s):                                  4
+Model name:                              AMD EPYC 9575F 64-Core Processor
+Virtualization:                          AMD-V
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+nproc=4 virt=kvm hvflag=4
+[2026-12-13T02:30:56+08:00] quiesced steal=5432724 idle=1827878643 user=20167960 sys=7959411
+### WARMUP (discarded)
+[2026-12-13T02:32:23+08:00] warmup done steal=5433926 idle=1827897852 user=20180248 sys=7959910
+### 7Z BENCH mmt1 x3
+  rep1 mmt1_Tot=4555 full=Tot:             100   4558   4555
+[2026-12-13T02:33:03+08:00]   a1 1 steal=5434354 idle=1827909621 user=20184091 sys=7960035
+  rep2 mmt1_Tot=4637 full=Tot:             100   4639   4637
+[2026-12-13T02:33:43+08:00]   a1 2 steal=5434796 idle=1827921231 user=20187871 sys=7960154
+  rep3 mmt1_Tot=4622 full=Tot:             100   4623   4622
+[2026-12-13T02:34:23+08:00]   a1 3 steal=5435248 idle=1827932921 user=20191690 sys=7960278
+### 7Z BENCH mmt4 x3
+  rep1 mmt4_Tot=20908 full=Tot:             369   5584  20908
+[2026-12-13T02:34:49+08:00]   a4 1 steal=5435721 idle=1827934533 user=20198801 sys=7960492
+  rep2 mmt4_Tot=20425 full=Tot:             367   5511  20425
+[2026-12-13T02:35:13+08:00]   a4 2 steal=5436316 idle=1827935864 user=20205951 sys=7960648
+  rep3 mmt4_Tot=21699 full=Tot:             368   5868  21699
+[2026-12-13T02:35:35+08:00]   a4 3 steal=5436726 idle=1827937113 user=20212961 sys=7960783
+### COMPRESS 128MiB -mx=5 -mmt=4 x3
+  rep1 COMPRESS_WALL_MS=9184
+[2026-12-13T02:35:44+08:00]   cmp 1 steal=5436952 idle=1827939505 user=20214068 sys=7960831
+  rep2 COMPRESS_WALL_MS=9243
+[2026-12-13T02:35:54+08:00]   cmp 2 steal=5437214 idle=1827941879 user=20215198 sys=7960879
+  rep3 COMPRESS_WALL_MS=9111
+[2026-12-13T02:36:03+08:00]   cmp 3 steal=5437474 idle=1827944224 user=20216309 sys=7960930
+### ENCRYPT AES-256 -mx=1 x3
+  rep1 ENCRYPT_WALL_MS=402
+[2026-12-13T02:36:03+08:00]   enc 1 steal=5437495 idle=1827944236 user=20216437 sys=7960933
+  rep2 ENCRYPT_WALL_MS=365
+[2026-12-13T02:36:04+08:00]   enc 2 steal=5437505 idle=1827944252 user=20216558 sys=7960937
+  rep3 ENCRYPT_WALL_MS=525
+[2026-12-13T02:36:04+08:00]   enc 3 steal=5437521 idle=1827944316 user=20216675 sys=7960941
+### FIXED COMPUTE 1 proc x3
+  rep1 COMPUTE_WALL_MS=527
+[2026-12-13T02:36:05+08:00]   fc 1 steal=5437525 idle=1827944475 user=20216725 sys=7960942
+  rep2 COMPUTE_WALL_MS=521
+[2026-12-13T02:36:05+08:00]   fc 2 steal=5437547 idle=1827944614 user=20216774 sys=7960952
+  rep3 COMPUTE_WALL_MS=530
+[2026-12-13T02:36:06+08:00]   fc 3 steal=5437554 idle=1827944774 user=20216825 sys=7960953
+### OPENSSL AES-256-CBC t=1 x3
+  rep1 Doing AES-256-CBC ops for 3s on 16384 size blocks: 208602 AES-256-CBC ops in 3.00s
+  rep1 AES-256-CBC    1139245.06k
+[2026-12-13T02:36:09+08:00]   aes 1 steal=5437577 idle=1827945671 user=20217120 sys=7960955
+  rep2 Doing AES-256-CBC ops for 3s on 16384 size blocks: 211258 AES-256-CBC ops in 3.00s
+  rep2 AES-256-CBC    1153750.36k
+[2026-12-13T02:36:12+08:00]   aes 2 steal=5437595 idle=1827946562 user=20217418 sys=7960958
+  rep3 Doing AES-256-CBC ops for 3s on 16384 size blocks: 200691 AES-256-CBC ops in 3.00s
+  rep3 AES-256-CBC    1096040.45k
+[2026-12-13T02:36:15+08:00]   aes 3 steal=5437623 idle=1827947451 user=20217709 sys=7960962
+### OPENSSL SHA256 t=1 x3
+  rep1 Doing sha256 ops for 3s on 16384 size blocks: 355364 sha256 ops in 3.00s
+  rep1 sha256         1940761.26k
+[2026-12-13T02:36:18+08:00]   sha 1 steal=5437653 idle=1827948320 user=20218005 sys=7960974
+  rep2 Doing sha256 ops for 3s on 16384 size blocks: 361416 sha256 ops in 3.00s
+  rep2 sha256         1973813.25k
+[2026-12-13T02:36:21+08:00]   sha 2 steal=5437676 idle=1827949216 user=20218302 sys=7960978
+  rep3 Doing sha256 ops for 3s on 16384 size blocks: 359602 sha256 ops in 3.00s
+  rep3 sha256         1963906.39k
+[2026-12-13T02:36:24+08:00]   sha 3 steal=5437704 idle=1827950106 user=20218598 sys=7960982
+[2026-12-13T02:36:24+08:00] === A RECHECK END ===
+A2_DONE

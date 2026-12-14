@@ -1,0 +1,309 @@
+[2026-12-12T18:07:38+00:00] === LINUX GUEST BENCH tag=C ===
+--- SYSINFO ---
+Linux vbprobe 6.12.121+deb13-cloud-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.121-1 (2026-12-06) x86_64 GNU/Linux
+Architecture:                            x86_64
+CPU(s):                                  4
+Model name:                              AMD EPYC 9475F 48-Core Processor
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Virtualization:                          AMD-V
+nproc=4 virt=qemu
+hypervisor_flag_count=0
+dmesg_hypervisor: 
+dmi_sys_vendor=QEMU
+dmi_product=Standard PC (Q35 + ICH9, 2009)
+dmi_bios=SeaBIOS
+7z_binary=/mnt/vb/tools/7zzs
+
+7-Zip (z) 25.01 (x64) : Copyright (c) 1999-2025 Igor Pavlov : 2025-08-03
+--- RAW CPUID (cpuid -1) ---
+CPU:
+   vendor_id = "AuthenticAMD"
+   version information (1/eax):
+      processor type  = primary processor (0)
+      family          = 0xf (15)
+      model           = 0x2 (2)
+      stepping id     = 0x1 (1)
+      extended family = 0xb (11)
+      extended model  = 0x0 (0)
+      (family synth)  = 0x1a (26)
+      (model synth)   = 0x2 (2)
+   miscellaneous (1/ebx):
+      process local APIC physical ID = 0x0 (0)
+      maximum IDs for CPUs in pkg    = 0x4 (4)
+      CLFLUSH line size              = 0x8 (8)
+      brand index                    = 0x0 (0)
+   brand id = 0x00 (0): unknown
+   feature information (1/edx):
+      x87 FPU on chip                        = true
+      VME: virtual-8086 mode enhancement     = true
+      DE: debugging extensions               = true
+      PSE: page size extensions              = true
+      TSC: time stamp counter                = true
+      RDMSR and WRMSR support                = true
+      PAE: physical address extensions       = true
+      MCE: machine check exception           = true
+      CMPXCHG8B inst.                        = true
+      APIC on chip                           = true
+      SYSENTER and SYSEXIT                   = true
+      MTRR: memory type range registers      = true
+      PTE global bit                         = true
+      MCA: machine check architecture        = true
+      CMOV: conditional move/compare instr   = true
+      PAT: page attribute table              = true
+      PSE-36: page size extension            = true
+      PSN: processor serial number           = false
+      CLFLUSH instruction                    = true
+      DS: debug store                        = false
+      ACPI: thermal monitor and clock ctrl   = false
+      MMX Technology                         = true
+      FXSAVE/FXRSTOR                         = true
+      SSE extensions                         = true
+      SSE2 extensions                        = true
+      SS: self snoop                         = false
+      hyper-threading / multi-core supported = true
+      TM: therm. monitor                     = false
+      IA64                                   = false
+      PBE: pending break event               = false
+   feature information (1/ecx):
+      PNI/SSE3: Prescott New Instructions     = true
+      PCLMULDQ instruction                    = true
+      DTES64: 64-bit debug store              = false
+      MONITOR/MWAIT                           = false
+      CPL-qualified debug store               = false
+      VMX: virtual machine extensions         = false
+      SMX: safer mode extensions              = false
+      Enhanced Intel SpeedStep Technology     = false
+      TM2: thermal monitor 2                  = false
+      SSSE3 extensions                        = true
+      context ID: adaptive or shared L1 data  = false
+      SDBG: IA32_DEBUG_INTERFACE              = false
+      FMA instruction                         = true
+      CMPXCHG16B instruction                  = true
+      xTPR disable                            = false
+      PDCM: perfmon and debug                 = false
+      PCID: process context identifiers       = true
+      DCA: direct cache access                = false
+      SSE4.1 extensions                       = true
+      SSE4.2 extensions                       = true
+      x2APIC: extended xAPIC support          = true
+--- RAW CPUID (raw leaves) ---
+CPU 0:
+   vendor_id = "AuthenticAMD"
+   version information (1/eax):
+      processor type  = primary processor (0)
+      family          = 0xf (15)
+      model           = 0x2 (2)
+      stepping id     = 0x1 (1)
+      extended family = 0xb (11)
+      extended model  = 0x0 (0)
+      (family synth)  = 0x1a (26)
+      (model synth)   = 0x2 (2)
+   miscellaneous (1/ebx):
+      process local APIC physical ID = 0x0 (0)
+      maximum IDs for CPUs in pkg    = 0x4 (4)
+      CLFLUSH line size              = 0x8 (8)
+      brand index                    = 0x0 (0)
+   brand id = 0x00 (0): unknown
+   feature information (1/edx):
+      x87 FPU on chip                        = true
+      VME: virtual-8086 mode enhancement     = true
+      DE: debugging extensions               = true
+      PSE: page size extensions              = true
+      TSC: time stamp counter                = true
+      RDMSR and WRMSR support                = true
+      PAE: physical address extensions       = true
+      MCE: machine check exception           = true
+      CMPXCHG8B inst.                        = true
+      APIC on chip                           = true
+      SYSENTER and SYSEXIT                   = true
+      MTRR: memory type range registers      = true
+      PTE global bit                         = true
+      MCA: machine check architecture        = true
+      CMOV: conditional move/compare instr   = true
+      PAT: page attribute table              = true
+      PSE-36: page size extension            = true
+      PSN: processor serial number           = false
+      CLFLUSH instruction                    = true
+      DS: debug store                        = false
+      ACPI: thermal monitor and clock ctrl   = false
+      MMX Technology                         = true
+      FXSAVE/FXRSTOR                         = true
+      SSE extensions                         = true
+      SSE2 extensions                        = true
+      SS: self snoop                         = false
+      hyper-threading / multi-core supported = true
+      TM: therm. monitor                     = false
+      IA64                                   = false
+      PBE: pending break event               = false
+   feature information (1/ecx):
+      PNI/SSE3: Prescott New Instructions     = true
+      PCLMULDQ instruction                    = true
+      DTES64: 64-bit debug store              = false
+      MONITOR/MWAIT                           = false
+      CPL-qualified debug store               = false
+      VMX: virtual machine extensions         = false
+      SMX: safer mode extensions              = false
+      Enhanced Intel SpeedStep Technology     = false
+      TM2: thermal monitor 2                  = false
+      SSSE3 extensions                        = true
+      context ID: adaptive or shared L1 data  = false
+      SDBG: IA32_DEBUG_INTERFACE              = false
+      FMA instruction                         = true
+      CMPXCHG16B instruction                  = true
+      xTPR disable                            = false
+      PDCM: perfmon and debug                 = false
+      PCID: process context identifiers       = true
+      DCA: direct cache access                = false
+      SSE4.1 extensions                       = true
+      SSE4.2 extensions                       = true
+      x2APIC: extended xAPIC support          = true
+      MOVBE instruction                       = true
+      POPCNT instruction                      = true
+      time stamp counter deadline             = true
+      AES instruction                         = true
+      XSAVE/XSTOR states                      = true
+      OS-enabled XSAVE/XSTOR                  = true
+      AVX: advanced vector extensions         = true
+      F16C half-precision convert instruction = true
+      RDRAND instruction                      = true
+      hypervisor guest status                 = false
+   cache and TLB information (2):
+   processor serial number = 00B0-0F21-0000-0000-0000-0000
+   deterministic cache parameters (4):
+      --- cache 0 ---
+      cache type                         = no more caches (0)
+   MONITOR/MWAIT (5):
+      smallest monitor-line size (bytes)       = 0x0 (0)
+      largest monitor-line size (bytes)        = 0x0 (0)
+      enum of Monitor-MWAIT exts supported     = true
+      supports intrs as break-event for MWAIT  = true
+      monitorless MWAIT supported              = false
+      number of C0 sub C-states using MWAIT    = 0x0 (0)
+      number of C1 sub C-states using MWAIT    = 0x0 (0)
+      number of C2 sub C-states using MWAIT    = 0x0 (0)
+      number of C3 sub C-states using MWAIT    = 0x0 (0)
+      number of C4 sub C-states using MWAIT    = 0x0 (0)
+      number of C5 sub C-states using MWAIT    = 0x0 (0)
+      number of C6 sub C-states using MWAIT    = 0x0 (0)
+      number of C7 sub C-states using MWAIT    = 0x0 (0)
+   Thermal and Power Management Features (6):
+      digital thermometer                     = false
+      Intel Turbo Boost Technology            = false
+      ARAT always running APIC timer          = true
+      PLN power limit notification            = false
+      ECMD extended clock modulation duty     = false
+      PTM package thermal management          = false
+      HWP base registers                      = false
+      HWP notification                        = false
+      HWP activity window                     = false
+      HWP energy performance preference       = false
+      HWP package level request               = false
+      HDC base registers                      = false
+      Intel Turbo Boost Max Technology 3.0    = false
+      HWP capabilities                        = false
+      HWP PECI override                       = false
+      flexible HWP                            = false
+      IA32_HWP_REQUEST MSR fast access mode   = false
+      HW_FEEDBACK MSRs supported              = false
+      ignoring idle logical processor HWP req = false
+      IA32_HWP_CTL MSR supported              = false
+--- END SYSINFO ---
+               total        used        free      shared  buff/cache   available
+Mem:            3920         328        3655           0         115        3592
+Swap:              0           0           0
+0.11 0.04 0.01 1/163 863
+[2026-12-12T18:07:38+00:00] bench start steal=0 idle=51005 user=362 sys=1292 softirq=179
+### 7ZIP BENCH -mmt1 x3
+  run1: Avr:      2434   100   2538   2538  |      71800   100   6268   6257|Tot:             100   4403   4398|
+[2026-12-12T18:08:21+00:00]   7z1 1 steal=0 idle=63940 user=4095 sys=1400 softirq=188
+  run2: Avr:      2832   100   2974   2970  |      71062   100   6198   6191|Tot:             100   4586   4581|
+[2026-12-12T18:08:59+00:00]   7z1 2 steal=0 idle=75096 user=7816 sys=1422 softirq=192
+  run3: Avr:      2802   100   2941   2941  |      71655   100   6248   6244|Tot:             100   4594   4593|
+[2026-12-12T18:09:36+00:00]   7z1 3 steal=0 idle=86281 user=11545 sys=1436 softirq=194
+### 7ZIP BENCH -mmt4 x3
+  run1: Avr:     15682   349   4603  16241  |     248073   376   5742  21589|Tot:             362   5173  18915|
+[2026-12-12T18:10:03+00:00]   7z4 1 steal=0 idle=88028 user=19571 sys=1590 softirq=201
+  run2: Avr:     18286   367   5224  19198  |     261056   385   5908  22738|Tot:             376   5566  20968|
+[2026-12-12T18:10:26+00:00]   7z4 2 steal=0 idle=89055 user=27430 sys=1660 softirq=208
+  run3: Avr:     19803   378   5500  20810  |     264102   380   6046  22990|Tot:             379   5773  21900|
+[2026-12-12T18:10:47+00:00]   7z4 3 steal=0 idle=89995 user=34992 sys=1728 softirq=212
+### FIXED COMPUTE 1 proc x3
+  run1: FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.512039 WALL_MS=551
+[2026-12-12T18:10:48+00:00]   fc1 1 steal=0 idle=90164 user=35047 sys=1730 softirq=212
+  run2: FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.492841 WALL_MS=513
+[2026-12-12T18:10:48+00:00]   fc1 2 steal=0 idle=90320 user=35098 sys=1731 softirq=213
+  run3: FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.477430 WALL_MS=495
+[2026-12-12T18:10:49+00:00]   fc1 3 steal=0 idle=90472 user=35147 sys=1734 softirq=214
+### FIXED COMPUTE 4 proc x3
+  run1: WALL4PROC_MS=588 details=FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.506644 FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.545276 FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.490858 FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.528139 
+[2026-12-12T18:10:50+00:00]   fc4 1 steal=0 idle=90494 user=35361 sys=1739 softirq=214
+  run2: WALL4PROC_MS=546 details=FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.524471 FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.524431 FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.474231 FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.497936 
+[2026-12-12T18:10:50+00:00]   fc4 2 steal=0 idle=90507 user=35568 sys=1742 softirq=214
+  run3: WALL4PROC_MS=537 details=FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.513292 FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.484611 FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.482133 FIXED_COMPUTE N=4000000 sum=999353 elapsed=0.483322 
+[2026-12-12T18:10:51+00:00]   fc4 3 steal=0 idle=90524 user=35772 sys=1747 softirq=214
+### 7ZIP COMPRESS 128MiB -mx=5 -mmt=4 x3
+  COMPRESS_WALL_MS=9395
+  COMPRESS_WALL_S=9.395
+  archive_bytes=3358626
+[2026-12-12T18:11:00+00:00]   cmp 1 steal=0 idle=92963 user=36960 sys=1812 softirq=234
+  COMPRESS_WALL_MS=9694
+  COMPRESS_WALL_S=9.694
+  archive_bytes=3358626
+[2026-12-12T18:11:10+00:00]   cmp 2 steal=0 idle=95481 user=38199 sys=1885 softirq=253
+  COMPRESS_WALL_MS=9055
+  COMPRESS_WALL_S=9.055
+  archive_bytes=3358626
+[2026-12-12T18:11:19+00:00]   cmp 3 steal=0 idle=97849 user=39341 sys=1948 softirq=269
+### 7ZIP DECOMPRESS x3
+  DECOMPRESS_WALL_MS=435
+  DECOMPRESS_WALL_S=0.435
+[2026-12-12T18:11:19+00:00]   dec 1 steal=0 idle=97983 user=39379 sys=1954 softirq=269
+  DECOMPRESS_WALL_MS=465
+  DECOMPRESS_WALL_S=0.465
+[2026-12-12T18:11:20+00:00]   dec 2 steal=0 idle=98128 user=39421 sys=1962 softirq=269
+  DECOMPRESS_WALL_MS=453
+  DECOMPRESS_WALL_S=0.453
+[2026-12-12T18:11:20+00:00]   dec 3 steal=0 idle=98279 user=39459 sys=1974 softirq=271
+### 7ZIP AES-256 ENCRYPT x3
+  ENCRYPT_WALL_MS=369
+  ENCRYPT_WALL_S=0.369
+[2026-12-12T18:11:21+00:00]   enc 1 steal=0 idle=98298 user=39590 sys=1981 softirq=271
+  ENCRYPT_WALL_MS=405
+  ENCRYPT_WALL_S=0.405
+[2026-12-12T18:11:21+00:00]   enc 2 steal=0 idle=98313 user=39734 sys=1986 softirq=271
+  ENCRYPT_WALL_MS=395
+  ENCRYPT_WALL_S=0.395
+[2026-12-12T18:11:22+00:00]   enc 3 steal=0 idle=98333 user=39868 sys=1992 softirq=271
+### 7ZIP AES-256 DECRYPT x3
+  DECRYPT_WALL_MS=157
+  DECRYPT_WALL_S=0.157
+[2026-12-12T18:11:22+00:00]   dcp 1 steal=0 idle=98352 user=39910 sys=1996 softirq=271
+  DECRYPT_WALL_MS=146
+  DECRYPT_WALL_S=0.146
+[2026-12-12T18:11:22+00:00]   dcp 2 steal=0 idle=98371 user=39951 sys=2003 softirq=271
+  DECRYPT_WALL_MS=157
+  DECRYPT_WALL_S=0.157
+[2026-12-12T18:11:22+00:00]   dcp 3 steal=0 idle=98393 user=39992 sys=2010 softirq=271
+### OPENSSL AES-256-CBC t=1 x3
+  Doing AES-256-CBC ops for 3s on 16384 size blocks: 199350 AES-256-CBC ops in 3.00s
+  AES-256-CBC    1088716.80k
+[2026-12-12T18:11:25+00:00]   aes1 1 steal=0 idle=99297 user=40294 sys=2010 softirq=271
+  Doing AES-256-CBC ops for 3s on 16384 size blocks: 192565 AES-256-CBC ops in 3.00s
+  AES-256-CBC    1051661.65k
+[2026-12-12T18:11:28+00:00]   aes1 2 steal=0 idle=100201 user=40597 sys=2012 softirq=271
+  Doing AES-256-CBC ops for 3s on 16384 size blocks: 196991 AES-256-CBC ops in 2.99s
+  AES-256-CBC    1079431.62k
+[2026-12-12T18:11:31+00:00]   aes1 3 steal=0 idle=101103 user=40897 sys=2014 softirq=271
+### OPENSSL SHA256 t=1 x3
+  Doing sha256 ops for 3s on 16384 size blocks: 334282 sha256 ops in 2.99s
+  sha256         1831731.20k
+[2026-12-12T18:11:34+00:00]   sha1 1 steal=0 idle=102005 user=41198 sys=2016 softirq=271
+  Doing sha256 ops for 3s on 16384 size blocks: 337289 sha256 ops in 3.00s
+  sha256         1842047.66k
+[2026-12-12T18:11:37+00:00]   sha1 2 steal=0 idle=102909 user=41499 sys=2018 softirq=271
+  Doing sha256 ops for 3s on 16384 size blocks: 344886 sha256 ops in 3.00s
+  sha256         1883537.41k
+[2026-12-12T18:11:40+00:00]   sha1 3 steal=0 idle=103810 user=41802 sys=2019 softirq=272
+[2026-12-12T18:11:40+00:00] === LINUX GUEST BENCH END tag=C ===

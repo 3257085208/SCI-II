@@ -1,0 +1,41 @@
+SSH_FAIL after 300s
+[  136.016865] cloud-init[660]: +----[SHA256]-----+
+[  136.019396] cloud-init[660]: Generating public/private ecdsa key pair.
+[  136.023105] cloud-init[660]: Your identification has been saved in /etc/ssh/ssh_host_ecdsa_key
+[  136.027459] cloud-init[660]: Your public key has been saved in /etc/ssh/ssh_host_ecdsa_key.pub
+[  136.031585] cloud-init[660]: The key fingerprint is:
+[  136.034121] cloud-init[660]: SHA256:7PH53L1Sxy+4QbAbZRYw/C35hZWlfzaUIFbyzCwlZ48 root@vbprobe
+[  136.038036] cloud-init[660]: The key's randomart image is:
+[  136.040976] cloud-init[660]: +---[ECDSA 256]---+
+[  136.043439] cloud-init[660]: |         .o*o*  +|
+[  136.045981] cloud-init[660]: |          o.%.+oo|
+[  136.048634] cloud-init[660]: |          .o+E.* |
+[  136.051324] cloud-init[660]: |       .   *= +..|
+[  136.054191] cloud-init[660]: |        S o .o ++|
+[  136.056848] cloud-init[660]: |       . o =  .o=|
+[  136.059357] cloud-init[660]: |        . + ... o|
+[  136.061858] cloud-init[660]: |           o.+...|
+[  136.064522] cloud-init[660]: |            +.ooo|
+[  136.067171] cloud-init[660]: +----[SHA256]-----+
+[  136.069629] cloud-init[660]: Generating public/private ed25519 key pair.
+[  136.073090] cloud-init[660]: Your identification has been saved in /etc/ssh/ssh_host_ed25519_key
+[  136.077719] cloud-init[660]: Your public key has been saved in /etc/ssh/ssh_host_ed25519_key.pub
+[  136.082416] cloud-init[660]: The key fingerprint is:
+[  136.085287] cloud-init[660]: SHA256:hQ9DYblHy+nKXfvCAIGHNtNDucP7C4S1vW9eRz7JD8g root@vbprobe
+[  136.089816] cloud-init[660]: The key's randomart image is:
+[  136.092942] cloud-init[660]: +--[ED25519 256]--+
+[  136.112781] cloud-init[660]: |       ==+       |
+[  136.116101] cloud-init[660]: |      *oB..      |
+[  136.118831] cloud-init[660]: |     . ==B.o     |
+[  136.121889] cloud-init[660]: |       o*B=      |
+[  136.124860] cloud-init[660]: |      . S*o     .|
+[  136.127452] cloud-init[660]: |       .. oo...o.|
+[  136.130220] cloud-init[660]: |       ..+.+E.o+o|
+[  136.132838] cloud-init[660]: |        o.o.=. oo|
+[  136.135537] cloud-init[660]: |          .+oo. .|
+[  136.138244] cloud-init[660]: +----[SHA256]-----+
+[  136.141186] sh[787]: Completed socket interaction for boot stage final
+[!p]104[?7h[6n[32766;32766H[6n
+Debian GNU/Linux 13 vbprobe ttyS0
+
+vbprobe login: 

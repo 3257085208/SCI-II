@@ -1,0 +1,27 @@
+
+7-Zip (z) 25.01 (x64) : Copyright (c) 1999-2025 Igor Pavlov : 2025-08-03
+ 64-bit locale=C.UTF-8 Threads:4 OPEN_MAX:1024, ASM
+
+ mt1
+Compiler:  ver:9.4.0 GCC 9.4.0 : SSE2
+Linux : 6.12.121+deb13-cloud-amd64 : #1 SMP PREEMPT_DYNAMIC Debian 6.12.121-1 (2026-12-06) : x86_64
+PageSize:4KB THP:always hwcap:2 hwcap2:2
+AMD EPYC 9475F 48-Core Processor
+(B00F21)
+
+1T CPU Freq (MHz):  3848  3730  3785  3700  3574  3698  3780
+
+RAM size:    3920 MB,  # CPU hardware threads:   1 / 4 : 1
+RAM usage:    437 MB,  # Benchmark threads:      1
+
+                       Compressing  |                  Decompressing
+Dict     Speed Usage    R/U Rating  |      Speed Usage    R/U Rating
+         KiB/s     %   MIPS   MIPS  |      KiB/s     %   MIPS   MIPS
+
+22:       2861   100   2785   2784  |      74093   100   6338   6326
+23:       2747   100   2795   2800  |      74609   100   6472   6458
+24:       2144   100   2309   2305  |      68541   100   6017   6017
+25:       1983   100   2265   2265  |      69957   100   6244   6227
+----------------------------------  | ------------------------------
+Avr:      2434   100   2538   2538  |      71800   100   6268   6257
+Tot:             100   4403   4398

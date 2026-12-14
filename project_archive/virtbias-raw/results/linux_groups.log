@@ -1,0 +1,24 @@
+xorriso 1.5.6 : RockRidge filesystem manipulator, libburnia project.
+
+[2026-12-13T01:57:59+08:00] seed.iso built
+[2026-12-13T01:57:59+08:00] === LINUX GROUP B cpu=host ===
+[2026-12-13T01:57:59+08:00] starting qemu (linux-B)
+[2026-12-13T02:04:56+08:00] qemu exited rc=0
+[  405.935749] sd 0:0:0:0: [sdb] Synchronizing SCSI cache
+[  405.941417] sd 0:0:0:0: [sdb] Stopping disk
+[  405.951216] ACPI: PM: Preparing to enter system sleep state S5
+[  405.956765] kvm: exiting hardware virtualization
+[  405.961076] reboot: Power down
+[2026-12-13T02:04:56+08:00] collected 11 files for B
+[2026-12-13T02:04:56+08:00] cooling 20s
+[2026-12-13T02:05:16+08:00] === LINUX GROUP C cpu=host,kvm=off,hypervisor=off ===
+[2026-12-13T02:05:16+08:00] starting qemu (linux-C)
+[2026-12-13T02:11:41+08:00] qemu exited rc=0
+[  378.598426] sd 0:0:0:0: [sda] Synchronizing SCSI cache
+[  378.603788] sd 0:0:0:0: [sda] Stopping disk
+[  378.612162] ACPI: PM: Preparing to enter system sleep state S5
+[  378.617466] kvm: exiting hardware virtualization
+[  378.622125] reboot: Power down
+[2026-12-13T02:11:41+08:00] collected 11 files for C
+[2026-12-13T02:11:41+08:00] === LINUX GROUPS DONE ===
+ALL_LINUX_DONE
