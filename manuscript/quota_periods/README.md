@@ -1,4 +1,5 @@
 # SCI-II 论文与数据
+[一次执行到论文交付](finish/README.md)
 最新审阅稿 [主文](v10/paper.pdf) · [补充材料](v10/supplement.pdf) · [工程包](v10/SCI-II-v1.0.zip) · [投稿前审查](v10/REVIEW.md)
 [Round 10 实验设计](round10/) · [执行提示词](round10/AGENT_PROMPT.md) · [实验包](round10/Round10-kit.zip)
 [Round 9 实验包与联调说明](round9/) · [执行提示词](round9/AGENT_PROMPT.md)
