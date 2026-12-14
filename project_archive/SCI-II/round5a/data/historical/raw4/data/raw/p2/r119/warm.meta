@@ -1,0 +1,3 @@
+samples=8093
+warmup_ms=3000
+iters_per_sample=65536
