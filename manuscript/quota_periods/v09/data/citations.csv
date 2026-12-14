@@ -1,0 +1,15 @@
+key,doi,local_id,title_match,year_match,abstract_excerpt
+auto,10.1109/pimrc59610.2024.10817283,R02,True,True,False
+autothrottle,,,,,False
+bandwidth,,,,,False
+cedule,10.1109/icac.2018.00024,,,,False
+cgroup,,,,,False
+issue,,,,,False
+lipari,10.1109/rttas.2001.929863,R11,True,True,True
+open,,,,,False
+periodic,10.1109/real.2003.1253249,R08,True,True,True
+qcsf,10.1109/access.2021.3120743,R18,True,True,True
+resp,,,,,False
+source,,,,,False
+tail,10.1145/2408776.2408794,,,,False
+ugedal,10.1109/sbac-pad55451.2022.00044,R01,True,True,False

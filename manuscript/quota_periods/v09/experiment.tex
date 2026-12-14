@@ -1,0 +1,46 @@
+\section{Changing the order of burst intervals}
+A burst every 200 ms repeats after two nominal parent periods, four long child periods or forty short ones. One explanation for the burst penalty is that the generator repeatedly encounters a favorable budget state under the longer period. A change in the spacing of bursts can test whether the penalty depends on exact 200 ms repetition. Changing the spacing also changes the arrival history. We therefore compare two orderings of the same set of intervals.
+
+\subsection{A controlled timing comparison}
+We conducted a separate experiment on LEC-069. Each run offered 200 batches of 600 requests over 40 seconds. Each active interval lasted 40 ms. The fixed schedule used a 200 ms start interval throughout. The alternating schedule interleaved 100 intervals of 199 ms with 100 of 201 ms. The sweep schedule grouped the first 100 intervals of one length before switching to the other length. The final interval ends at the measurement boundary. Thus all schedules have the same duration, active rate and mean offer. The two variable schedules have identical interval counts.
+
+Relative to a perfectly periodic 100 ms reference, the alternating schedule visits two nominal offsets and the sweep visits 100. For the 50 and 5 ms references, the sweep visits 50 and five offsets respectively. These are properties of the planned timestamps. The experiment did not observe the kernel's replenishment clock.
+
+Each of 20 blocks contained all six combinations of schedule and child setting. The next block in each pair reversed the execution order and the starting direction of the variable intervals. The client used 16 connections over a local Unix socket, drained a five-second warm-up, then waited 200 ms plus a planned offset. It recorded dispatch immediately after writing to the client buffer. These changes from the earlier experiment preclude pooling absolute latency measurements across the two protocols. We verified all six archived program and plan hashes, reconstructed the scheduled timestamps from the interval rules, and checked the recorded run order. Relative timestamps alone cannot establish the wall-clock time of the first measurement.
+
+Let $q_{b,s,j}$ denote scheduled-to-completion p99 for block $b$, schedule $s$ and setting $j$. The specified contrast was
+\[
+ I=\exp\left(\frac{1}{20}\sum_{b=1}^{20}
+ \log\frac{q_{b,\mathrm{sweep},6}/q_{b,\mathrm{sweep},0}}
+ {q_{b,\mathrm{alternating},6}/q_{b,\mathrm{alternating},0}}\right).
+\]
+We resampled ten adjacent pairs of blocks with replacement 50,000 times for the exploratory percentile interval. The unit of resampling preserves the order reversal. The fixed schedule is a reference and does not enter $I$.
+
+\subsection{The period penalty persisted under all three schedules}
+Across the 120 runs, all 14.4 million scheduled requests completed within their measurement windows. No earlier request was outstanding at a scheduled batch start. The largest trial p99 for dispatch delay was 1.48 ms. In all 20 blocks under each schedule, the shorter period increased p99 and reduced the median count of replies by 40 ms. Exact 200 ms repetition was therefore unnecessary for the observed direction on this guest.
+
+\begin{table}[ht]
+\centering\small
+\caption{Timing experiment on one guest. The latency columns report median trial p99 in ms. Ratios are geometric means of within-block ratios. The last column shows medians across trials of the median reply count at 40 ms.}
+\begin{tabular}{lrrrr}
+\toprule
+Schedule & 50 ms & 5 ms & Ratio & Replies (50 ms to 5 ms)\\
+\midrule
+Fixed &40.65&75.13&2.045&325.00 to 132.50\\
+Alternating &44.75&74.99&2.019&359.75 to 128.50\\
+Sweep &46.04&76.01&1.631&339.75 to 136.25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The interaction was 0.808 (95\% interval 0.710 to 0.920). Its direction was consistent in the two starting directions, with estimates of 0.755 and 0.865. Twelve of 20 individual blocks and nine of ten two-block averages on the log scale gave ratios below one. Omitting one two-block unit at a time gave estimates from 0.779 to 0.835. Replacing the scheduled timestamp with the recorded dispatch timestamp gave 0.804.
+
+\begin{figure}[ht]
+\plotfile{7}
+\caption{Each thin line connects two trial p99 values in the same block. Orange lines connect geometric means. The sweep changes the distribution of long-period measurements more visibly than the short-period measurements.}
+\end{figure}
+
+\subsection{Which setting accounts for the interaction?}
+An interaction below one could arise because the shorter period performed better under the sweep, the longer period performed worse, or both. We examined the sweep-to-alternating ratio separately for each setting. These additional contrasts were chosen after inspecting the summary. At 50 ms the geometric mean ratio was 1.231 (1.094 to 1.386). At 5 ms it was 0.995 (0.964 to 1.023). Their quotient, $0.995/1.231$, recovers the interaction up to rounding. The smaller relative penalty thus came primarily from higher p99 under the longer period. The short-period interval includes one and does not establish equivalence.
+
+The long-period trial medians alone understate this change. Under alternating intervals the lower quartile of trial p99 was 29.56 ms, compared with 44.97 ms under the sweep. The upper quartiles were 46.96 and 46.93 ms. The sweep lost much of the low-latency part of the observed distribution. This pattern is compatible with sensitivity to the timing of CPU supply. Serial dependence in the arrival history and changes in background service remain alternative explanations.

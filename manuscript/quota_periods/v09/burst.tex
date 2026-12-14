@@ -1,0 +1,141 @@
+\section{Progress within a burst}
+The p99 comparison leaves two explanations open. The generator could fall behind its schedule and submit fewer requests during the active interval. Alternatively, similar numbers of requests could pass the dispatch timestamp while different numbers of replies return. To distinguish these possibilities we count both events at the same point in each batch. The schedule itself supplies a reference time. After 40 ms the generator stops offering new requests for 160 ms. The boundary is observable without choosing a service-level objective.
+
+\subsection{Reconstructing complete batches}
+For each zero-based request identifier $i$, the batch number is $\lfloor i/600\rfloor$ and its scheduled position is $1+(i\bmod 600)$. We recover the start $b$ of a burst by subtracting half the spacing between successive arrivals from the first scheduled arrival. That spacing is $40/600$ ms. A burst enters the analysis only if all 600 scheduled arrivals fall in the formal measurement window. This restriction avoids treating a batch clipped at either boundary as a smaller burst. The p99 analysis retains individual requests from these boundary batches.
+
+For a complete batch $B$, we use three statistics, with time expressed in milliseconds.
+\begin{align*}
+ S_{40}(B)&=\sum_{i\in B}\mathbf{1}\{s_i\leq b+40\},\\
+ C_{40}(B)&=\sum_{i\in B}\mathbf{1}\{c_i\leq b+40\},\\
+ F(B)&=\max_{i\in B} c_i-b.
+\end{align*}
+The difference $S_{40}-C_{40}$ counts requests that crossed the dispatch timestamp without an observed reply by the boundary. It includes time in buffers and client-side processing. Interpreting this number as Redis queue length would require observations inside the server.
+
+For each statistic we compute the median across complete bursts within a trial. A block contributes the difference between its two trial medians, regardless of the number of complete bursts. We average these differences over blocks and bootstrap blocks for percentile intervals. In particular, the time of the last reply is a batch statistic. It differs from the latency of the last scheduled request because replies on different connections can arrive out of order.
+
+\subsection{What changed by the end of the active interval?}
+The primary guest contributed 5,992 matched burst pairs across 40 blocks. All complete batches finished before the next scheduled burst. The largest time to the last reply was 159.86 ms. This observation distinguishes a delay within the cycle from an accumulating backlog across cycles in these trials.
+
+\begin{table}[ht]
+\centering\small
+\caption{Progress on the primary guest. Entries are means of trial medians. Changes subtract the 50 ms configuration from the 5 ms configuration. Intervals are exploratory 95\% block bootstrap intervals.}
+\begin{tabular}{lrrrr}
+\toprule
+Measure & 50 ms & 5 ms & Change & Interval\\
+\midrule
+Dispatches at 40 ms &591.66&591.60&$-0.06$&$[-0.59,0.48]$\\
+Replies at 40 ms &270.06&117.01&$-153.05$&$[-168.98,-137.00]$\\
+Last reply (ms)&74.50&97.39&22.89&$[18.62,27.11]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The average change in dispatch count was less than one request in magnitude. By contrast, the typical batch had about 153 fewer replies by the end of the active interval, a quarter of the 600 scheduled operations. All 40 block differences in reply count were negative. Time to the last reply increased in 37 blocks. These findings describe different features of the response curve. A block can have fewer replies early and still catch up before the final reply.
+
+\begin{figure}[ht]
+\plotfile{3}
+\caption{Each thin line connects two trial medians from one block. Orange lines show means across blocks. Panels A and B share a scale of requests per batch. Panel C measures elapsed time from the scheduled batch origin.}
+\end{figure}
+
+\subsection{A check on the second guest}
+The 20 blocks on LEC-058 contain 2,994 matched complete batches. The mean of median dispatch counts was 588.63 at 50 ms and 589.00 at 5 ms. The corresponding reply counts were 104.78 and 50.40. The shorter period reduced the median reply count in every block. The lower starting count on this guest left less room for further deterioration.
+
+Time to the last reply rose in 19 of 20 blocks. In block 02 the median reply count fell by 19, yet the median time to the last reply decreased by 36.67 ms. The second guest also showed occasional carry-over. In 40 long-period batches and 63 short-period batches at least one reply remained outstanding 200 ms after the batch origin. The largest observed completion time was 665.54 ms. We retain these batches because removing them would selectively discard slow responses.
+
+\subsection{Which requests experienced the delay?}
+We divide scheduled ranks into groups of 30. For each trial and rank group we calculate the fraction exceeding 35 ms and then average those fractions across trials. Rank tracks position in the offered stream. It does not imply a global execution order across connections.
+
+\begin{figure}[ht]
+\plotfile{4}
+\caption{Fraction above 35 ms by scheduled rank among complete bursts. Each point summarizes 30 adjacent ranks. The primary guest contributes 40 pairs and the second guest contributes 20.}
+\end{figure}
+
+Under the longer period on the primary guest, the first 30 requests rarely exceeded 35 ms (0.1\% on average). Under the shorter period the corresponding fraction was 0.5\%. The difference became much larger for ranks 271 through 300, where the fractions were 30.7\% and 88.6\%. For the final 30 requests the values reached 38.6\% and 91.0\%. Thus a probe sent only at the start of a burst could miss much of the change.
+
+The second guest had a high baseline exceedance fraction even at intermediate ranks. For the final 30 requests the fraction rose from 92.6\% to 96.7\%. A threshold close to saturation on one platform has little ability to distinguish two slow configurations. Time to the last reply remains informative in that case, subject to sensitivity to individual late responses.
+
+\section{Sensitivity of the application result}
+\subsection{Timestamp origin and warm-up}
+The original asynchronous summaries covered the warm-up interval. We instead use the planned arrival times to define a common measurement population, then evaluate two latency clocks on that same set of requests. The second clock begins at the recorded dispatch timestamp. This change removes the measured waiting time before dispatch without dropping requests whose completion crossed the end of the window.
+
+\begin{table}[ht]
+\centering\small
+\caption{Geometric mean p99 ratios under two timestamp origins. The final column gives the range of scheduled ratios obtained by omitting one complete block at a time.}
+\begin{tabular}{lrrr}
+\toprule
+Workload & Scheduled & Dispatch & Leave-one-out range\\
+\midrule
+Primary burst &1.333&1.337&1.319--1.359\\
+Poisson &0.926&0.919&0.920--0.977\\
+Second guest burst &1.237&1.194&1.181--1.315\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The relative burst penalty persists under both clocks. An explanation based solely on the generator dispatching late would have difficulty accounting for this observation and the similar dispatch counts at 40 ms. Client work after dispatch, including the processing of replies, remains part of the measurement. In particular, neither clock measures the duration of the Lua operation in isolation.
+
+\subsection{Block influence and planned order}
+No single omission brought the primary burst estimate close to one. The Poisson leave-one-out range also stayed on one side of one, even though its bootstrap interval covered one. These quantities answer different questions. Omitting a single pair measures sensitivity to that pair. A bootstrap replicate can change the weights of many pairs at once.
+
+A slowdown over time could favor whichever setting runs first. We linked the trial identifiers to the frozen plan to examine the direction of the effect within each scheduled order. The shorter period had a higher p99 in 14 of 16 blocks scheduled to start with it and 22 of 24 scheduled to start with the longer period. The arithmetic mean ratios were 1.393 and 1.359, respectively. Recorded client start times agreed with the planned order in all 40 pairs. This comparison cannot establish that background conditions remained stable.
+
+The progress measures and rank groups were developed after inspection of two audit blocks. The full analysis retains those blocks. We therefore interpret agreement across blocks as a descriptive consistency check. A prospective test would fix the progress endpoints before data collection and vary the burst cycle independently of the CPU periods.
+
+Removing both original audit blocks (00 and 20) leaves 38 pairs. The shorter period still has a higher p99 in 34 pairs and a geometric mean ratio of 1.322. The mean difference in median dispatch count is $-0.09$ requests. The mean difference in median reply count is $-152.34$ requests and the mean difference in time to the last reply is 23.00 ms. The two examples that motivated the analysis therefore have little influence on these estimates.
+
+\section{When the difference is visible}
+Counting replies at 40 ms answers a question about the end of the active interval. An application might instead need a response earlier or tolerate a longer delay. To examine how much the choice of observation time matters, we repeated the completion count at ten-millisecond increments from 10 through 200 ms. We kept the same complete bursts and recalculated a trial median at each point.
+
+\begin{figure}[ht]
+\plotfile{5}
+\caption{Mean of trial median reply counts at successive times after the burst origin. The dashed line marks the end of scheduled arrivals. The curves summarize the same observations repeatedly. Adjacent points are dependent.}
+\end{figure}
+
+On the primary guest, 36 of 40 pairs had fewer replies at 10 ms under the short period. From 20 through 90 ms every primary pair and at least 19 of 20 second-guest pairs had fewer replies at each sampled time. At 70 ms the mean of trial medians on the primary guest was 505.75 under the long period and 203.65 under the short period. The difference exceeded half the offered batch even though arrivals had stopped 30 ms earlier.
+
+The pattern changed quickly after 90 ms. At 100 ms the primary guest had only four pairs with fewer replies at 5 ms, one pair with more, and 35 ties. At 120 ms both settings had reached a median of 600 replies in every trial. Some individual batches took longer. A median count of 600 means at least half of the batches had finished by that time.
+
+\begin{table}[ht]
+\centering\small
+\caption{Change in the mean of median reply counts at selected times, in requests per batch. Counts in parentheses give the number of pairs with fewer replies at 5 ms.}
+\begin{tabular}{rrr}
+\toprule
+Time (ms)&Primary guest (40 pairs)&Second guest (20 pairs)\\
+\midrule
+20&$-62.36$ (40)&$-21.98$ (19)\\
+40&$-153.05$ (40)&$-54.38$ (20)\\
+70&$-302.10$ (40)&$-94.15$ (20)\\
+90&$-203.38$ (40)&$-128.30$ (20)\\
+100&$-10.10$ (4)&$-145.65$ (19)\\
+120&$0.00$ (0)&$-100.63$ (14)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the second guest, 14 pairs still had fewer replies under the shorter period at 120 ms. By 170 ms every trial had a median count of 600. This convergence of the medians coexists with occasional delays that span multiple cycles. For an application with a strict deadline, a median curve alone could conceal the cost of those delays.
+
+This analysis varies the time of observation within a fixed burst schedule. It leaves the arrival process unchanged. Changing the active interval would change both the rate during that interval and the interaction between the schedule and the replenishment timers. The sampled time points therefore cannot answer how the system would behave under another burst duration.
+\subsection{What does a throttling count measure?}
+The kernel exposes the number of throttling occurrences and accumulated throttled time separately \cite{cgroup}. The controller took snapshots around the client process, including warm-up and startup overhead. Table~\ref{tab:counters} therefore reports observations per client invocation. These totals cannot be assigned to individual requests or interpreted as measurements from exactly 30 seconds.
+
+\begin{table}[ht]
+\centering
+\caption{Mean counter increments per invocation. The rightmost column divides the sum of child throttled time by the sum of child count increments in each row.}
+\label{tab:counters}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Traffic & Period & Parent count & Child count & Child time (s) & ms/count\\
+\midrule
+Burst & 50 ms &68.03&237.03&3.212&13.55\\
+Burst & 5 ms &6.75&2917.43&7.712&2.64\\
+Poisson & 50 ms &0.05&0.20&0.0002&1.00\\
+Poisson & 5 ms &0.00&116.05&0.0486&0.42\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under bursts, the shorter period increased the mean child count by a factor of 12.3 while accumulated child time increased by a factor of 2.4. The pooled time per count fell from 13.55 to 2.64 ms. A smaller time per count can therefore coexist with substantially more accumulated throttling. The parent count moved in the opposite direction. Adding parent and child times would risk counting overlapping intervals twice.
+
+Under Poisson arrivals the short-period child registered 116.05 counts per invocation on average, yet the accumulated time averaged only 48.6 ms over the entire invocation. In this cohort no recorded request exceeded 35 ms. An alert based only on the number of throttled periods would omit both the duration of throttling and the timing of demand. The pooled statistic is an accounting ratio, not a measurement of the duration of an individual scheduling gap. Establishing that a particular throttling event delayed a given response would require synchronized event traces.
