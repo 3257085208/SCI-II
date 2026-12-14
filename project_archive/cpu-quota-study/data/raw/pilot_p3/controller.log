@@ -1,0 +1,7 @@
+1797142029.760 plan=configs/pilot.json seed=7 cases=5
+1797142036.869 run r0000 case=E parent=50000 100000 child=50000 100000 status=ok dur=7.1s
+1797142043.966 run r0001 case=A parent=max 100000 child=max 100000 status=ok dur=7.1s
+1797142051.065 run r0002 case=D parent=50000 100000 child=25000 50000 status=ok dur=7.1s
+1797142058.194 run r0003 case=B parent=50000 100000 child=max 100000 status=ok dur=7.1s
+1797142065.304 run r0004 case=C parent=max 100000 child=25000 50000 status=ok dur=7.1s
+1797142065.304 DONE ok=5 fail=0

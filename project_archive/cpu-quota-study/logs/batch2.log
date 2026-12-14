@@ -1,0 +1,7 @@
+[batch2] phase4/5 finished, starting phase6 probe
+[batch2] probe done, starting verification (80 runs)
+[batch2] verify done, analysing
+runs=45 series_rows=907 -> data/processed/base_b1_metrics.csv
+runs=20 series_rows=43 -> data/processed/phase6_probe_metrics.csv
+runs=80 series_rows=425 -> data/processed/phase6_verify_metrics.csv
+[batch2] all done

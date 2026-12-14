@@ -1,0 +1,7 @@
+[batch] waiting for base batch
+[batch] base done, starting phase4
+[batch] phase4 done, starting phase5
+[batch] phase5 done
+runs=23 series_rows=126 -> data/processed/phase4_h1_metrics.csv
+runs=63 series_rows=330 -> data/processed/phase5_c1_metrics.csv
+[batch] all done
