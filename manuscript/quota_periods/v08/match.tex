@@ -1,0 +1,38 @@
+\section{How often did a single batch fall behind?}
+A difference between two trial medians leaves an important question unanswered. An operator may want to know how often an individual batch had fewer replies by the end of its active interval. For this question, the rule used to pair batches matters. The same seed reproduces the offered schedule, but it cannot reproduce the background activity on a virtual machine.
+
+\subsection{Comparing corresponding batches}
+We match complete batches by block and scheduled batch number. Within a block, let $a_i$ and $b_i$ be the numbers of replies by 40 ms under the 5 and 50 ms periods for batch $i$. A strict decrease means $a_i<b_i$. Equal counts remain in the denominator. The matched batches come from separate executions. The comparison describes observed traces and does not estimate what would have happened to an individual request under both configurations.
+
+\begin{table}[ht]
+\centering\small
+\caption{Reply counts at 40 ms under the shorter period, relative to the corresponding batch under the longer period. The last column weights individual complete batch pairs equally.}
+\begin{tabular}{lrrrrr}
+\toprule
+Guest & Fewer & Equal & More & Total & Fraction with fewer\\
+\midrule
+Primary & 5,633 & 7 & 352 & 5,992 & 94.0\%\\
+Second & 2,200 & 16 & 778 & 2,994 & 73.5\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In each of the 60 blocks a majority of aligned batches had fewer replies under the shorter period. The magnitude varied considerably. On the primary guest the fraction ranged from 59.3\% to 100\%. On the second it ranged from 53.7\% to 88.0\%. In the closest case, block 19 on the second guest, 80 pairs had fewer replies, 67 had more and two tied. A claim that every batch suffered would therefore be misleading even though the direction of the median shift was consistent.
+
+\subsection{Changing the alignment}
+To examine dependence on matching, we hold the observations fixed and vary the pairing within each block. We first rotate the longer-period sequence through all circular shifts, retaining its internal ordering except at the wrap point. We then allow arbitrary permutations, which preserve only the two observed sets of counts. In each case, the minimum and maximum are calculated separately for each block and added before division by the total number of complete pairs. These are deterministic sensitivity ranges. They have no confidence level and do not treat successive batches as independent trials.
+
+For a permutation $\pi$ within a block of size $n$, define
+\[
+ D(\pi)=\sum_{i=1}^{n}\mathbf{1}\{a_i<b_{\pi(i)}\}.
+\]
+To maximize $D$, sort both count vectors in ascending order. Visit each long-period count in turn. Match it to the smallest unused short-period count if the latter is strictly smaller. Otherwise skip the long-period count. A skipped value cannot satisfy the inequality for any remaining short-period count. When a match is possible, assigning the smallest eligible count cannot reduce the optimum. If another count was assigned here and the smaller one was reserved for a later value, swapping them preserves both inequalities because later values are at least as large. Unmatched values can be paired after the scan. For the minimum, maximize the complementary event $b_{\pi(i)}\leq a_i$ by reversing the vectors and allowing equality, then subtract that maximum from $n$. The distinction between strict and weak comparisons matters for tied counts.
+
+\begin{figure}[ht]
+\plotfile{6}
+\caption{Each dot shows the share of corresponding batches with fewer replies under the short period. Vertical lines span the minimum and maximum under arbitrary matching within each block. The dashed line marks a simple majority.}
+\end{figure}
+
+On the primary guest the fraction ranges from 91.3\% to 96.4\% across circular shifts and from 81.9\% to 99.3\% under arbitrary matching. Even the least favorable unrestricted pairing retains a majority in 37 of 40 blocks. On the second guest the circular range is 68.4\% to 80.0\%, with a majority under every rotation in 19 of 20 blocks. The unrestricted range widens to 39.7\% through 98.1\%. Only four blocks retain a strict majority under every permutation.
+
+Thus, the second guest supports the conclusion about typical progress within a trial, but the frequency of individual batch delays depends more strongly on the alignment there. The trial medians themselves are invariant to permutations. Reporting both quantities distinguishes a shift in the count distribution from a prediction for a particular scheduled batch.

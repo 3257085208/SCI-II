@@ -1,5 +1,5 @@
 # SCI-II 论文与数据
-最新工作稿 [v0.7 PDF](v07/paper.pdf) · [工程包](v07/SCI-II-v0.7.zip) · [逐批配对](v07/data/matching.csv) · [审稿自查](v07/REVIEW.md)
+最新工作稿 [v0.8 PDF](v08/paper.pdf) · [工程包](v08/SCI-II-v0.8.zip) · [查新复核](v08/REVIEW.md) · [实验方案](v08/phase/)
 
 > 已核验第二节点 20/20 对。此前 6 对的结果仅作历史记录。
 
