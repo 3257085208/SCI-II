@@ -1,0 +1,14 @@
+{
+  "mode": "smoke",
+  "redis": "v=6.2.14",
+  "kernel": "6.18.64",
+  "origin_ns": 35073088378094,
+  "plan": {
+    "block": "0",
+    "schedule": "alternating",
+    "offset_us": "63482",
+    "direction": "1"
+  },
+  "before": [],
+  "after": []
+}
