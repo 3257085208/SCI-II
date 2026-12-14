@@ -1,4 +1,6 @@
 # SCI-II 论文与数据
+> 更新：历史缺包清单 177 项均已收到。第二节点仅能复核 6/20 对。见[最新核验记录](formal/)。
+
 
 [原始数据归集与复算](RECOVERY.md) · [归集工具](SCI-II-collect.zip) · [逐文件清单](missing.csv)
 
