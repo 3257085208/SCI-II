@@ -1,0 +1,25 @@
+{
+  "round": "5A",
+  "created": "2026-12-13T21:00+08:00",
+  "kernel": "6.18.37-x64v3-xanmod1",
+  "source_basis": "Linux v6.18 kernel/sched/fair.c (torvalds tag v6.18)",
+  "server": {
+    "controller": "34baec9e4d7b8aece9da101b53f2d4bd0c11e0b7508f7f9445c58a73d441b631",
+    "elf": "5442fa512c31dc8fada37da6026b7b5e4fd78ea4e71bda48f6e636316d2a2627",
+    "plan": "3b847bd39320cff941c1cd48afa00dfd85db9d5eb8ee2e5b48bb9b05b8335934",
+    "predictions": "6d9258873e24bba6a472c9cc91bbf5aa09fcca6a5f904658d50518405a81c467"
+  },
+  "local": {
+    "models/ideal_budget.py": "880fe5fc67042c07abb9f2fb2b86f5068a831cbcd1fbc2c70a9b5511cc6d3c73",
+    "models/linux_budget.py": "f46e331673a447a5df6bed9525afa13b34dea60e228b85049d988dae1e4a3b90",
+    "analysis/reanalyze_round4.py": "54abf78a2b3da7a71bcb8f385b9a83fe3b919a1159600fe6a535ddf521f64dfd",
+    "analysis/compare_m0_round4.py": "aec905092ba192b94c34ee04f6423adc15e2d444a4c3d17254826ecfd41c5a05",
+    "analysis/phase_uncertainty.py": "372a0a13a3ac59e075a8acea0fddafd83522b2fc84641c98c3cce4734235e69e",
+    "analysis/reanalyze_round5a.py": "a1c69083c57ab7b342949ce75e8c4bbb040ef03fed3616f8d58500731a442101",
+    "analysis/compare_models.py": "9de972a8079973963d926735a7512e0479750627da222cf9ad0f7a02063b6db4",
+    "analysis/draw_figures.py": "a5d83ed64ed0f4c2ecf66f10b8523084d887018673843e86aa2b7722478c89dd",
+    "preregistration.md": "45ad1d2a8197a0dfa46ba74cf75f388c15f3534a9ee2b9252e047e1ca68de3df",
+    "data/plan_r5a.json": "3b847bd39320cff941c1cd48afa00dfd85db9d5eb8ee2e5b48bb9b05b8335934"
+  },
+  "note": "preregistration and model/analysis scripts frozen before reading A5 results; A5 data collected after freeze"
+}
