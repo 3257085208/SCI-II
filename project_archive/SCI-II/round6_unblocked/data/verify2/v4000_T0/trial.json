@@ -1,0 +1,56 @@
+{
+ "case": "T0",
+ "parent": "50000 100000",
+ "child": "25500 50000",
+ "rate": 4000.0,
+ "duration": 15.0,
+ "warm": 5,
+ "mode": "lua",
+ "parent_before": {
+  "usage_usec": 11049,
+  "user_usec": 11049,
+  "system_usec": 0,
+  "nice_usec": 0,
+  "nr_periods": 22,
+  "nr_throttled": 0,
+  "throttled_usec": 0,
+  "nr_bursts": 0,
+  "burst_usec": 0
+ },
+ "parent_after": {
+  "usage_usec": 6022884,
+  "user_usec": 3645936,
+  "system_usec": 2376948,
+  "nice_usec": 0,
+  "nr_periods": 173,
+  "nr_throttled": 0,
+  "throttled_usec": 0,
+  "nr_bursts": 0,
+  "burst_usec": 0
+ },
+ "child_before": {
+  "usage_usec": 11049,
+  "user_usec": 11049,
+  "system_usec": 0,
+  "nice_usec": 0,
+  "nr_periods": 22,
+  "nr_throttled": 0,
+  "throttled_usec": 0,
+  "nr_bursts": 0,
+  "burst_usec": 0
+ },
+ "child_after": {
+  "usage_usec": 6022884,
+  "user_usec": 3645936,
+  "system_usec": 2376948,
+  "nice_usec": 0,
+  "nr_periods": 325,
+  "nr_throttled": 0,
+  "throttled_usec": 0,
+  "nr_bursts": 0,
+  "burst_usec": 0
+ },
+ "wall_s": 15.154157800599933,
+ "client_out": "sent 60000 rate 4000.0 mode lua\n",
+ "client_err": ""
+}

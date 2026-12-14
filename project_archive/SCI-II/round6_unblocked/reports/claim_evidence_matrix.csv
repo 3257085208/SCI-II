@@ -1,0 +1,10 @@
+claim_id,claim,evidence,status,source
+"R1","6.12 上 T0 50ms 模式复现","069: 4.25/s, max 39.9; 058: 4.26/s, max 43.3","supported","C4"
+"R2","6.12 上 T3/T6 消除长停顿","069: 0/0; 058: 0.015/0.02","supported","C4"
+"R3","6.1 上无 50ms 模式","039: 0.007/s max 32.9; 018: 0 max 32.0","supported","C4"
+"R4","缩短周期在 6.1 降低 max stall","32.9→13.9/18.6; 32.0→8.5/16.4","supported","C4"
+"R5","Redis 开环可稳定触发限流","ρ≤1 不限流；ρ>1 崩溃","rejected","C3 pilot"
+"R6","Redis 上 50ms 停顿转化为 p99 恶化","1150 rps 时限流 10 次、p99 0.7ms、>35ms 0","rejected","C3"
+"R7","H3 代理偏差可排除","无内核证据","open","C2 blocked"
+"R8","6.1 缩短周期吞吐无损","039 T6/T0 0.965; 018 0.999","mixed","C4"
+"R9","P40/P60 泛化","未测","open","C1-b"
