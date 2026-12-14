@@ -1,0 +1,1 @@
+LEC-069 6.12.107 AMD 2vCPU; LEC-058 6.12.105 Intel 2vCPU; redis 8.0.2 loopback only
