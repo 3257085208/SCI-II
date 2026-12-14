@@ -1,0 +1,56 @@
+{
+ "case": "CAL",
+ "parent": "50000 100000",
+ "child": "max 100000",
+ "rate": 600.0,
+ "duration": 10.0,
+ "warm": 5,
+ "mode": "mget",
+ "parent_before": {
+  "usage_usec": 10027,
+  "user_usec": 10027,
+  "system_usec": 0,
+  "nice_usec": 0,
+  "nr_periods": 21,
+  "nr_throttled": 0,
+  "throttled_usec": 0,
+  "nr_bursts": 0,
+  "burst_usec": 0
+ },
+ "parent_after": {
+  "usage_usec": 192793,
+  "user_usec": 136625,
+  "system_usec": 56167,
+  "nice_usec": 0,
+  "nr_periods": 121,
+  "nr_throttled": 0,
+  "throttled_usec": 0,
+  "nr_bursts": 0,
+  "burst_usec": 0
+ },
+ "child_before": {
+  "usage_usec": 10027,
+  "user_usec": 10027,
+  "system_usec": 0,
+  "nice_usec": 0,
+  "nr_periods": 0,
+  "nr_throttled": 0,
+  "throttled_usec": 0,
+  "nr_bursts": 0,
+  "burst_usec": 0
+ },
+ "child_after": {
+  "usage_usec": 192793,
+  "user_usec": 136625,
+  "system_usec": 56167,
+  "nice_usec": 0,
+  "nr_periods": 0,
+  "nr_throttled": 0,
+  "throttled_usec": 0,
+  "nr_bursts": 0,
+  "burst_usec": 0
+ },
+ "wall_s": 10.097808207850903,
+ "client_out": "sent 6000 rate 600.0 mode mget\n",
+ "client_err": ""
+}
