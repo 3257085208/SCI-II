@@ -1,0 +1,25 @@
+1797143156.504 plan=configs/phase4_history.json seed=424242 cases=23
+1797143164.634 run r0000 case=idle010 parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143172.756 run r0001 case=idle000 parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143180.899 run r0002 case=idle025 parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143189.074 run r0003 case=idle050 parent=50000 100000 child=25000 50000 status=ok dur=8.2s
+1797143197.199 run r0004 case=idle005 parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143205.372 run r0005 case=idle030 parent=50000 100000 child=25000 50000 status=ok dur=8.2s
+1797143213.695 run r0006 case=idle200 parent=50000 100000 child=25000 50000 status=ok dur=8.3s
+1797143221.830 run r0007 case=H4_bursty_then_continuous parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143229.936 run r0008 case=H2_run_then_idle10 parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143238.066 run r0009 case=idle015 parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143246.284 run r0010 case=idle075 parent=50000 100000 child=25000 50000 status=ok dur=8.2s
+1797143254.431 run r0011 case=idle027 parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143262.529 run r0012 case=H1_direct_continuous parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143270.659 run r0013 case=idle002 parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143278.811 run r0014 case=idle040 parent=50000 100000 child=25000 50000 status=ok dur=8.2s
+1797143286.948 run r0015 case=idle020 parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143295.046 run r0016 case=H3_idle3s_then_run parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143303.147 run r0017 case=idle001 parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143311.263 run r0018 case=idle024 parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143319.483 run r0019 case=H5_pause_one_parent_period parent=50000 100000 child=25000 50000 status=ok dur=8.2s
+1797143327.657 run r0020 case=idle026 parent=50000 100000 child=25000 50000 status=ok dur=8.2s
+1797143335.789 run r0021 case=idle023 parent=50000 100000 child=25000 50000 status=ok dur=8.1s
+1797143343.983 run r0022 case=idle100 parent=50000 100000 child=25000 50000 status=ok dur=8.2s
+1797143343.984 DONE ok=23 fail=0

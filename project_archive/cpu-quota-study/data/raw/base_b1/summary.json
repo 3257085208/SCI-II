@@ -1,0 +1,115 @@
+{
+ "plan": {
+  "name": "base",
+  "seed": 20261213,
+  "cpu": 0,
+  "monitor_cpu": 1,
+  "repeat": 5,
+  "measure_ms": 20000,
+  "warmup_ms": 3000,
+  "cases": [
+   {
+    "case": "A",
+    "parent_max": "max 100000",
+    "child_max": "max 100000",
+    "desc": "\u65e0\u989d\u5916\u9650\u5236",
+    "warmup_ms": 3000,
+    "idle_ms": 0,
+    "measure_ms": 20000,
+    "mode": "direct",
+    "sample_us": 250
+   },
+   {
+    "case": "B",
+    "parent_max": "50000 100000",
+    "child_max": "max 100000",
+    "desc": "\u7236 50%",
+    "warmup_ms": 3000,
+    "idle_ms": 0,
+    "measure_ms": 20000,
+    "mode": "direct",
+    "sample_us": 250
+   },
+   {
+    "case": "C",
+    "parent_max": "max 100000",
+    "child_max": "25000 50000",
+    "desc": "\u5b50 50%/50ms",
+    "warmup_ms": 3000,
+    "idle_ms": 0,
+    "measure_ms": 20000,
+    "mode": "direct",
+    "sample_us": 250
+   },
+   {
+    "case": "D",
+    "parent_max": "50000 100000",
+    "child_max": "25000 50000",
+    "desc": "\u7236 50%/100ms + \u5b50 50%/50ms",
+    "warmup_ms": 3000,
+    "idle_ms": 0,
+    "measure_ms": 20000,
+    "mode": "direct",
+    "sample_us": 250
+   },
+   {
+    "case": "E",
+    "parent_max": "50000 100000",
+    "child_max": "50000 100000",
+    "desc": "\u7236 50%/100ms + \u5b50 50%/100ms",
+    "warmup_ms": 3000,
+    "idle_ms": 0,
+    "measure_ms": 20000,
+    "mode": "direct",
+    "sample_us": 250
+   },
+   {
+    "case": "F",
+    "parent_max": "50000 100000",
+    "child_max": "10000 20000",
+    "desc": "\u5b50 50%/20ms",
+    "warmup_ms": 3000,
+    "idle_ms": 0,
+    "measure_ms": 20000,
+    "mode": "direct",
+    "sample_us": 250
+   },
+   {
+    "case": "G",
+    "parent_max": "50000 100000",
+    "child_max": "5000 10000",
+    "desc": "\u5b50 50%/10ms",
+    "warmup_ms": 3000,
+    "idle_ms": 0,
+    "measure_ms": 20000,
+    "mode": "direct",
+    "sample_us": 250
+   },
+   {
+    "case": "H",
+    "parent_max": "60000 100000",
+    "child_max": "25000 50000",
+    "desc": "\u7236 60%",
+    "warmup_ms": 3000,
+    "idle_ms": 0,
+    "measure_ms": 20000,
+    "mode": "direct",
+    "sample_us": 250
+   },
+   {
+    "case": "I",
+    "parent_max": "75000 100000",
+    "child_max": "25000 50000",
+    "desc": "\u7236 75%",
+    "warmup_ms": 3000,
+    "idle_ms": 0,
+    "measure_ms": 20000,
+    "mode": "direct",
+    "sample_us": 250
+   }
+  ]
+ },
+ "n_ok": 45,
+ "n_fail": 0,
+ "finished_wall": "2026-12-13T14:25:56+0800"
+}
