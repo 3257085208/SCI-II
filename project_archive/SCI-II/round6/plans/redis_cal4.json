@@ -1,0 +1,25 @@
+{
+ "name": "redis-cal4",
+ "runs": [
+  {
+   "run_id": "lua10k_100",
+   "case": "CAL",
+   "parent": "50000 100000",
+   "child": "max 100000",
+   "rate": 100,
+   "duration": 10,
+   "mode": "lua",
+   "lua_iters": 10000
+  },
+  {
+   "run_id": "lua10k_400",
+   "case": "CAL",
+   "parent": "50000 100000",
+   "child": "max 100000",
+   "rate": 400,
+   "duration": 10,
+   "mode": "lua",
+   "lua_iters": 10000
+  }
+ ]
+}

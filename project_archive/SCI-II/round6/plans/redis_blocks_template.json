@@ -1,0 +1,606 @@
+{
+ "name": "redis-blocks",
+ "seed": 63001,
+ "runs": [
+  {
+   "run_id": "rb00T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 0,
+   "pos": 0
+  },
+  {
+   "run_id": "rb00T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 0,
+   "pos": 1
+  },
+  {
+   "run_id": "rb00T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 0,
+   "pos": 2
+  },
+  {
+   "run_id": "rb01T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 1,
+   "pos": 0
+  },
+  {
+   "run_id": "rb01T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 1,
+   "pos": 1
+  },
+  {
+   "run_id": "rb01T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 1,
+   "pos": 2
+  },
+  {
+   "run_id": "rb02T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 2,
+   "pos": 0
+  },
+  {
+   "run_id": "rb02T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 2,
+   "pos": 1
+  },
+  {
+   "run_id": "rb02T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 2,
+   "pos": 2
+  },
+  {
+   "run_id": "rb03T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 3,
+   "pos": 0
+  },
+  {
+   "run_id": "rb03T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 3,
+   "pos": 1
+  },
+  {
+   "run_id": "rb03T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 3,
+   "pos": 2
+  },
+  {
+   "run_id": "rb04T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 4,
+   "pos": 0
+  },
+  {
+   "run_id": "rb04T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 4,
+   "pos": 1
+  },
+  {
+   "run_id": "rb04T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 4,
+   "pos": 2
+  },
+  {
+   "run_id": "rb05T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 5,
+   "pos": 0
+  },
+  {
+   "run_id": "rb05T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 5,
+   "pos": 1
+  },
+  {
+   "run_id": "rb05T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 5,
+   "pos": 2
+  },
+  {
+   "run_id": "rb06T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 6,
+   "pos": 0
+  },
+  {
+   "run_id": "rb06T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 6,
+   "pos": 1
+  },
+  {
+   "run_id": "rb06T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 6,
+   "pos": 2
+  },
+  {
+   "run_id": "rb07T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 7,
+   "pos": 0
+  },
+  {
+   "run_id": "rb07T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 7,
+   "pos": 1
+  },
+  {
+   "run_id": "rb07T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 7,
+   "pos": 2
+  },
+  {
+   "run_id": "rb08T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 8,
+   "pos": 0
+  },
+  {
+   "run_id": "rb08T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 8,
+   "pos": 1
+  },
+  {
+   "run_id": "rb08T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 8,
+   "pos": 2
+  },
+  {
+   "run_id": "rb09T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 9,
+   "pos": 0
+  },
+  {
+   "run_id": "rb09T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 9,
+   "pos": 1
+  },
+  {
+   "run_id": "rb09T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 9,
+   "pos": 2
+  },
+  {
+   "run_id": "rb10T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 10,
+   "pos": 0
+  },
+  {
+   "run_id": "rb10T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 10,
+   "pos": 1
+  },
+  {
+   "run_id": "rb10T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 10,
+   "pos": 2
+  },
+  {
+   "run_id": "rb11T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 11,
+   "pos": 0
+  },
+  {
+   "run_id": "rb11T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 11,
+   "pos": 1
+  },
+  {
+   "run_id": "rb11T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 11,
+   "pos": 2
+  },
+  {
+   "run_id": "rb12T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 12,
+   "pos": 0
+  },
+  {
+   "run_id": "rb12T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 12,
+   "pos": 1
+  },
+  {
+   "run_id": "rb12T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 12,
+   "pos": 2
+  },
+  {
+   "run_id": "rb13T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 13,
+   "pos": 0
+  },
+  {
+   "run_id": "rb13T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 13,
+   "pos": 1
+  },
+  {
+   "run_id": "rb13T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 13,
+   "pos": 2
+  },
+  {
+   "run_id": "rb14T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 14,
+   "pos": 0
+  },
+  {
+   "run_id": "rb14T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 14,
+   "pos": 1
+  },
+  {
+   "run_id": "rb14T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 14,
+   "pos": 2
+  },
+  {
+   "run_id": "rb15T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 15,
+   "pos": 0
+  },
+  {
+   "run_id": "rb15T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 15,
+   "pos": 1
+  },
+  {
+   "run_id": "rb15T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 15,
+   "pos": 2
+  },
+  {
+   "run_id": "rb16T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 16,
+   "pos": 0
+  },
+  {
+   "run_id": "rb16T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 16,
+   "pos": 1
+  },
+  {
+   "run_id": "rb16T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 16,
+   "pos": 2
+  },
+  {
+   "run_id": "rb17T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 17,
+   "pos": 0
+  },
+  {
+   "run_id": "rb17T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 17,
+   "pos": 1
+  },
+  {
+   "run_id": "rb17T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 17,
+   "pos": 2
+  },
+  {
+   "run_id": "rb18T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 18,
+   "pos": 0
+  },
+  {
+   "run_id": "rb18T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 18,
+   "pos": 1
+  },
+  {
+   "run_id": "rb18T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 18,
+   "pos": 2
+  },
+  {
+   "run_id": "rb19T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 19,
+   "pos": 0
+  },
+  {
+   "run_id": "rb19T1",
+   "case": "T1",
+   "parent": "50000 100000",
+   "child": "25000 50000",
+   "rate": 0,
+   "duration": 30,
+   "block": 19,
+   "pos": 1
+  },
+  {
+   "run_id": "rb19T6",
+   "case": "T6",
+   "parent": "50000 100000",
+   "child": "2550 5000",
+   "rate": 0,
+   "duration": 30,
+   "block": 19,
+   "pos": 2
+  }
+ ]
+}

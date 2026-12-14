@@ -1,0 +1,79 @@
+{
+ "a": [
+  {
+   "case": "T0",
+   "n": 30,
+   "util": 0.4999,
+   "rate35": 4.423,
+   "rate45": 2.557,
+   "max_ms": 40.32,
+   "work_per_s": 183862521,
+   "ctxt": 24449,
+   "us_per_work": 0.0027
+  },
+  {
+   "case": "T3",
+   "n": 30,
+   "util": 0.5,
+   "rate35": 0.0,
+   "rate45": 0.0,
+   "max_ms": 22.53,
+   "work_per_s": 176994838,
+   "ctxt": 24995,
+   "us_per_work": 0.0028
+  },
+  {
+   "case": "T6",
+   "n": 30,
+   "util": 0.4999,
+   "rate35": 0.0,
+   "rate45": 0.0,
+   "max_ms": 10.3,
+   "work_per_s": 187505908,
+   "ctxt": 29284,
+   "us_per_work": 0.0027
+  }
+ ],
+ "a_paired": [
+  {
+   "case": "T3",
+   "blocks": 30,
+   "d_rate35": -4.423,
+   "ci_lo": -6.047,
+   "ci_hi": -2.833,
+   "p_perm": 0.0001,
+   "d_rate45": -2.557,
+   "d_max": -17.78,
+   "work_ratio": 0.9641,
+   "work_lower": 0.9521,
+   "p_holm": 0.0002
+  },
+  {
+   "case": "T6",
+   "blocks": 30,
+   "d_rate35": -4.423,
+   "ci_lo": -6.047,
+   "ci_hi": -2.833,
+   "p_perm": 0.0001,
+   "d_rate45": -2.557,
+   "d_max": -30.02,
+   "work_ratio": 1.0214,
+   "work_lower": 1.0078,
+   "p_holm": 0.0001
+  }
+ ],
+ "b": [
+  {
+   "case": "P40mit",
+   "n": 1,
+   "util": 0.4,
+   "rate35": 0.0,
+   "rate45": 0.0,
+   "max_ms": 32.25,
+   "work_per_s": 123115148,
+   "ctxt": 24789,
+   "us_per_work": 0.0032
+  }
+ ],
+ "b_paired": []
+}

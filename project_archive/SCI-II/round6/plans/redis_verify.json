@@ -1,0 +1,15 @@
+{
+ "name": "redis-verify",
+ "runs": [
+  {
+   "run_id": "v2500_T0",
+   "case": "T0",
+   "parent": "50000 100000",
+   "child": "25500 50000",
+   "rate": 2500,
+   "duration": 15,
+   "mode": "lua",
+   "lua_iters": 10000
+  }
+ ]
+}

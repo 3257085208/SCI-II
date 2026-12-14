@@ -1,0 +1,19 @@
+{
+ "round": "6",
+ "frozen_utc": "2026-12-13T15:20:45Z",
+ "frozen_local": "2026-12-13T23:20:45+0800",
+ "monotonic_ns": 192643208904125,
+ "kernel_target": "6.18.37-x64v3-xanmod1",
+ "local": {
+  "preregistration.md": "2ce4b939c04b9542d40ca4391376fb63c97f429711770eba2388d9f6ecbbcfb4",
+  "scripts/runner6.py": "e3ccf17b15d5616728698c85ad254f376eefeea8700dd8832bebd258d78ae07d",
+  "plans/c1_plan.json": "63cc1b8d2f56d7ca4da5d4cf3b059d04edccdef56c82667b542a2b89859c6323",
+  "plans/pilot.json": "dc1536de32db956b6c5b728df4085f60e1e4b97377246a05be53bfba7c832647"
+ },
+ "server": {
+  "src/cpu_load4.elf": "5442fa512c31dc8fada37da6026b7b5e4fd78ea4e71bda48f6e636316d2a2627",
+  "scripts/runner6.py": "e3ccf17b15d5616728698c85ad254f376eefeea8700dd8832bebd258d78ae07d",
+  "plans/c1_plan.json": "63cc1b8d2f56d7ca4da5d4cf3b059d04edccdef56c82667b542a2b89859c6323"
+ },
+ "note": "pilot (2 runs) excluded; C1 launches after this freeze"
+}

@@ -1,0 +1,23 @@
+{
+ "name": "redis-cal2",
+ "runs": [
+  {
+   "run_id": "lua_300",
+   "case": "CAL",
+   "parent": "50000 100000",
+   "child": "max 100000",
+   "rate": 300,
+   "duration": 10,
+   "mode": "lua"
+  },
+  {
+   "run_id": "mget_600",
+   "case": "CAL",
+   "parent": "50000 100000",
+   "child": "max 100000",
+   "rate": 600,
+   "duration": 10,
+   "mode": "mget"
+  }
+ ]
+}

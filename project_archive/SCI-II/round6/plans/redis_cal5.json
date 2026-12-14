@@ -1,0 +1,15 @@
+{
+ "name": "redis-cal5",
+ "runs": [
+  {
+   "run_id": "lua50k_200",
+   "case": "CAL",
+   "parent": "50000 100000",
+   "child": "max 100000",
+   "rate": 200,
+   "duration": 10,
+   "mode": "lua",
+   "lua_iters": 50000
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+Linux localhost 6.18.37-x64v3-xanmod1 #0~20260627.g6e2cd08 SMP PREEMPT_DYNAMIC Sat Jun 27 20:26:31 UTC x86_64 GNU/Linux
+
+BOOT_IMAGE=/boot/vmlinuz-6.18.37-x64v3-xanmod1 root=UUID=7aa22719-e876-4711-8e12-f6781b613ff1 ro console=ttyS0,115200n8 console=tty0 quiet
+
+cpuset cpu io memory hugetlb pids rdma misc dmem
+
+cpu memory pids
+
+kernel.sched_cfs_bandwidth_slice_us = 5000
+2
+model name	: Intel(R) Xeon(R) Platinum 8168 CPU @ 2.70GHz
+12.14

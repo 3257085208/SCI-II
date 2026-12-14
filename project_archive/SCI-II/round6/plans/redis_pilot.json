@@ -1,0 +1,21 @@
+{
+ "name": "redis-pilot",
+ "runs": [
+  {
+   "run_id": "cal_500",
+   "case": "CAL",
+   "parent": "50000 100000",
+   "child": "max 100000",
+   "rate": 500,
+   "duration": 10
+  },
+  {
+   "run_id": "cal_1500",
+   "case": "CAL",
+   "parent": "50000 100000",
+   "child": "max 100000",
+   "rate": 1500,
+   "duration": 10
+  }
+ ]
+}

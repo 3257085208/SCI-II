@@ -1,0 +1,1 @@
+6.18.37-x64v3-xanmod1 Debian 12.14 2vCPU cgroup v2 slice=5000
