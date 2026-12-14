@@ -1,0 +1,570 @@
+[
+ {
+  "query": "Mitigating Unnecessary Throttling in Linux CFS Bandwidth Control",
+  "found": true,
+  "score": 8,
+  "title": "Mitigating Unnecessary Throttling in Linux CFS Bandwidth Control",
+  "year": 2022,
+  "doi": "https://doi.org/10.1109/sbac-pad55451.2022.00044",
+  "venue": "International Symposium on Computer Architecture and High Performance Computing (SBAC-PAD)",
+  "authors": [
+   "Odin Ugedal",
+   "Rakesh Kumar"
+  ],
+  "abstract": "An operating system needs to fairly allocate shared hardware resources among different applications, and Linux uses Completely Fair Scheduler (CFS) to achieve this goal. To ensure fairness, CFS implements bandwidth control that sets the maximum limit on the resources that a process can use. Setting the upper limit helps CFS to discover badly behaving applications and hard cap them to limit the overall damage to the system and other applications, thereby improving fairness. We observe that, in an effort to ensure fairness, the bandwidth control can unnecessarily throttle processes which results in poor application performance. We investigate the root cause of this limitation and discover that the CPU runtime accounting mechanism of bandwidth control, which tracks if a process has reached it maximum allocated limit, is responsible for it. We also find that the overhead of fair resource allocation in bandwidth control can become significantly high due to the way it is implemented. We propose mechanisms to reduce throttling as well as the overhead. Our experimental results show that the proposed techniques are able to eliminate nearly all throttling, thus providing up to 12% performance gain. Also, our approach reduces the bandwidth control overhead by up to 24x.",
+  "cited": 4,
+  "oa_id": "https://openalex.org/W4312068767",
+  "landing": "https://doi.org/10.1109/sbac-pad55451.2022.00044"
+ },
+ {
+  "query": "Adapt Burstable Containers to Variable CPU Resources",
+  "found": true,
+  "score": 7,
+  "title": "Adapt Burstable Containers to Variable CPU Resources",
+  "year": 2022,
+  "doi": "https://doi.org/10.1109/tc.2022.3174480",
+  "venue": "IEEE Transactions on Computers",
+  "authors": [
+   "Hang Huang",
+   "Yuqing Zhao",
+   "Jia Rao",
+   "Song Wu",
+   "Hai Jin",
+   "Duoqiang Wang",
+   "Kun Suo",
+   "Lisong Pan"
+  ],
+  "abstract": "In the age of the cloud-native, container technology, referred as OS-level virtualization, is increasingly adopted to deploy cloud applications. Compared with virtual machines, containers are lightweight and flexible in resource management. An important quality-of-service (QoS) class in container management is burstable container, whose resource limits are higher than the actual requests allowing a container to expand whenever demands ramp up and additional resources become available. However, efficiently managing burstable containers is challenging, especially for CPU resources. On the one hand, burstable containers should maintain sufficient concurrency, in the form of threads, to utilize extendable CPU resources. On the other hand, the degree of concurrency necessary for utilizing peak CPU resources leads to suboptimal performance when a container's CPU allocation is constrained. In this paper, we recommend that the number of threads in burstable containers should always be set to the CPU limit to guarantee extensibility. However, modern operating systems (OSes) fall short of efficiently managing thread oversubscription. First, the OS CPU scheduler is inefficient for scheduling excessive threads and lacks container awareness. Second, the existing blocking synchronization supported by the OS kernel is inefficient in handling the sleep and wakeup of excessive threads. Finally, the non-blocking synchronization may waste CPUs performing busy waiting when more than one thread in the run queue. To this end, we present a user-level adaptive container scheduler and two OS mechanisms,virtual blockingandbusy-waiting detection, to avoid inefficiency in managing burstable containers without requiring program code changes. Experimental results show that our approaches can keep burstable containers efficient while allowing the applications in containers to take advantage of additional CPUs. The performance gain under high system load is up to 29.7\u00d7.",
+  "cited": 19,
+  "oa_id": "https://openalex.org/W4285123203",
+  "landing": "https://doi.org/10.1109/tc.2022.3174480"
+ },
+ {
+  "query": "CEDULE: A Scheduling Framework for Burstable Performance in Cloud Computing",
+  "found": true,
+  "score": 10,
+  "title": "CEDULE: A Scheduling Framework for Burstable Performance in Cloud Computing",
+  "year": 2018,
+  "doi": "https://doi.org/10.1109/icac.2018.00024",
+  "venue": "IEEE International Conference on Autonomic Computing (ICAC)",
+  "authors": [
+   "Ahsan Zil E. Ali",
+   "Riccardo Pinciroli",
+   "Feng Yan",
+   "Evgenia Smirni"
+  ],
+  "abstract": "Cloud service providers use the concept of \"burstable performance instance\" that can temporally ramp up its performance to handle bursty workloads by utilizing spare resources. The state-of-the-practice to using the available burst capacity is independent of the workload, which results in squandering spare resources. In this work, we quantify and optimize the efficiency of using burst capacity so that it benefits both cloud service providers and end users. More specifically, we use a throttling mechanism as a control knob to continuously adapt the amount of spare resources based on workload characteristics such as traffic intensity. To identify optimal throttling, we integrate lightweight profiling and quantile regression in a synergistic way and build a prediction model that accurately predicts tail latency. We build an autonomic scheduling framework called CEDULE that can make adaptive scheduling decisions to maximize the efficiency of spare resources while achieving user defined SLOs. We conduct extensive experimental evaluations of the proposed scheduling framework on Amazon EC2 using popular benchmark applications, such as Sysbench, YCSB, and TPC-W. Experimental results demonstrate the high accuracy of the prediction model, i.e., average errors range from 1% to 15%. The effectiveness of CEDULE is verified as it can triple the efficiency of spare resources while meeting stringent SLOs.",
+  "cited": 21,
+  "oa_id": "https://openalex.org/W2896449948",
+  "landing": "https://doi.org/10.1109/icac.2018.00024"
+ },
+ {
+  "query": "Autothrottle: A Practical Bi-Level Approach to Resource Management for SLO-Targeted Microservices",
+  "found": true,
+  "score": 11,
+  "title": "Autothrottle: A Practical Bi-Level Approach to Resource Management for SLO-Targeted Microservices",
+  "year": 2022,
+  "doi": "https://doi.org/10.48550/arxiv.2212.12180",
+  "venue": "arXiv",
+  "authors": [
+   "Zibo Wang",
+   "Pinghe Li",
+   "Chieh-Jan Mike Liang",
+   "Feng Wu",
+   "Francis Y. Yan"
+  ],
+  "abstract": "Achieving resource efficiency while preserving end-user experience is non-trivial for cloud application operators. As cloud applications progressively adopt microservices, resource managers are faced with two distinct levels of system behavior: end-to-end application latency and per-service resource usage. Translating between the two levels, however, is challenging because user requests traverse heterogeneous services that collectively (but unevenly) contribute to the end-to-end latency. We present Autothrottle, a bi-level resource management framework for microservices with latency SLOs (service-level objectives). It architecturally decouples application SLO feedback from service resource control, and bridges them through the notion of performance targets. Specifically, an application-wide learning-based controller is employed to periodically set performance targets -- expressed as CPU throttle ratios -- for per-service heuristic controllers to attain. We evaluate Autothrottle on three microservice applications, with workload traces from production scenarios. Results show superior CPU savings, up to 26.21% over the best-performing baseline and up to 93.84% over all baselines.",
+  "cited": 27,
+  "oa_id": "https://openalex.org/W4312206139",
+  "landing": "http://arxiv.org/abs/2212.12180"
+ },
+ {
+  "query": "Coordinated Omission in NoSQL Database Benchmarking",
+  "found": true,
+  "score": 5,
+  "title": "Coordinated Omission in NoSQL Database Benchmarking.",
+  "year": 2017,
+  "doi": null,
+  "venue": "BTW Workshops",
+  "authors": [
+   "Steffen Friedrich",
+   "Wolfram Wingerath",
+   "Norbert Ritter"
+  ],
+  "abstract": "",
+  "cited": 13,
+  "oa_id": "https://openalex.org/W2604377397",
+  "landing": "https://dblp.uni-trier.de/db/conf/btw/btw2017w.html#FriedrichWR17"
+ },
+ {
+  "query": "Benchmarking Linux CGroup and Schedule Idle",
+  "found": true,
+  "score": 6,
+  "title": "Benchmarking Linux CGroup and Schedule Idle",
+  "year": 2026,
+  "doi": "https://doi.org/10.48550/arxiv.2611.23655",
+  "venue": "arXiv",
+  "authors": [
+   "Anna Arpaci-Dusseau"
+  ],
+  "abstract": "cgroups are a Linux kernel primitive that limits, accounts for, and isolates the resource usage (CPU, memory, disk I/O) of a collection of processes. Many provider-side serverless systems (Mitosis, gVisor, Havest VM, FAASM) leverage linux containers based around cgroups/namespaces for their performance isolation. However, how well does this primitive map to the needs of serverless platforms? How does the linux CFS scheduler deal with cgroups and SCHED IDLE and what are the core sources of high tail latency? Would a new primitive design fit the needs of serverless isolation better? In this work we take the first step to answering these questions by profiling the current behavior of cgroups and a sched idle policy via a thorough benchmarking study. We emulate the setting of Performance-Critical (LC) server in the presence of an intensive background (BE) process and note the impact of each primitive on the performance of the server. We show it is non-trivial to balance the potential tail-latency impact on a LC server with the throughput of BE tasks. Furthermore, there are many variables to adjust for the developer between hard maximum bandwidth limits, weighted cpu shares, the presence of the sched idle policy, or additionally \"niceness\" priority in the scheduling policy.",
+  "cited": 0,
+  "oa_id": "https://openalex.org/W7236841749",
+  "landing": "https://arxiv.org/abs/2611.23655"
+ },
+ {
+  "query": "SchedBlame: Who Ran While You Waited? Culprit-Attributed CPU Contention for Containers on Stock Kernels",
+  "found": true,
+  "score": 14,
+  "title": "SchedBlame: Who Ran While You Waited? Culprit-Attributed CPU Contention for Containers on Stock Kernels",
+  "year": 2026,
+  "doi": "https://doi.org/10.48550/arxiv.2609.02052",
+  "venue": "arXiv",
+  "authors": [
+   "Hao Li",
+   "Tonghao Zhang",
+   "Honglei Wang"
+  ],
+  "abstract": "Containers that share a machine compete for CPU. When one slows down, the operator needs to know which co-tenant is responsible, and no deployed signal can say. Pressure stall information, per-cgroup wait counters, and run-queue latency histograms are all victim-side: they report that a container waited, never who it waited for. Recovering the culprit means a kernel patch, full scheduler tracing, or statistical inference: unportable, too costly to leave on, or unreliable when victims coexist. SchedBlame is an eBPF tracer that attributes CPU contention to the cgroups that caused it, on stock kernels, continuously. It inverts the accounting: instead of measuring how long a victim waited, it measures the CPU time every other cgroup consumed while that victim was runnable but not running on the same CPU. The mechanism is a per-CPU bitmap of which measured cgroups are waiting, maintained from the kernel's own runnable counts at four scheduler hooks. Every run slice carries that bitmap, so one 16-byte record charges CPU time to a full row of a competitor x victim blame matrix; the kernel stores no per-pair state. Three properties follow. Slices are self-describing, so userspace holds no waiting state and a lost record costs measurements, not correctness. The measured set is reconfigured by publishing an epoch, invalidating every cache and per-CPU bitmap in constant time while the hooks keep running. Sampling never touches waiting state, so rescaling by the inverse keep probability keeps the estimator unbiased. SchedBlame splits each container's per-second CPU demand into runtime, internal contention, external contention, and throttling, flags anomalies against a rolling 99th-percentile baseline, and names the competitors responsible. In production on unmodified 4.18 and 5.10 kernels, tracking 84 containers on a 96-core host, it costs about 1% of Redis throughput and 6% of one core.",
+  "cited": 0,
+  "oa_id": "https://openalex.org/W7207810000",
+  "landing": "https://arxiv.org/abs/2609.02052"
+ },
+ {
+  "query": "Reducing Tail Latencies Through Environment- and Neighbour-aware Thread Management",
+  "found": true,
+  "score": 9,
+  "title": "Reducing Tail Latencies Through Environment- and Neighbour-aware Thread Management",
+  "year": 2024,
+  "doi": "https://doi.org/10.48550/arxiv.2407.11582",
+  "venue": "arXiv",
+  "authors": [
+   "Andrew Jeffery",
+   "Chris Jensen",
+   "Richard Mortier"
+  ],
+  "abstract": "Application tail latency is a key metric for many services, with high latencies being linked directly to loss of revenue. Modern deeply-nested micro-service architectures exacerbate tail latencies, increasing the likelihood of users experiencing them. In this work, we show how CPU overcommitment by OS threads leads to high tail latencies when applications are under heavy load. CPU overcommitment can arise from two operational factors: incorrectly determining the number of CPUs available when under a CPU quota, and the ignorance of neighbour applications and their CPU usage. We discuss different languages' solutions to obtaining the CPUs available, evaluating the impact, and discuss opportunities for a more unified language-independent interface to obtain the number of CPUs available. We then evaluate the impact of neighbour usage on tail latency and introduce a new neighbour-aware threadpool, the friendlypool, that dynamically avoids overcommitment. In our evaluation, the friendlypool reduces maximum worker latency by up to $6.7\\times$ at the cost of decreasing throughput by up to $1.4\\times$.",
+  "cited": 3,
+  "oa_id": "https://openalex.org/W4403754942",
+  "landing": "http://arxiv.org/abs/2407.11582"
+ },
+ {
+  "query": "On the Resource Management of Kubernetes",
+  "found": true,
+  "score": 6,
+  "title": "On the Resource Management of Kubernetes",
+  "year": 2021,
+  "doi": "https://doi.org/10.1109/icoin50884.2021.9333977",
+  "venue": "International Conference on Information Networking",
+  "authors": [
+   "Eunsook Kim",
+   "Kyungwoon Lee",
+   "Chuck Yoo"
+  ],
+  "abstract": "Kubernetes is the most popular container orchestration platform that enables users to create and run multiple containers in cloud environments. Kubernetes offers resource management to isolate the resource usage of containers on a host server because performance isolation is an important factor in terms of service quality. This paper investigates whether the resource management of Kubernetes is sufficient to isolate the performance of containers. This is different from previous studies that mostly focuses on efficient resource management rather than the study on performance interference. We evaluate the performance interference 1) between CPU-intensive and networkintensive containers, and 2) between multiple network-intensive containers. Our evaluation results show that containers experience performance degradation by 50% due to the co-located containers even under the resource management of Kubernetes. This paper also points out that the root cause of the performance interference between multiple network-intensive containers is CPU contention, not network bandwidth. As a result, Kubernetes needs to consider the CPU usage of network-related workloads in resource management in order to mitigate the performance interference.",
+  "cited": 36,
+  "oa_id": "https://openalex.org/W3128563249",
+  "landing": "https://doi.org/10.1109/icoin50884.2021.9333977"
+ },
+ {
+  "query": "An Empirical Analysis of Common OCI Runtimes' Performance Isolation Capabilities",
+  "found": true,
+  "score": 10,
+  "title": "An Empirical Analysis of Common OCI Runtimes' Performance Isolation Capabilities",
+  "year": 2024,
+  "doi": "https://doi.org/10.1145/3629526.3645044",
+  "venue": "ACM/SPEC International Conference on Performance Engineering (ICPE)",
+  "authors": [
+   "Simon Volpert",
+   "Sascha Winkelhofer",
+   "Stefan Wesner",
+   "J\u00f6rg Domaschka"
+  ],
+  "abstract": "Industry and academia have strong incentives to adopt virtualization technologies. Such technologies can reduce the total cost of ownership or facilitate business models like cloud computing. These options have recently grown significantly with the rise of Kubernetes and the OCI runtime specification. Both enabled virtualization technology vendors to easily integrate their solution into existing infrastructures, leading to increased adoption. Making a detailed decision on a technology selection based on objective characteristics is a complex task. This specifically includes the instrumentation of performance characteristics that are an important aspect for a fair comparison. Moreover, a subsequent quantification of the isolation capability based on performance metrics is not readily available. In this paper, we instrument and determine the OCI runtime isolation capability by measuring virtualized system resources. We hereby build on two previous contributions, a proven isolation measurement workflow engine, and meaningful isolation metrics. The existing workflow engine is extended to integrate OCI runtime instrumentation as well as the novel isolation metrics. We indicate a quantifiable distinction between the isolation capabilities of these technologies. Researchers and industry alike can use the results to make decisions on the adoption of virtualization technology based on their isolation characteristics. Furthermore, our extended measurement workflow engine can be leveraged to conduct further experiments with new technologies, metrics, and scenarios.",
+  "cited": 7,
+  "oa_id": "https://openalex.org/W4396686579",
+  "landing": "https://doi.org/10.1145/3629526.3645044"
+ },
+ {
+  "query": "Open versus closed: a cautionary tale",
+  "found": false,
+  "score": 3
+ },
+ {
+  "query": "Periodic resource model for compositional real-time guarantees",
+  "found": true,
+  "score": 7,
+  "title": "Periodic resource model for compositional real-time guarantees",
+  "year": 2003,
+  "doi": "https://doi.org/10.1109/real.2003.1253249",
+  "venue": null,
+  "authors": [
+   "Insik Shin",
+   "Insup Lee"
+  ],
+  "abstract": "We address the problem of providing compositional hard real-time guarantees in a hierarchy of schedulers. We first propose a resource model to characterize a periodic resource allocation and present exact schedulability conditions for our proposed resource model under the EDF and RM algorithms. Using the exact schedulability conditions, we then provide methods to abstract the timing requirements that a set of periodic tasks demands under the EDF and RM algorithms as a single periodic task. With these abstraction methods, for a hierarchy of schedulers, we introduce a composition method that derives the timing requirements of a parent scheduler from the timing requirements of its child schedulers in a compositional manner such that the timing requirement of the parent scheduler is satisfied, if and only if the timing requirements of its child schedulers are satisfied.",
+  "cited": 406,
+  "oa_id": "https://openalex.org/W2167972204",
+  "landing": "https://doi.org/10.1109/real.2003.1253249"
+ },
+ {
+  "query": "The Tail at Scale",
+  "found": true,
+  "score": 4,
+  "title": "The tail at scale",
+  "year": 2013,
+  "doi": "https://doi.org/10.1145/2408776.2408794",
+  "venue": "Communications of the ACM",
+  "authors": [
+   "Jeffrey Dean",
+   "Luiz Andr\u00e9 Barroso"
+  ],
+  "abstract": "Software techniques that tolerate latency variability are vital to building responsive large-scale Web services.",
+  "cited": 2682,
+  "oa_id": "https://openalex.org/W1982063824",
+  "landing": "https://doi.org/10.1145/2408776.2408794"
+ },
+ {
+  "query": "Autopilot: workload autoscaling at Google",
+  "found": true,
+  "score": 5,
+  "title": "Autopilot: workload autoscaling at Google",
+  "year": 2020,
+  "doi": "https://doi.org/10.1145/3342195.3387524",
+  "venue": "European Conference on Computer Systems",
+  "authors": [
+   "Krzysztof Rza\u1e11ca",
+   "Pawe\u0142 Findeisen",
+   "Jacek Swiderski",
+   "Przemyslaw Zych",
+   "Przemys\u0142aw Broniek",
+   "Jarek Kusmierek",
+   "Pawe\u0142 Krzysztof Nowak",
+   "Beata Strack"
+  ],
+  "abstract": "In many public and private Cloud systems, users need to specify a limit for the amount of resources (CPU cores and RAM) to provision for their workloads. A job that exceeds its limits might be throttled or killed, resulting in delaying or dropping end-user requests, so human operators naturally err on the side of caution and request a larger limit than the job needs. At scale, this results in massive aggregate resource wastage. To address this, Google uses Autopilot to configure resources automatically, adjusting both the number of concurrent tasks in a job (horizontal scaling) and the CPU/memory limits for individual tasks (vertical scaling). Autopilot walks the same fine line as human operators: its primary goal is to reduce slack - the difference between the limit and the actual resource usage - while minimizing the risk that a task is killed with an out-of-memory (OOM) error or its performance degraded because of CPU throttling. Autopilot uses machine learning algorithms applied to historical data about prior executions of a job, plus a set of finely-tuned heuristics, to walk this line. In practice, Autopiloted jobs have a slack of just 23%, compared with 46% for manually-managed jobs. Additionally, Autopilot reduces the number of jobs severely impacted by OOMs by a factor of 10. Despite its advantages, ensuring that Autopilot was widely adopted took significant effort, including making potential recommendations easily visible to customers who had yet to opt in, automatically migrating certain categories of jobs, and adding support for custom recommenders. At the time of writing, Autopiloted jobs account for over 48% of Google's fleet-wide resource usage.",
+  "cited": 505,
+  "oa_id": "https://openalex.org/W3023238978",
+  "landing": "https://doi.org/10.1145/3342195.3387524"
+ },
+ {
+  "query": "Borg, Omega, and Kubernetes",
+  "found": true,
+  "score": 4,
+  "title": "Borg, Omega, and Kubernetes",
+  "year": 2016,
+  "doi": "https://doi.org/10.1145/2890784",
+  "venue": "Communications of the ACM",
+  "authors": [
+   "Brendan Burns",
+   "Brian Grant",
+   "David Oppenheimer",
+   "Eric A. Brewer",
+   "John Wilkes"
+  ],
+  "abstract": "Lessons learned from three container-management systems over a decade.",
+  "cited": 1173,
+  "oa_id": "https://openalex.org/W2290712622",
+  "landing": "https://doi.org/10.1145/2890784"
+ },
+ {
+  "query": "Heracles: Improving Resource Efficiency at Scale",
+  "found": true,
+  "score": 6,
+  "title": "Heracles: improving resource efficiency at scale",
+  "year": 2015,
+  "doi": "https://doi.org/10.1145/2749469.2749475",
+  "venue": "Proceedings - International Symposium on Computer Architecture/Proceedings",
+  "authors": [
+   "David Lo",
+   "Liqun Cheng",
+   "Rama Govindaraju",
+   "Parthasarathy Ranganathan",
+   "Christos Kozyrakis"
+  ],
+  "abstract": "User-facing, latency-sensitive services, such as websearch, underutilize their computing resources during daily periods of low traffic. Reusing those resources for other tasks is rarely done in production services since the contention for shared resources can cause latency spikes that violate the service-level objectives of latency-sensitive tasks. The resulting under-utilization hurts both the affordability and energy-efficiency of large-scale datacenters. With technology scaling slowing down, it becomes important to address this opportunity. We present Heracles, a feedback-based controller that enables the safe colocation of best-effort tasks alongside a latency-critical service. Heracles dynamically manages multiple hardware and software isolation mechanisms, such as CPU, memory, and network isolation, to ensure that the latency-sensitive job meets latency targets while maximizing the resources given to best-effort tasks. We evaluate Heracles using production latency-critical and batch workloads from Google and demonstrate average server utilizations of 90% without latency violations across all the load and colocation scenarios that we evaluated.",
+  "cited": 581,
+  "oa_id": "https://openalex.org/W2156077332",
+  "landing": "https://doi.org/10.1145/2749469.2749475"
+ },
+ {
+  "query": "PARTIES: QoS-Aware Resource Partitioning for Multiple Interactive Services",
+  "found": true,
+  "score": 8,
+  "title": "PARTIES: QoS-Aware Resource Partitioning for Multiple Interactive Services",
+  "year": 2019,
+  "doi": "https://doi.org/10.1145/3297858.3304005",
+  "venue": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)",
+  "authors": [
+   "Shuang Chen",
+   "Christina Delimitrou",
+   "Jos\u00e9 F. Mart\u00ednez"
+  ],
+  "abstract": "Multi-tenancy in modern datacenters is currently limited to a single latency-critical, interactive service, running alongside one or more low-priority, best-effort jobs. This limits the efficiency gains from multi-tenancy, especially as an increasing number of cloud applications are shifting from batch jobs to services with strict latency requirements. We present PARTIES, a QoS-aware resource manager that enables an arbitrary number of interactive, latency-critical services to share a physical node without QoS violations. PARTIES leverages a set of hardware and software resource partitioning mechanisms to adjust allocations dynamically at runtime, in a way that meets the QoS requirements of each co-scheduled workload, and maximizes throughput for the machine. We evaluate PARTIES on state-of-the-art server platforms across a set of diverse interactive services. Our results show that PARTIES improves throughput under QoS by 61% on average, compared to existing resource managers, and that the rate of improvement increases with the number of co-scheduled applications per physical host.",
+  "cited": 404,
+  "oa_id": "https://openalex.org/W2926143647",
+  "landing": "https://doi.org/10.1145/3297858.3304005"
+ },
+ {
+  "query": "Shenango: Achieving High CPU Efficiency for Latency-sensitive Datacenter Workloads",
+  "found": true,
+  "score": 8,
+  "title": "Shenango: Achieving High {CPU} Efficiency for Latency-sensitive Datacenter Workloads",
+  "year": 2019,
+  "doi": null,
+  "venue": "DSpace@MIT (Massachusetts Institute of Technology)",
+  "authors": [
+   "Amy Ousterhout",
+   "Joshua Fried",
+   "Jonathan Behrens",
+   "Adam Belay",
+   "Hari Balakrishnan"
+  ],
+  "abstract": "Datacenter applications demand microsecond-scale tail latencies and high request rates from operating systems, and most applications handle loads that have high variance over multiple timescales. Achieving these goals in a CPU-efficient way is an open problem. Because of the high overheads of today's kernels, the best available solution to achieve microsecond-scale latencies is kernel-bypass networking, which dedicates CPU cores to applications for spin-polling the network card. But this approach wastes CPU: even at modest average loads, one must dedicate enough cores for the peak expected load. Shenango achieves comparable latencies but at far greater CPU efficiency. It reallocates cores across applications at very fine granularity-every 5 \u00b5s-enabling cycles unused by latency-sensitive applications to be used productively by batch processing applications. It achieves such fast reallocation rates with (1) an efficient algorithm that detects when applications would benefit from more cores, and (2) a privileged component called the IOKernel that runs on a dedicated core, steering packets from the NIC and orchestrating core reallocations. When handling latency-sensitive applications, such as memcached, we found that Shenango achieves tail latency and throughput comparable to ZygOS, a state-of-the-art, kernel-bypass network stack, but can linearly trade latency-sensitive application throughput for batch processing application throughput, vastly increasing CPU efficiency.",
+  "cited": 400,
+  "oa_id": "https://openalex.org/W2917975220",
+  "landing": "https://hdl.handle.net/1721.1/131018"
+ },
+ {
+  "query": "Shinjuku: Preemptive Scheduling for microsecond-scale Tail Latency",
+  "found": true,
+  "score": 6,
+  "title": "Shinjuku: preemptive scheduling for \u00b5second-scale tail latency",
+  "year": 2019,
+  "doi": null,
+  "venue": "DSpace@MIT (Massachusetts Institute of Technology)",
+  "authors": [
+   "Kostis Kaffes",
+   "Timothy Chong",
+   "Jack Tigar Humphries",
+   "Adam Belay",
+   "David Mazi\u00e8res",
+   "Christos Kozyrakis"
+  ],
+  "abstract": "The recently proposed dataplanes for microsecond scale applications, such as IX and ZygOS, use non-preemptive policies to schedule requests to cores. For the many real-world scenarios where request service times follow distributions with high dispersion or a heavy tail, they allow short requests to be blocked behind long requests, which leads to poor tail latency. Shinjuku is a single-address space operating system that uses hardware support for virtualization to make preemption practical at the microsecond scale. This allows Shinjuku to implement centralized scheduling policies that preempt requests as often as every 5\u00b5sec and work well for both light and heavy tailed request service time distributions. We demonstrate that Shinjuku provides significant tail latency and throughput improvements over IX and ZygOS for a wide range of workload scenarios. For the case of a RocksDB server processing both point and range queries, Shinjuku achieves up to 6.6\u00d7 higher throughput and 88% lower tail latency.",
+  "cited": 292,
+  "oa_id": "https://openalex.org/W2916341975",
+  "landing": "https://hdl.handle.net/1721.1/131021"
+ },
+ {
+  "query": "ZygOS: Achieving Low Tail Latency for Microsecond-scale Networked Tasks",
+  "found": true,
+  "score": 9,
+  "title": "ZygOS: Achieving Low Tail Latency for Microsecond-scale Networked Tasks",
+  "year": 2017,
+  "doi": "https://doi.org/10.1145/3132747.3132780",
+  "venue": "ACM SIGOPS Symposium on Operating Systems Principles (SOSP)",
+  "authors": [
+   "George Prekas",
+   "Marios Kogias",
+   "Edouard Bugnion"
+  ],
+  "abstract": "This paper focuses on the efficient scheduling on multicore systems of very fine-grain networked tasks, which are the typical building block of online data-intensive applications. The explicit goal is to deliver high throughput (millions of remote procedure calls per second) for tail latency service-level objectives that are a small multiple of the task size. We present ZYGOS, a system optimized for \u03bcs-scale, in-memory computing on multicore servers. It implements a work-conserving scheduler within a specialized operating system designed for high request rates and a large number of network connections. ZYGOS uses a combination of shared-memory data structures, multi-queue NICs, and inter-processor interrupts to rebalance work across cores. For an aggressive service-level objective expressed at the 99th percentile, ZYGOS achieves 75% of the maximum possible load determined by a theoretical, zero-overhead model (centralized queueing with FCFS) for 10\u03bcs tasks, and 88% for 25\u03bcs tasks. We evaluate ZYGOS with a networked version of Silo, a state-of-the-art in-memory transactional database, running TPC-C. For a service-level objective of 1000\u03bcs latency at the 99th percentile, ZYGOS can deliver a 1.63x speedup over Linux (because of its dataplane architecture) and a 1.26x speedup over IX, a state-of-the-art dataplane (because of its work-conserving scheduler).",
+  "cited": 295,
+  "oa_id": "https://openalex.org/W2761028280",
+  "landing": "https://doi.org/10.1145/3132747.3132780"
+ },
+ {
+  "query": "The Linux Scheduler: a Decade of Wasted Cores",
+  "found": true,
+  "score": 8,
+  "title": "The Linux scheduler: a decade of wasted cores",
+  "year": 2016,
+  "doi": "https://doi.org/10.1145/2901318.2901326",
+  "venue": "European Conference on Computer Systems",
+  "authors": [
+   "Jean-Pierre Lozi",
+   "Baptiste Lepers",
+   "Justin Funston",
+   "Fabien Gaud",
+   "Vivien Qu\u00e9ma",
+   "Alexandra Fedorova"
+  ],
+  "abstract": "As a central part of resource management, the OS thread scheduler must maintain the following, simple, invariant: make sure that ready threads are scheduled on available cores. As simple as it may seem, we found that this invariant is often broken in Linux. Cores may stay idle for seconds while ready threads are waiting in runqueues. In our experiments, these performance bugs caused many-fold performance degradation for synchronization-heavy scientific applications, 13% higher latency for kernel make, and a 14-23% decrease in TPC-H throughput for a widely used commercial database. The main contribution of this work is the discovery and analysis of these bugs and providing the fixes. Conventional testing techniques and debugging tools are ineffective at confirming or understanding this kind of bugs, because their symptoms are often evasive. To drive our investigation, we built new tools that check for violation of the invariant online and visualize scheduling activity. They are simple, easily portable across kernel versions, and run with a negligible overhead. We believe that making these tools part of the kernel developers' tool belt can help keep this type of bug at bay.",
+  "cited": 226,
+  "oa_id": "https://openalex.org/W2278852126",
+  "landing": "https://doi.org/10.1145/2901318.2901326"
+ },
+ {
+  "query": "Energy-Efficient Resource Management for Cloud Computing",
+  "found": true,
+  "score": 6,
+  "title": "Energy-Efficient Resource Management for Cloud Computing Infrastructures",
+  "year": 2011,
+  "doi": "https://doi.org/10.1109/cloudcom.2011.63",
+  "venue": "IEEE International Conference on Cloud Computing Technology and Science",
+  "authors": [
+   "Marco Guazzone",
+   "Cosimo Anglano",
+   "Massimo Canonico"
+  ],
+  "abstract": "Cloud computing is growing in popularity among computing paradigms for its appealing property of considering \"Everything as a Service\". The goal of a Cloud infrastructure provider is to maximize its profit by minimizing the amount of violations of Quality-of-Service (QoS) levels agreed with service providers, and, at the same time, by lowering infrastructure costs. Among these costs, the energy consumption induced by the Cloud infrastructure, for running Cloud services, plays a primary role. Unfortunately, the minimization of QoS violations and, at the same time, the reduction of energy consumption is a conflicting and challenging problem. In this paper, we propose a framework to automatically manage computing resources of Cloud infrastructures in order to simultaneously achieve suitable QoS levels and to reduce as much as possible the amount of energy used for providing services. We show, through simulation, that our approach is able to dynamically adapt to time-varying workloads (without any prior knowledge) and to significantly reduce QoS violations and energy consumption with respect to traditional static approaches.",
+  "cited": 60,
+  "oa_id": "https://openalex.org/W2058590152",
+  "landing": "https://doi.org/10.1109/cloudcom.2011.63"
+ },
+ {
+  "query": "Performance Isolation in Container Environments: A Survey",
+  "found": true,
+  "score": 4,
+  "title": "PINE: Optimizing Performance Isolation in Container Environments",
+  "year": 2019,
+  "doi": "https://doi.org/10.1109/access.2019.2900451",
+  "venue": "IEEE Access",
+  "authors": [
+   "Youhuizi Li",
+   "Jiancheng Zhang",
+   "Congfeng Jiang",
+   "Jian Wan",
+   "Zujie Ren"
+  ],
+  "abstract": "With the development of virtualization technologies, containers are widely used to provide a light-weight isolated runtime environment. Compared with virtual machines, containers can achieve high-resource utilization and provide a more convenient way of sharing, but there are significant security challenges due to potential resource contention among services. When the regular services that share the storage system with the key services are over-used, a lot of resources may be preempted, which breakdowns the whole system and delays other services. This paper addressed the performance isolation in fierce resource competition situations, that is, when different services (latency-sensitive services and throughput-first services) are deployed on a host machine using container technology. We proposed PINE, a performance isolation optimization solution in container environments, which can adaptively allocate the storage resource for each service according to their performance behaviors through dynamical resource management and I/O concurrency configuration. The experimental results show that PINE can effectively optimize the performance of the running services and achieve the optimal result in a relatively short time.",
+  "cited": 33,
+  "oa_id": "https://openalex.org/W2916618915",
+  "landing": "https://doi.org/10.1109/access.2019.2900451"
+ },
+ {
+  "query": "A Survey on Resource Management in Serverless Computing",
+  "found": true,
+  "score": 4,
+  "title": "Survey on serverless computing",
+  "year": 2021,
+  "doi": "https://doi.org/10.1186/s13677-021-00253-7",
+  "venue": "Journal of Cloud Computing Advances Systems and Applications",
+  "authors": [
+   "Hassan Bapeer Hassan",
+   "Saman Barakat",
+   "Qusay Idrees Sarhan"
+  ],
+  "abstract": "Serverless computing has gained importance over the last decade as an exciting new field, owing to its large influence in reducing costs, decreasing latency, improving scalability, and eliminating server-side management, to name a few. However, to date there is a lack of in-depth survey that would help developers and researchers better understand the significance of serverless computing in different contexts. Thus, it is essential to present research evidence that has been published in this area. In this systematic survey, 275 research papers that examined serverless computing from well-known literature databases were extensively reviewed to extract useful data. Then, the obtained data were analyzed to answer several research questions regarding state-of-the-art contributions of serverless computing, its concepts, its platforms, its usage, etc. We moreover discuss the challenges that serverless computing faces nowadays and how future research could enable its implementation and usage.",
+  "cited": 259,
+  "oa_id": "https://openalex.org/W3178064249",
+  "landing": "https://doi.org/10.1186/s13677-021-00253-7"
+ },
+ {
+  "query": "What Serverless Computing Is and Should Become",
+  "found": true,
+  "score": 6,
+  "title": "What serverless computing is and should become: the next phase of cloud computing",
+  "year": 2021,
+  "doi": "https://doi.org/10.1145/3406011",
+  "venue": "Communications of the ACM",
+  "authors": [
+   "Johann Schleier-Smith",
+   "Vikram Sreekanti",
+   "Anurag Khandelwal",
+   "Joao Carreira",
+   "Neeraja J. Yadwadkar",
+   "Raluca Ada Popa",
+   "Joseph E. Gonzalez",
+   "Ion Gabriel Stoica"
+  ],
+  "abstract": "The evolution that serverless computing represents, the economic forces that shape it, why it could fail, and how it might fulfill its potential.",
+  "cited": 322,
+  "oa_id": "https://openalex.org/W3158207578",
+  "landing": "https://doi.org/10.1145/3406011"
+ },
+ {
+  "query": "Characterizing the Performance of Containerized Applications",
+  "found": true,
+  "score": 4,
+  "title": "Characterizing Containerized HPC Applications Performance at Petascale on CPU and GPU Architectures",
+  "year": 2021,
+  "doi": "https://doi.org/10.1007/978-3-030-78713-4_22",
+  "venue": "Lecture notes in computer science",
+  "authors": [
+   "Amit Ruhela",
+   "Stephen Lien Harrell",
+   "R. T. Evans",
+   "Gregory J. Zynda",
+   "John M. Fonner",
+   "Matthew W. Vaughn",
+   "Tommy Minyard",
+   "John E. Cazes"
+  ],
+  "abstract": "",
+  "cited": 9,
+  "oa_id": "https://openalex.org/W3166154112",
+  "landing": "https://doi.org/10.1007/978-3-030-78713-4_22"
+ },
+ {
+  "query": "An Empirical Study of CPU Throttling in Containerized Environments",
+  "found": false,
+  "score": 2
+ },
+ {
+  "query": "Kubernetes CPU Throttling: An Empirical Study",
+  "found": false,
+  "score": 2
+ },
+ {
+  "query": "Tail Latency in Microservices: A Survey",
+  "found": false,
+  "score": 2
+ },
+ {
+  "query": "Burst-aware Scheduling for Latency-Critical Workloads",
+  "found": false,
+  "score": 3
+ },
+ {
+  "query": "Resource Management in Cloud Data Centers: A Survey",
+  "found": true,
+  "score": 8,
+  "title": "Resource Management in Cloud Data Centers: A Survey",
+  "year": 2019,
+  "doi": "https://doi.org/10.1109/iwcmc.2019.8766736",
+  "venue": "International Wireless Communications and Mobile Computing Conference (IWCMC)",
+  "authors": [
+   "Khaoula Braiki",
+   "Habib Youssef"
+  ],
+  "abstract": "Cloud computing faces many challenges which constitute research problems. The key challenge is to achieve good resource management that will result in minimum energy consumption. This problem has been the subject of extensive research. In this paper, we report major solutions to the existing work proposed for the infrastructure cloud. We categorize these solutions based on approach optimization, used methods, and objective models. The latter are introduced by mathematical formulations that may be classified as mono-objective and multi-objective formulations. Typically, the single objective takes into account energy. Whereas, the multi-objective considers others, like resource utilization. Extensive simulation, using cloudsim, shows that the multi-objective formulations provide significant improvement than the mono-objective ones. Indeed, the results show an improvement of as much as 12% in the average energy consumption and 15% in the average resource utilization.",
+  "cited": 29,
+  "oa_id": "https://openalex.org/W2963177060",
+  "landing": "https://doi.org/10.1109/iwcmc.2019.8766736"
+ },
+ {
+  "query": "Isolation in Cloud Computing: A Survey",
+  "found": false,
+  "score": 3
+ },
+ {
+  "query": "The Impact of Virtualization on Network Performance",
+  "found": true,
+  "score": 7,
+  "title": "The Impact of Virtualization on Network Performance of Amazon EC2 Data Center",
+  "year": 2010,
+  "doi": "https://doi.org/10.1109/infcom.2010.5461931",
+  "venue": "IEEE Conference on Computer Communications (INFOCOM)",
+  "authors": [
+   "Guohui Wang",
+   "T. S. Eugene Ng"
+  ],
+  "abstract": "Cloud computing services allow users to lease computing resources from large scale data centers operated by service providers. Using cloud services, users can deploy a wide variety of applications dynamically and on-demand. Most cloud service providers use machine virtualization to provide flexible and cost-effective resource sharing. However, few studies have investigated the impact of machine virtualization in the cloud on networking performance. In this paper, we present a measurement study to characterize the impact of virtualization on the networking performance of the Amazon Elastic Cloud Computing (EC2) data center. We measure the processor sharing, packet delay, TCP/UDP throughput and packet loss among Amazon EC2 virtual machines. Our results show that even though the data center network is lightly utilized, virtualization can still cause significant throughput instability and abnormal delay variations. We discuss the implications of our findings on several classes of applications.",
+  "cited": 696,
+  "oa_id": "https://openalex.org/W2136717145",
+  "landing": "https://doi.org/10.1109/infcom.2010.5461931"
+ },
+ {
+  "query": "Steal Time: The Hidden Cost of Virtualization",
+  "found": true,
+  "score": 4,
+  "title": "Student textbook purchasing: the hidden cost of time",
+  "year": 2019,
+  "doi": null,
+  "venue": "CUNY Academic Works (City University of New York)",
+  "authors": [
+   "Stacy Katz"
+  ],
+  "abstract": "Choice in textbook purchasing has been portrayed as beneficial to students. However, the time spent exploring options for purchasing textbooks takes students away from other obligations in their lives. This research is a study of student textbook purchasing. In this paper, the literature regarding the textbook acquisition process is explored. Students were surveyed regarding their textbook purchasing habits. I found that most students visited multiple stores or websites, but those who purchased textbooks ultimately only purchased from the campus bookstore/bookstore website or Amazon.com. Approximately twenty percent of students reported spending more than two hours purchasing textbooks. The ways in which the adoption of Open Educational Resources (OER) could affect student time in acquiring materials is also discussed.",
+  "cited": 13,
+  "oa_id": "https://openalex.org/W2964789147",
+  "landing": "https://academicworks.cuny.edu/le_pubs/251"
+ },
+ {
+  "query": "vCPU Scheduling and Tail Latency in Public Clouds",
+  "found": false,
+  "score": 3
+ }
+]
