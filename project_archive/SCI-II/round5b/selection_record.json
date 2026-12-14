@@ -1,0 +1,5 @@
+{
+ "rule_intended": "T3",
+ "actual_selected": "T6",
+ "note": "tie-break implemented as -int(case) selected the shortest period instead of the longest"
+}

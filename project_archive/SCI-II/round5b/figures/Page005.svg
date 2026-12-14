@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="26" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#111">Figure 5. rate35 by child period configuration (B4)</text>
+<text x="16" y="42" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" fill="#555">round 5B, Linux 6.18.37-x64v3-xanmod1, cgroup v2</text>
+<rect x="78" y="52" width="660" height="354" fill="#fff" stroke="#888"/>
+<line x1="78" y1="406.0" x2="738" y2="406.0" stroke="#e8e8e8"/>
+<text x="72" y="409.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="end" fill="#333">0</text>
+<line x1="78" y1="341.6" x2="738" y2="341.6" stroke="#e8e8e8"/>
+<text x="72" y="344.6" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="end" fill="#333">2</text>
+<line x1="78" y1="277.3" x2="738" y2="277.3" stroke="#e8e8e8"/>
+<text x="72" y="280.3" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="end" fill="#333">4</text>
+<line x1="78" y1="212.9" x2="738" y2="212.9" stroke="#e8e8e8"/>
+<text x="72" y="215.9" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="end" fill="#333">6</text>
+<line x1="78" y1="148.5" x2="738" y2="148.5" stroke="#e8e8e8"/>
+<text x="72" y="151.5" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="end" fill="#333">8</text>
+<line x1="78" y1="84.2" x2="738" y2="84.2" stroke="#e8e8e8"/>
+<text x="72" y="87.2" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="end" fill="#333">10</text>
+<text x="408.0" y="444" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" text-anchor="middle" fill="#222">configuration</text>
+<text transform="translate(20,229.0) rotate(-90)" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" text-anchor="middle" fill="#222">mean rate35 (1/s)</text>
+<rect x="90.4" y="332.3" width="57.8" height="73.7" fill="#1f4e79" fill-opacity="0.85"/>
+<text x="119" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T0</text>
+<rect x="172.9" y="406.0" width="57.8" height="1.0" fill="#1f4e79" fill-opacity="0.85"/>
+<text x="201" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T1</text>
+<rect x="255.4" y="85.3" width="57.8" height="320.7" fill="#1f4e79" fill-opacity="0.85"/>
+<text x="284" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T2</text>
+<rect x="337.9" y="406.0" width="57.8" height="1.0" fill="#1f4e79" fill-opacity="0.85"/>
+<text x="366" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T3</text>
+<rect x="420.4" y="406.0" width="57.7" height="1.0" fill="#1f4e79" fill-opacity="0.85"/>
+<text x="449" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T4</text>
+<rect x="502.9" y="406.0" width="57.7" height="1.0" fill="#1f4e79" fill-opacity="0.85"/>
+<text x="531" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T5</text>
+<rect x="585.4" y="406.0" width="57.8" height="1.0" fill="#1f4e79" fill-opacity="0.85"/>
+<text x="614" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T6</text>
+<rect x="667.9" y="84.1" width="57.8" height="321.9" fill="#1f4e79" fill-opacity="0.85"/>
+<text x="696" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T7</text>
+</svg>

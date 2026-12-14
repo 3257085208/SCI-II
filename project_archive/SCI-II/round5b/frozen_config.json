@@ -1,0 +1,27 @@
+{
+ "round": "5B",
+ "frozen_utc": "2026-12-13T13:25:00Z",
+ "frozen_local": "2026-12-13T21:25:00+0800",
+ "frozen_monotonic_ns": 185697466420916,
+ "kernel": "6.18.37-x64v3-xanmod1 (target VPS; see environment/env_check.txt)",
+ "local": {
+  "preregistration.md": "3a9d43374ec2a4e138e147928c3fe545cd38f5b706f05f19c70b43585931b6c3",
+  "scripts/runner5b.py": "4705d61611fea70d1c15137dc9970cc938621ba90b92e7040e809eeabef53a45",
+  "plans/b1_plan.json": "391e6ff63d2a88383d61d2eecf76d01eca41f0ac988db11fe399fc351839e4d6",
+  "plans/b1_stratify.json": "d6f3c20156a6d701dd0227b4b345a1c450a47b29fa4206715865db4d0961ea16",
+  "plans/b4_plan.json": "f22ad08b297f2df0469beea1005ecf0f1e5eccde27e4d1a8e67be4fee7b06430",
+  "plans/b5_plan_template.json": "a05fc8aecb61d6704f79e809ee26b769a7fb2ce836339f4ea042bffcc2bb52a5",
+  "models/ideal_budget.py": "880fe5fc67042c07abb9f2fb2b86f5068a831cbcd1fbc2c70a9b5511cc6d3c73",
+  "models/linux_budget.py": "f46e331673a447a5df6bed9525afa13b34dea60e228b85049d988dae1e4a3b90"
+ },
+ "server": {
+  "src/cpu_load4.elf": "5442fa512c31dc8fada37da6026b7b5e4fd78ea4e71bda48f6e636316d2a2627",
+  "scripts/runner5b.py": "4705d61611fea70d1c15137dc9970cc938621ba90b92e7040e809eeabef53a45",
+  "plans/b1_plan.json": "391e6ff63d2a88383d61d2eecf76d01eca41f0ac988db11fe399fc351839e4d6",
+  "plans/b1_stratify.json": "d6f3c20156a6d701dd0227b4b345a1c450a47b29fa4206715865db4d0961ea16"
+ },
+ "note": "pilot data (data/raw/pilot*) excluded; formal runs start after this freeze",
+ "version": "v2",
+ "v2_reason": "v1 mistakenly recorded the local workstation kernel (25.6.0); protocol unchanged",
+ "frozen_utc_v2": "2026-12-13T13:25:15Z"
+}

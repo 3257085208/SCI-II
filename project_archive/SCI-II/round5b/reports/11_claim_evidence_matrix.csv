@@ -1,0 +1,15 @@
+claim_id,claim,evidence,status,source
+C01,HIGH 长停顿在 25.5 ms 之外仍稳定存在,"B1 S6–S8: 4/4 HIGH, rate35 8.75–10.0",supported,B1 分层（23 run）
+C02,风险边界位于 28–28.5 ms 附近，且是概率性的,S9 2/3；S10–S12 0/7；rate 从 10 降到 0.6–1.2,supported,B1
+C03,28.5 ms 之后长停顿未消失，只是频率降低,S10/S11/S12 max 52.7/54.1/53.2 ms,supported,B1
+C04,预热相位可代表测量相位（漂移 ≤0.21 ms）,漂移 −0.006 ± 0.114 ms,supported,B2
+C05,相位随机测量误差不能解释 3 ms 边界偏移,误差 ≤0.2 ms vs 3 ms,supported,B2 + 5A
+C06,steal/采样干扰不能解释边界,HIGH 2.20 vs LOW 2.75 ticks,rejected,B1
+C07,初始预算/事件顺序不是原因,M0 四种初始条件结果相同,rejected,5A 模型测试
+C08,M2（本地 runtime）优于 M0,5A B 组 87.5% vs 93.75%,rejected,5A E4
+C09,5 ms slice 的阶梯结构导致边界,B1 过渡在 0.5 ms 内完成，未见 5 ms 阶梯,not_supported,B1（无 slice 干预）
+C10,计数器代理存在系统偏差（H3）,无法观测真实 refill,open,无 tracepoint
+C11,缩短子级周期降低 rate35,B4: T3-T6 rate35=0.00; T0=2.29,supported,B4/B5
+C12,缩短周期满足 2% 吞吐非劣效,"B5: work ratio 1.030, lower bound 1.018 > 0.98",supported,B5
+C13,边界可由单一确定性模型描述,B1 S9 2/3 + S10-S12 低频长停顿,rejected,B1
+C14,保持容量同时减少 ≥50% 长停顿,"B5: rate35 3.64 -> 0 (100%), non-inferiority passed",supported,B5

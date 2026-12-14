@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="26" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#111">Figure 6. Throughput by configuration (B4)</text>
+<text x="16" y="42" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" fill="#555">round 5B, Linux 6.18.37-x64v3-xanmod1, cgroup v2</text>
+<rect x="78" y="52" width="660" height="354" fill="#fff" stroke="#888"/>
+<line x1="78" y1="406.0" x2="738" y2="406.0" stroke="#e8e8e8"/>
+<text x="72" y="409.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="end" fill="#333">0</text>
+<line x1="78" y1="229.0" x2="738" y2="229.0" stroke="#e8e8e8"/>
+<text x="72" y="232.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="end" fill="#333">105185839</text>
+<line x1="78" y1="52.0" x2="738" y2="52.0" stroke="#e8e8e8"/>
+<text x="72" y="55.0" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="end" fill="#333">210371679</text>
+<text x="408.0" y="444" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" text-anchor="middle" fill="#222">configuration</text>
+<text transform="translate(20,229.0) rotate(-90)" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="10" text-anchor="middle" fill="#222">work units per second</text>
+<rect x="90.4" y="104.1" width="57.8" height="301.9" fill="#4f81bd" fill-opacity="0.85"/>
+<text x="119" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T0</text>
+<rect x="172.9" y="111.7" width="57.8" height="294.3" fill="#4f81bd" fill-opacity="0.85"/>
+<text x="201" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T1</text>
+<rect x="255.4" y="84.2" width="57.8" height="321.8" fill="#4f81bd" fill-opacity="0.85"/>
+<text x="284" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T2</text>
+<rect x="337.9" y="109.0" width="57.8" height="297.0" fill="#4f81bd" fill-opacity="0.85"/>
+<text x="366" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T3</text>
+<rect x="420.4" y="105.8" width="57.7" height="300.2" fill="#4f81bd" fill-opacity="0.85"/>
+<text x="449" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T4</text>
+<rect x="502.9" y="87.3" width="57.7" height="318.7" fill="#4f81bd" fill-opacity="0.85"/>
+<text x="531" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T5</text>
+<rect x="585.4" y="91.5" width="57.8" height="314.5" fill="#4f81bd" fill-opacity="0.85"/>
+<text x="614" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T6</text>
+<rect x="667.9" y="85.6" width="57.8" height="320.4" fill="#4f81bd" fill-opacity="0.85"/>
+<text x="696" y="420" font-family="Liberation Sans, Arial, Helvetica, sans-serif" font-size="9" text-anchor="middle" fill="#333" font-weight="400">T7</text>
+</svg>
