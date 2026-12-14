@@ -1,0 +1,6 @@
+
+=== S01 TCP under isolated memory pressure and recovery ===
+S01 pressure_start memory.events_before=low 0;high 0;max 0;oom 0;oom_kill 0;oom_group_kill 0;sock_throttled 0;
+
+=== S01 isolated TCP and bounded memory pressure ===
+S01 before_events=low 0;high 0;max 0;oom 0;oom_kill 0;oom_group_kill 0;sock_throttled 0; high_limit=67108864 max=201326592

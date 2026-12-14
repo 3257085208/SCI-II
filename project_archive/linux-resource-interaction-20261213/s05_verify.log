@@ -1,0 +1,7 @@
+qdisc tbf 8002: root refcnt 5 rate 4Mbit burst 32Kb lat 200ms 
+ Sent 2489620 bytes 1652 pkt (dropped 6, overlimits 1914 requeues 0) 
+ backlog 62074b 2p requeues 0
+S05_VERIFY existing-limited: n=4 mean_MiB_s=0.466 samples_Bps=[510072, 477840, 249056, 717848]
+S05_VERIFY existing-after-release: n=5 mean_MiB_s=3982.962 samples_Bps=[175175584, 4965072896, 5251858432, 4709810176, 5780275200]
+S05_VERIFY new-after-release: n=4 mean_MiB_s=5117.812 samples_Bps=[5496307712, 5013700608, 5110300672, 5845352448]
+S05_VERIFY_DONE

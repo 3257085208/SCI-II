@@ -1,0 +1,1922 @@
+[
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.1109/sbac-pad55451.2022.00044",
+  "title": "Mitigating Unnecessary Throttling in Linux CFS Bandwidth Control",
+  "venue": "2022 IEEE 34th International Symposium on Computer Architecture and High Performance Computing (SBAC-PAD)",
+  "year": 2022,
+  "type": "proceedings-article",
+  "authors": "Odin Ugedal; Rakesh Kumar",
+  "abstract": ""
+ },
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.59350/mw49q-xaa95",
+  "title": "Opening Compact File Set (CFS) files in Linux",
+  "venue": "",
+  "year": 2024,
+  "type": "posted-content",
+  "authors": "Terence Eden",
+  "abstract": "<jats:p>I was sent some medical images in a password-protected CFS file. Here's how to open them in Linux. You can't. OK, that's a bit of an exaggeration. It's complex, but here's how to do it. The Linux software for the Compact File Set hasn't been updated in years and only works with ancient versions of Linux.</jats:p>"
+ },
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.59350/774qm-4h277",
+  "title": "Opening Compact File Set (CFS) files in Linux",
+  "venue": "",
+  "year": 2024,
+  "type": "posted-content",
+  "authors": "Terence Eden",
+  "abstract": "<jats:p>I was sent some medical images in a password-protected CFS file. Here's how to open them in Linux. You can't. OK, that's a bit of an exaggeration. It's complex, but here's how to do it. The Linux software for the Compact File Set hasn't been updated in years and only works with ancient versions of Linux.</jats:p>"
+ },
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.52710/cfs.854",
+  "title": "AI-Powered Governance-as-Code for Secure Linux Operations in FinTech Infrastructure",
+  "venue": "Computer Fraud and Security",
+  "year": 2025,
+  "type": "journal-article",
+  "authors": "Balaramakrishna Alti",
+  "abstract": "<jats:p>FinTech infrastructures operate under strict requirements for confidentiality, integrity, availability, and regulatory compliance. Enterprise Linux systems commonly host payment processing services, customer-facing APIs, data pipelines, and backend platforms that must remain secure while supporting continuous operational change. Traditional security governance approaches for Linux operations often rely on periodic audits, manual reviews, and static policy enforcement, which can struggle to keep pace with rapid deployments, configuration drift, and evolving threat conditions. As infrastructure scale increases, ensuring consistent governance across heterogeneous Linux fleets becomes challenging, frequently leading to delayed detection of misconfigurations and inconsistent compliance evidence.\r\nThis paper proposes an AI-powered Governance-as-Code framework for secure Linux operations in FinTech environments. The approach represents governance policies, security controls, and operational guardrails as version-controlled, testable code artifacts. Continuous evaluation validates runtime system state against governance definitions, while AI-assisted analysis identifies recurring governance failures, prioritizes risks based on operational and regulatory impact, and reduces noise from low-value findings. The framework is designed to augment established security and operations workflows rather than replace them, preserving human oversight and auditability.\r\nThrough architectural design and controlled evaluation in enterprise Linux settings aligned with FinTech operational patterns, this study demonstrates how AI-assisted Governance-as-Code improves control consistency, reduces configuration drift, and strengthens compliance readiness. The findings suggest that combining continuous validation with adaptive, explainable analysis can enhance secure Linux operations and governance effectiveness in regulated FinTech infrastructures.</jats:p>"
+ },
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.34010/komputika.v2i1.5161",
+  "title": "IMPLEMENTASI PENGATURAN DAN PRIORITAS BANDWIDTH DENGAN  HIERARCHICAL TOKEN BUCKET BERBASISKAN GUI PADA LINUX SERVER  CLEAROS",
+  "venue": "Komputika : Jurnal Sistem Komputer",
+  "year": 2021,
+  "type": "journal-article",
+  "authors": "Sukmajati Prayoga",
+  "abstract": "<jats:p>Hierarchical Token Bucket (HTB) adalah metode yang digunakan untuk mengatur bandwidth pada jaringan dengan mengatur packet yang dikirimkan pada jaringan. Pembagian kelas berdasarkan Priority Service (PS) adalah program atau interface yang dapat di konfigurasi. Untuk dapat melakukan konfigurasi tersebut dilakukan pada sistem operasi Linux dengan menggunakan Command Line Interface (CLI). ClearOS adalah Linux server yang distribusikan berdasarkan CentOS dan Red Hat Enterprise Linux, di desain khusus untuk keperluan gateway dan server pada perusahaan kecil dan menegah dengan menggunakan sistem administrator berbasiskan Graphical User Interface (GUI). Selain itu digunakan aplikasi webHTB sebagai tools untuk mengatur bandwidth dan prioritas langsung pada traffik contol (TC) pada kernel Linux ClearOS berbasikan GUI. Dengan mengimplementasikan metode Hierarchical Token Bucket (HTB) pada sistem operasi ClearOS diharapkan menjadikan jaringan yang menerapkan Bandwidth manajemen sistem ini dapat mengatur bandwidth dan prioritas bandwidth dengan baik. Pengujian dilakukan dengan cara pembatasan bandwidth dan merubah index prioritas dengan beberapa client. Hasil pengujian webHTB terhadap Linux ClearOS menunjukan bahwa nilai prioritas pada metode Hierarchical Token Bucket (HTB) memegang peranan paling besar untuk kecepatan pada client. Dimana bandwidth menetukan nilai transfer rate minimal.</jats:p>"
+ },
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.53769/bandwidth.v2i1.595",
+  "title": "Pembatasan Hak Akses Kinerja Jaringan Wlan Berbasis Linux Ubuntu Pada Smk Kristen Padang Sappa",
+  "venue": "BANDWIDTH: Journal of Informatics and Computer Engineering",
+  "year": 2024,
+  "type": "journal-article",
+  "authors": "Vivin Salama; Alfhian Makmur",
+  "abstract": "<jats:p>Tujuan dari penelitian ini yaitu untuk melakukan pembatasan hak akses kinerja jaringan WLAN pada SMK Kristen Padang Sappa. Jenis penelitian yang digunakan dalam penelitian ini adalah metode penelitian tindakan (action research) yang tergolong penelitian kualitatif hasil penelitian ini menunjukkan bahwa pembatasan hak akses kinerja jaringan WLAN pada SMK Kristen Padang Sappa sebagai Pembatasan hak akses situs-situs tertentu dapat berjalan dengan baik. Uji berapa lama halaman blokir tidak diizinkan berjalan.&#x0D;\n </jats:p>"
+ },
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.1109/itsim.2008.4631872",
+  "title": "Fairness and interactive performance of O(1) and CFS Linux kernel schedulers",
+  "venue": "2008 International Symposium on Information Technology",
+  "year": 2008,
+  "type": "proceedings-article",
+  "authors": "C.S. Wong; I.K.T. Tan; R.D. Kumari; J.W. Lam; W. Fun",
+  "abstract": ""
+ },
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.1109/icccnt56998.2023.10306992",
+  "title": "Linux CPU Schedulers: CFS, MuQSS, BMQ and CacULE Comparison",
+  "venue": "2023 14th International Conference on Computing Communication and Networking Technologies (ICCCNT)",
+  "year": 2023,
+  "type": "proceedings-article",
+  "authors": "Rishabh Das; Rishabh Singhal; Ripudaman Singh; R.K. Yadav",
+  "abstract": ""
+ },
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.1007/978-1-4842-8801-6_6",
+  "title": "Access Control",
+  "venue": "The Enterprise Linux Administrator",
+  "year": 2022,
+  "type": "book-chapter",
+  "authors": "Kenneth Hitchcock",
+  "abstract": ""
+ },
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.1016/j.sysarc.2025.103461",
+  "title": "Improved A* search: A bandwidth allocation algorithm for Linux traffic control based on Hierarchical Token Bucket",
+  "venue": "Journal of Systems Architecture",
+  "year": 2025,
+  "type": "journal-article",
+  "authors": "Huiyao Xiao; Xi Jin; Zhiwei Feng; Qingxu Deng; Changqing Xia; Chi Xu",
+  "abstract": ""
+ },
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.31315/telematika.v13i2.1726",
+  "title": "IMPLEMENTASI MANAJEMEN BANDWIDTH DENGAN DISIPLIN ANTRIAN HIERARCHICAL TOKEN BUCKET (HTB) PADA SISTEM OPERASI LINUX",
+  "venue": "Telematika",
+  "year": 2017,
+  "type": "journal-article",
+  "authors": "Muhammad Nugraha",
+  "abstract": "<jats:p>Important Problem on Internet networking is exhausted resource and bandwidth by some user while other user did not get service properly. To overcome that problem we need to implement traffic control and bandwidth management system in router. In this research author want to implement Hierarchical Token Bucket algorithm as queue discipline (qdisc) to get bandwidth management accurately in order the user can get bandwidth properly. The result of this research is form the management bandwidth cheaply and efficiently by using Hierarchical Token Bucket qdisc on Linux operating system were able to manage the user as we want.</jats:p>"
+ },
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.1109/rtcsa.2012.14",
+  "title": "Improving Interactivity via VT-CFS and Framework-Assisted Task Characterization for Linux/Android Smartphones",
+  "venue": "2012 IEEE International Conference on Embedded and Real-Time Computing Systems and Applications",
+  "year": 2012,
+  "type": "proceedings-article",
+  "authors": "Sungju Huh; Jonghun Yoo; Seongsoo Hong",
+  "abstract": ""
+ },
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.54014/tmgh-cm29",
+  "title": "Analysis of Cytokine Data in a Case-Control Study of ME/CFS",
+  "venue": "",
+  "year": null,
+  "type": "dissertation",
+  "authors": "Navya Amaratunga",
+  "abstract": ""
+ },
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.22202/ei.2015.v2i1.1449",
+  "title": "Pengaturan Bandwidth dan QoS Pada PC Router Menggunakan Kernel Gnu/Linux dan FreeBSD",
+  "venue": "Edik Informatika",
+  "year": 2017,
+  "type": "journal-article",
+  "authors": "Rometdo Muzawi",
+  "abstract": ""
+ },
+ {
+  "q": "Linux CFS bandwidth control",
+  "doi": "10.1016/j.scs.2017.11.005",
+  "title": "A new Linux based TCP congestion control mechanism for long distance high bandwidth sustainable smart cities",
+  "venue": "Sustainable Cities and Society",
+  "year": 2018,
+  "type": "journal-article",
+  "authors": "Ahmad Mudassar; Ngadi Md Asri; Ahmad Usman; Kashif Amjad; Ibrahim Ghafir; Mounir Arioua",
+  "abstract": ""
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.36341/rabit.v11i2.8063",
+  "title": "PENGEMBANGAN SISTEM AUTOMATIC WORKLOAD THROTTLING BERBASIS PYTHON UNTUK MITIGASI THERMAL THROTTLING CPU  PADA PERANGKAT KOMPUTER",
+  "venue": "Rabit : Jurnal Teknologi dan Sistem Informasi Univrab",
+  "year": 2026,
+  "type": "journal-article",
+  "authors": "Intan Oka Herdanis; Reza Pahlevi; Sunu Ilham Pradika; Hidayat Ramadhani; Jan Everhard Riwurohi",
+  "abstract": "<jats:p>Peningkatan kebutuhan komputasi modern mendorong prosesor bekerja pada beban tinggi, namun kondisi tersebut berpotensi meningkatkan suhu operasional CPU dan memicu thermal throttling. Penelitian ini bertujuan mengembangkan sistem Python-based Yield Thermal Intelligent Handling &amp; Automation (PYTHIA) sebagai mekanisme pengendalian beban kerja CPU berbasis perangkat lunak untuk membantu memitigasi thermal throttling secara adaptif. Sistem ini memanfaatkan pembacaan suhu real-time dari Libre Hardware Monitor (LHM) Web Server dan menerapkan logika kontrol berbasis duty-cycle worker untuk menyesuaikan beban kerja CPU berdasarkan ambang suhu yang telah ditentukan. Pengujian dilakukan pada dua prosesor dengan karakteristik berbeda, yaitu AMD Ryzen 7 7730U dan Intel Core i7-10750H, melalui tiga fase eksperimen: sebelum throttling, cooldown, dan automatic throttling. Hasil pengujian menunjukkan bahwa PYTHIA mampu memantau suhu prosesor secara real-time dan menurunkan beban kerja ketika suhu meningkat. Pada AMD Ryzen 7 7730U, sistem mampu menjaga suhu lebih stabil setelah fase cooldown dan automatic throttling. Sementara itu, pada Intel Core i7-10750H, sistem tetap dapat merespons kenaikan suhu, meskipun fluktuasi temperatur masih cukup tinggi dan beberapa kali mendekati rentang 90–95°C. Sebagai catatan, fluktuasi suhu yang tinggi pada Intel  Core i7-10750H menunjukkan bahwa sistem masih memerlukan penyempurnaan pada mekanisme kontrol adaptif agar stabilitas termal dapat tercapai lebih optimal.  Secara keseluruhan, PYTHIA terbukti mampu membantu mengurangi risiko thermal throttling melalui pengendalian beban kerja adaptif, meskipun mekanisme kontrol masih perlu disempurnakan agar perubahan duty-cycle lebih halus dan stabilitas suhu lebih optimal.</jats:p>"
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.1109/ipdpsw.2017.37",
+  "title": "Improving CPU Performance Through Dynamic GPU Access Throttling in CPU-GPU Heterogeneous Processors",
+  "venue": "2017 IEEE International Parallel and Distributed Processing Symposium Workshops (IPDPSW)",
+  "year": 2017,
+  "type": "proceedings-article",
+  "authors": "Siddharth Rai; Mainak Chaudhuri",
+  "abstract": ""
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.2139/ssrn.6235873",
+  "title": "Temperature- and Difficulty-Aware Throttling for Energy-Efficient CPU Workloads: A RandomX Case Study",
+  "venue": "",
+  "year": 2026,
+  "type": "posted-content",
+  "authors": "Charukesh J; S. Devidas",
+  "abstract": "<jats:p>Sustained CPU execution is increasingly constrained by electricity cost and thermal headroom, motivating runtime policies that reduce energy use while remaining stable over long horizons. This paper studies an energy-aware throttling controller for a memory-hard CPU workload (RandomX) using only OS-level controls. The controller operates at a fixed 5-minute cadence and selects between two discrete execution intensities, Full and Half, implemented via CPU core allocation. Core allocation is used as a portable control primitive and as a workload-relevant lever for memory-hard execution, where reducing active parallelism alters cache and memory pressure differently than continuous frequency scaling.At each decision time tk, the controller aligns to the most recent block height hk with timestamp t(hk) ≤ tk and computes a normalized difficulty ratio</jats:p>"
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.1109/socc.2018.8618555",
+  "title": "Reducing Memory Interference Latency of Safety-Critical Applications via Memory Request Throttling and Linux Cgroup",
+  "venue": "2018 31st IEEE International System-on-Chip Conference (SOCC)",
+  "year": 2018,
+  "type": "proceedings-article",
+  "authors": "Jungho Kim; Philkyue Shin; Soonhyun Noh; Daesik Ham; Seongsoo Hong",
+  "abstract": ""
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.1109/sbcci53441.2021.9529986",
+  "title": "ETCG: Energy-Aware CPU Thread Throttling for CPU-GPU Collaborative Environments",
+  "venue": "2021 34th SBC/SBMicro/IEEE/ACM Symposium on Integrated Circuits and Systems Design (SBCCI)",
+  "year": 2021,
+  "type": "proceedings-article",
+  "authors": "Tiago Knorst; Michael G. Jordan; Arthur F. Lorenzen; Mateus Beck Rutzig; Antonio Carlos Schneider Beck",
+  "abstract": ""
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.1109/sbesc53686.2021.9628345",
+  "title": "ETCF – Energy-Aware CPU Thread Throttling and Workload Balancing Framework for CPU-FPGA Collaborative Environments",
+  "venue": "2021 XI Brazilian Symposium on Computing Systems Engineering (SBESC)",
+  "year": 2021,
+  "type": "proceedings-article",
+  "authors": "Tiago Knorst; Michael G. Jordan; Arthur F. Lorenzon; Mateus Beck Rutzig; Antonio Carlos Schneider Beck",
+  "abstract": ""
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.1109/csci.2017.281",
+  "title": "RTL Level Instruction Profiling for CPU Throttling to Reduce Wasted Dynamic Power",
+  "venue": "2017 International Conference on Computational Science and Computational Intelligence (CSCI)",
+  "year": 2017,
+  "type": "proceedings-article",
+  "authors": "Abdullah A. Owahid; Eugene B. John",
+  "abstract": ""
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.1007/s11227-018-2637-6",
+  "title": "Wasted dynamic power and correlation to instruction set architecture for CPU throttling",
+  "venue": "The Journal of Supercomputing",
+  "year": 2018,
+  "type": "journal-article",
+  "authors": "Abdullah A. Owahid; Eugene B. John",
+  "abstract": ""
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.3390/electronics9122106",
+  "title": "Impact of Thermal Throttling on Long-Term Visual Inference in a CPU-Based Edge Device",
+  "venue": "Electronics",
+  "year": 2020,
+  "type": "journal-article",
+  "authors": "Théo Benoit-Cattin; Delia Velasco-Montero; Jorge Fernández-Berni",
+  "abstract": "<jats:p>Many application scenarios of edge visual inference, e.g., robotics or environmental monitoring, eventually require long periods of continuous operation. In such periods, the processor temperature plays a critical role to keep a prescribed frame rate. Particularly, the heavy computational load of convolutional neural networks (CNNs) may lead to thermal throttling and hence performance degradation in few seconds. In this paper, we report and analyze the long-term performance of 80 different cases resulting from running five CNN models on four software frameworks and two operating systems without and with active cooling. This comprehensive study was conducted on a low-cost edge platform, namely Raspberry Pi 4B (RPi4B), under stable indoor conditions. The results show that hysteresis-based active cooling prevented thermal throttling in all cases, thereby improving the throughput up to approximately 90% versus no cooling. Interestingly, the range of fan usage during active cooling varied from 33% to 65%. Given the impact of the fan on the power consumption of the system as a whole, these results stress the importance of a suitable selection of CNN model and software components. To assess the performance in outdoor applications, we integrated an external temperature sensor with the RPi4B and conducted a set of experiments with no active cooling in a wide interval of ambient temperature, ranging from 22 °C to 36 °C. Variations up to 27.7% were measured with respect to the maximum throughput achieved in that interval. This demonstrates that ambient temperature is a critical parameter in case active cooling cannot be applied.</jats:p>"
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.1109/pimrc59610.2024.10817283",
+  "title": "CPU throttling-aware AI-based autoscaling for Kubernetes",
+  "venue": "2024 IEEE 35th International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)",
+  "year": 2024,
+  "type": "proceedings-article",
+  "authors": "Menuka Perera Jayasuriya Kuranage; Elisabeth Hanser; Ahmed Bouabdallah; Loutfi Nuaymi; Philippe Bertin",
+  "abstract": ""
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.1109/nca71379.2026.00032",
+  "title": "CPU Quota and Block I/O Control in Consolidated Multi-Tenant Containerized Platform",
+  "venue": "2026 24th IEEE International Symposium on Network Computing and Applications (NCA)",
+  "year": 2026,
+  "type": "proceedings-article",
+  "authors": "MohammadReza HoseinyFarahabady; Javid Taheri; Albert Y. Zomaya",
+  "abstract": ""
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.1109/sbesc65055.2024.10771920",
+  "title": "An Automatic Framework for Collaborative CPU Thread Throttling and FPGA HLS-Versioning",
+  "venue": "2024 XIV Brazilian Symposium on Computing Systems Engineering (SBESC)",
+  "year": 2024,
+  "type": "proceedings-article",
+  "authors": "Tiago Knorst; Michael Guilherme Jordan; Guilherme Korol; Mateus Beck Rutzig; Antonio Carlos Schneider Beck",
+  "abstract": ""
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.1145/2830894.2830901",
+  "title": "Cgroup++",
+  "venue": "Proceedings of the Posters and Demos Session of the 16th International Middleware Conference",
+  "year": 2015,
+  "type": "proceedings-article",
+  "authors": "Junghi Min; Sungyong Ahn; Kwanghyun La; Wooseok Chang; Jihong Kim",
+  "abstract": ""
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.1093/oed/3790885193",
+  "title": "throttling, n.",
+  "venue": "Oxford English Dictionary",
+  "year": 2023,
+  "type": "book-chapter",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "cgroup CPU quota throttling",
+  "doi": "10.1007/978-3-319-59169-8_1",
+  "title": "Introduction: Fisheries, Quota Management, Quota Transfer and Bio-economic Rationalization",
+  "venue": "MARE Publication Series",
+  "year": 2017,
+  "type": "book-chapter",
+  "authors": "Gordon M. Winder",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical CPU bandwidth control Linux",
+  "doi": "10.7763/ijcee.2009.v1.35",
+  "title": "Deploying CPU Load Balancing in the Linux Cluster Using Non-Repetitive CPU Selection",
+  "venue": "International Journal of Computer and Electrical Engineering",
+  "year": 2009,
+  "type": "journal-article",
+  "authors": "M. Shoaib Jameel; M. Murugananth; Tejbanta Singh Chingtham",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical CPU bandwidth control Linux",
+  "doi": "10.5626/ktcp.2018.24.12.687",
+  "title": "Network and CPU Resource Management to Guarantee Network I/O Bandwidth in Linux",
+  "venue": "KIISE Transactions on Computing Practices",
+  "year": 2018,
+  "type": "journal-article",
+  "authors": "Yin-Goo Yim; Jooho Kim; Joong-Yeon Cho; Hyun-Wook Jin",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical CPU bandwidth control Linux",
+  "doi": "10.18860/mat.v8i2.3558",
+  "title": "Implementasi Manajemen Bandwidth Dengan Disiplin Antrian Hierarchical Token Bucket (HTB) Pada Sistem Operasi Linux",
+  "venue": "MATICS",
+  "year": 2016,
+  "type": "journal-article",
+  "authors": "Muhammad Nugraha; Soffin Nahwa Utama",
+  "abstract": "<jats:p>&lt;p class=\"Abstract\"&gt;Important Problem on Internet networking is exhausted resource and bandwidth by some user while other user did not get service properly. To overcome that problem we need to implement traffic control and bandwidth management system in router. In this research author want to implement Hierarchical Token Bucket algorithm as queue discipline (qdisc) to get bandwidth management accurately in order the user can get bandwidth properly. The result of this research is form the management bandwidth cheaply and efficiently by using Hierarchical Token Bucket qdisc on Linux operating system were able to manage the user as we want.&lt;/p&gt;</jats:p>"
+ },
+ {
+  "q": "hierarchical CPU bandwidth control Linux",
+  "doi": "10.1109/tiwdc.2013.6664216",
+  "title": "On the design of energy-efficient service rate control mechanisms: CPU frequency control for Linux",
+  "venue": "2013 24th Tyrrhenian International Workshop on Digital Communications - Green ICT (TIWDC)",
+  "year": 2013,
+  "type": "proceedings-article",
+  "authors": "Michal Karpowicz",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical CPU bandwidth control Linux",
+  "doi": "10.58486/jsr.v1i01.16",
+  "title": "PERANCANGAN SISTEM OPTIMALISASI MANAJEMEN BANDWIDTH DENGAN HTB (HIERARCHICAL TOKEN BUCKET) MENGGUNAKAN LINUX",
+  "venue": "JSR : Jaringan Sistem Informasi Robotik",
+  "year": 2017,
+  "type": "journal-article",
+  "authors": "Muhammad Iqbal, M.Kom",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical CPU bandwidth control Linux",
+  "doi": "10.30996/konv.v17i1.4672",
+  "title": "SISTEM MANAJEMEN BANDWIDTH DENGAN HIERARCHICAL TOKEN BUCKET PADA LINUX SERVER CENTOS (STUDI KASUS: JARINGAN KANTOR UNIVERSITAS MADURA)",
+  "venue": "KONVERGENSI",
+  "year": 2021,
+  "type": "journal-article",
+  "authors": "Andhis Yoga Prasetya; Ubaidi Ubaidi",
+  "abstract": "<jats:p>The internet is one of the media needed in the Madura University Office, whether to find information or download and upload research files. The Peer Connection Queue (HTB) method used for bandwidth distribution in the Madura University Office LAN network is weak. It is not optimal in using the network when traffic is heavy, and there is a bandwidth leak, and the divided bandwidth is not following the rules. Hierarchical Token Bucket (HTB) is a method that can maximize bandwidth and manage bandwidth on the network hierarchically with a priority system based on the class on the network. This study aims to compare the previous method, namely PCQ, with HTB, which is implemented on a Linux CentOS server. The method will be compared using the calculation of QoS (Quality Of Service), which is a method of calculating network quality, in this study will calculate delay, jitter, throughput on the PCQ and HTB methods. In this study, the authors use the open-source HTB-Tools application to implement the HTB method, which is expected to maximize bandwidth usage and comfort users in the Madura University environment.Keywords: Bandwidth, Hierarchical Token Bucket, CentOS, HTB-Tools ABSTRAKInternet merupakan salah satu media yang dibutuhkan di lingkungan Kantor Universitas Madura, baik itu untuk mencari informasi, ataupun mengunduh dan mengupload berkas  penelitian. Metode Peer Connection Queue (HTB)  yang digunakan untuk pembagian bandwidth di jaringan LAN Kantor Universitas Madura memiliki kelemahan sehingga tidak optimal dalam penggunaan jaringan saat traffic sedang padat dan terjadi kebocoran bandwidth sehingga bandwidth yang terbagi tidak sesuai dengan aturan. Hierarchical Token Bucket (HTB) merupakan metode yang mampu  memaksimalkan bandwidth dan mengatur bandwidth pada jaringan secara hierarki  dengan sistem prioritas berdasarkan kelas yang berada pada jaringan. Tujuan dari penelitian membandingkan metode sebelumnya yaitu PCQ dengan HTB yang diimplementasikan di server Linux CentOS. Metode tersebut akan dibandingkan menggunakan perhitungan QoS (Quality Of Service) yang merupakan metode perhitungan kualitas jaringan, pada penelitian ini akan menghitung delay, jitter, througrput pada metode PCQ dan HTB. Pada Penelitian ini penulis menggunakan aplikasi open source HTB-Tools untuk menerapkan metode HTB yang diharapkan dapat memaksimalkan penggunaan bandwidth serta memberi kenyamanan bagi pengguna di lingkungan Universitas Madura.Kata Kunci: Bandwidth, Hierarchical Token Bucket, CentOS, HTB-Tools</jats:p>"
+ },
+ {
+  "q": "hierarchical CPU bandwidth control Linux",
+  "doi": "10.58837/chula.the.2015.1453",
+  "title": "Nicer CPU Scheduling and Bandwidth Management for Volunteer Computing",
+  "venue": "",
+  "year": null,
+  "type": "dissertation",
+  "authors": "; Korakit Seemakhupt",
+  "abstract": "<jats:p>We proposed methods dealing with performance reduction problem when running volunteer computing application. First, we deal with CPU time allocation problem on CFS-based system. We use adaptive reservation dealing with maintaining CPU time for foreground process. We solved problem of user boundary using system's global statistics. Our method can maintain foreground application's performance and can reclaim more CPU time compared to that of static allocation method. In the second part, we study new HTTP/2. The previous HTTP/1.1 solves problem of unutilized bandwidth by opening multiple connection. However, this can cause network bandwidth contention when bandwidth is limited. In this work, we focus our study on the uses of multiplexed streams. Our result shows that the multiplexed streams can replace multiple seperate connections and is more network friendly to other applications.</jats:p>"
+ },
+ {
+  "q": "hierarchical CPU bandwidth control Linux",
+  "doi": "10.59348/sxzd8-ymd56",
+  "title": "Linux CPU Frequency Scaling on the Intel i9 7980XE",
+  "venue": "",
+  "year": 2018,
+  "type": "posted-content",
+  "authors": "Martin Paul Eve",
+  "abstract": "<jats:p>I spent some time this morning trying to work out why my CPU - the beastly Intel i9 7980XE - was capped at 2.6ghz when the BIOS allows scaling to 4.3ghz. When I ran the usually suggested cpufreq and cpupower commands, I received: \"no or unknown cpufreq driver is active on this CPU\". The reason for this was that you need, in the UEFI/BIOS, to enable: Intel Enhanced SpeedStep and the option to expose pstates.</jats:p>"
+ },
+ {
+  "q": "hierarchical CPU bandwidth control Linux",
+  "doi": "10.59348/fwpqp-nvw21",
+  "title": "Linux CPU Frequency Scaling on the Intel i9 7980XE",
+  "venue": "",
+  "year": 2018,
+  "type": "posted-content",
+  "authors": "Martin Paul Eve",
+  "abstract": "<jats:p>I spent some time this morning trying to work out why my CPU - the beastly Intel i9 7980XE - was capped at 2.6ghz when the BIOS allows scaling to 4.3ghz. When I ran the usually suggested cpufreq and cpupower commands, I received: \"no or unknown cpufreq driver is active on this CPU\". The reason for this was that you need, in the UEFI/BIOS, to enable: Intel Enhanced SpeedStep and the option to expose pstates.</jats:p>"
+ },
+ {
+  "q": "hierarchical CPU bandwidth control Linux",
+  "doi": "10.1007/978-1-4842-3948-3_6",
+  "title": "CPU",
+  "venue": "Advanced Raspberry Pi",
+  "year": 2018,
+  "type": "book-chapter",
+  "authors": "Warren Gay",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical CPU bandwidth control Linux",
+  "doi": "10.1002/cpe.3476",
+  "title": "Energy‐efficient CPU frequency control for the Linux system",
+  "venue": "Concurrency and Computation: Practice and Experience",
+  "year": 2015,
+  "type": "journal-article",
+  "authors": "Michał P. Karpowicz",
+  "abstract": "<jats:title>Summary</jats:title><jats:p>Efficiency of energy usage in computing systems improves, however, still not at the rate matching the climbing demand for computing capacity. To address this urging problem, computing elements of the latest generation, that is, CPUs/graphics processing units, memory units, and network interface cards, have been designed to operate in multiple modes with differentiated energy consumption levels. Mode switching and high‐frequency performance monitoring functions have also been exposed by co‐designed abstract programming interfaces. The challenge of energy‐efficient computing is to develop hardware control mechanisms taking advantage of the new capabilities. This paper aims at giving an insight into the structure of optimal energy‐aware CPU frequency scaling rules. It gives a characterization of solutions to the optimal control problem of energy‐efficient real‐time packet inspection performed by a Linux server. A class of CPU frequency switching rules, exploiting dynamic voltage and frequency scaling mechanisms, is constructed based on experimentally identified model of server operations. The control rules are demonstrated to outperform the default CPU frequency scaling governor for the Linux kernel, both in terms of achievable power savings and service quality. Copyright © 2015 John Wiley &amp; Sons, Ltd.</jats:p>"
+ },
+ {
+  "q": "hierarchical CPU bandwidth control Linux",
+  "doi": "10.2139/ssrn.7706041",
+  "title": "Hybrid EEVDF+MLFQ: A Thermally-Aware, Hardware-Validated CPU Scheduler for Mobile Linux Platforms",
+  "venue": "",
+  "year": 2026,
+  "type": "posted-content",
+  "authors": "Ashwin  Kumar Srinivasan",
+  "abstract": "<jats:p>Modern mobile System-on-Chips (SoCs) combine heterogeneous CPU clusters, aggressive power management, and thermally constrained operating envelopes that existing Linux schedulers were not designed to handle simultaneously. The Completely Fair Scheduler (CFS) and its successor, the Earliest Eligible Virtual Deadline First (EEVDF) scheduler introduced in Linux 6.6, both treat CPU capacity as homogeneous and have no thermalfeedback mechanism at the scheduling layer. This paper introduces a Hybrid EEVDF+MLFQ scheduler that overlays a three-tier Multi-Level Feedback Queue (MLFQ) on top of Linux EEVDF, augmented with (i) a smoothstep thermal scaling factor τ (T) derived from live thermal zone readings, (ii) an urgency-bias coefficient α applied to virtual deadline computation, and (iii) per-core capacity normalisation for big.LITTLE/DynamIQ clusters. We present a hardware-informed discrete-event simulator that injects devicecalibrated noise models (IRQ jitter, context-switch overhead, and cpufreq ramp-up lag measured on a Google Pixel 7/Tensor G2), a prototype Linux kernel patch targeting GKI 6.6.x, and an ADB-driven Android benchmark harness integrating cyclictest, sysbench, and Perfetto traces. Across 200 Monte Carlo runs with 120-process workloads, the Hybrid scheduler reduces the deadline miss rate by 16.7 percentage points relative to EEVDF (p &amp;lt; 0.001, Welch t-test) and improves average turnaround time by 27.5%, while maintaining throughput parity. A simulator-to-hardware validation&amp;nbsp;framework quantifies the remaining gap between simulation and on-device measurements, identifying cpufreq ramp-up lag as the dominant unmodelled overhead. All artefacts—simulator, kernel patch, and benchmark harness— are released as open-source.</jats:p>"
+ },
+ {
+  "q": "CFS bandwidth replenishment timer",
+  "doi": "10.1201/9781482280821-17",
+  "title": "TIMER AND TIMER SERVICES",
+  "venue": "Real-Time Concepts for Embedded Systems",
+  "year": 2003,
+  "type": "book-chapter",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CFS bandwidth replenishment timer",
+  "doi": "10.62870/timer.v3i2",
+  "title": "",
+  "venue": "TiMER: Trends in Mechanical Engineering Research",
+  "year": 2025,
+  "type": "journal-issue",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CFS bandwidth replenishment timer",
+  "doi": "10.62870/timer.v2i1",
+  "title": "",
+  "venue": "TiMER: Trends in Mechanical Engineering Research",
+  "year": 2024,
+  "type": "journal-issue",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CFS bandwidth replenishment timer",
+  "doi": "10.1007/978-1-4842-6195-8_1",
+  "title": "Create a Timer with the Arduino and micro:bit",
+  "venue": "Create a Timer with the Arduino and micro:bit",
+  "year": 2020,
+  "type": "book-chapter",
+  "authors": "Lorraine Underwood",
+  "abstract": ""
+ },
+ {
+  "q": "CFS bandwidth replenishment timer",
+  "doi": "10.62870/timer.v1i2",
+  "title": "",
+  "venue": "TiMER: Trends in Mechanical Engineering Research",
+  "year": 2023,
+  "type": "journal-issue",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CFS bandwidth replenishment timer",
+  "doi": "10.62870/timer.v4i1",
+  "title": "",
+  "venue": "TiMER: Trends in Mechanical Engineering Research",
+  "year": 2026,
+  "type": "journal-issue",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CFS bandwidth replenishment timer",
+  "doi": "10.21275/art20162812",
+  "title": "Design of Transcutaneous Electrical Nerve Stimulating Machine Using 555 Timer and 7555 Timer",
+  "venue": "International Journal of Science and Research (IJSR)",
+  "year": 2016,
+  "type": "journal-article",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CFS bandwidth replenishment timer",
+  "doi": "10.1007/springerreference_27060",
+  "title": "timer",
+  "venue": "SpringerReference",
+  "year": null,
+  "type": "reference-entry",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CFS bandwidth replenishment timer",
+  "doi": "10.62870/timer.v1i1",
+  "title": "",
+  "venue": "TiMER: Trends in Mechanical Engineering Research",
+  "year": 2023,
+  "type": "journal-issue",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CFS bandwidth replenishment timer",
+  "doi": "10.62870/timer.v2i2",
+  "title": "",
+  "venue": "TiMER: Trends in Mechanical Engineering Research",
+  "year": 2025,
+  "type": "journal-issue",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CFS bandwidth replenishment timer",
+  "doi": "10.1787/888933252117",
+  "title": "Figure 1.4. The one full-timer/one part-timer family model prevails in Austria",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CFS bandwidth replenishment timer",
+  "doi": "10.1007/springerreference_17983",
+  "title": "logical timer",
+  "venue": "SpringerReference",
+  "year": null,
+  "type": "reference-entry",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CFS bandwidth replenishment timer",
+  "doi": "10.1007/springerreference_23660",
+  "title": "response timer",
+  "venue": "SpringerReference",
+  "year": null,
+  "type": "reference-entry",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CFS bandwidth replenishment timer",
+  "doi": "10.1016/b978-0-434-91291-9.50010-3",
+  "title": "Timer IC generator circuits",
+  "venue": "Timer/Generator Circuits Manual",
+  "year": 1990,
+  "type": "book-chapter",
+  "authors": "R.M. Marston",
+  "abstract": ""
+ },
+ {
+  "q": "CPU quota throttling latency containers",
+  "doi": "10.7717/peerj-cs.4120/fig-5",
+  "title": "Figure 5: Average per-image inference latency by model on CPU, reported in milliseconds (ms).",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CPU quota throttling latency containers",
+  "doi": "10.21203/rs.3.rs-12020329/v1",
+  "title": "Computational Complexity and Batch-Dependent CPU Latency in Compact Convolutional Networks",
+  "venue": "",
+  "year": 2026,
+  "type": "posted-content",
+  "authors": "Arjun Sharma",
+  "abstract": "<title>Abstract</title>\n                <p>Grouped and depthwise-separable convolutions reduce theoretical arithmetic, but execution efficiency depends on the input shape and operator implementation. We compare standard, grouped and depthwise-separable convolutional classifiers across six stratified Digits splits. Mean clean accuracies are 96.52%, 95.89% and 94.63%, respectively; paired noisy accuracies are 90.81%, 90.15% and 88.74%. Extended evaluation uses three stratified splits of Digits and a 200-patch face/non-face benchmark, together with CPU timing at input sides 8, 16 and 32, two thread settings and two batch sizes. At batch one and one thread in the Digits timing grid, standard and depthwise latency are 51.92 and 103.38 microseconds at side 8, but 198.78 and 148.04 microseconds at side 32. These comparisons establish the workload dependence of measured operator efficiency and motivate evaluating actual latency alongside theoretical multiply–accumulate counts.</p>"
+ },
+ {
+  "q": "CPU quota throttling latency containers",
+  "doi": "10.7717/peerj-cs.4120/table-6",
+  "title": "Table 6: Comparison of average per-image inference latency between CPU (Intel Xeon) and GPU (NVIDIA Tesla T4) executions.",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CPU quota throttling latency containers",
+  "doi": "10.1515/9780804786164-006",
+  "title": "Chapter 5. Derailment and Containers",
+  "venue": "After 1945",
+  "year": 2020,
+  "type": "book-chapter",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CPU quota throttling latency containers",
+  "doi": "10.5626/ktcp.2018.24.12.675",
+  "title": "Analysis of Impact of Multi-core CPU Bandwidth in Docker Containers",
+  "venue": "KIISE Transactions on Computing Practices",
+  "year": 2018,
+  "type": "journal-article",
+  "authors": "Yin-Goo Yim; Hyun-Wook Jin",
+  "abstract": ""
+ },
+ {
+  "q": "CPU quota throttling latency containers",
+  "doi": "10.1109/micro.2010.39",
+  "title": "Memory Latency Reduction via Thread Throttling",
+  "venue": "2010 43rd Annual IEEE/ACM International Symposium on Microarchitecture",
+  "year": 2010,
+  "type": "proceedings-article",
+  "authors": "Hsiang-Yun Cheng; Chung-Hsiang Lin; Jian Li; Chia-Lin Yang",
+  "abstract": ""
+ },
+ {
+  "q": "CPU quota throttling latency containers",
+  "doi": "10.1109/access.2026.3761787/mm1",
+  "title": "Discrete Simulated Bifurcation as a CPU-Free GPU-Initiated Network Service: Load-Stable Latency and Terabyte-Scale Coupling Streaming_supp1-3761787.pdf",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "YAOCHENG CHEN",
+  "abstract": ""
+ },
+ {
+  "q": "Kubernetes CPU throttling",
+  "doi": "10.36227/techrxiv.176369667.75911865/v1",
+  "title": "Intent-Driven CPU Heterogeneity Management in Kubernetes",
+  "venue": "",
+  "year": 2025,
+  "type": "posted-content",
+  "authors": "Djawida Dib; Thijs Metsch",
+  "abstract": "<jats:p>Cloud-edge environments face significant challenges in managing computational resources efficiently while ensuring consistent Quality of Service (QoS) for diverse workloads, particularly real-time AI services such as Large Language Models (LLMs). Current resource orchestration approaches primarily focus on quantitative scaling resource allocation while overlooking configuration-level optimizations that can significantly enhance performance and resource utilization. This paper presents an adaptive CPU profiling approach that leverages hardware heterogeneity within intent-driven orchestration frameworks to achieve targeted Service Level Objectives (SLOs) while optimizing resource efficiency. Our approach defines CPU profiles corresponding to different hardware configurations and allocation strategies, including varying exclusivity levels. We develop machine learning model prototypes that help predict optimal CPU profiles for achieving specific SLOs while minimizing resource consumption. The solution is implemented as an actuator within the Intent-Driven Orchestrator (IDO) framework, enabling seamless integration with existing Kubernetes environments through its plugin architecture. We present an evaluation methodology to assess our approach. In our experiments we use LLM inference workloads in a heterogeneous 4-node Kubernetes cluster, measuring P99 token generation latency as the primary SLO metric. Results demonstrate that our adaptive CPU profiling actuator achieves 78.8% SLO satisfaction rate while maintaining 0.33 idle CPU cores, achieving 72.73% decision accuracy compared to optimal offline selection. The findings validate the effectiveness of leveraging CPU heterogeneity for intent-driven resource optimization, offering valuable insights for fine-grained resource management in containerized cloud-edge environments.</jats:p>"
+ },
+ {
+  "q": "Kubernetes CPU throttling",
+  "doi": "10.36948/ijfmr.2023.v05i05.29864",
+  "title": "Kubernetes IP Hash Set For Enhanced CPU Utilization",
+  "venue": "International Journal For Multidisciplinary Research",
+  "year": 2023,
+  "type": "journal-article",
+  "authors": "Kishore Kumar Jinka -; B.PurnachandraRao -",
+  "abstract": "<jats:p>Using IPTables for networking functions like load balancing and traffic routing, Kubernetes automates containerized application management.  Big-scale IPs are effectively managed by IP hash sets, however single sets experience performance problems in big clusters. According to this paper, employing several hash sets can improve lookups, lower CPU utilization, and increase network efficiency.</jats:p>"
+ },
+ {
+  "q": "Kubernetes CPU throttling",
+  "doi": "10.36227/techrxiv.176158640.04381493/v1",
+  "title": "EC6: Enhancing Energy Efficiency in Kubernetes Through Dynamic Extension of CPU Deep Idle States (C6)",
+  "venue": "",
+  "year": 2025,
+  "type": "posted-content",
+  "authors": "Zouhir Bellal; Laaziz Lahlou; Nadjia Kara; Timothy Murphy; Tan Phat Nguyen",
+  "abstract": "<jats:p>Although the energy footprint of cloud infrastructures is becoming a critical concern, mainstream orchestration platforms such as Kubernetes (K8s) continue to prioritize performance over power efficiency. By default, K8s employs static CPU pinning for latency-sensitive services to ensure predictable performance and prevent resource contention. However, during service idle periods, residual background activities-such as runtime threads and maintenance tasks-occupy the assigned cores, preventing them from entering deep idle states (e.g., C6) and leading to unnecessary power consumption. This paper introduces EC6, a lightweight, idle-aware scheduling policy for K8s that consolidates idle services onto a reserved single CPU core, allowing other cores to transition into deep C-states during service inactivity. Upon resumption of service activity, EC6 transparently restores services to their original CPU cores with minimal latency, ensuring resource allocation constraints (i.e., , number of CPU cores) are maintained. Experimental evaluations show that EC6 increases per-core C6 residency by up to 30% and reduces idle power consumption by up to 13.6% compared to K8s' default container scheduling policy, without compromising performance. This demonstrates its effectiveness in improving energy proportionality in cloud-native environments while preserving service quality.</jats:p>"
+ },
+ {
+  "q": "Kubernetes CPU throttling",
+  "doi": "10.1109/access.2026.3733369",
+  "title": "Elastic Pod CPU Auto-Scaler (EPCAS): An Open-Source Kubernetes Operator for Restart-Free Vertical CPU Scaling With Typed-Refusal Semantics",
+  "venue": "IEEE Access",
+  "year": 2026,
+  "type": "journal-article",
+  "authors": "Hari Ohm Prasath Rajagopal; Kavya Vishwanath; Daniel Shafer; Mayank Verma; Ivar Lazzaro",
+  "abstract": ""
+ },
+ {
+  "q": "Kubernetes CPU throttling",
+  "doi": "10.1109/iaict65714.2025.11100781",
+  "title": "CPU Usage Forecasting for Load Balancing in Kubernetes Using LSTM: A Synthetic Traffic Simulation Approach",
+  "venue": "2025 IEEE International Conference on Industry 4.0, Artificial Intelligence, and Communications Technology (IAICT)",
+  "year": 2025,
+  "type": "proceedings-article",
+  "authors": "Amirullah; Ahmad Saikhu",
+  "abstract": ""
+ },
+ {
+  "q": "Kubernetes CPU throttling",
+  "doi": "10.1016/j.scico.2026.103542",
+  "title": "Justin: Integration of heterogeneous CPU/memory scaling in Apache Flink and its Kubernetes support",
+  "venue": "Science of Computer Programming",
+  "year": 2027,
+  "type": "journal-article",
+  "authors": "Donatien Schmitz; Guillaume Rosinosky; Etienne Rivière",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.1145/2392987.2393004",
+  "title": "The generalized multiprocessor periodic resource interface model for hierarchical multiprocessor scheduling",
+  "venue": "Proceedings of the 20th International Conference on Real-Time and Network Systems",
+  "year": 2012,
+  "type": "proceedings-article",
+  "authors": "Artem Burmyakov; Enrico Bini; Eduardo Tovar",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.1023/a:1008093629946",
+  "title": "The EDL Server for Scheduling Periodic and Soft Aperiodic Tasks with Resource Constraints",
+  "venue": "Real-Time Systems",
+  "year": 1999,
+  "type": "journal-article",
+  "authors": "Maryline Silly",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.1021/acs.iecr.9b04381.s001",
+  "title": "A General Model for Periodic Chemical Production Scheduling",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.1109/isqed.2017.7918342",
+  "title": "Processor/memory Co-Scheduling using periodic resource server for real-time systems under peak temperature constraints",
+  "venue": "2017 18th International Symposium on Quality Electronic Design (ISQED)",
+  "year": 2017,
+  "type": "proceedings-article",
+  "authors": "Gustavo A. Chaparro-Baquero; Shi Sha; Soamar Homsi; Wujie Wen; Gang Quan",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.5120/20015-2002",
+  "title": "Hierarchical Structure based Job Group Resource Allocation Scheduling Model",
+  "venue": "International Journal of Computer Applications",
+  "year": 2015,
+  "type": "journal-article",
+  "authors": "P. K.Suri; Sunita Rani",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.1109/tsc.2025.3536307/mm1",
+  "title": "Online Service Placement, Task Scheduling, and Resource Allocation in Hierarchical Collaborative MEC Systems_supp1-3536307.pdf",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "Jie Jia",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.2991/citcs.2012.169",
+  "title": "Hierarchical Structure Resource Scheduling Model Based on Grid",
+  "venue": "Proceedings of 2012 National Conference on Information Technology and Computer Science",
+  "year": 2012,
+  "type": "proceedings-article",
+  "authors": "Na Wang; Bo Wei; Heng-wei Zhang; Jin-dong Wang",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.1109/rtss55097.2022.00045",
+  "title": "Exact Response-Time Bounds of Periodic DAG Tasks under Server-Based Global Scheduling",
+  "venue": "2022 IEEE Real-Time Systems Symposium (RTSS)",
+  "year": 2022,
+  "type": "proceedings-article",
+  "authors": "Shareef Ahmed; James H. Anderson",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.1145/2518148.2518173",
+  "title": "Resource sharing under server-based multiprocessor scheduling",
+  "venue": "ACM SIGBED Review",
+  "year": 2013,
+  "type": "journal-article",
+  "authors": "Sara Afshar; Moris Behnam",
+  "abstract": "<jats:p>In this paper, we investigate a mechanism for handling resource sharing among tasks under a server-based scheduling technique in multiprocessor platforms, which combines partitioned and global scheduling to benefit a better scheduling method compared to conventional techniques.</jats:p>"
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.1109/etfa.1995.496775",
+  "title": "Periodic scheduling in a multimedia server",
+  "venue": "Proceedings 1995 INRIA/IEEE Symposium on Emerging Technologies and Factory Automation. ETFA'95",
+  "year": null,
+  "type": "proceedings-article",
+  "authors": "J. Korst; V. Pronk; E. Aarts; F. Lamerikx",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.1109/sbesc60926.2023.10324260",
+  "title": "Partitioning and Server Shadowing for Scheduling Periodic Real-time Tasks on Multiprocessors",
+  "venue": "2023 XIII Brazilian Symposium on Computing Systems Engineering (SBESC)",
+  "year": 2023,
+  "type": "proceedings-article",
+  "authors": "João Barreto; Ernesto Massa; George Lima",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.1109/hpdc.1998.710016",
+  "title": "Towards a hierarchical scheduling system for distributed WWW server clusters",
+  "venue": "Proceedings. The Seventh International Symposium on High Performance Distributed Computing (Cat. No.98TB100244)",
+  "year": null,
+  "type": "proceedings-article",
+  "authors": "D. Andresen; T. McCune",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.1109/isie.2010.5637465",
+  "title": "Scheduling non-periodic tasks using sporadic server in AUTOSAR Operating System",
+  "venue": "2010 IEEE International Symposium on Industrial Electronics",
+  "year": 2010,
+  "type": "proceedings-article",
+  "authors": "Li Zhou; Hong Li; Weimin He; Chengshuo Zhang; Zhu Wang",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.5121/csit.2021.110810",
+  "title": "Hierarchical Scheduling for Real-Time Periodic Tasks in Symmetric Multiprocessing",
+  "venue": "Computer Science &amp; Information Technology (CS &amp; IT)",
+  "year": 2021,
+  "type": "proceedings-article",
+  "authors": "Tom Springer; Peiyi Zhao",
+  "abstract": "<jats:p>In this paper, we present a new hierarchical scheduling framework for periodic tasks in symmetric multiprocessor (SMP) platforms. Partitioned and global scheduling are the two main approaches used by SMP based systems where global scheduling is recommended for overall performance and partitioned scheduling is recommended for hard real-time performance. Our approach combines both the global and partitioned approaches of traditional SMP-based schedulers to provide hard real-time performance guarantees for critical tasks and improved response times for soft real-time tasks. Implemented as part of VxWorks, the results are confirmed using a real-time benchmark application, where response times were improved for soft real-time tasks while still providing hard real-time performance.</jats:p>"
+ },
+ {
+  "q": "hierarchical scheduling periodic server resource model",
+  "doi": "10.1109/iscas56072.2025.11043787",
+  "title": "Hierarchical Reinforcement Learning with Self-Distillation for Resource Scheduling in Complex Resource Networks",
+  "venue": "2025 IEEE International Symposium on Circuits and Systems (ISCAS)",
+  "year": 2025,
+  "type": "proceedings-article",
+  "authors": "Kexin Zhang; Qing Gao",
+  "abstract": ""
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.1002/9781118029114.ch11",
+  "title": "Hierarchical Integration of Medium‐ and Short‐Term Scheduling",
+  "venue": "Scheduling in Supply Chains Using Mixed Integer Programming",
+  "year": 2011,
+  "type": "other",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.1007/978-1-4471-0305-9_3",
+  "title": "Production Planning And Scheduling",
+  "venue": "Hierarchical Operations and Supply Chain Planning",
+  "year": 2002,
+  "type": "book-chapter",
+  "authors": "Tan Miller",
+  "abstract": ""
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.1007/978-1-4471-0305-9_4",
+  "title": "Distribution And Transportation Planning And Scheduling",
+  "venue": "Hierarchical Operations and Supply Chain Planning",
+  "year": 2002,
+  "type": "book-chapter",
+  "authors": "Tan Miller",
+  "abstract": ""
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.3390/app13010075",
+  "title": "Hierarchical Scheduling of Complex Dynamic Supply Chain",
+  "venue": "Applied Sciences",
+  "year": 2022,
+  "type": "journal-article",
+  "authors": "Lihua Hu; Tao Fan",
+  "abstract": "<jats:p>Green manufacturing (especially the right production scale) and optimization of logistics transportation (especially logistics transportation to ensure economic benefits) have become challenging issues. This paper focuses on production planning and scheduling of dynamic supply chain via H∞ control scheme. This paper considers the production scale control and resource scheduling optimization of complex dynamic supply chain under the impact of the COVID-19 pandemic.Firstly, the information of green manufacturing production is collected, and a new mathematical model of complex dynamic supply chain including multi-level distributor/retailer, multi-delay inventory and multi-lead time is established. Secondly, the optimal resource scheduling scheme is designed based on the principle of H∞ cybernetics, which is called the hierarchical scheduling of complex dynamic supply chain in this paper. Finally, a numerical example shows the effectiveness and feasibility of the proposed scheme. Through this model, the production of manufacturers, the inventory of manufacturers and distributors, and the order quantity of distributors can be arranged in advance, which improves the robustness of the closed-loop dynamic supply chain.</jats:p>"
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.3390/pr13092936",
+  "title": "Superstructure Optimization Based on Hierarchical Accelerated Branch and Bound Algorithm and Its Application in Feedstock Scheduling",
+  "venue": "Processes",
+  "year": 2025,
+  "type": "journal-article",
+  "authors": "Jian Cao; Haitao Yang; Yi Ji",
+  "abstract": "<jats:p>As modern petrochemical systems tend towards larger scales, process structures become more complex and highly integrated. The interaction and overall complexity between the operations of each unit are constantly increasing, and the solution process is becoming increasingly complex. The superstructure generated by P-graph theory can reduce the generation of redundant structures, and the accelerated branch and bound algorithm can efficiently explore a vast solution space. However, this algorithm can only solve single-objective optimization problems. This article mainly focuses on the multi-objective optimization problem of the chemical process flow, with reduced production costs and the mitigation of environmental pollution being the main considerations. A novel algorithm framework based on an improved accelerated branch and bound method and incorporating the core idea of Analytic Hierarchy Process (AHP) was proposed, aiming to improve the high computational cost of traditional methods and solve the problem of high modeling costs in multi-objective optimization. The feedstock scheduling of ethylene is used to verify the effectiveness and superiority of the proposed method, with low-cost and carbon emission solutions being easily selected. This article provides a reference for the study of superstructures in chemical production processes. The experimental results show that with a small increase in energy consumption costs, the optimal solution obtained by our algorithm can reduce carbon emissions by 1.27% compared to the original solution, and reduce 2/3 of the modeling workload.</jats:p>"
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.1007/978-3-8349-8667-2_4",
+  "title": "Supply Chain Scheduling",
+  "venue": "Supply Chain Scheduling",
+  "year": 2010,
+  "type": "book-chapter",
+  "authors": "Jan Herrmann",
+  "abstract": ""
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.1109/case56687.2023.10260378",
+  "title": "A Lower Bound Guided Hierarchical Approach for a Two-Stage Scheduling Problem",
+  "venue": "2023 IEEE 19th International Conference on Automation Science and Engineering (CASE)",
+  "year": 2023,
+  "type": "proceedings-article",
+  "authors": "Jiaxi Wu; Ye Liang; Leyuan Shi",
+  "abstract": ""
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.3182/20090603-3-ru-2001.0214",
+  "title": "Hierarchical Scheduling of Mobile Robots in Production-Transportation Supply Chains",
+  "venue": "IFAC Proceedings Volumes",
+  "year": 2009,
+  "type": "journal-article",
+  "authors": "Eugene Levner; Leonid Meyzin; Frank Werner",
+  "abstract": ""
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.1007/978-3-658-03769-7_3",
+  "title": "Supply Chain Scheduling: Integrated machine scheduling and vehicle routing",
+  "venue": "Issues in Supply Chain Scheduling and Contracting",
+  "year": 2014,
+  "type": "book-chapter",
+  "authors": "Christian Alexander Ullrich",
+  "abstract": ""
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.3390/a16070354",
+  "title": "Hierarchical Reinforcement Learning for Crude Oil Supply Chain Scheduling",
+  "venue": "Algorithms",
+  "year": 2023,
+  "type": "journal-article",
+  "authors": "Nan Ma; Ziyi Wang; Zeyu Ba; Xinran Li; Ning Yang; Xinyi Yang; Haifeng Zhang",
+  "abstract": "<jats:p>Crude oil resource scheduling is one of the critical issues upstream in the crude oil industry chain. It aims to reduce transportation and inventory costs and avoid alerts of inventory limit violations by formulating reasonable crude oil transportation and inventory strategies. Two main difficulties coexist in this problem: the large problem scale and uncertain supply and demand. Traditional operations research (OR) methods, which rely on forecasting supply and demand, face significant challenges when applied to the complicated and uncertain short-term operational process of the crude oil supply chain. To address these challenges, this paper presents a novel hierarchical optimization framework and proposes a well-designed hierarchical reinforcement learning (HRL) algorithm. Specifically, reinforcement learning (RL), as an upper-level agent, is used to select the operational operators combined by various sub-goals and solving orders, while the lower-level agent finds a viable solution and provides penalty feedback to the upper-level agent based on the chosen operator. Additionally, we deploy a simulator based on real-world data and execute comprehensive experiments. Regarding the alert number, maximum alert penalty, and overall transportation cost, our HRL method outperforms existing OR and two RL algorithms in the majority of time steps.</jats:p>"
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.22215/etd/2006-10671",
+  "title": "Hierarchical scheduling in grid systems",
+  "venue": "",
+  "year": null,
+  "type": "dissertation",
+  "authors": "Khaldoon Al-Zoubi",
+  "abstract": ""
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.1080/00207540802193181",
+  "title": "Monolithic versus hierarchical approach to integrated scheduling in a supply chain",
+  "venue": "International Journal of Production Research",
+  "year": 2009,
+  "type": "journal-article",
+  "authors": "Tadeusz Sawik",
+  "abstract": ""
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.1007/978-3-658-03769-7_5",
+  "title": "Supply Chain Scheduling: Makespan reduction potential",
+  "venue": "Issues in Supply Chain Scheduling and Contracting",
+  "year": 2014,
+  "type": "book-chapter",
+  "authors": "Christian Alexander Ullrich",
+  "abstract": ""
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.1007/978-3-658-03769-7_4",
+  "title": "Supply Chain Scheduling: Cost-cutting potential",
+  "venue": "Issues in Supply Chain Scheduling and Contracting",
+  "year": 2014,
+  "type": "book-chapter",
+  "authors": "Christian Alexander Ullrich",
+  "abstract": ""
+ },
+ {
+  "q": "supply bound function hierarchical scheduling",
+  "doi": "10.1109/lcomm.2015.2417874",
+  "title": "Hierarchical Network Transfer Function and Doubly-Greedy Half-Duplex Stage Scheduling for WPNC Networks",
+  "venue": "IEEE Communications Letters",
+  "year": 2015,
+  "type": "journal-article",
+  "authors": "Jan Sykora",
+  "abstract": ""
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.1109/real.2004.15",
+  "title": "Compositional Real-Time Scheduling Framework",
+  "venue": "25th IEEE International Real-Time Systems Symposium",
+  "year": null,
+  "type": "proceedings-article",
+  "authors": "Insik Shin; Insup Lee",
+  "abstract": ""
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.3724/sp.j.1016.2010.01032",
+  "title": "Two-Level Partition Scheduling in Hard Real Time System Under Strong Partition Constraints",
+  "venue": "Chinese Journal of Computers",
+  "year": 2010,
+  "type": "journal-article",
+  "authors": "Xin-Ying LI; Jian GU; Feng HE; Hua-Gang XIONG",
+  "abstract": ""
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.1109/rttas.2001.929867",
+  "title": "Resource partition for real-time systems",
+  "venue": "Proceedings Seventh IEEE Real-Time Technology and Applications Symposium",
+  "year": null,
+  "type": "proceedings-article",
+  "authors": "A.K. Mok; X. Feng; Deji Chen",
+  "abstract": ""
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.1007/978-1-4615-3956-8_2",
+  "title": "Research in Real-Time Scheduling",
+  "venue": "Foundations of Real-Time Computing: Scheduling and Resource Management",
+  "year": 1991,
+  "type": "book-chapter",
+  "authors": "Joseph Y.-T. Leung",
+  "abstract": ""
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.1109/rtss.2016.020",
+  "title": "Resource-Oriented Partitioned Scheduling in Multiprocessor Systems: How to Partition and How to Share?",
+  "venue": "2016 IEEE Real-Time Systems Symposium (RTSS)",
+  "year": 2016,
+  "type": "proceedings-article",
+  "authors": "Wen-Hung Huang; Maolin Yang; Jian-Jia Chen",
+  "abstract": ""
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.1109/rtss49844.2020.00014",
+  "title": "Mixed-Criticality Scheduling in Compositional Real-Time Systems with Multiple Budget Estimates",
+  "venue": "2020 IEEE Real-Time Systems Symposium (RTSS)",
+  "year": 2020,
+  "type": "proceedings-article",
+  "authors": "Kecheng Yang; Zheng Dong",
+  "abstract": ""
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.1109/real.2003.1253249",
+  "title": "Periodic resource model for compositional real-time guarantees",
+  "venue": "RTSS 2003. 24th IEEE Real-Time Systems Symposium, 2003",
+  "year": 2003,
+  "type": "proceedings-article",
+  "authors": "Insik Shin; Insup Lee",
+  "abstract": ""
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.2139/ssrn.7187558",
+  "title": "Partition-Based Scheduling for Multicore Real-Time Systems: A Robot Controller Case Study",
+  "venue": "",
+  "year": 2026,
+  "type": "posted-content",
+  "authors": "Md Riajul Islam",
+  "abstract": "<jats:p>Multicore processors provide useful computing capacity for embedded real-time systems, but they also make timing analysis more difficult. This paper studies partition-based scheduling, where each real-time task is assigned statically to one processor core and each core schedules only its local task set. The topic is explained using a periodic task model, utilization-based reasoning, and bin-packing-style allocation heuristics. A small autonomous mobile robot is used as a case study. The experiment compares First Fit, Best Fit, and First Fit Decreasing in C++, simulates the selected partition in VHDL using QuestaSim, and checks a simplified deadline-monitor model in UPPAAL. In the selected near-overload case, the two cores have utilizations of 0.970 and 0.560. The 100 ms timing simulation reports zero deadline misses, and the UPPAAL property A[] not deadline_miss is satisfied. The result supports the predictability of partitioned scheduling under simplified assumptions, while the discussion highlights practical limitations such as cache interference, shared-resource blocking, interrupts, and RTOS overhead.</jats:p>"
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.1007/s11241-013-9199-8",
+  "title": "Compositional multiprocessor scheduling: the GMPR interface",
+  "venue": "Real-Time Systems",
+  "year": 2014,
+  "type": "journal-article",
+  "authors": "Artem Burmyakov; Enrico Bini; Eduardo Tovar",
+  "abstract": ""
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.1007/978-1-4615-3956-8_6",
+  "title": "Scheduling In Real-Time Transaction Systems",
+  "venue": "Foundations of Real-Time Computing: Scheduling and Resource Management",
+  "year": 1991,
+  "type": "book-chapter",
+  "authors": "John A. Stankovic; Krithi Ramamritham; Don Towsley",
+  "abstract": ""
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.1109/dasc.2014.89",
+  "title": "Compositional Real-Time Scheduling of Mixed-Criticality Real-Time Systems",
+  "venue": "2014 IEEE 12th International Conference on Dependable, Autonomic and Secure Computing",
+  "year": 2014,
+  "type": "proceedings-article",
+  "authors": "Amjad Ali; Kyong Hoon Kim",
+  "abstract": ""
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.1109/rtcsa.2000.896409",
+  "title": "Fixed-priority preemptive multiprocessor scheduling: to partition or not to partition",
+  "venue": "Proceedings Seventh International Conference on Real-Time Computing Systems and Applications",
+  "year": null,
+  "type": "proceedings-article",
+  "authors": "B. Andersson; J. Jonsson",
+  "abstract": ""
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.31274/rtd-20200803-414",
+  "title": "Resource Access Control in RT-Linux and Energy-aware Real-time Scheduling",
+  "venue": "",
+  "year": null,
+  "type": "dissertation",
+  "authors": "Guang Xie",
+  "abstract": ""
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.1109/rtcsa.2006.7",
+  "title": "A Framework for Compositional and Hierarchical Real-Time Scheduling",
+  "venue": "12th IEEE International Conference on Embedded and Real-Time Computing Systems and Applications (RTCSA'06)",
+  "year": 2006,
+  "type": "proceedings-article",
+  "authors": "S.P. Marimuthu; S.C. Chakraborty",
+  "abstract": ""
+ },
+ {
+  "q": "compositional real-time scheduling resource partition",
+  "doi": "10.1007/s11241-013-9195-z",
+  "title": "Real-time scheduling with resource sharing on heterogeneous multiprocessors",
+  "venue": "Real-Time Systems",
+  "year": 2014,
+  "type": "journal-article",
+  "authors": "Björn Andersson; Gurulingesh Raravi",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling anomaly",
+  "doi": "10.37099/mtu.dc.etdr/576",
+  "title": "ANOMALY DETECTION IN CONTROLLER AREA NETWORK DATA USING HIERARCHICAL ANALYSIS",
+  "venue": "",
+  "year": null,
+  "type": "dissertation",
+  "authors": "Brian Flanagan",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling anomaly",
+  "doi": "10.7763/jacn.2014.v2.98",
+  "title": "Hierarchical Queue-Based Task Scheduling",
+  "venue": "Journal of Advances in Computer Networks",
+  "year": 2014,
+  "type": "journal-article",
+  "authors": "Wanqing You; Kai Qian; Ying Qian",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling anomaly",
+  "doi": "10.22215/etd/1995-03131",
+  "title": "A hierarchical processor scheduling policy for NUMA systems.",
+  "venue": "",
+  "year": null,
+  "type": "dissertation",
+  "authors": "Samir Ayachi",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling anomaly",
+  "doi": "10.1007/s10951-014-0384-y",
+  "title": "Time-hierarchical scheduling",
+  "venue": "Journal of Scheduling",
+  "year": 2014,
+  "type": "journal-article",
+  "authors": "Jens Leoff; Heiner Ackermann; Karl-Heinz Küfer",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling anomaly",
+  "doi": "10.1021/acs.iecr.7b01250.s001",
+  "title": "Hierarchical Integration of Planning and Scheduling for Industrial Waste Incineration",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling anomaly",
+  "doi": "10.5220/0014627000004067",
+  "title": "HKAN-LogAD: Hierarchical Kolmogorov-Arnold Networks for Log Anomaly Detection",
+  "venue": "Proceedings of the 15th International Conference on Pattern Recognition Applications and Methods",
+  "year": 2026,
+  "type": "proceedings-article",
+  "authors": "Aristotelis Charalampous; Andreas Economides",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling anomaly",
+  "doi": "10.1007/978-3-642-28971-2_1",
+  "title": "Scheduling Problems in Hierarchical Grid Environment",
+  "venue": "Studies in Computational Intelligence",
+  "year": 2012,
+  "type": "book-chapter",
+  "authors": "Joanna Kołodziej",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling anomaly",
+  "doi": "10.2139/ssrn.4093654",
+  "title": "Paah: A Partitioning Agglomerative Hierarchical Approach for Online Anomaly Detection",
+  "venue": "",
+  "year": 2022,
+  "type": "posted-content",
+  "authors": "Fokrul Alom Mazarbhuiya",
+  "abstract": "<jats:p>Anomaly Detection in real time or online data is accepted as a vital research area of Information Security. Clustering procedures have effectively been tried for this several times. Majority of the prior approaches are either partitioning based or hierarchical based using spatial proximity. Also, in most of the cases only the numerical attributes of the underlying dataset were considered and little emphasis is given on the categorical or temporal features. Since the dataset are online, the time of arrival of the data instance is also important. In this article, we introduce a mixture of both partitioning and agglomerative hierarchical approached to detect anomalies from such datasets. It is two phase method which first follows partitioning approach similar to k-means clustering algorithm and then follows agglomerative hierarchical clustering technique. We have named our algorithm as PAAH. The dataset under consideration can have numeric, categorical and temporal attributes. In phase one, a unified metric defined on both numeric and categorical attributes is used as a distance function. Then the same is also used for similarity measure to merge similar clusters in the second phase. Also, we have kept time attribute separately with clusters which produces clusters along with time interval as lifetime. After phase one, each cluster will have a lifetime. Then we merge similar clusters based on similarity measure. While in merging, the core of the lifetimes of the merging clusters are to be superimposed to produce superimposed interval which in turn gives fuzzy time interval. This way, each cluster will have an associated fuzzy time interval as its lifetime. The data instances either belonging sparse clusters or not belonging to any of the clusters can be considered as anomalies. The efficacy of the algorithms can be established using both complexity analysis as well as experimental studies with a synthetic dataset.</jats:p>"
+ },
+ {
+  "q": "hierarchical scheduling anomaly",
+  "doi": "10.1007/978-94-009-7801-0_15",
+  "title": "A Stochastic Approach to Hierarchical Planning and Scheduling",
+  "venue": "Deterministic and Stochastic Scheduling",
+  "year": 1982,
+  "type": "book-chapter",
+  "authors": "M. A. H. Dempster",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling anomaly",
+  "doi": "10.1109/tsusc.2024.3392480/mm1",
+  "title": "Qin: Unified Hierarchical Cluster-Node Scheduling for Heterogeneous Datacenters_supp1-3392480.pdf",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "Wenkai Guan",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling anomaly",
+  "doi": "10.22215/etd/1997-03745",
+  "title": "A Hierarchical scheduling policy for large scale distributed memory multicomputer systems.",
+  "venue": "",
+  "year": null,
+  "type": "dissertation",
+  "authors": "Thanalapati Thyagaraj",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling anomaly",
+  "doi": "10.1109/jiot.2026.3687560/mm1",
+  "title": "Hierarchical-Projected Scheduling for Mission-Critical Vehicular Edge Computing_supp1-3687560.pdf",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "Li Li",
+  "abstract": ""
+ },
+ {
+  "q": "hierarchical scheduling anomaly",
+  "doi": "10.1109/tsc.2026.3731150/mm1",
+  "title": "Scheduling Live Streams with Proactive Anomaly Detection in Crowdsourced Cloud-Edge Platforms_supp1-3731150.pdf",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "Xiaofei Wang",
+  "abstract": ""
+ },
+ {
+  "q": "phase offsets hierarchical scheduling analysis",
+  "doi": "10.1109/emrts.2001.933989",
+  "title": "Offsets for scheduling mode changes",
+  "venue": "Proceedings 13th Euromicro Conference on Real-Time Systems",
+  "year": null,
+  "type": "proceedings-article",
+  "authors": "J. Real; A. Crespo",
+  "abstract": ""
+ },
+ {
+  "q": "phase offsets hierarchical scheduling analysis",
+  "doi": "10.7554/elife.08760.011",
+  "title": "Figure 1—figure supplement 8. Phase offsets across cortex during TRN stimulation.",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "phase offsets hierarchical scheduling analysis",
+  "doi": "10.1109/tencon.2016.7848732",
+  "title": "Optimization of Trajectory Approach in end-to-end delay analysis considering the flow offsets scheduling",
+  "venue": "2016 IEEE Region 10 Conference (TENCON)",
+  "year": 2016,
+  "type": "proceedings-article",
+  "authors": "SiHuan Liu; Feng He; Tong Wang; YaHui Li",
+  "abstract": ""
+ },
+ {
+  "q": "phase offsets hierarchical scheduling analysis",
+  "doi": "10.1504/ijes.2014.064991",
+  "title": "Efficient algorithms for schedulability analysis and priority assignment for fixed-priority preemptive scheduling with offsets",
+  "venue": "International Journal of Embedded Systems",
+  "year": 2014,
+  "type": "journal-article",
+  "authors": "Zonghua Gu; Haibin Cai",
+  "abstract": ""
+ },
+ {
+  "q": "phase offsets hierarchical scheduling analysis",
+  "doi": "10.2139/ssrn.7147567",
+  "title": "Gauge-invariant thermal-gradient phase offsets in magnetic Josephson interferometers",
+  "venue": "",
+  "year": 2026,
+  "type": "posted-content",
+  "authors": "Ju  Hyung Lee",
+  "abstract": "<jats:p>We propose a gauge-invariant mechanism by which a controlled nonequilib rium thermal gradient can generate a phase-quadrature response in magnetic Josephson interferometers. The central idea is that a magnetic weak link can convert a thermal gradient into an odd-in-gradient phase offset, observable as a horizontal displacement of the SQUID interference pattern rather than as a mere change in visibility. The phase offset scales with the reduced cou pling η and the relative thermal bias ∆T/T0, and appears experimentally as an equivalent flux or magnetic-field shift. We discuss how superconductor ferromagnet, spin-filter, and spintronic weak links may enhance this response through a material-dependent phase susceptibility. The proposed signal can be separated from ordinary heating-induced critical-current modulation by magnetic-field sweeps, lock-in quadrature analysis, gradient reversal, and arm-exchange controls. Representative millikelvin SQUID parameters give flux shifts in the 10-6Φ0–10-4Φ0 range.</jats:p>"
+ },
+ {
+  "q": "phase offsets hierarchical scheduling analysis",
+  "doi": "10.5194/egusphere-egu25-12548",
+  "title": "Consistency of BDS-3 transmit antenna phase center offsets",
+  "venue": "",
+  "year": 2025,
+  "type": "posted-content",
+  "authors": "Junqiang Li; Jing Guo",
+  "abstract": "<jats:p>Information about satellite antenna phase center offsets (PCOs) is crucial for high-precision applications of global navigation satellite systems. Pre-launch manufacturer calibrations of the PCOs are available for all individual BDS satellites and three frequencies: B1, B2, and B3. With the imminent retirement of BDS-2 and the superior quality of B1C/B2a signals, the International GNSS Service (IGS) has launched a campaign for BDS-3 and QZSS phase center correction (PCC) calibration. However, only the IF combination of B1C/B2a is required. Considering the upcoming multi-GNSS and multi-frequency applications, the consistency of PCO values across different frequencies and GNSS is important.We present the estimation of BDS-3 satellite antenna PCCs consistent with the International Terrestrial Reference Frame (ITRF2020) from the ionosphere-free linear combinations of B1I/B3I and B1C/B2a. The results demonstrate that the nadir-angle-dependent phase center variations (PCVs) of the same satellite block type have fairly good consistency. The mean horizontal PCOs of the different frequencies agree at the millimeter level. The X-PCOs show a bias of about 1 cm compared to the manufacturer calibrations, whereas the Y-PCOs are free of such bias. For Z-PCOs, some SECM satellites exhibit unexpected long-term variations and/or abrupt jumps, while all CAST satellites remain stable. The mean estimated values of B1C/B2a and B1I/B3I for BDS-3M-CAST, BDS-3M-SECM, and BDS-3I-CAST are (-15.9, -13.5), (-17.8, -3.0), and (+26.9, +24.0) cm larger than the CSNO values, respectively.By applying the estimated PCCs instead of the CSNO values, the precise orbit precision can be improved by 3.6-12.2%, and the scale factors determined by BDS solutions exhibit good consistency with the IGS20 frame, with mean scale differences below 0.10 ppb for both frequency combinations.Furthermore, CSNO values for SECM satellites are excluded from delivering the TRF scale by BDS-3 as they still remain questionable. Although the scale delivered by GPS and Galileo shows good consistency, with +0.84 and +0.73 ppb compared to ITRF2020, the scale difference of BDS-3 with respect to ITRF2020 is -0.84 and -0.92 for B1C/B2a and B1I/B3I. These results demonstrate the consistency of different frequencies for BDS-3 but also highlight the discrepancy within GNSS, specifically between BDS-3 and GPS/Galileo.</jats:p>"
+ },
+ {
+  "q": "phase offsets hierarchical scheduling analysis",
+  "doi": "10.1109/wcnc45663.2020.9120634",
+  "title": "Performance Analysis of Distributed Beamforming With Random Phase Offsets",
+  "venue": "2020 IEEE Wireless Communications and Networking Conference (WCNC)",
+  "year": 2020,
+  "type": "proceedings-article",
+  "authors": "Justin Kong; Fikadu T. Dagefu; Brian M. Sadler",
+  "abstract": ""
+ },
+ {
+  "q": "phase offsets hierarchical scheduling analysis",
+  "doi": "10.1109/rtss.2007.12",
+  "title": "Analysis of Hierarchical EDF Pre-emptive Scheduling",
+  "venue": "28th IEEE International Real-Time Systems Symposium (RTSS 2007)",
+  "year": 2007,
+  "type": "proceedings-article",
+  "authors": "Fengxiang Zhang; Alan Burns",
+  "abstract": ""
+ },
+ {
+  "q": "phase offsets hierarchical scheduling analysis",
+  "doi": "10.1201/9780849380273-14",
+  "title": "Scheduling Messages with Offsets on Controller Area Network",
+  "venue": "Automotive Embedded Systems Handbook",
+  "year": 2017,
+  "type": "book-chapter",
+  "authors": "Mathieu Grenier; Lionel Havet; Nicolas Navet",
+  "abstract": ""
+ },
+ {
+  "q": "phase offsets hierarchical scheduling analysis",
+  "doi": "10.1504/ijes.2014.063815",
+  "title": "A model-checking approach to schedulability analysis of global multiprocessor scheduling with fixed offsets",
+  "venue": "International Journal of Embedded Systems",
+  "year": 2014,
+  "type": "journal-article",
+  "authors": "Zonghua Gu; Zhu Wang; Haolan Chen; Haibin Cai",
+  "abstract": ""
+ },
+ {
+  "q": "phase offsets hierarchical scheduling analysis",
+  "doi": "10.5194/egusphere-egu26-16386",
+  "title": "On-orbit estimation of antenna phase center offsets for BDS-3 satellites",
+  "venue": "",
+  "year": 2026,
+  "type": "posted-content",
+  "authors": "Chao Huang",
+  "abstract": "<jats:p>Accurate satellite phase center offsets (PCOs) are critical for high-precision GNSS data processing. Their pre-launch calibration and on-orbit estimation have long been essential tasks. For the third-generation BeiDou Navigation Satellite System (BDS-3), however, recent studies often derive PCOs from precise orbit determination (POD) using GPS L1/L2 receiver antenna calibrations and adjustable box-wing models for solar radiation pressure (SRP) modeling. Due to differing processing strategies, estimated BDS-3 PCOs vary across studies. Leveraging BDS-3 satellite metadata and BDS-specific receiver antenna calibrations, this study estimates BDS-3 satellite PCOs using long-term data. Results indicate that the X-offset obtained with an empirical SRP model combined with BDS-3 metadata is the most stable. Further analysis shows that the Z-offset is highly sensitive to the type of receiver antenna calibration model used. The relationship can be approximated as follows: a network-averaged bias in the receiver antenna up-direction causes a change of approximately −22.7 times in the MEO Z-offset for BDS-3-only POD, and −28.6 times for combined BDS/GPS processing. This finding aligns with prior studies, despite methodological differences, underscoring the importance of precise receiver antenna calibration. Validation experiments comparing the manufacturer’s model with the newer model show an average improvement of nearly 3% in the RMS of overlapping orbit differences. Additionally, static precise point positioning (PPP) experiments demonstrate coordinate improvements of about 5% for B1I/B3I and 14% for B1C/B2a signals compared to results using the manufacturer’s model.</jats:p>"
+ },
+ {
+  "q": "CPU quota tail latency",
+  "doi": "10.20944/preprints202610.2635.v1",
+  "title": "Tail Wakeup Latency on Intel Hybrid CPUs: Evaluating Linux CPU Placement and Wakeup Placement Under Mixed Load",
+  "venue": "",
+  "year": 2026,
+  "type": "posted-content",
+  "authors": "Shreyas Vattikuti",
+  "abstract": "<jats:p>Hybrid Intel processors expose performance (P) and efficiency (E) cores to one Linux scheduler, and interactive tasks on such machines must survive periods when batch work saturates the P-cores. Intel's Thread Director supplies core-type hints, but Linux still chooses the final CPU in the wakeup path. We measure wakeup tail latency for an eight-worker schbench probe while twelve sysbench threads occupy all P-core SMT siblings on an Intel Core i7-13650HX running Linux 7.1.8 with EEVDF. In 30 paired runs, we compare floating affinity (CPUs 0–17) with pinning to a six-E-core test pool (CPUs 12–17). The distribution body is unchanged: median wakeup latency is 43 µs floating and 44 µs pinned. The per-run maximum, which schbench reports as p99.9, diverges: median 162 µs floating versus 701 µs pinned, while the worst cases are 2836 µs and 2852 µs. Pinning moves mass into the 250–1000 µs band but does not remove multi-millisecond events: 5/30 floating and 4/30 pinned runs exceed 1 ms. A paired test does not establish a reliable ranking (Wilcoxon p = 0.17), because the distributions cross. A separate 30 s trace over 707 wakeups shows that all nine wakeups slower than 100 µs hit an occupied target CPU; four were placement races, including one pair 4 µs apart. Blanket E-core pinning trades a rare cross-domain placement for queueing delay; it is not a tail-latency fix.</jats:p>"
+ },
+ {
+  "q": "CPU quota tail latency",
+  "doi": "10.1016/j.jpdc.2018.04.003",
+  "title": "CTS: An operating system CPU scheduler to mitigate tail latency for latency-sensitive multi-threaded applications",
+  "venue": "Journal of Parallel and Distributed Computing",
+  "year": 2019,
+  "type": "journal-article",
+  "authors": "Esmail Asyabi; Erfan Sharafzadeh; SeyedAlireza SanaeeKohroudi; Mohsen Sharifi",
+  "abstract": ""
+ },
+ {
+  "q": "CPU quota tail latency",
+  "doi": "10.1007/978-3-540-29805-2_4373",
+  "title": "Tail-Flick Latency",
+  "venue": "Encyclopedia of Pain",
+  "year": null,
+  "type": "book-chapter",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CPU quota tail latency",
+  "doi": "10.1007/978-3-540-29805-2_4374",
+  "title": "Tail-Flick Latency Correction",
+  "venue": "Encyclopedia of Pain",
+  "year": null,
+  "type": "book-chapter",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CPU quota tail latency",
+  "doi": "10.1007/978-3-642-28753-4_202233",
+  "title": "Tail-Flick Latency",
+  "venue": "Encyclopedia of Pain",
+  "year": 2013,
+  "type": "book-chapter",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CPU quota tail latency",
+  "doi": "10.1016/0304-3959(91)90234-o",
+  "title": "The importance of monitoring tail skin temperature in measuring tail-flick latency",
+  "venue": "Pain",
+  "year": 1991,
+  "type": "journal-article",
+  "authors": "K. Hole",
+  "abstract": ""
+ },
+ {
+  "q": "CPU quota tail latency",
+  "doi": "10.1007/978-3-642-28753-4_202234",
+  "title": "Tail-Flick Latency Correction",
+  "venue": "Encyclopedia of Pain",
+  "year": 2013,
+  "type": "book-chapter",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "CPU quota tail latency",
+  "doi": "10.3390/e28030341",
+  "title": "Tail-Latency-Aware Federated Learning with Pinching Antenna: Latency, Participation, and Placement",
+  "venue": "Entropy",
+  "year": 2026,
+  "type": "journal-article",
+  "authors": "Yushen Lin; Zhiguo Ding",
+  "abstract": "<jats:p>Straggler synchronization is a dominant wall-clock bottleneck in synchronous wireless federated learning (FL). Under non-IID data, however, aggressively sampling only fast clients may significantly slow convergence due to statistical heterogeneity. This paper studies PASS-enabled FL, where a radiating pinching antenna (PA) can be activated at an arbitrary position along a dielectric waveguide to reshape uplink latencies. We consider a joint optimization of PA placement and client participation to minimize a proxy for time-to-accuracy, coupling the exact expected maximum round latency via order statistics with a heterogeneity-aware statistical-efficiency proxy. We derive first-order optimality conditions that reveal an explicit tail-latency premium in the KKT recursion, quantifying how latency gaps are amplified by maximum-order-statistic synchronization. Under a latency-class structure, we obtain a within-class square-root sampling law and establish a two-class phase transition where slow-class participation collapses under an explicit heterogeneity-threshold condition as the per-round sample size grows. For PA placement, we prove a piecewise envelope-derivative characterization and provide an exact breakpoint-and-root candidate-enumeration procedure. Simulation results validate the structural findings and show that PASS enables more eligible participation, yielding higher wall-clock accuracy.</jats:p>"
+ },
+ {
+  "q": "CPU quota tail latency",
+  "doi": "10.1109/tnsm.2025.3587752/mm1",
+  "title": "SafeTail: Tail Latency Optimization in Edge Service Scheduling via Redundancy Management_supp1-3587752.pdf",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "Jyoti Shokhanda",
+  "abstract": ""
+ },
+ {
+  "q": "CPU quota tail latency",
+  "doi": "10.21203/rs.3.rs-7221978/v1",
+  "title": "Slow Re-Router: Mitigating Tail-latency via Inter-device Coordination",
+  "venue": "",
+  "year": 2025,
+  "type": "posted-content",
+  "authors": "Linxiao Bai",
+  "abstract": "<title>Abstract</title>\n                <p>Tail latency is a widely-used performance metric in storage stack as an important indicator for the quality of service. Especially with the devices becoming increasingly faster, high tail latency does not only become more pronounced in presence, but also cause greater influences.Existing tools have shown only limited effectiveness, often failing to address the problem across a broad range of storage systems. \nIn this paper, we propose a prediction-based IO rerouting framework, named Slow Re-router to alleviate latency spikes with inter-device cooperation. This proactive approach effectively mitigates latency under heavy workloads, achieving up to a 12x improvement over state-of-the-art optimization techniques. Furthermore, the Slow Re-router framework is adaptable to a variety of scenarios, including both redundant and non-redundant storage configurations, and is compatible with both SSD and HDD.</p>"
+ },
+ {
+  "q": "CPU quota tail latency",
+  "doi": "10.1016/0304-3959(91)90043-w",
+  "title": "The importance of monitoring tail-skin temperature in measuring tail-flick latency",
+  "venue": "Pain",
+  "year": 1991,
+  "type": "journal-article",
+  "authors": "J. S. Han; M. F. Ren",
+  "abstract": ""
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.7717/peerj-cs.1574/fig-7",
+  "title": "Figure 7: CPU performance comparison.",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.7717/peerj-cs.2783/fig-3",
+  "title": "Figure 3: Performance metrics for CPU.",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.1596/37542",
+  "title": "The Container Port Performance Index 2021: A Comparable Assessment of Container Port Performance",
+  "venue": "",
+  "year": 2022,
+  "type": "book",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.1109/cloudcom.2014.13",
+  "title": "CPU Performance Coefficient (CPU-PC): A Novel Performance Metric Based on Real-Time CPU Resource Provisioning in Time-Shared Cloud Environments",
+  "venue": "2014 IEEE 6th International Conference on Cloud Computing Technology and Science",
+  "year": 2014,
+  "type": "proceedings-article",
+  "authors": "Toni Mastelic; Ivona Brandic; Jasmina Jaarevic",
+  "abstract": ""
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.1007/s11227-011-0707-0",
+  "title": "A mechanism for achieving a bound on execution performance of process group to limit CPU abuse",
+  "venue": "The Journal of Supercomputing",
+  "year": 2011,
+  "type": "journal-article",
+  "authors": "Toshihiro Yamauchi; Takayuki Hara; Hideo Taniguchi",
+  "abstract": ""
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.15760/etd.300",
+  "title": "Performance Analysis of Hybrid CPU/GPU Environments",
+  "venue": "",
+  "year": 2000,
+  "type": "report",
+  "authors": "Michael Smith",
+  "abstract": ""
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.5626/jok.2019.46.10.975",
+  "title": "An Execution Planning Scheme for Computational Applications using Profiling of a CPU-GPU Container Cluster",
+  "venue": "Journal of KIISE",
+  "year": 2019,
+  "type": "journal-article",
+  "authors": "Jisun Oh; Sejin Kim; Yoonhee Kim",
+  "abstract": ""
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.4324/9780203334577_chapter_15",
+  "title": "CPU BASICS",
+  "venue": "Performance Assurance for IT Systems",
+  "year": null,
+  "type": "book-chapter",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.1007/978-1-4302-6742-3_4",
+  "title": "CPU Performance Analysis",
+  "venue": "SQL Server Query Performance Tuning",
+  "year": 2014,
+  "type": "book-chapter",
+  "authors": "Grant Fritchey",
+  "abstract": ""
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.5194/egusphere-egu22-10006",
+  "title": "Scaling and performance assessment of TSMP under CPU-only and CPU-GPU configurations",
+  "venue": "",
+  "year": 2022,
+  "type": "posted-content",
+  "authors": "Daniel Caviedes-Voullième; Jörg Benke; Ghazal Tashakor; Stefan Poll; Ilya Zhukov",
+  "abstract": "<jats:p>&amp;lt;p&amp;gt;Multiphysics Earth system models are potentially good candidates for progressive porting of modules to run on accelerator hardware. Typically, these models have an inherently modular design to cope with the variety of numerical formulations and computational implementations required for the range of physical processes they represent. Progressively porting modules or submodels to accelerators such as GPUs implies that models must run on heterogeneous hardware. Foreseeably, exascale systems will make use of heterogeneous hardware, and therefore, exploring early on such heterogeneous configurations is of importance and a challenge.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;The Terrestrial Systems Modelling Platform (TSMP) is a scale-consistent, highly modular, massively parallel, fully integrated soil-vegetation-atmosphere modelling system. Currently, TSMP is based on the COSMO atmospheric model, the CLM land surface model, and the ParFlow hydrological model, linked together by means of the OASIS3-MCT library.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;Recently, ParFlow was ported to GPU, therefore enabling the possibility of running TSMP under a heterogeneous configuration, that is COSMO and CLM running on CPUs, and ParFlow running on GPUs. The different computational demands of each submodel inherently result in non-trivial load balancing across the submodels. This has been addressed by studying the performance and scaling properties of the system for specific problems of interest. The new heterogeneous configurations prompts a re-assessment of load balancing, performance and scaling, in order to identify optimal computational resource configurations, and re-evaluate the bottlenecks and inefficiencies that the heterogeneous model system can have.&amp;lt;/p&amp;gt;&amp;lt;p&amp;gt;In this contribution, we present first results on performance and scaling assessment of the heterogeneous TSMP, compared to its performance under homogeneous (CPU-only) configurations. We study strong and weak scaling, for different problem sizes, and evaluate parallel efficiency and power consumption, for homogeneous and heterogeneous jobs on the JUWELS supercomputer, and on the experimental DEEP-Cluster, both at the J&amp;amp;#252;lich Supercomputing Centre. Additionally, we explore profiles and traces of selected cases, both on homogeneous and heterogeneous runs, to identify MPI communication bottlenecks and root causes of the load balancing issue.&amp;amp;#160;&amp;amp;#160;&amp;lt;/p&amp;gt;</jats:p>"
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.24097/wolfram.88853.data",
+  "title": "Sample Data: CPU Performance",
+  "venue": "Wolfram Research Data Repository",
+  "year": null,
+  "type": "dataset",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.7717/peerj-cs.1458/fig-7",
+  "title": "Figure 7: CPU load’s performance for SMDPA and the airportagent interaction.",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.7717/peerj-cs.1773/fig-5",
+  "title": "Figure 5: Performance in TSP problem\n                      <i>vs</i>\n                      CPU times.",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.21236/ada232505",
+  "title": "Performance Oriented Packaging Testing of Sonobuoy Overpack Container and Sonobuoy Launch Container (SLC)",
+  "venue": "",
+  "year": 1991,
+  "type": "report",
+  "authors": "Eric Wu",
+  "abstract": ""
+ },
+ {
+  "q": "container CPU limit performance",
+  "doi": "10.70675/ea2b797dzb66bz4cd1z98d4z8c12eeb07a68",
+  "title": "Path planning on a high performance heterogeneous CPU/FPGA architecture",
+  "venue": "",
+  "year": null,
+  "type": "dissertation",
+  "authors": "Omar Souissi",
+  "abstract": "<jats:title>Planification de chemin d'hélicoptères sur une architecture hétérogène CPU FPGA haute performance</jats:title>\n                <jats:p xml:lang=\"fr\">Les problématiques de sécurité sont aujourd’hui un facteur différentiateur clé dans le secteur aéronautique. Bien que certains systèmes d’assistance aux hélicoptères existent et qu’une partie de la connaissance associée aux situations d’urgence ait pu être identifiée, reste que les travaux antérieurs se limitent pour la plupart à une autonomie de bas niveau. Ainsi la génération d’un plan de vol sous fortes contraintes de temps représente à ce jour une voie d’exploration nouvelle, et un défi technologique essentiel pour l’hélicoptère de demain. A cet égard, AIRBUS HELICOPTERS accorde un fort intérêt à la conception d’un système décisionnel capable de générer des plans de vols en temps réel. L’enjeu de l’intelligence répartie au travers de systèmes décisionnels distribués constitue un axe de recherche fort, et un des contributeurs clés pour un positionnement leader d’AIRBUS HELICOPTERS sur la thématique sécurité. Aujourd’hui, l’étude des systèmes décisionnels embarqués dans les engins volants constitue un défi majeur pour divers groupes de travail académiques et industriels. En effet, la résolution de ce défi fait appel généralement à différentes compétences afin de maîtriser plusieurs aspects du système recouvrant les domaines d’acquisition, d’analyse et de traitement de données. Et ce dans le but de prendre des décisions en temps-réel en prenant en considération plusieurs paramètres contextuels et environnementaux. Les défis scientifiques à contourner dans la présente thèse s’articulent sur deux axes majeurs. Dans un premier temps, il faut proposer une approche complète pour une planification en temps réel d’un plan de vol d’hélicoptères. Permettant à cette dernière de faire face à d’éventuels événements dynamiques tel que l’apparition de nouveaux obstacles ou un changement de mission. Ensuite, nous nous intéressons à une implantation embarquée de la solution proposée sur une architecture hétérogène haute performance.</jats:p>"
+ },
+ {
+  "q": "periodic resource model compositional guarantees",
+  "doi": "10.1109/itw48936.2021.9611507",
+  "title": "Sparse Recovery Guarantees of Periodic Signals with Nested Periodic Dictionaries",
+  "venue": "2021 IEEE Information Theory Workshop (ITW)",
+  "year": 2021,
+  "type": "proceedings-article",
+  "authors": "Pouria Saidi; George K. Atia",
+  "abstract": ""
+ },
+ {
+  "q": "periodic resource model compositional guarantees",
+  "doi": "10.2139/ssrn.7217959",
+  "title": "Accuracy-and Latency-Constrained Deployment of Machine Learning Services in Heterogeneous Enterprise Systems: A Resource-Aware Model-Variant Selection Framework with Formal Guarantees",
+  "venue": "",
+  "year": 2026,
+  "type": "posted-content",
+  "authors": "Thibault Draye",
+  "abstract": "<jats:p>Enterprises increasingly embed machine learning (ML) capabilities-predictive maintenance, supply-chain optimization, conversational assistants, recommendation, and automated decision support-into heterogeneous legacy system landscapes. Industrializing such capabilities raises a combined requirement that off-the-shelf components do not satisfy: models must retain high predictive accuracy, respond within strict end-to-end latency budgets on high-volume real-time streams, and preserve the confidentiality of the operational data they consume. We formalize this integration problem as the joint selection of model variants and compute allocations over a directed acyclic graph of ML microservices, subject to path-wise latency service-level objectives, a global resource budget, and a differential-privacy budget on streaming aggregates; we prove the problem NP-hard. We propose Vesta, a two-stage procedure combining lazy cost-benefit greedy variant selection with a queueing-theoretic admissibility test, a provably capacity-minimal latency apportionment rule, and sensitivitycalibrated privacy-budget splitting. We establish a (1-1/ √ e) approximation guarantee, an additive end-to-end latency bound with a sub-Gaussian tail, and an ε-differential-privacy guarantee with explicit accuracy tails, and we discuss a (1-1/e) refinement via partial enumeration. Experiments on fully synthetic workloads-generated from public benchmark distributions and discrete-event simulation-show that Vesta retains 96-99% of unconstrained utility while meeting 99th-percentile latency objectives that accuracy-maximizing deployments violate by a factor of up to 3.4, and that its optimization time scales nearlinearly to graphs of 200 services. All data are synthetic; the contribution is methodological.</jats:p>"
+ },
+ {
+  "q": "periodic resource model compositional guarantees",
+  "doi": "10.1109/csf.2011.22",
+  "title": "Assumptions and Guarantees for Compositional Noninterference",
+  "venue": "2011 IEEE 24th Computer Security Foundations Symposium",
+  "year": 2011,
+  "type": "proceedings-article",
+  "authors": "Heiko Mantel; David Sands; Henning Sudbrock",
+  "abstract": ""
+ },
+ {
+  "q": "periodic resource model compositional guarantees",
+  "doi": "10.1111/nrm.12123",
+  "title": "A periodic matrix population model for monarch butterflies",
+  "venue": "Natural Resource Modeling",
+  "year": 2017,
+  "type": "journal-article",
+  "authors": "E. Hunt; A. Tongen",
+  "abstract": "<jats:title>Abstract</jats:title><jats:p>The migration pattern of the eastern monarch butterfly (<jats:italic>Danaus plexippus</jats:italic>) consists of a sequence of generations of butterflies that originate in Mexico each spring, travel as far north as Southern Canada, and ultimately return to the original location in Mexico the following fall. Estimates of monarch populations in the Oyamel firs in Mexico have caused concern within the scientific community about the long‐term stability of this phenomenon. We use periodic population matrices to model the life cycle of the eastern monarch butterfly and find that, under this linear model, this migration is not currently at risk. We extend the model to address the three primary obstacles for the long‐term survival of this migratory pattern: deforestation in Mexico, increased extreme weather patterns, and milkweed decline. Incorporating these obstacles into the model shows that there is a definite need to take action to alleviate the aforementioned obstacles.</jats:p>"
+ },
+ {
+  "q": "periodic resource model compositional guarantees",
+  "doi": "10.2139/ssrn.2739145",
+  "title": "Impact of Flexible Periodic Premiums on Variable Annuity Guarantees",
+  "venue": "",
+  "year": 2016,
+  "type": "posted-content",
+  "authors": "Carole Bernard; Zhenyu Cui; Steven Vanduffel",
+  "abstract": "<jats:p>In this paper, we study the fair fee of a ﬂexible premium variable annuity (FPVA), in which the policyholder can choose to pay periodic premiums during the accumulation phase instead of a single initial premium. We are able to express fair fees using a fast and accurate approximation based on bounds on the price of the FPVA. We identify scenarios that are particularly costly for the insurer. Our study could help insurers estimate the magnitude of typical underpricing when offering ﬂexible premium variable annuities with the same fee as the corresponding single premium variable annuity.</jats:p>"
+ },
+ {
+  "q": "periodic resource model compositional guarantees",
+  "doi": "10.3724/sp.j.1001.2013.04216",
+  "title": "Adaptive Virtualized Resource Management for Application’s SLO Guarantees",
+  "venue": "Journal of Software",
+  "year": 2013,
+  "type": "journal-article",
+  "authors": "Yu WEN; Dan MENG; Jiang-Feng ZHAN",
+  "abstract": ""
+ },
+ {
+  "q": "periodic resource model compositional guarantees",
+  "doi": "10.2139/ssrn.4884269",
+  "title": "Recognition of Near-Duplicate Periodic Patterns by Continuous Metrics with Approximation Guarantees",
+  "venue": "",
+  "year": 2024,
+  "type": "posted-content",
+  "authors": "Olga Anosova; Vitaliy Kurlin",
+  "abstract": ""
+ },
+ {
+  "q": "periodic resource model compositional guarantees",
+  "doi": "10.5220/0006790802050212",
+  "title": "SEPA Files Transmission: Implementing Security Guarantees in Enterprise Resource Planning Systems",
+  "venue": "Proceedings of the 20th International Conference on Enterprise Information Systems",
+  "year": 2018,
+  "type": "proceedings-article",
+  "authors": "Diogo Gonçalves; Isabel Seruca",
+  "abstract": ""
+ },
+ {
+  "q": "periodic resource model compositional guarantees",
+  "doi": "10.1111/j.1939-7445.1990.tb00098.x",
+  "title": "STABLE PERIODIC BEHAVIOR IN A PIONEER‐CLIMAX MODEL",
+  "venue": "Natural Resource Modeling",
+  "year": 1990,
+  "type": "journal-article",
+  "authors": "James F. Selgrade; Gene Namkoong",
+  "abstract": "<jats:p>Two dimensional pioneer‐climax models of differential and difference equations are presented and analyzed. An effort is made to separate a species response to density from the competitive effects. Stable periodic behavior is established for both models via Hopf bifurcation. For the differential equation model, a general formula is presented for determining the stability of the bifurcating period orbit.</jats:p>"
+ },
+ {
+  "q": "periodic resource model compositional guarantees",
+  "doi": "10.14711/thesis-b564589",
+  "title": "Optimal resource allocation for deterministic QoS guarantees in virtual-circuit packet-switched networks",
+  "venue": "",
+  "year": null,
+  "type": "dissertation",
+  "authors": "Shuen Kuen Chan",
+  "abstract": ""
+ },
+ {
+  "q": "periodic resource model compositional guarantees",
+  "doi": "10.1145/1347375.1347383",
+  "title": "Compositional real-time scheduling framework with periodic model",
+  "venue": "ACM Transactions on Embedded Computing Systems",
+  "year": 2008,
+  "type": "journal-article",
+  "authors": "Insik Shin; Insup Lee",
+  "abstract": "<jats:p>\n                    It is desirable to develop large complex systems using components based on systematic abstraction and composition. Our goal is to develop a compositional real-time scheduling framework to support abstraction and composition techniques for real-time aspects of components. In this paper, we present a formal description of compositional real-time scheduling problems, which are the\n                    <jats:italic>component abstraction</jats:italic>\n                    and\n                    <jats:italic>composition</jats:italic>\n                    problems. We identify issues that need be addressed by solutions and provide our framework for the solutions, which is based on the\n                    <jats:italic>periodic interface</jats:italic>\n                    . Specifically, we introduce the periodic resource model to characterize resource allocations provided to a single component. We present exact schedulability conditions for the standard Liu and Layland periodic task model and the proposed periodic resource model under EDF and RM scheduling, and we show that the component abstraction and composition problems can be addressed with periodic interfaces through the exact schedulability conditions. We also provide the utilization bounds of a periodic task set over the periodic resource model and the abstraction bounds of periodic interfaces for a periodic task set under EDF and RM scheduling. We finally present the analytical bounds of overheads that our solution incurs in terms of resource utilization increase and evaluate the overheads through simulations.\n                  </jats:p>"
+ },
+ {
+  "q": "periodic resource model compositional guarantees",
+  "doi": "10.1007/978-3-642-35873-9_31",
+  "title": "Compositional Sequentialization of Periodic Programs",
+  "venue": "Lecture Notes in Computer Science",
+  "year": 2013,
+  "type": "book-chapter",
+  "authors": "Sagar Chaki; Arie Gurfinkel; Soonho Kong; Ofer Strichman",
+  "abstract": ""
+ },
+ {
+  "q": "periodic resource model compositional guarantees",
+  "doi": "10.1111/j.1939-7445.2003.tb00113.x",
+  "title": "PERIODIC ENVIRONMENTS AND PERIODIC HARVESTING",
+  "venue": "Natural Resource Modeling",
+  "year": 2003,
+  "type": "journal-article",
+  "authors": "FRED BRAUER; DAVID A. SÁNCHEZ",
+  "abstract": "<jats:p><jats:bold>ABSTRACT. </jats:bold> We consider autonomous population models under periodic harvesting and population models in periodic environments and seek conditions under which there is an asymptotically stable periodic solution.</jats:p>"
+ },
+ {
+  "q": "periodic resource model compositional guarantees",
+  "doi": "10.1109/twc.2008.060293",
+  "title": "Cross-Layer-Model Based Adaptive Resource Allocation for Statistical QoS Guarantees in Mobile Wireless Networks",
+  "venue": "IEEE Transactions on Wireless Communications",
+  "year": 2008,
+  "type": "journal-article",
+  "authors": "Jia Tang; Xi Zhang",
+  "abstract": ""
+ },
+ {
+  "q": "bandwidth server replenishment interference",
+  "doi": "10.7717/peerj-cs.1674/fig-7",
+  "title": "Figure 7: Initialize server-side bandwidth.",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "",
+  "abstract": ""
+ },
+ {
+  "q": "bandwidth server replenishment interference",
+  "doi": "10.1109/tnnls.2026.3702596/mm1",
+  "title": "Cloud Server Replenishment Policy Under Given Demand Satisfaction Rates via Reinforcement Learning With Policy Imitation_supp1-3702596.pdf",
+  "venue": "",
+  "year": null,
+  "type": "component",
+  "authors": "Weiwei Sun",
+  "abstract": ""
+ },
+ {
+  "q": "bandwidth server replenishment interference",
+  "doi": "10.5220/0012444700003848",
+  "title": "Bandwidth Management Analysis Using Proxy Server-Based Method Virtual Machine",
+  "venue": "Proceedings of the 3rd International Conference on Advanced Information Scientific Development",
+  "year": 2023,
+  "type": "proceedings-article",
+  "authors": "Abdul Gafur; . Suherman; . Sawaluddin",
+  "abstract": ""
+ },
+ {
+  "q": "bandwidth server replenishment interference",
+  "doi": "10.31274/rtd-20200817-5",
+  "title": "Improving server broadcast effieciency [i.e. efficiency] by better utilization of client receiving bandwidth",
+  "venue": "",
+  "year": null,
+  "type": "dissertation",
+  "authors": "Ashwin S Natarajan",
+  "abstract": ""
+ },
+ {
+  "q": "bandwidth server replenishment interference",
+  "doi": "10.3390/math10203839",
+  "title": "Multi-Server Queuing Production Inventory System with Emergency Replenishment",
+  "venue": "Mathematics",
+  "year": 2022,
+  "type": "journal-article",
+  "authors": "Dhanya Shajin; Achyutha Krishnamoorthy; Agassi Z. Melikov; Janos Sztrik",
+  "abstract": "<jats:p>We consider a multi-server production inventory system with an unlimited waiting line. Arrivals occur according to a non-homogeneous Poisson process and exponentially distributed service time. At the service completion epoch, one unit of an item in the on-hand inventory decreases with probability δ, and the customer leaves the system without taking the item with probability (1−δ). The production inventory system adopts an (s,S) policy where the processing of inventory requires a positive random amount of time. The production time for a unit item is phase-type distributed. Furthermore, assume that an emergency replenishment of one item with zero lead time takes place when the on-hand inventory level decreases to zero. The emergency replenishment is incorporated in the system to ensure customer satisfaction. We derive the stationary distribution of the system and some main performance measures, such as the distribution of the production on/off time in a cycle and the mean emergency replenishment cycle time. Numerical experiments are conducted to illustrate the system performance. A cost function is constructed, and we examine the optimal number of servers to be employed. Furthermore, we numerically calculate the optimal values of the production starting level and maximum inventory level.</jats:p>"
+ },
+ {
+  "q": "bandwidth server replenishment interference",
+  "doi": "10.1364/oic.1995.ma3",
+  "title": "Extended Bandwidth Reflector Designs using Wavelets",
+  "venue": "Optical Interference Coatings",
+  "year": 1995,
+  "type": "proceedings-article",
+  "authors": "William H. Southwell",
+  "abstract": "<jats:p>Quarterwave stacks have for many years been the building blocks of optical interference coating design. Rugates<jats:sup>1</jats:sup>, introduced in the 1980’s, have the advantage of being without harmonics seen with quarterwave stacks. Recently introduced wavelets<jats:sup>2</jats:sup>, as shown in Fig. 1, have the additional advantage of being without side lobes as well as being without harmonics.</jats:p>"
+ },
+ {
+  "q": "bandwidth server replenishment interference",
+  "doi": "10.1109/oic.2012.6224416",
+  "title": "High-bandwidth optical interconnect technologies for next-generation server systems",
+  "venue": "2012 Optical Interconnects Conference",
+  "year": 2012,
+  "type": "proceedings-article",
+  "authors": "Satoshi Ide",
+  "abstract": ""
+ },
+ {
+  "q": "bandwidth server replenishment interference",
+  "doi": "10.36227/techrxiv.175416838.87948493/v1",
+  "title": "Server-side Bandwidth Estimation in the WebRTC Ecosystem",
+  "venue": "",
+  "year": 2025,
+  "type": "posted-content",
+  "authors": "Alessandro Amirante; Tobia Castaldi; Lorenzo Miniero; Simon Pietro Romano; Paolo Saviano",
+  "abstract": "<jats:p>Efficient bandwidth estimation (BWE) is fundamental to ensuring high-quality real-time communication in WebRTC. While client-side mechanisms have received substantial attention, server-side estimation remains underexplored despite its growing relevance in multiuser conferencing and SFU-based architectures. In this paper, we present our experience integrating bandwidth estimation into the Janus WebRTC server. We analyze the challenges of implementing BWE in a server-side context, detail the design choices made to enable adaptive bitrate control, and evaluate the effectiveness of our approach under varying network conditions. Our findings highlight the potential of serverdriven BWE strategies in complementing client-side logic, paving the way for more resilient and scalable WebRTC deployments.</jats:p>"
+ },
+ {
+  "q": "bandwidth server replenishment interference",
+  "doi": "10.1109/depcos-relcomex.2006.9",
+  "title": "Bandwidth control in redundant news server links",
+  "venue": "2006 International Conference on Dependability of Computer Systems",
+  "year": 2006,
+  "type": "proceedings-article",
+  "authors": "Tomasz Surmacz",
+  "abstract": ""
+ },
+ {
+  "q": "bandwidth server replenishment interference",
+  "doi": "10.2139/ssrn.4916457",
+  "title": "Owl:Worker-Assisted Server Bandwidth Optimization for Efficient Communication Federated Learning",
+  "venue": "",
+  "year": 2024,
+  "type": "posted-content",
+  "authors": "Xiaoming Han; Boan Liu; Chuang Hu; Dazhao Cheng",
+  "abstract": "<jats:p>Edge computing in federated learning based on centralized architecture often faces communication constraints in large clusters. Although there have been some efforts like computation-communication overlapping and fine-granularity flow scheduling towards how to reduce the communication cost, this is still a matter of ongoing research. Motivated by the underutilization of bandwidth among workers (edge devices) and the replication of deep neural network (DNN) model distributions in data-parallel federated learning, we propose OWL, a novel worker-assisted server bandwidth optimization method. OWL partitions numerous computation branches into groups based on the model&amp;apos;s network topology, allowing for overlapping model distribution and computation among workers, thereby leveraging idle communication resources on the workers to compensate for server bandwidth. To address the issue of model distribution congestion on the server, we formulate group partition as an optimization problem, which proves to be NP-hard. We tackle this problem through a divide-and-conquer approach employing an approximation grouping algorithm and a deploying algorithm. Finally, we evaluate the performance of OWL through simulations and a comprehensive real-world case study involving model training on OWL and deployment on edge systems. Experimental results demonstrate that OWL reduces overall training time by up to 20%-69% and improves scalability by over 9.5\\% compared to state-of-the-art overlapping approaches.</jats:p>"
+ },
+ {
+  "q": "bandwidth server replenishment interference",
+  "doi": "10.57152/malcom.v3i2.914",
+  "title": "Rancang Bangun Sistem Monitoring Bandwidth Server pada PT. Industri Kreatif Digital",
+  "venue": "MALCOM: Indonesian Journal of Machine Learning and Computer Science",
+  "year": 2023,
+  "type": "journal-article",
+  "authors": "Linna Oktaviana Sari; Hazline Atika Suri; Ery Safrianti; Feranita Jalil",
+  "abstract": "<jats:p>Bandwidth merupakan salah satu hal yang sangat penting dan harus diperhatikan serta dijaga kestabilan operasionalnya. Untuk menjaga jaringan yang stabil, diperlukan pengalokasian bandwidth. Pengalokasian bandwidth memerlukan informasi terkait kapan saja jam sibuk yang terjadi di PT. Industri Kreatif Digital (PT. IKADA), maka dibutuhkan monitoring pada bandwidth server. Proses pemantauan bandwidth server yang dilakukan PT. IKADA belum optimal menyebabkan jaringan yang tidak stabil dikarenakan pembagian bandwidth yang tidak merata. Pengunduhan aplikasi atau file dalam kapasitas yang besar juga dapat menyebabkan gangguan pada pengguna lain yang sedang melakukan pekerjaannya. Maka diperlukan sistem monitoring bandwidth server untuk dapat memonitor dan mengontrol kapasitas penggunaan bandwidth dari server, apabila penelitian ini tidak selesai, maka PT. IKADA tetap dapat memonitor bandwidth seperti sebelumnya. Berdasarkan permasalahan yang telah diuraikan, diperlukan suatu sistem yang memonitoring kapasitas bandwidth guna mempermudah divisi Network Operation Center untuk mengetahui kapastitas bandwidth yang digunakan apakah sesuai atau tidak, maka dalam penelitian ini, akan dibangun Sistem Monitoring Bandwidth Server. Sistem ini akan dibangun dengan menggunakan PHP sebagai bahasa pemrograman dan MySQL sebagai database manajemen. Berdasarkan pengujian yang telah dilakukan dengan menggunakan metode Blackbox Testing dan Whitebox Testing. Dapat disimpulkan bahwa sistem monitoring ini telah berhasil dibuat dan telah sesuai dengan kebutuhan dari PT. IKADA.</jats:p>"
+ },
+ {
+  "q": "bandwidth server replenishment interference",
+  "doi": "10.4995/thesis/10251/195840",
+  "title": "Interference Analysis and Resource Management in Server Processors: from HPC to Cloud Computing",
+  "venue": "",
+  "year": null,
+  "type": "dissertation",
+  "authors": "Lucía Pons Escat",
+  "abstract": ""
+ },
+ {
+  "q": "bandwidth server replenishment interference",
+  "doi": "10.1109/isbmsb.2009.5133753",
+  "title": "Reliable, server-friendly and bandwidth-efficient file delivery system using FLUTE server file format",
+  "venue": "2009 IEEE International Symposium on Broadband Multimedia Systems and Broadcasting",
+  "year": 2009,
+  "type": "proceedings-article",
+  "authors": "Jani Peltotalo; Jarmo Harju; Miska M. Hannuksela",
+  "abstract": ""
+ },
+ {
+  "q": "bandwidth server replenishment interference",
+  "doi": "10.1049/sbra515e_ch15",
+  "title": "Radar bandwidth optimization for interference mitigation",
+  "venue": "Radar and Communication Spectrum Sharing",
+  "year": 2018,
+  "type": "book-chapter",
+  "authors": "",
+  "abstract": ""
+ }
+]

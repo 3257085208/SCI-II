@@ -1,0 +1,3 @@
+{"mode": "io_write", "path": "/root/exp/ri_20261213/s03-root-shared.bin", "bytes": 16777216, "offset": 0, "elapsed_s": 0.02947239950299263}
+{"mode": "io_write", "path": "/root/exp/ri_20261213/s03-root-shared.bin", "bytes": 16777216, "offset": 16777216, "elapsed_s": 0.0262769665569067}
+S03 root-created shared deltas: root_wbytes=33587200 A_wbytes=0 B_wbytes=0

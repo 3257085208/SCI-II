@@ -1,0 +1,2 @@
+{"phase": "A", "mode": "direct", "pid": 801381, "bytes": 16777216, "elapsed_s": 4.008165160194039}
+{"phase": "B", "mode": "direct", "pid": 801381, "bytes": 16777216, "elapsed_s": 2.009224114008248}

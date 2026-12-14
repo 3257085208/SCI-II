@@ -1,0 +1,4 @@
+S03 shared before_A=8:0 ; before_B=8:0 ;
+{"mode": "io_write", "path": "/root/exp/ri_20261213/s03-shared.bin", "bytes": 16777216, "offset": 0, "elapsed_s": 0.025318186730146408}
+{"mode": "io_write", "path": "/root/exp/ri_20261213/s03-shared.bin", "bytes": 16777216, "offset": 16777216, "elapsed_s": 0.025515018962323666}
+S03 shared after_A=8:0 ; after_B=8:0 ;

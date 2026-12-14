@@ -1,0 +1,86 @@
+{
+ "10.1109/real.2003.1253249": {
+  "title": "Periodic resource model for compositional real-time guarantees",
+  "year": 2003,
+  "venue": "",
+  "authors": "Insik Shin; Insup Lee",
+  "abstract": "We address the problem of providing compositional hard real-time guarantees in a hierarchy of schedulers. We first propose a resource model to characterize a periodic resource allocation and present exact schedulability conditions for our proposed resource model under the EDF and RM algorithms. Using the exact schedulability conditions, we then provide methods to abstract the timing requirements that a set of periodic tasks demands under the EDF and RM algorithms as a single periodic task. With these abstraction methods, for a hierarchy of schedulers, we introduce a composition method that derives the timing requirements of a parent scheduler from the timing requirements of its child schedulers in a compositional manner such that the timing requirement of the parent scheduler is satisfied, if and only if the timing requirements of its child schedulers are satisfied."
+ },
+ "10.1109/emrts.2003.1212738": {
+  "title": "Resource partitioning among real-time applications",
+  "year": 2004,
+  "venue": "Euromicro Conference on Real-Time Systems (ECRTS)",
+  "authors": "Giuseppe Lipari; Enrico Bini",
+  "abstract": "When executing different real-time applications on a single processor system, one problem is how to compose these applications and guarantee at the same time that their timing requirements are not violated. A possible way of composing applications is through the resource reservation approach. Each application is handled by a dedicated server that is assigned a fraction of the processor. Using this approach, the system can be seen as a two-level hierarchical scheduler. A considerable amount of work has been recently addressed to the analysis of this kind of hierarchical systems. However, a question is still unanswered: given a set of real-time tasks to be handled by a server, how to assign the server parameters so that the task set is feasible? In this paper, we answer to the previous question for the case of fixed priority local scheduler by presenting a methodology for computing the cla"
+ },
+ "10.1109/rttas.2001.929863": {
+  "title": "A hierarchical extension to the constant bandwidth server framework",
+  "year": 2002,
+  "venue": "IEEE Real-Time and Embedded Technology and Applications Symposium (RTAS)",
+  "authors": "Giuseppe Lipari; Sanjoy Baruah",
+  "abstract": "The constant bandwidth server (CBS) framework of L. Abeni and G. Buttazzo (1998) guarantees timely execution to individual threads in certain kinds of real time environments. An extension to the CBS framework is proposed, which permits the partitioning of the set of threads comprising the system into subsets representing individual applications, and extends timeliness guarantees to these applications as well."
+ },
+ "10.1109/real.1998.739726": {
+  "title": "Integrating multimedia applications in hard real-time systems",
+  "year": 2002,
+  "venue": "IEEE Real-Time Systems Symposium (RTSS)",
+  "authors": "Luca Abeni; Giorgio Buttazzo",
+  "abstract": "This paper focuses on the problem of providing efficient run-time support to multimedia applications in a real-time system, where two types of tasks can coexist simultaneously: multimedia soft real-time tasks and hard real-time tasks. Hard tasks are guaranteed based on worst case execution times and minimum interarrival times, whereas multimedia and soft tasks are served based on mean parameters. The paper describes a server-based mechanism for scheduling soft and multimedia tasks without jeopardizing the a priori guarantee of hard real-time activities. The performance of the proposed method is compared with that of similar service mechanisms through extensive simulation experiments and several multimedia applications have been implemented on the HARTIK kernel."
+ },
+ "10.1109/12.368008": {
+  "title": "The deferrable server algorithm for enhanced aperiodic responsiveness in hard real-time environments",
+  "year": 1995,
+  "venue": "IEEE Transactions on Computers",
+  "authors": "J.K. Strosnider; John P. Lehoczky; Lui Sha",
+  "abstract": "Most existing scheduling algorithms for hard real-time systems apply either to periodic tasks or aperiodic tasks but not to both. In practice, real-time systems require an integrated, consistent approach to scheduling that is able to simultaneously meet the timing requirements of hard deadline periodic tasks, hard deadline aperiodic (alert-class) tasks, and soft deadline aperiodic tasks. This paper introduces the Deferrable Server (DS) algorithm which will be shown to provide improved aperiodic response time performance over traditional background and polling approaches. Taking advantage of the fact that, typically, there is no benefit in early completion of the periodic tasks, the Deferrable Server (DS) algorithm assigns higher priority to the aperiodic tasks up until the point where the periodic tasks would start to miss their deadlines. Guaranteed alert-class aperiodic service and gre"
+ },
+ "10.1109/iscas.2000.858698": {
+  "title": "Real-time calculus for scheduling hard real-time systems",
+  "year": 2002,
+  "venue": "IEEE International Symposium on Circuits and Systems proceedings",
+  "authors": "Lothar Thiele; Samarjit Chakraborty; Martin Naedele",
+  "abstract": "This paper establishes a link between three areas, namely Max-Plus Linear System Theory as used for dealing with certain classes of discrete event systems, Network Calculus for establishing time bounds in communication networks, and real-time scheduling. In particular, it is shown that important results from scheduling theory can be easily derived and unified using Max-Plus Algebra. Based on the proposed network theory for real-time systems, the first polynomial algorithm for the feasibility analysis and optimal priority assignment for a general task model is derived."
+ },
+ "10.1109/emrts.2003.1212721": {
+  "title": "Offset-based response time analysis of distributed systems scheduled under EDF",
+  "year": 2004,
+  "venue": "Euromicro Conference on Real-Time Systems (ECRTS)",
+  "authors": "J. Carlos Palencia; Michael González Harbour",
+  "abstract": "Offset-based response time analysis of tasks scheduled with fixed priorities has demonstrated to be a powerful tool to analyze many task models with different kinds of timing constraints, like regular periodic tasks, suspending tasks, distributed systems, tasks with varying priorities, multi frame models, etc. Offset-based analysis techniques are capable of performing a global schedulability analysis in distributed systems, as opposed to the less efficient techniques that consider each processing or communication resource as independent. In this paper we extend the offset-based schedulability analysis techniques to system with EDF (earliest deadline first) scheduling, using analytical techniques that are similar to those developed for fixed priority scheduling. With this new analysis, we now have a complete set of techniques to perform the analysis of different task models in distributed"
+ },
+ "10.1109/real.2004.15": {
+  "title": "Compositional Real-Time Scheduling Framework",
+  "year": 2005,
+  "venue": "IEEE Real-Time Systems Symposium (RTSS)",
+  "authors": "Insik Shin; Insup Lee",
+  "abstract": "Our goal is to develop a compositional real-time scheduling framework so that global (system-level) timing properties can be established by composing independently (specified and) analyzed local (component-level) timing properties. The two essential problems in developing such a framework are: (1) to abstract the collective real-time requirements of a component as a single real-time requirement and (2) to compose the component demand abstraction results into the system-level real-time requirement. In our earlier work, we addressed the problems using the Liu and Layland periodic model. In this paper, we address the problems using another well-known model, a bounded-delay resource partition model, as a solution model to the problems. To extend our framework to this model, we develop an exact feasibility condition for a set of bounded-delay tasks over a bounded-delay resource partition. In "
+ },
+ "10.1109/rtcsa.2006.7": {
+  "title": "A Framework for Compositional and Hierarchical Real-Time Scheduling",
+  "year": 2006,
+  "venue": "IEEE International Conference on Embedded and Real-Time Computing Systems and Applications (RTCSA)",
+  "authors": "S.P. Marimuthu; Samarjit Chakraborty",
+  "abstract": "Hierarchical scheduling frameworks have lately received a lot of attention for component-based design of complex real-time systems. The specification of the resource reservation policy play a dominant role in such frameworks. In this context, the notion of real-time virtual resources results a very flexible representation of resource reservation schemes. We intend to combine the advantages offered by virtual resource scheduling with very general event models specified using real-time calculus. Our proposed framework permits resource partitioning to be extended to multiple levels and handles a wider range of scheduling algorithms and task models. In addition, it allows the handling of data dependencies between tasks from different task groups in the hierarchy."
+ },
+ "10.1109/isorc.2018.00015": {
+  "title": "Generic Formal Framework for Compositional Analysis of Hierarchical Scheduling Systems",
+  "year": 2018,
+  "venue": "IEEE International Symposium on Real-Time Distributed Computing (ISORC)",
+  "authors": "Jalil Boudjadar; Jin Hyun Kim; Linh Thi Xuan Phan; Insup Lee; Kim G. Larsen; Ulrik Nyman",
+  "abstract": "We present a compositional framework for the specification and analysis of hierarchical scheduling systems (HSS). Firstly we provide a generic formal model, which can be used to describe any type of scheduling system. The concept of Job automata is introduced in order to model job instantiation patterns. We model the interaction between different levels in the hierarchy through the use of state-based resource models. Our notion of resource model is general enough to capture multi-core architectures, preemptiveness and non-determinism."
+ },
+ "10.1109/access.2021.3120743": {
+  "title": "Q-CSF: Quantum-Aware Compositional Scheduling Framework for Hierarchical Real-Time Systems",
+  "year": 2021,
+  "venue": "IEEE Access",
+  "authors": "Jaewoo Lee; Hyeongboo Baek",
+  "abstract": "Component-based design has received considerable attention owing to its advantages in terms of security and safety when developing modern embedded systems. To effectively allocate computing resources to components in these systems, real-time component-based scheduling theory has been studied from various perspectives. The main advantage of component-based scheduling theory is that it guarantees the schedulability of an independent component and composability of multiple components. However, the existing component scheduling theory cannot be directly applied to real hardware platform due to an impractical assumption that resource allocation must be conducted across the continuum of real numbers, whereas actual operating systems (or virtualization systems) allocate resources in units of scheduling time quantum. In this study, we proposed a new efficient resource allocation and supply mecha"
+ },
+ "10.1007/s11241-011-9144-7": {
+  "title": "A bandwidth allocation scheme for compositional real-time systems with periodic resources",
+  "year": 2011,
+  "venue": "Real-Time Systems",
+  "authors": "Nathan Fisher; Farhana Dewan",
+  "abstract": ""
+ }
+}

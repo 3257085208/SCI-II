@@ -1,0 +1,37 @@
+
+=== S04 CPU quota fixed parallel work ===
+S04 quota=50% rep=1 {"mode": "parallel_fixed", "workers": 4, "iterations_each": 2000000, "checksum_sum": 3999648, "elapsed_s": 1.1509220516309142}
+usage_usec=642197 nr_throttled=12 throttled_usec=3653230 
+S04 quota=50% rep=2 {"mode": "parallel_fixed", "workers": 4, "iterations_each": 2000000, "checksum_sum": 3999648, "elapsed_s": 1.2903327364474535}
+usage_usec=1344688 nr_throttled=26 throttled_usec=8033559 
+S04 quota=50% rep=3 {"mode": "parallel_fixed", "workers": 4, "iterations_each": 2000000, "checksum_sum": 3999648, "elapsed_s": 1.1828172458335757}
+usage_usec=2002536 nr_throttled=40 throttled_usec=12112786 
+S04 quota=100% rep=1 {"mode": "parallel_fixed", "workers": 4, "iterations_each": 2000000, "checksum_sum": 3999648, "elapsed_s": 0.5663860449567437}
+usage_usec=653514 nr_throttled=6 throttled_usec=1555699 
+S04 quota=100% rep=2 {"mode": "parallel_fixed", "workers": 4, "iterations_each": 2000000, "checksum_sum": 3999648, "elapsed_s": 0.5421360954642296}
+usage_usec=1256152 nr_throttled=12 throttled_usec=3034987 
+S04 quota=100% rep=3 {"mode": "parallel_fixed", "workers": 4, "iterations_each": 2000000, "checksum_sum": 3999648, "elapsed_s": 0.5509177204221487}
+usage_usec=1863423 nr_throttled=18 throttled_usec=4510573 
+S04 quota=150% rep=1 {"mode": "parallel_fixed", "workers": 4, "iterations_each": 2000000, "checksum_sum": 3999648, "elapsed_s": 0.39165107905864716}
+usage_usec=662722 nr_throttled=4 throttled_usec=874861 
+S04 quota=150% rep=2 {"mode": "parallel_fixed", "workers": 4, "iterations_each": 2000000, "checksum_sum": 3999648, "elapsed_s": 0.3609719639644027}
+usage_usec=1313841 nr_throttled=7 throttled_usec=1575886 
+S04 quota=150% rep=3 {"mode": "parallel_fixed", "workers": 4, "iterations_each": 2000000, "checksum_sum": 3999648, "elapsed_s": 0.41227743960916996}
+usage_usec=1995984 nr_throttled=11 throttled_usec=2445240 
+
+=== S02 shared file cache / reader order ===
+{"mode": "make", "path": "/root/exp/ri_20261213/s02-first.bin", "bytes": 33554432, "elapsed_s": 0.1656767576932907}
+{"mode": "make", "path": "/root/exp/ri_20261213/s02-reverse.bin", "bytes": 33554432, "elapsed_s": 0.11051950138062239}
+S02 first_reader_A group=s02_A file_before=0 {"mode": "read", "path": "/root/exp/ri_20261213/s02-first.bin", "bytes": 33554432, "sha256": "735c9295c2b596ab2a9285a7c35041ee5c32fdfe11c1228cf4bc352e223115ee", "elapsed_s": 0.025553838349878788}
+S02 first_reader_A group=s02_A file_after=33554432 delta=33554432 memory_current=34004992
+S02 second_reader_B group=s02_B file_before=0 {"mode": "read", "path": "/root/exp/ri_20261213/s02-first.bin", "bytes": 33554432, "sha256": "735c9295c2b596ab2a9285a7c35041ee5c32fdfe11c1228cf4bc352e223115ee", "elapsed_s": 0.02027583960443735}
+S02 second_reader_B group=s02_B file_after=0 delta=0 memory_current=151552
+S02 first_reader_B group=s02_B file_before=0 {"mode": "read", "path": "/root/exp/ri_20261213/s02-reverse.bin", "bytes": 33554432, "sha256": "55d7e1d58d8308c6ccef8f6164d5a8a0a99e17e9e4c257523d62d022a1242c9c", "elapsed_s": 0.09117756970226765}
+S02 first_reader_B group=s02_B file_after=33554432 delta=33554432 memory_current=33861632
+S02 second_reader_A group=s02_A file_before=33554432 {"mode": "read", "path": "/root/exp/ri_20261213/s02-reverse.bin", "bytes": 33554432, "sha256": "55d7e1d58d8308c6ccef8f6164d5a8a0a99e17e9e4c257523d62d022a1242c9c", "elapsed_s": 0.019730614498257637}
+S02 second_reader_A group=s02_A file_after=33554432 delta=0 memory_current=34164736
+
+=== S03 io.max attribution independent vs shared file ===
+S03 device=8:0 io.max=8:0 rbps=max wbps=4194304 riops=max wiops=max
+S03 independent before_A=8:0 ; before_B=8:0 ;
+/root/exp/ri_20261213/run_core.sh: line 87: wait: pid 794683 is not a child of this shell

@@ -1,0 +1,22 @@
+READY
+{"conn": 1, "elapsed_s": 1.0, "bytes_1s": 4666556416}
+{"conn": 1, "elapsed_s": 2.0, "bytes_1s": 6188695552}
+{"conn": 1, "elapsed_s": 3.0, "bytes_1s": 6587154432}
+{"conn": 1, "elapsed_s": 4.001, "bytes_1s": 7113932800}
+{"conn": 1, "elapsed_s": 5.0, "bytes_1s": 7090864128}
+{"conn": 1, "elapsed_s": 6.0, "bytes_1s": 7367557120}
+{"conn": 1, "elapsed_s": 7.0, "bytes_1s": 6546587648}
+{"conn": 1, "elapsed_s": 8.0, "bytes_1s": 5531828224}
+{"conn": 1, "elapsed_s": 9.0, "bytes_1s": 7122845696}
+{"conn": 1, "elapsed_s": 10.0, "bytes_1s": 6154485760}
+{"conn": 1, "elapsed_s": 11.0, "bytes_1s": 5563022984}
+{"conn": 1, "elapsed_s": 12.0, "bytes_1s": 6177227128}
+{"conn": 1, "elapsed_s": 13.0, "bytes_1s": 7077036032}
+{"conn": 1, "elapsed_s": 14.0, "bytes_1s": 5867372544}
+{"conn": 1, "elapsed_s": 15.0, "bytes_1s": 5361696768}
+{"conn": 1, "elapsed_s": 16.0, "bytes_1s": 6284967936}
+{"conn": 1, "elapsed_s": 17.0, "bytes_1s": 5941559296}
+{"conn": 1, "elapsed_s": 18.0, "bytes_1s": 5366415360}
+{"conn": 1, "elapsed_s": 19.0, "bytes_1s": 6573129728}
+{"conn": 1, "elapsed_s": 20.001, "bytes_last": 6262751232}
+{"conn": 1, "closed": true, "bytes_total": 124845686784}

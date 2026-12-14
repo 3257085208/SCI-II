@@ -1,0 +1,526 @@
+Optimizing Task Scheduling in Cloud VMs with Accurate vCPU Abstraction
+
+capacity-aware and topology-aware heuristics, become more
+effective. Additionally, we individually test ivh, bvs, and
+rwc to showcase their respective contributions to vSched’s
+effectiveness in increasing throughput, reducing latency, and
+preventing system anomalies. Through further comprehensive testing, we demonstrate that vSched can benefit a wide
+range of real-world workloads on both resource-constrained
+and high-performance VMs. Moreover, we show that vSched
+can quickly respond to vCPU changes and maintain high
+Quality-of-Service (QoS) in dynamic multi-tenant hosts. Finally, we show that vSched offers large performance gains
+at a small cost and it causes a minimal overhead when workloads cannot benefit from the accurate vCPU abstraction.
+
+2
+
+Background and Motivation
+
+2.1
+
+vCPU abstraction
+
+Cloud VMs can offer up to hundreds of vCPUs. As software
+entities, vCPUs are managed and scheduled by the hypervisor, exhibiting unique performance features that cannot be
+accurately depicted by current vCPU abstraction.
+vCPU is not always active. Due to cloud multi-tenancy,
+vCPUs in one VM may time-share cores with vCPUs from
+co-located VMs. When preempted, a vCPU becomes inactive
+until rescheduled by the hypervisor. Unlike always-active
+cores, vCPUs exhibit several unique characteristics. First, a
+running task on a preempted vCPU is technically not running to make any progress. Second, a vCPU doesn’t have
+an intact private cache as a core does. A vCPU cannot allow its tasks to effectively build up data in the cache if the
+co-running vCPUs constantly pollute the cache during its
+inactive periods. Third, the latency to start serving a new or
+wakeup task by a vCPU could be much higher than by a core
+since it includes both runqueue delay and inactive periods.
+Therefore, falsely assuming that vCPU is always active with
+an intact private cache and can start serving tasks with low
+latency may adversely impact workload performance.
+vCPU capacity is not static. CPU capacity is the normalized
+measurement of CPU performance (instructions per second).
+In cloud VMs, vCPU capacity can be highly dynamic since it’s
+determined by the hosting core’s capacity and the percentage
+of the CPU time allocated to the vCPU from the hosting core.
+The former fluctuates with changes in core frequency (cycles
+per second) and contention from the SMT sibling if hardware
+threads are used. The latter is influenced by the contention
+on the core. Therefore, without accurate vCPU capacity, any
+capacity-aware optimizations become inefficient.
+By combining the inactivity and dynamic capacity, vCPUs
+manifest distinct performance features. Without this knowledge, the scheduler misses opportunities to match vCPUs
+with tasks having diverse requirements, as illustrated in Figure 1 (left), where the states of four vCPUs are depicted over
+a repeated period. We assume that the vCPUs are hosted
+on four cores with identical capacities. vCPU0 stands out as
+
+EuroSys ’25, March 30–April 3, 2025, Rotterdam, Netherlands
+vCPU0 vCPU1 vCPU2 vCPU3
+
+vCPU0 vCPU1
+
+vCPU2 vCPU3
+
+Thread0Thread1 Thread0Thread1
+Core0
+vCPU4
+
+Socket0
+
+Core1
+
+vCPU5
+
+Thread0Thread1 Thread0Thread1
+time
+
+active
+
+inactive
+
+Core0
+
+Socket1
+
+Core1
+
+Figure 1. Dynamic vCPU capacity, activity and topology.
+an ideal match for any task due to its highest capacity and
+lowest latency, achieved by exclusively utilizing the core. Between vCPU1 and vCPU2 which share the same capacity, the
+former can better serve latency-sensitive tasks with shorter
+inactive periods. Lastly, despite vCPU3 exhibiting the lowest
+capacity and yielding lower throughput compared to vCPU1
+and vCPU2, it excels in handling sporadic and small tasks.
+vCPU can be moved around. The vCPU topology is determined by the mappings between vCPUs and cores. Figure 1
+(right) illustrates different levels of topology based on the
+shared resources. vCPU0 and vCPU1 are stacked together,
+sharing per-hardware-thread resources such as registers.
+Meanwhile, vCPU2 and vCPU3 are mapped to hardware
+threads that are SMT siblings, sharing per-core resources
+like L1/L2 cache. Lastly, vCPU0-vCPU3 and vCPU4-vCPU5
+are mapped to different sockets, thereby sharing per-socket
+resources such as the last-level cache (LLC). The vCPU topology can dynamically change due to vCPU or VM migration.
+However, it often remains opaque or outdated within cloud
+VMs [7], impeding any topology-aware optimizations.
+2.2
+
+Linux Scheduler
+
+This paper focuses on x86 Linux VMs on the KVM hypervisor, an open-source platform widely used in public clouds.
+Linux implements various scheduling classes with distinct
+priorities to manage specific types of tasks [29]. The CFS
+class, our main focus, handles most tasks. To be scalable,
+CFS creates one runqueue per CPU where time is shared
+based on the task’s priority. CPU selection and load balancing are the two critical components in achieving scheduling
+goals through task placement and migration. Their heuristics
+depend on accurate CPU abstraction.
+In particular, the CPU capacity available to CFS tasks is
+precisely measured as CFS capacity to accurately match the
+CFS task load [30] on that CPU. Runnable tasks are migrated
+to balance the load-to-capacity ratio on each runqueue. Even
+in the underloaded system (i.e., there are idle CPUs and no
+runnable tasks), the active balance is triggered to move a
+misfit running task to a CPU with a higher capacity that
+can satisfy its CPU utilization. To leverage the CPU topology, schedule domains [26] are hierarchically constructed,
+grouping cores based on shared resources. At the lowest level
+(SMT), each domain contains SMT sibling cores, allowing
+
+EuroSys ’25, March 30–April 3, 2025, Rotterdam, Netherlands
+
+2.3
+
+Motivating Experiments
+
+We conduct experiments to demonstrate the performance
+issues that can be mitigated if new optimizing techniques can
+be designed to consider the unique performance features of
+vCPUs. Detailed benchmark descriptions and experimental
+settings can be found in the evaluation section (§ 5).
+Extended Runqueue Latency. Runqueue latency describes
+how long a runnable task needs to wait on runqueue before
+execution. In an overcommitted VM, it can be extended by
+vCPU latency, which is the time a runnable vCPU must wait
+on the host runqueue before being rescheduled. Thus, small
+latency-sensitive tasks, when scheduled on a vCPU with
+high vCPU latency, can suffer from the extended runqueue
+latency that dominates the end-to-end execution time.
+To illustrate the impact of vCPU latency on the runqueue
+latency, we conducted experiments with two overcommitted
+32-vCPU VMs. Each VM’s vCPUs are pinned individually on
+the same set of 32 cores. One VM executed latency-sensitive
+workloads selected from Tailbench [33], while the other VM
+stressed its vCPUs using Sysbench [34] to induce vCPU latency in the former. We explored two scenarios: one without
+best-effort tasks, where vCPUs of the primary VM remained
+idle when the benchmark was inactive, and another with
+best-effort tasks, where all vCPUs were kept busy by a background workload of the lowest priority (sched_idle [29]). The
+latter is commonly used to harvest free vCPU cycles [35]
+without impeding latency-sensitive tasks. In both scenarios,
+
+CPU bandwidth control [36] is used on the host with other
+tunables (e.g., minimum and wakeup granularities [37]) to
+adjust vCPU latency without changing capacity.
+Normalized Latency (%)
+
+SMT-aware algorithms like core scheduling [20] to disfavor
+an idle hardware thread that has the busy SMT sibling. At
+the upper level (socket), each domain includes cores sharing
+resources like LLC, which allows placing dependent tasks
+within the same socket domain for enhanced communication. Lastly, CPU state is also considered, with strategies
+like small-task packing [21] implemented to prioritize shortidled CPUs in a shallow sleep state for quicker wake-up and
+higher-frequency operation.
+However, with the inaccurate vCPU abstraction in Linux
+VMs, the aforementioned optimizations are inefficient. Additionally, workload performance can suffer due to the lack of
+consideration for unique vCPU performance features, such
+as capacity asymmetry, inactivity, and stacking topology, as
+demonstrated by experiments in the following sections. It is
+important to note that while these issues are demonstrated
+with CFS, they can also manifest in other schedulers that
+share similar goals and designs. In addition, although these
+issues stem from the same root cause (double scheduling) as
+previously identified problems like lock-holder preemption
+(LHP) [16], lock-waiter preemption (LWP) [31], and blockedwaiter wakeup (BWW) [32], the issues discussed in the following sections are uniquely identified from a scheduler
+development perspective, crucial for scheduler improvement
+within virtualized systems.
+
+Edward Guo, Weiwei Jia, Xiaoning Ding, and Jianchen Shan
+
+120
+100
+80
+60
+40
+20
+0
+
+2 ms
+
+4 ms
+
+Img-dnn
+Silo
+Specjbb
+without best-effort tasks
+
+8 ms
+
+16 ms
+
+Img-dnn
+Silo
+Specjbb
+with best-effort tasks
+
+Figure 2. The impact of vCPU latency on latency-sensitive
+workloads. The p95 tail latencies are normalized to when the
+vCPU latency is 16 ms. Lower is better.
+The results, as depicted in Figure 2, revealed a significant
+increase in the 95th tail latency of each benchmark, scaling
+up to 20x as vCPU latency increased from 2 ms to 16 ms.
+This increase is primarily attributed to vCPU latency, as we
+reduced the arrival rate of requests in each benchmark to
+minimize the delay on the runqueue while waiting for other
+requests to be completed. This finding highlights the critical
+importance of considering vCPU latency in vCPU selection
+for tasks with different latency requirements (§ 3.2).
+Stalled Running Task. A running task, during a vCPU’s
+inactive periods, technically ceases to make any progress,
+leading to what we term the stalled running task problem.
+With CFS, a running task is only migrated if there is an idle
+vCPU with the capacity that better fits the task’s CPU utilization requirement. However, no existing migration aims
+to prevent a stalled running task. This results in wasted
+vCPU time in an underloaded VM, as there exist unused
+idle vCPUs where a stalled running task could immediately
+progress. Consequently, allocated CPU time is left underutilized. Moreover, the stalled running task may obstruct the
+critical path, thereby delaying other dependent tasks.
+To illustrate the impact of the stalled running task, we
+conducted experiments with two overcommitted 4-vCPU
+VMs. Each VM’s vCPUs were pinned individually on the
+same set of 4 cores. One VM executed a synthetic singlethreaded program that is CPU-intensive, while the other
+VM stressed its vCPUs using Sysbench. We minimized the
+wakeup latency and adjusted both the minimum granularity
+and CPU bandwidth control on the host so that each vCPU
+would be inactive for 5 ms after every 5 ms active period.
+The program is executed in two modes: default mode and
+migration mode. In the former, the scheduler determined task
+placement, while in the latter, the thread circularly migrated
+itself among idle vCPUs every 4 ms.
+We generate Figure 3 with KernelShark [38] to provide
+detailed insights into task execution under the two modes.
+In the default mode, the task becomes stalled 50% of the time,
+while in the migration mode, the proactive task migration
+
+Optimizing Task Scheduling in Cloud VMs with Accurate vCPU Abstraction
+
+vCPU0
+vCPU1
+vCPU2
+
+inactive period
+
+migration
+
+scheduler tick
+
+vCPU3
+
+without proactive migration
+
+with proactive migration
+
+Figure 3. Proactive migration can prevent the stalled running task by harvesting unused vCPU cycles.
+Deficient Work Conservation. Most schedulers like CFS,
+adhere to the work conservation invariant, considering violations as bugs [39]. However, some idle vCPUs might be bad
+choices for task placement. An idle vCPU with extremely
+low capacity compared to others can turn a task into a straggler delaying other dependent tasks. Scheduling tasks to an
+idle vCPU stacked with other busy vCPU leads to expensive
+vCPU switches. It also shifts the control of task scheduling
+from the VM to the host, resulting in double scheduling problems, such as LHP and priority inversion (i.e., a low-priority
+task may interfere with a high-priority task when they are
+scheduled on two stacked vCPUs as the host is unaware of
+the task priority inside vCPUs). To demonstrate departing
+from strict work conservation could improve performance,
+we conducted the following experiments.
+Idle vCPU with extremely low capacity: We created a VM
+with 16 vCPUs pinned on 16 cores. By stressing one core
+with a high-priority task on the host, one vCPU has significantly lower capacity than the others. Throughput-oriented
+benchmarks, particularly synchronization-intensive ones
+from Parsec [40], were executed under two scenarios: workconserving and non-work-conserving. In the latter, the lowcapacity vCPU was excluded from task placement. The results in Figure 4 (left) revealed that leaving the straggler
+vCPU idle achieves up to 43% higher workload throughput.
+Idle vCPU stacked with busy vCPUs: In this experiment,
+the 16-vCPU VM was configured with vCPUs stacked in
+pairs on 8 cores. Benchmarks were executed under workconserving and non-work-conserving scenarios. In the latter,
+one vCPU from each stacking group was excluded from
+task placement. As depicted in Figure 4 (right, first six bars),
+the non-work-conserving scenario yielded up to 30% higher
+throughputs without double scheduling issues and expensive
+vCPU switches. To demonstrate the priority inversion problem, we launched a best-effort workload with low priority on
+one vCPU of each stack group. We repeated the tests, launching each benchmark with 8 threads instead. Additionally, the
+
+vCPUs that did not run the low-priority workload were excluded from task placement in the non-work-conserving scenario. The results, as shown in Figure 4 (right, last six bars),
+illustrate that the benchmark suffered from interference from
+the low-priority workload under the work-conserving scenario. In the non-work-conserving scenario, throughput can
+experience up to a 6.7x improvement.
+Normalized Throughput (%)
+
+can always move the thread before it becomes stalled. As
+a result, the vCPU utilization is doubled. This observation
+demonstrates the importance of developing a new running
+task migration heuristic by considering vCPU inactivity to
+optimize workload throughput (§ 3.3).
+
+EuroSys ’25, March 30–April 3, 2025, Rotterdam, Netherlands
+
+120
+work-conserving
+non-work-conserving
+100
+80
+60
+40
+20
+0 C
+anne Dedu Stream Canne Dedu Stream Canne Dedu Stream
+p
+p
+p
+a
+a
+al
+clus
+clus
+clus
+ter
+ter l
+ter l
+Straggler vCPU
+Stacking vCPU
+
+Figure 4. Non-work-conserving policy yields better performance. Throughput is normalized to that with non-workconserving policy. Higher is better.
+These observations demonstrate the critical importance of
+considering both workload and vCPU characteristics when
+making scheduling decisions, rather than strictly adhering
+to work conservation principles (§ 3.4).
+
+3
+
+The vSched Approach
+get inactive periods
+
+VTOP
+
+VCAP
+
+update
+
+update
+
+schedule domains
+
+vCPU capacity
+
+user
+kernel
+
+read
+
+read
+read
+
+read
+RWC
+
+get state change
+VACT
+read
+
+vCPU state
+
+ban vCPUs
+
+trigger
+
+cgroup
+
+running task migration
+data structure
+
+update
+
+vCPU latency
+
+update
+
+IVH get task info
+
+vProbers
+
+VACT
+
+read
+
+read
+
+get task info
+
+PELT
+
+BVS
+guide
+
+vCPU selection
+vSched component
+existing component
+
+Figure 5. vSched Overview.
+vSched aims to optimize task scheduling in Cloud VMs via
+accurate vCPU abstraction. Figure 5 presents an overview of
+vSched, highlighting its user-level and kernel-level components and their interactions with other system elements
+within the VM. To enhance the effectiveness of existing
+capacity-aware and topology-aware heuristics, vcap and
+vtop are designed to periodically probe the capacity and
+topology of vCPUs, updating the corresponding kernel data
+structures. To further capture vCPU dynamics, vact is designed to probe vCPU activity (latency and state) and exposes these metrics to the kernel as new vCPU characteristics.
+
+EuroSys ’25, March 30–April 3, 2025, Rotterdam, Netherlands
+
+Leveraging the vProbers (vcap, vtop, vact), vSched introduces a suite of optimization techniques to address the issues
+identified in our motivating experiments. To reduce extended
+runqueue latency, biased vCPU selection (bvs) is employed
+to match latency-sensitive tasks with vCPUs where they can
+experience minimal delay. This is achieved by guiding the
+vCPU selection process. To address the stalled running task
+problem, intra-VM harvesting (ivh) is designed to proactively trigger running task migration to move high-CPUutilization tasks from a soon-to-be-inactive vCPU to another
+where they can continue making progress. Both bvs and ivh
+utilize per-entity load tracking (PELT) [30] to classify tasks
+and choose target vCPUs based on the probed vCPU capacity and activity. Finally, relaxed work conservation (rwc)
+is proposed to intentionally leave problematic vCPUs idle
+by excluding them from task placement using cgroups. The
+vSched approach serves as a practical scheduling framework
+to make schedulers vCPU-aware. The following section will
+discuss each vSched component in detail.
+3.1
+
+vCPU Probing
+
+vCPU Capacity. Probing dynamic vCPU capacity poses
+several challenges. Firstly, to measure the percentage of CPU
+time a vCPU can utilize on a core, a prober must continually stress the vCPU. This not only consumes vCPU cycles
+but also interferes with the user’s workload. Secondly, the
+capacities of hosting cores are unknown and need measurement, especially considering their dynamic nature due to
+frequency changes or vCPU migration. Thirdly, vCPU capacity cannot be probed individually as capacities of different
+vCPUs measured at different times can be misleading.
+steal time jump
+vCPU ...
+
+core capacity
+... time vCPU capacity
+vCPU latency
+
+sampling period (light)
+prober
+vCPU ...
+
+... time
+
+sampling period (heavy)
+
+workload
+inactive
+
+Figure 6. One sampling period for vcap and vact.
+To overcome these challenges, vcap adopts a cooperative
+and multi-phase sampling approach, as illustrated in Figure 6.
+vcap launches one prober thread per vCPU for simultaneous sampling, which is conducted periodically. This allows
+vcap to expose the relative capacities of different vCPUs at
+the same time with low overhead. There are two types of
+sampling periods: light and heavy. During the light phase,
+conducted regularly, each prober thread runs at the lowest
+priority, ensuring vCPUs are kept busy with a best-effort
+task when idle. This allows vcap to profile the percentage
+of CPU time a vCPU can share on a core by collecting steal
+time [41]—the time a vCPU, with a running task, waits on the
+host runqueue. Interference with user workload is minimized
+by utilizing otherwise unused vCPU cycles.
+
+Edward Guo, Weiwei Jia, Xiaoning Ding, and Jianchen Shan
+
+In the heavy phase, vcap additionally profiles core capacity by setting prober threads to high priority to guarantee
+execution, delicately measuring the amount of work a vCPU
+can complete (i.e., vCPU capacity). Alongside steal time, core
+capacity is measured. For instance, if prober threads report a
+vCPU capacity of 50 while using 50% vCPU time (the other
+50% is used by workload and system), the actual vCPU capacity is 100. If the stolen time amounts to 80% of the sampling
+period, then the hosting core capacity would be 500. Knowing core capacity, vCPU capacity can be easily calculated
+during the light sampling phase after probing the percentage
+of CPU time the vCPU receives from the core.
+All capacities are normalized to show relative performance.
+To prevent excessive scheduling events due to capacity fluctuation, history is incorporated using exponential moving
+average (EMA), which gives more weight to recent capacity
+and decays history for a smooth estimate. To ensure prompt
+updates of capacity with high accuracy and low overhead,
+the sampling period is set to be long enough (e.g., 100 ms)
+for a vCPU to execute at least once on the core. Additionally, the heavy sampling frequency is kept low to restrict
+probing costs. In the light phase, vcap consumes minimal
+CPU time because vCPUs typically run user workloads or
+get preempted during the sampling period.
+vCPU Activity. Designing vact presents considerable challenges, particularly in providing real-time vCPU state without hypervisor support and estimating vCPU latency with
+fine granularity. To tackle the first challenge, vact employs
+a heart-beat mechanism. It instruments the kernel to record
+a system-wide timestamp (e.g., sched_clock [42]) per scheduler tick on each vCPU. Upon a vCPU state query, if the
+examiner finds that the most recent timestamp reported by
+the examinee has been outdated for several ticks, the target
+vCPU is considered inactive; otherwise, it is still active. This
+approach provides the near real-time state without requiring
+hypervisor support and incurs minimal overhead.
+To address the second challenge, vact focuses on measuring the vCPU inactive periods to estimate its latency as
+these periods can indicate how quickly a vCPU can become
+active to respond to events such as rescheduling interrupts.
+To achieve this, vact leverages the sample periods of vcap
+to gather activity-related information. In particular, vact instruments the kernel to check for increases in steal time since
+the previous tick on a vCPU. A notable increase in steal time
+indicates that the vCPU was preempted and has just been
+rescheduled as illustrated in Figure 6. Small jumps are filtered out to eliminate noise caused by instantaneous system
+tasks on the host. For each vCPU, vact maintains a preemption counter which is updated upon each qualified steal time
+jump. The user-space component of vact collects this metric
+before resetting it at the end of each vcap sampling period.
+Using this data, the average vCPU inactive period can be calculated. For instance, if during a sampling period, the stolen
+
+

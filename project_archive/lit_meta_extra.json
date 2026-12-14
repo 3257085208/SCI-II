@@ -1,0 +1,66 @@
+{
+ "10.1109/rtas.2006.23": {
+  "title": "Interface-Based Design of Real-Time Systems with Hierarchical Scheduling",
+  "venue": "12th IEEE Real-Time and Embedded Technology and Applications Symposium (RTAS'06)",
+  "year": null,
+  "authors": "E. Wandeler; L. Thiele",
+  "pages": "243-252",
+  "volume": ""
+ },
+ "10.1145/2830894.2830901": {
+  "title": "Cgroup++",
+  "venue": "Proceedings of the Posters and Demos Session of the 16th International Middleware Conference",
+  "year": 2015,
+  "authors": "Junghi Min; Sungyong Ahn; Kwanghyun La; Wooseok Chang; Jihong Kim",
+  "pages": "1-2",
+  "volume": ""
+ },
+ "10.1016/j.jpdc.2018.04.003": {
+  "title": "CTS: An operating system CPU scheduler to mitigate tail latency for latency-sensitive multi-threaded applications",
+  "venue": "Journal of Parallel and Distributed Computing",
+  "year": 2019,
+  "authors": "Esmail Asyabi; Erfan Sharafzadeh; SeyedAlireza SanaeeKohroudi; Mohsen Sharifi",
+  "pages": "232-243",
+  "volume": "133"
+ },
+ "10.1016/j.peva.2010.08.014": {
+  "title": "Decentralized allocation of CPU computation power for web applications",
+  "venue": "Performance Evaluation",
+  "year": 2010,
+  "authors": "Shrutivandana Sharma; Asser Tantawi; Michael Spreitzer; Malgorzata Steinder",
+  "pages": "1187-1202",
+  "volume": "67"
+ },
+ "10.1109/tnsm.2020.3033025": {
+  "title": "Diminishing Returns and Deep Learning for Adaptive CPU Resource Allocation of Containers",
+  "venue": "IEEE Transactions on Network and Service Management",
+  "year": 2020,
+  "authors": "Muhammad Abdullah; Waheed Iqbal; Faisal Bukhari; Abdelkarim Erradi",
+  "pages": "2052-2063",
+  "volume": "17"
+ },
+ "10.1109/pimrc59610.2024.10817283": {
+  "title": "CPU throttling-aware AI-based autoscaling for Kubernetes",
+  "venue": "2024 IEEE 35th International Symposium on Personal, Indoor and Mobile Radio Communications (PIMRC)",
+  "year": 2024,
+  "authors": "Menuka Perera Jayasuriya Kuranage; Elisabeth Hanser; Ahmed Bouabdallah; Loutfi Nuaymi; Philippe Bertin",
+  "pages": "1-7",
+  "volume": ""
+ },
+ "10.1109/nca71379.2026.00032": {
+  "title": "CPU Quota and Block I/O Control in Consolidated Multi-Tenant Containerized Platform",
+  "venue": "2026 24th IEEE International Symposium on Network Computing and Applications (NCA)",
+  "year": 2026,
+  "authors": "MohammadReza HoseinyFarahabady; Javid Taheri; Albert Y. Zomaya",
+  "pages": "174-181",
+  "volume": ""
+ },
+ "10.1007/s11241-015-9224-1": {
+  "title": "Hard real-time guarantees in feedback-based resource reservations",
+  "venue": "Real-Time Systems",
+  "year": 2015,
+  "authors": "Alessandro Vittorio Papadopoulos; Martina Maggio; Alberto Leva; Enrico Bini",
+  "pages": "221-246",
+  "volume": "51"
+ }
+}

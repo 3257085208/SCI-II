@@ -1,0 +1,10 @@
+S01_SAFE limits memory.max=1073741824 memory.high=805306368 cpu.max=50000 100000
+S01_SAFE during_pressure memory.current=544989184 events=low 0;high 0;max 0;oom 0;oom_kill 0;oom_group_kill 0;sock_throttled 0;
+S01_SAFE after_pressure events=low 0;high 0;max 0;oom 0;oom_kill 0;oom_group_kill 0;sock_throttled 0; psi=some avg10=0.00 avg60=0.00 avg300=0.00 total=0;full avg10=0.00 avg60=0.00 avg300=0.00 total=0;
+S01_SAFE receiver baseline: n=2 mean_MiB_s=6376.031 samples_Bps=[7088635904, 6282870784]
+S01_SAFE receiver allocation_hold: n=5 mean_MiB_s=6253.337 samples_Bps=[7025524736, 5934219264, 6557007872, 6869942272, 6398803968]
+S01_SAFE receiver released: n=6 mean_MiB_s=6495.427 samples_Bps=[6896353280, 6298599424, 6630014600, 6953238904, 7425622016, 6661865472]
+S01_SAFE server cpu=usage_usec 8870997;user_usec 1656163;system_usec 7214833;nice_usec 0;core_sched.force_idle_usec 0;nr_periods 132;nr_throttled 0;throttled_usec 0;nr_bursts 0;burst_usec 0;
+S01_SAFE client cpu=usage_usec 12656211;user_usec 889631;system_usec 11766579;nice_usec 0;core_sched.force_idle_usec 0;nr_periods 132;nr_throttled 0;throttled_usec 0;nr_bursts 0;burst_usec 0;
+S01_SAFE pressure cpu=usage_usec 225397;user_usec 52165;system_usec 173232;nice_usec 0;core_sched.force_idle_usec 0;nr_periods 10;nr_throttled 3;throttled_usec 149310;nr_bursts 0;burst_usec 0;
+S01_SAFE_DONE
