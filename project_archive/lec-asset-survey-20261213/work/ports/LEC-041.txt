@@ -1,0 +1,10 @@
+0.0.0.0:22 | users:(("sshd",pid=419,fd=3)) 
+0.0.0.0:179 | users:(("bird",pid=436,fd=9)) 
+127.0.0.54:53 | users:(("systemd-resolve",pid=1225,fd=16))
+127.0.0.53%lo:53 | users:(("systemd-resolve",pid=1225,fd=14))
+[::]:22 | users:(("sshd",pid=419,fd=4)) 
+[::]:179 | users:(("bird",pid=436,fd=8)) 
+@SVC
+bird.service,dbus.service,getty@tty1.service,qemu-guest-agent.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-networkd.service,systemd-resolved.service,systemd-timesyncd.service,systemd-udevd.service,unattended-upgrades.service,user@0.service,
+@CONN
+      7 

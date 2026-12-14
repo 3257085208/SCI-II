@@ -1,0 +1,7 @@
+0.0.0.0:2828 | users:(("sshd",pid=580,fd=3))
+[::]:2828 | users:(("sshd",pid=580,fd=4))
+*:7788 | users:(("edge-admin",pid=3357646,fd=8))
+@SVC
+cron.service,dbus.service,getty@tty1.service,nie-sla-agent-manager.service,nie-sla-agent.service,serial-getty@ttyAMA0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,
+@CONN
+      3 

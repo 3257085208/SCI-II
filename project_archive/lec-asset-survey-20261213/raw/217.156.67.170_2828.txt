@@ -1,0 +1,151 @@
+@SEC|meta
+hostname|localhost
+date_utc|2026-12-13T08:26:44Z
+kernel|6.1.0-50-cloud-amd64
+arch|x86_64
+uname_all|Linux 6.1.0-50-cloud-amd64 x86_64 GNU/Linux
+os_name|Debian GNU/Linux
+os_version|12 (bookworm)
+os_id|debian
+os_pretty|Debian GNU/Linux 12 (bookworm)
+uptime_sec|4557559
+uptime_human|16:26:44 up 52 days, 17:59,  0 user,  load average: 0.08, 0.03, 0.01
+@SEC|virt
+virt_detect|kvm
+virt_container|none
+proc1_env_hint|0
+dockerenv|no
+hypervisor_sys|
+hv_type|
+kvm_module|0
+dev_kvm|absent
+dev_kvm_perm|
+cgroup_version|cgroup2fs
+cgroup_self|0::/user.slice/user-0.slice/session-2502.scope,
+cgroup_controllers|cpuset cpu io memory hugetlb pids rdma misc
+cgroup_subtree|cpu memory pids
+numa_online|0
+numa_nodes|1
+@SEC|cpu
+cpu_count_total|1
+cpu_model|QEMU Virtual CPU version 2.5+
+cpu_models_distinct|1
+cpu_vendor|GenuineIntel
+cpu_family|15
+cpu_model_num|107
+cpu_stepping|1
+cpu_mhz_sample|2099.998,
+cpu_flags|fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 syscall nx lm constant_tsc nopl xtopology cpuid tsc_known_freq pni ssse3 cx16 sse4_1 sse4_2 x2apic popcnt aes hypervisor lahf_lm cpuid_fault pti
+cpu_features_arm|
+cpu_bogomips|4199.99
+nproc|1
+affinity_allowed|	0
+cgroup_cpu_max|
+cgroup_cpu_max_self|
+cgroup_cpu_weight|
+cpushares|/
+lscpu_summary|Architecture: x86_64;CPU(s): 1;On-line CPU(s) list: 0;Vendor ID: GenuineIntel;Model name: QEMU Virtual CPU version 2.5+;Thread(s) per core: 1;Core(s) per socket: 1;Socket(s): 1;BogoMIPS: 4199.99;Flags: fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 syscall nx lm constant_tsc nopl xtopology cpuid tsc_known_freq pni ssse3 cx16 sse4_1 sse4_2 x2apic popcnt aes hypervisor lahf_lm cpuid_fault pti;Hypervisor vendor: KVM;Virtualization type: full;L1d cache: 32 KiB (1 instance);L1i cache: 32 KiB (1 instance);L2 cache: 4 MiB (1 instance);L3 cache: 16 MiB (1 instance);NUMA node(s): 1;NUMA node0 CPU(s): 0;
+cache_l1d|32K
+cache_l1i|32K
+cache_l2|4096K
+cache_l3|16384K
+topology_sockets|1
+topology_pkg_ids|0,
+topology_core_ids|1
+topology_thread_siblings|0
+cpufreq_driver|
+cpufreq_cur|
+cpufreq_max|
+cpufreq_governor|
+psi_cpu_some|some avg10=1.44 avg60=0.26 avg300=0.17 total=11774666993 
+cpu_stat_cg|nr_throttled 0 throttled_usec 0 
+cpu_steal_pct|0.00
+cpu_idle_pct|98.99
+lscpu_model|Architecture: x86_64;Vendor ID: GenuineIntel;Model name: QEMU Virtual CPU version 2.5+;Hypervisor vendor: KVM;Virtualization type: full;
+lscpu_caches|L1d cache: 32 KiB (1 instance);L1i cache: 32 KiB (1 instance);L2 cache: 4 MiB (1 instance);L3 cache: 16 MiB (1 instance);
+kvm_host_mods|0
+dev_kvm_writable|no
+psi_supported|yes
+dmi_sys_vendor|QEMU
+dmi_product|Standard PC (i440FX + PIIX, 1996)
+dmi_bios|SeaBIOS
+kernel_cmdline|BOOT_IMAGE=/boot/vmlinuz-6.1.0-50-cloud-amd64 root=UUID=bdfcff9b-cde2-4975-a093-3f587a186787 ro console=ttyS0,115200n8 console=tty0 quiet
+swap_devices|
+@SEC|mem
+mem_total_kb|481276
+mem_free_kb|22196
+mem_available_kb|410408
+mem_buffers_kb|137764
+mem_cached_kb|227968
+swap_total_kb|0
+swap_free_kb|0
+hugepages_total|0
+hugepages_free|0
+hugepages_size_kb|2048
+thp_enabled|always madvise [never]
+psi_mem_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=97214219 
+@SEC|disk
+lsblk|sda 20G 1 disk QEMU HARDDISK ;sr0 4M 1 rom QEMU DVD-ROM ata;
+lsblk_tree|sda 20G disk ;`-sda1 20G part ext4 /;sr0 4M rom iso9660 ;
+df|/dev/sda1|ext4|20G|11G|7.8G|59%|/;
+mdstat|
+lvm_pv|
+lvm_vg|
+lvm_lv|
+zfs|
+btrfs|
+diskstats_raw|sda:6840146:237160272;sda1:6830522:237160272;
+psi_io_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=5754827266 
+mount_count|25
+fs_readonly_root|0
+@SEC|net
+ifaces|ens18:phys:1500:up:1;lo:virt:65536:unknown:772;
+v4_addrs|lo|127.0.0.1/8;ens18|217.156.67.170/24;
+v6_addrs|ens18|2a0f:5f44:0:8210::da/64;
+v6_default|default via 2a0f:5f44:0:8210::1 dev ens18 metric 1024 onlink pref medium;
+v4_default|default via 217.156.67.1 dev ens18 onlink ;
+v6_support|kernel_ipv6
+routes_count|2
+listen_ports|2828,
+listen_count|2
+sock_summary|Total: 81 TCP: 22 (estab 7, closed 12, orphaned 1, timewait 12) Transport Total IP IPv6 RAW	 0 0 0 UDP	 0 0 0 TCP	 10 7 3 INET	 10 7 3 FRAG	 0 0 0 
+conn_established|2
+bgp_179|0
+iface_speed|ens18=-1,lo=,
+link_kinds|
+tunnel_count|0;0;0
+@SEC|biz
+loadavg|0.08 0.03 0.01 1/93 3200994
+top_procs|%CPU %MEM RSS COMMAND; 200 0.8 4036 ps; 5.6 2.1 10560 systemd; 2.6 0.3 1676 sh; 1.8 2.3 11388 sshd; 0.4 1.4 6860 nie-sla-agent; 0.1 0.1 936 qemu-ga; 0.0 0.0 0 rcu_preempt;
+proc_count|77
+services_running|cron.service,dbus.service,getty@tty1.service,nie-sla-agent-manager.service,nie-sla-agent.service,qemu-guest-agent.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,
+services_all_count|30
+failed_units|0
+timers_count|8
+cron_root|0
+cron_system|1
+docker_present|no
+docker_running|0
+docker_all|0
+docker_images|0
+podman_running|
+libvirt_vms|
+qemu_procs|1
+lxc_containers|
+zfs_arc|
+web_nginx|0
+web_apache|
+web_caddy|0
+db_mysql|
+db_pg|0
+db_redis|0
+db_mongo|0
+mq_kafka|0
+bgp_bird|
+bgp_frr|
+vpn_wireguard|0;0
+vpn_xray|
+proxy_squid|0
+panel_proc|1
+cgroup_procs_self|56
+done_collect|1

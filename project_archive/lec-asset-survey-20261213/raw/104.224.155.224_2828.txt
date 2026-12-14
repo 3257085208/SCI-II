@@ -1,0 +1,151 @@
+@SEC|meta
+hostname|localhost
+date_utc|2026-12-13T08:27:12Z
+kernel|6.19.11-x64v3-xanmod1
+arch|x86_64
+uname_all|Linux 6.19.11-x64v3-xanmod1 x86_64 GNU/Linux
+os_name|Debian GNU/Linux
+os_version|12 (bookworm)
+os_id|debian
+os_pretty|Debian GNU/Linux 12 (bookworm)
+uptime_sec|4474955
+uptime_human|16:27:12 up 51 days, 19:02,  0 user,  load average: 0.24, 0.15, 0.17
+@SEC|virt
+virt_detect|kvm
+virt_container|none
+proc1_env_hint|0
+dockerenv|no
+hypervisor_sys|
+hv_type|
+kvm_module|0
+dev_kvm|absent
+dev_kvm_perm|
+cgroup_version|cgroup2fs
+cgroup_self|0::/user.slice/user-0.slice/session-3717.scope,
+cgroup_controllers|cpuset cpu io memory hugetlb pids rdma misc dmem
+cgroup_subtree|cpu memory pids
+numa_online|0
+numa_nodes|1
+@SEC|cpu
+cpu_count_total|2
+cpu_model|AMD EPYC-Genoa Processor
+cpu_models_distinct|1
+cpu_vendor|AuthenticAMD
+cpu_family|25
+cpu_model_num|17
+cpu_stepping|0
+cpu_mhz_sample|2794.748,
+cpu_flags|fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat umip rdpid
+cpu_features_arm|
+cpu_bogomips|5589.49
+nproc|2
+affinity_allowed|	0-1
+cgroup_cpu_max|
+cgroup_cpu_max_self|
+cgroup_cpu_weight|
+cpushares|
+lscpu_summary|Architecture: x86_64;CPU(s): 2;On-line CPU(s) list: 0,1;Vendor ID: AuthenticAMD;Model name: AMD EPYC-Genoa Processor;Thread(s) per core: 1;Core(s) per socket: 2;Socket(s): 1;BogoMIPS: 5589.49;Flags: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat umip rdpid;L1d cache: 64 KiB (2 instances);L1i cache: 64 KiB (2 instances);L2 cache: 2 MiB (2 instances);L3 cache: 32 MiB (1 instance);NUMA node(s): 1;NUMA node0 CPU(s): 0,1;
+cache_l1d|32K
+cache_l1i|32K
+cache_l2|1024K
+cache_l3|32768K
+topology_sockets|1
+topology_pkg_ids|0,
+topology_core_ids|2
+topology_thread_siblings|0
+cpufreq_driver|
+cpufreq_cur|
+cpufreq_max|
+cpufreq_governor|
+psi_cpu_some|
+cpu_stat_cg|nr_throttled 0 throttled_usec 0 
+cpu_steal_pct|0.00
+cpu_idle_pct|90.95
+lscpu_model|Architecture: x86_64;Vendor ID: AuthenticAMD;Model name: AMD EPYC-Genoa Processor;
+lscpu_caches|L1d cache: 64 KiB (2 instances);L1i cache: 64 KiB (2 instances);L2 cache: 2 MiB (2 instances);L3 cache: 32 MiB (1 instance);
+kvm_host_mods|0
+dev_kvm_writable|no
+psi_supported|no
+dmi_sys_vendor|Red Hat
+dmi_product|KVM
+dmi_bios|SeaBIOS
+kernel_cmdline|BOOT_IMAGE=/boot/vmlinuz-6.19.11-x64v3-xanmod1 root=UUID=261c9f0c-22d3-4f90-8899-29067d703078 ro console=ttyS0,115200n8 console=tty0 quiet
+swap_devices|/swapfile(1049596KB);
+@SEC|mem
+mem_total_kb|2097692
+mem_free_kb|560508
+mem_available_kb|1594872
+mem_buffers_kb|290728
+mem_cached_kb|912884
+swap_total_kb|1049596
+swap_free_kb|1029128
+hugepages_total|0
+hugepages_free|0
+hugepages_size_kb|2048
+thp_enabled|always madvise [never]
+psi_mem_some|
+@SEC|disk
+lsblk|sda 41G 1 disk QEMU HARDDISK ;
+lsblk_tree|sda 41G disk ;`-sda1 41G part ext4 /;
+df|/dev/sda1|ext4|41G|13G|26G|34%|/;
+mdstat|
+lvm_pv|
+lvm_vg|
+lvm_lv|
+zfs|
+btrfs|
+diskstats_raw|sda:917077478:421382172;sda1:917069102:421382172;
+psi_io_some|
+mount_count|26
+fs_readonly_root|0
+@SEC|net
+ifaces|ens18:phys:1500:up:1;lo:virt:65536:unknown:772;
+v4_addrs|lo|127.0.0.1/8;ens18|104.224.155.224/22;
+v6_addrs|
+v6_default|
+v4_default|default via 104.224.152.1 dev ens18 initcwnd 32 initrwnd 32 ;
+v6_support|kernel_ipv6
+routes_count|2
+listen_ports|53,2096,2228,2828,2830,2831,2832,11111,20006,20007,20009,20010,22443,23025,28282,28288,32360,52828,62789,
+listen_count|21
+sock_summary|Total: 212 TCP: 150 (estab 69, closed 66, orphaned 0, timewait 60) Transport Total IP IPv6 RAW	 0 0 0 UDP	 15 12 3 TCP	 84 82 2 INET	 99 94 5 FRAG	 0 0 0 
+conn_established|66
+bgp_179|0
+iface_speed|ens18=-1,lo=,
+link_kinds|
+tunnel_count|0;0;0
+@SEC|biz
+loadavg|0.24 0.15 0.17 1/228 3341570
+top_procs|%CPU %MEM RSS COMMAND; 3.2 0.5 10556 systemd; 1.9 0.0 1736 sh; 1.8 2.1 44660 hysteria; 1.0 0.5 11268 sshd; 0.4 2.2 47916 x-ui; 0.3 0.3 7264 nie-sla-agent; 0.2 0.4 9748 nodeget-agent;
+proc_count|170
+services_running|chrony.service,cron.service,dbus.service,getty@tty1.service,gost.service,haveged.service,hysteria-server.service,nie-sla-agent-manager.service,nie-sla-agent.service,nodeget-agent.service,serial-getty@ttyS0.service,snell.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-resolved.service,systemd-udevd.service,user@0.service,x-ui.service,
+services_all_count|38
+failed_units|0
+timers_count|8
+cron_root|1
+cron_system|1
+docker_present|no
+docker_running|0
+docker_all|0
+docker_images|0
+podman_running|
+libvirt_vms|
+qemu_procs|0
+lxc_containers|
+zfs_arc|
+web_nginx|0
+web_apache|
+web_caddy|0
+db_mysql|
+db_pg|0
+db_redis|0
+db_mongo|0
+mq_kafka|0
+bgp_bird|
+bgp_frr|
+vpn_wireguard|0;0
+vpn_xray|
+proxy_squid|0
+panel_proc|1
+cgroup_procs_self|73
+done_collect|1

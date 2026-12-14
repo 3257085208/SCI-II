@@ -1,0 +1,11 @@
+0.0.0.0:2828 | users:(("sshd",pid=457,fd=3)) 
+0.0.0.0:9001 | users:(("tor",pid=2308473,fd=6)) 
+0.0.0.0:443 | users:(("socat",pid=3935967,fd=5)) 
+0.0.0.0:80 | users:(("nginx",pid=114180,fd=5),("nginx",pid=114177,fd=5))
+[::]:2828 | users:(("sshd",pid=457,fd=4)) 
+[::]:9001 | users:(("tor",pid=2308473,fd=7)) 
+[::]:80 | users:(("nginx",pid=114180,fd=6),("nginx",pid=114177,fd=6))
+@SVC
+cron.service,dbus.service,getty@tty1.service,nginx.service,nie-sla-agent-manager.service,nie-sla-agent.service,nie-sla-latency-agent.service,nie-sla-relay.service,qemu-guest-agent.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,tor@default.service,user@0.service,vnstat.service,
+@CONN
+   4957 

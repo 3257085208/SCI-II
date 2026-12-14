@@ -1,0 +1,20 @@
+127.0.0.54:53 | users:(("systemd-resolve",pid=1034,fd=21)) 
+127.0.0.53%lo:53 | users:(("systemd-resolve",pid=1034,fd=19)) 
+127.0.0.1:85 | users:(("pvedaemon worke",pid=969383,fd=6),("pvedaemon worke",pid=964922,fd=6),("pvedaemon worke",pid=960486,fd=6),("pvedaemon",pid=1959,fd=6))
+0.0.0.0:5355 | users:(("systemd-resolve",pid=1034,fd=12)) 
+127.0.0.1:9565 | users:(("nkx-vm-metrics",pid=1990,fd=7)) 
+0.0.0.0:25 | users:(("master",pid=1788,fd=13)) 
+0.0.0.0:22 | users:(("sshd",pid=1554,fd=6)) 
+0.0.0.0:111 | users:(("rpcbind",pid=1205,fd=4),("systemd",pid=1,fd=158)) 
+*:8443 | users:(("nkx-panel",pid=1800,fd=31)) 
+*:8006 | users:(("pveproxy worker",pid=968641,fd=6),("pveproxy worker",pid=967917,fd=6),("pveproxy worker",pid=967823,fd=6),("pveproxy",pid=1980,fd=6)) 
+[::]:5355 | users:(("systemd-resolve",pid=1034,fd=14)) 
+*:3128 | users:(("spiceproxy work",pid=785807,fd=6),("spiceproxy",pid=1995,fd=6)) 
+[::]:443 | users:(("nkx-panel",pid=1800,fd=11)) 
+[::]:25 | users:(("master",pid=1788,fd=14)) 
+[::]:22 | users:(("sshd",pid=1554,fd=7)) 
+[::]:111 | users:(("rpcbind",pid=1205,fd=6),("systemd",pid=1,fd=161)) 
+@SVC
+dbus.service,fail2ban.service,getty@tty1.service,lxc-monitord.service,lxcfs.service,nfs-blkmap.service,nkx-panel.service,nkx-vm-metrics.service,postfix.service,proxmox-firewall.service,pve-cluster.service,pve-firewall.service,pve-ha-crm.service,pve-ha-lrm.service,pve-lxc-syscalld.service,pvedaemon.service,pvefw-logger.service,pveproxy.service,pvescheduler.service,pvestatd.service,qemu-guest-agent.service,qmeventd.service,rpcbind.service,rrdcached.service,serial-getty@ttyS0.service,spiceproxy.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-networkd.service,systemd-resolved.service,systemd-timesyncd.service,systemd-udevd.service,unattended-upgrades.service,user@0.service,watchdog-mux.service,zfs-zed.service,
+@CONN
+      7 

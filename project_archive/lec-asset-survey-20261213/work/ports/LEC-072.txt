@@ -1,0 +1,11 @@
+127.0.0.1:2019 | users:(("caddy",pid=514,fd=4)) 
+127.0.0.1:41531 | users:(("containerd",pid=523,fd=10))
+0.0.0.0:8080 | users:(("python",pid=521,fd=3)) 
+0.0.0.0:2828 | users:(("sshd",pid=540,fd=3)) 
+*:80 | users:(("caddy",pid=514,fd=9)) 
+*:443 | users:(("caddy",pid=514,fd=7)) 
+[::]:2828 | users:(("sshd",pid=540,fd=4)) 
+@SVC
+avahi-daemon.service,caddy.service,containerd.service,cron.service,dbus.service,docker.service,getty@tty1.service,nie-sla-agent-manager.service,nie-sla-agent.service,nodeget-agent.service,qemu-guest-agent.service,serial-getty@ttyS0.service,shock-restock-bot.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,xuexitong-web.service,
+@CONN
+      4 

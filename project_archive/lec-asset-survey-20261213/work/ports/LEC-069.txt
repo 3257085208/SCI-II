@@ -1,0 +1,6 @@
+0.0.0.0:22 | users:(("sshd",pid=1025,fd=6))
+[::]:22 | users:(("sshd",pid=1025,fd=7))
+@SVC
+acpid.service,chrony.service,cron.service,dbus.service,getty@tty1.service,rsyslog.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,tat_agent.service,user@0.service,
+@CONN
+      4 

@@ -1,0 +1,147 @@
+@SEC|meta
+hostname|sosel
+date_utc|2026-12-13T08:27:20Z
+kernel|6.18.52-0-virt
+arch|x86_64
+uname_all|Linux 6.18.52-0-virt x86_64 Linux
+os_name|Alpine Linux
+os_version|
+os_id|alpine
+os_pretty|Alpine Linux v3.23
+uptime_sec|3270658
+uptime_human|16:27:20 up 37 days, 20:30,  0 users,  load average: 0.00, 0.00, 0.00
+@SEC|virt
+virt_container|
+proc1_env_hint|0
+dockerenv|no
+hypervisor_sys|
+hv_type|
+kvm_module|0
+dev_kvm|absent
+dev_kvm_perm|
+cgroup_version|sysfs
+cgroup_self|
+cgroup_controllers|
+cgroup_subtree|
+numa_online|0
+numa_nodes|1
+@SEC|cpu
+cpu_count_total|2
+cpu_model|Intel(R) Xeon(R) Platinum
+cpu_models_distinct|1
+cpu_vendor|GenuineIntel
+cpu_family|6
+cpu_model_num|85
+cpu_stepping|4
+cpu_mhz_sample|2500.000,
+cpu_flags|fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat
+cpu_features_arm|
+cpu_bogomips|5000.00
+nproc|2
+affinity_allowed|	0-1
+cgroup_cpu_max|
+cgroup_cpu_max_self|
+cgroup_cpu_weight|
+cpushares|
+cache_l1d|32K
+cache_l1i|32K
+cache_l2|1024K
+cache_l3|33792K
+topology_sockets|1
+topology_pkg_ids|0,
+topology_core_ids|1
+topology_thread_siblings|0-1
+cpufreq_driver|
+cpufreq_cur|
+cpufreq_max|
+cpufreq_governor|
+psi_cpu_some|
+cpu_stat_cg|
+cpu_steal_pct|0.00
+cpu_idle_pct|99.50
+lscpu_model|
+lscpu_caches|
+kvm_host_mods|0
+dev_kvm_writable|no
+psi_supported|no
+dmi_sys_vendor|Alibaba Cloud
+dmi_product|Alibaba Cloud ECS
+dmi_bios|SeaBIOS
+kernel_cmdline|BOOT_IMAGE=vmlinuz-virt root=UUID=c3a8dd18-2916-4297-a0d4-c3cebbfd89fe modules=sd-mod,usb-storage,ext4 quiet rootfstype=ext4 initrd=initramfs-virt
+swap_devices|/dev/vda2(262140KB);
+@SEC|mem
+mem_total_kb|445508
+mem_free_kb|310212
+mem_available_kb|365540
+mem_buffers_kb|11488
+mem_cached_kb|44104
+swap_total_kb|262140
+swap_free_kb|262140
+hugepages_total|0
+hugepages_free|0
+hugepages_size_kb|2048
+thp_enabled|always madvise [never]
+psi_mem_some|
+@SEC|disk
+df|
+mdstat|
+lvm_pv|
+lvm_vg|
+lvm_lv|
+zfs|
+btrfs|
+diskstats_raw|vda:97800:23080168;vda1:6656:18;vda2:6400:0;vda3:80776:23080150;
+psi_io_some|
+mount_count|15
+fs_readonly_root|0
+@SEC|net
+ifaces|eth0:phys:1500:up:1;lo:virt:65536:unknown:772;
+v4_addrs|lo|127.0.0.1/8;eth0|172.30.141.177/20;
+v6_addrs|eth0|240b:4001:1b1:bd00:a4a9:574f:b8b:f7d4/64;
+v6_default|default via fe80::ecff:ffff:feff:ffff dev eth0  metric 1024 ;
+v4_default|default via 172.30.143.253 dev eth0  metric 202 ;
+v6_support|kernel_ipv6
+routes_count|2
+listen_ports|
+listen_count|0
+sock_summary|
+conn_established|0
+bgp_179|0
+iface_speed|eth0=-1,lo=,
+link_kinds|
+tunnel_count|0;0;0
+@SEC|biz
+loadavg|0.00 0.00 0.00 1/119 30924
+top_procs|
+proc_count|104
+services_running|
+services_all_count|0
+failed_units|0
+timers_count|0
+cron_root|6
+cron_system|0
+docker_present|no
+docker_running|0
+docker_all|0
+docker_images|0
+podman_running|
+libvirt_vms|
+qemu_procs|
+lxc_containers|
+zfs_arc|
+web_nginx|
+web_apache|
+web_caddy|
+db_mysql|
+db_pg|
+db_redis|
+db_mongo|
+mq_kafka|
+bgp_bird|
+bgp_frr|
+vpn_wireguard|;0
+vpn_xray|
+proxy_squid|
+panel_proc|
+cgroup_procs_self|0
+done_collect|1

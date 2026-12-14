@@ -1,0 +1,194 @@
+{
+ "192.99.100.74|25740": {
+  "ssh": "conn_refused",
+  "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed"
+ },
+ "192.99.100.74|21278": {
+  "ssh": "no_route",
+  "stderr": "channel 0: open failed: connect failed: No route to host\r\nstdio forwarding failed"
+ },
+ "216.23.100.185|61234": {
+  "ssh": "auth_failed",
+  "stderr": "root@216.23.100.185: Permission denied (publickey,password)."
+ },
+ "187.7.197.34|22": {
+  "ssh": "auth_failed",
+  "stderr": "root@187.7.197.34: Permission denied (publickey,password,keyboard-interactive)."
+ },
+ "124.156.172.120|2828": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "114.66.56.119|40010": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "207.57.142.99|22": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "43.153.118.75|2828": {
+  "ssh": "conn_refused",
+  "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed"
+ },
+ "2401:b60:e017:1a::2|2828": {
+  "ssh": "ok",
+  "stderr": ""
+ },
+ "82.152.161.236|22": {
+  "ssh": "no_route",
+  "stderr": "channel 0: open failed: connect failed: No route to host\r\nstdio forwarding failed"
+ },
+ "82.152.161.139|22": {
+  "ssh": "no_route",
+  "stderr": "channel 0: open failed: connect failed: No route to host\r\nstdio forwarding failed"
+ },
+ "2a0e:6a80:3:5c3::a|2828": {
+  "ssh": "ok",
+  "stderr": ""
+ },
+ "93.170.73.228|22": {
+  "ssh": "auth_failed",
+  "stderr": "root@93.170.73.228: Permission denied (publickey,password)."
+ },
+ "2607:5300:60:614a::1000|22": {
+  "ssh": "ok",
+  "stderr": ""
+ },
+ "192.168.10.30|22": {
+  "ssh": "timeout",
+  "stderr": "ssh: connect to host 192.168.10.30 port 22: Operation timed out"
+ },
+ "euserv.nkx.moe|22": {
+  "ssh": "error",
+  "stderr": "channel 0: open failed: connect failed: Name or service not known\r\nstdio forwarding failed"
+ },
+ "151.242.127.139|22": {
+  "ssh": "auth_failed",
+  "stderr": "root@151.242.127.139: Permission denied (publickey,password)."
+ },
+ "82.152.161.236|2828": {
+  "ssh": "no_route",
+  "stderr": "channel 0: open failed: connect failed: No route to host\r\nstdio forwarding failed"
+ },
+ "98.158.29.24|22": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "46.34.3.10|2828": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "89.106.64.47|22": {
+  "ssh": "ok",
+  "stderr": ""
+ },
+ "194.242.131.219|22": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "192.168.10.28|22": {
+  "ssh": "timeout",
+  "stderr": "ssh: connect to host 192.168.10.28 port 22: Operation timed out"
+ },
+ "2401:b60:1c:62::2|22": {
+  "ssh": "ok",
+  "stderr": ""
+ },
+ "216.23.100.216|2828": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "2a0e:4007:7:6::1000|22": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "146.71.98.14|2828": {
+  "ssh": "ok",
+  "stderr": ""
+ },
+ "2001:41d0:2:29bb::12|2828": {
+  "ssh": "ok",
+  "stderr": ""
+ },
+ "2a0e:4007:2:20e::1000|22": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "187.7.197.116|2828": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "51.77.85.112|22": {
+  "ssh": "auth_failed",
+  "stderr": "debian@51.77.85.112: Permission denied (publickey,password)."
+ },
+ "198.200.42.83|2828": {
+  "ssh": "conn_refused",
+  "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed"
+ },
+ "192.99.100.74|22": {
+  "ssh": "auth_failed",
+  "stderr": "root@192.99.100.74: Permission denied (publickey,password)."
+ },
+ "51.77.128.159|22": {
+  "ssh": "ok",
+  "stderr": ""
+ },
+ "nat.qq.pw|31710": {
+  "ssh": "auth_failed",
+  "stderr": "root@nat.qq.pw: Permission denied (publickey,password)."
+ },
+ "51.77.128.159|2828": {
+  "ssh": "ok",
+  "stderr": ""
+ },
+ "1.15.33.191|2828": {
+  "ssh": "ok",
+  "stderr": ""
+ },
+ "43.133.243.174|22": {
+  "ssh": "auth_failed",
+  "stderr": "root@43.133.243.174: Permission denied (publickey)."
+ },
+ "45.157.116.217|22": {
+  "ssh": "no_route",
+  "stderr": "channel 0: open failed: connect failed: No route to host\r\nstdio forwarding failed"
+ },
+ "23.141.52.157|2828": {
+  "ssh": "conn_refused",
+  "stderr": "channel 0: open failed: connect failed: Connection refused\r\nstdio forwarding failed"
+ },
+ "107.148.225.209|22828": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "124.221.39.242|2828": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "43.153.179.211|2828": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "14.137.230.231|22": {
+  "ssh": "auth_failed",
+  "stderr": "root@14.137.230.231: Permission denied (password)."
+ },
+ "206.206.103.189|2828": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "68.68.249.190|22": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ },
+ "2602:f96c:df:16::a|2828": {
+  "ssh": "ok",
+  "stderr": ""
+ },
+ "114.66.56.119|2828": {
+  "ssh": "timeout",
+  "stderr": "Connection timed out during banner exchange"
+ }
+}

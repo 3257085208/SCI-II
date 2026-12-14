@@ -1,0 +1,10 @@
+0.0.0.0:30001 | users:(("gost",pid=4548,fd=12)) 
+0.0.0.0:30000 | users:(("gost",pid=4548,fd=6)) 
+0.0.0.0:8880 | users:(("socat",pid=2293133,fd=5))
+0.0.0.0:50003 | users:(("gost",pid=4548,fd=8)) 
+0.0.0.0:2828 | users:(("sshd",pid=479,fd=3)) 
+[::]:2828 | users:(("sshd",pid=479,fd=4)) 
+@SVC
+cron.service,dbus.service,getty@tty1.service,gost.service,nie-sla-agent-manager.service,nie-sla-agent.service,nodeget-agent.service,port-forward-8880.service,qemu-guest-agent.service,relayx-agent.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,vnstat.service,
+@CONN
+      6 

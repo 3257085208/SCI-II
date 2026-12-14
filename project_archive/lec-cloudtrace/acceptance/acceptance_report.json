@@ -1,0 +1,984 @@
+{
+ "canonical": {
+  "digest": "5444833d",
+  "iters": 200000,
+  "seed": "0x12345678"
+ },
+ "nodes": {
+  "LEC-005": {
+   "A1": {
+    "reps": 3,
+    "ratio_median": 0.875,
+    "ratios": [
+     0.85,
+     0.875,
+     0.875
+    ],
+    "steal_frac_median": 0.0,
+    "cross_source_ratio": null,
+    "floor": 0.8,
+    "verdict": "cpu_time_consistent",
+    "pass": true
+   },
+   "A2_A7": {
+    "digest_set": [
+     "5444833d"
+    ],
+    "canonical_match": true,
+    "ns_per_iter": [
+     300.0,
+     350.0,
+     500.0
+    ],
+    "pass": true
+   },
+   "trace": {
+    "A3": {
+     "violations": 0,
+     "checked": 201,
+     "pass": true
+    },
+    "A4": {
+     "violations": [],
+     "records_after_stop": 0,
+     "pass": true
+    },
+    "A5": {
+     "samples": 195,
+     "expected": 200,
+     "loss_ratio": 0.025,
+     "gap_median_ms": 100.0,
+     "gap_max_ms": 340.0,
+     "pass": true
+    },
+    "A6": {
+     "wall_s_normal": 19.2,
+     "wall_s_probe": 0.66,
+     "cpu_busy_frac_normal": 0.349,
+     "cpu_busy_frac_probe": 0.3182,
+     "delta": -0.0308,
+     "sampler_cpu_share": 0.028971,
+     "own_cpu_s_probe": 0.59,
+     "tolerance": 0.15,
+     "windows_probe_s": 0.66,
+     "note": "indicative only at 20s; authoritative check runs on the 10-minute trial",
+     "pass": true
+    },
+    "A2": {
+     "probe_count": 2,
+     "iters_set": [
+      1000000
+     ],
+     "distinct_digests": 2,
+     "unique_digest_expected": true,
+     "pass": true
+    },
+    "parse": {
+     "bad_lines": 0,
+     "records": 201,
+     "pass": true
+    },
+    "impl": "perl-lite-5.036000",
+    "interval_ms": 100,
+    "raw_bytes": 102323
+   }
+  },
+  "LEC-018": {
+   "A1": {
+    "reps": 3,
+    "ratio_median": 0.9981,
+    "ratios": [
+     0.9981,
+     0.996,
+     0.9986
+    ],
+    "steal_frac_median": 0.0,
+    "cross_source_ratio": [
+     1.0172,
+     0.9967,
+     0.9945
+    ],
+    "floor": 0.95,
+    "verdict": "cpu_time_consistent",
+    "pass": true
+   },
+   "A2_A7": {
+    "digest_set": [
+     "5444833d"
+    ],
+    "canonical_match": true,
+    "ns_per_iter": [
+     192.1,
+     207.4,
+     191.1
+    ],
+    "pass": true
+   },
+   "trace": {
+    "A3": {
+     "violations": 0,
+     "checked": 204,
+     "pass": true
+    },
+    "A4": {
+     "violations": [],
+     "records_after_stop": 0,
+     "pass": true
+    },
+    "A5": {
+     "samples": 199,
+     "expected": 200,
+     "loss_ratio": 0.005,
+     "gap_median_ms": 100.0,
+     "gap_max_ms": 100.0,
+     "pass": true
+    },
+    "A6": {
+     "wall_s_normal": 19.8,
+     "wall_s_probe": 0.0,
+     "cpu_busy_frac_normal": 0.0021,
+     "cpu_busy_frac_probe": null,
+     "delta": null,
+     "sampler_cpu_share": 0.005772,
+     "own_cpu_s_probe": 0.0,
+     "tolerance": 0.15,
+     "windows_probe_s": 0.0,
+     "note": "indicative only at 20s; authoritative check runs on the 10-minute trial",
+     "pass": true
+    },
+    "A2": {
+     "probe_count": 3,
+     "iters_set": [
+      200000
+     ],
+     "distinct_digests": 3,
+     "unique_digest_expected": true,
+     "pass": true
+    },
+    "parse": {
+     "bad_lines": 0,
+     "records": 204,
+     "pass": true
+    },
+    "impl": "python-3.11.2",
+    "interval_ms": 100.0,
+    "raw_bytes": 165871
+   }
+  },
+  "LEC-021": {
+   "A1": {
+    "reps": 3,
+    "ratio_median": 1.0,
+    "ratios": [
+     0.975,
+     1.0,
+     1.0
+    ],
+    "steal_frac_median": 0.0,
+    "cross_source_ratio": null,
+    "floor": 0.8,
+    "verdict": "cpu_time_consistent",
+    "pass": true
+   },
+   "A2_A7": {
+    "digest_set": [
+     "5444833d"
+    ],
+    "canonical_match": true,
+    "ns_per_iter": [
+     200.0,
+     200.0,
+     200.0
+    ],
+    "pass": true
+   },
+   "trace": {
+    "A3": {
+     "violations": 0,
+     "checked": 201,
+     "pass": true
+    },
+    "A4": {
+     "violations": [],
+     "records_after_stop": 0,
+     "pass": true
+    },
+    "A5": {
+     "samples": 195,
+     "expected": 200,
+     "loss_ratio": 0.025,
+     "gap_median_ms": 100.0,
+     "gap_max_ms": 310.0,
+     "pass": true
+    },
+    "A6": {
+     "wall_s_normal": 19.21,
+     "wall_s_probe": 0.61,
+     "cpu_busy_frac_normal": 0.0052,
+     "cpu_busy_frac_probe": 0.0164,
+     "delta": 0.0112,
+     "sampler_cpu_share": 0.03047,
+     "own_cpu_s_probe": 0.61,
+     "tolerance": 0.15,
+     "windows_probe_s": 0.61,
+     "note": "indicative only at 20s; authoritative check runs on the 10-minute trial",
+     "pass": true
+    },
+    "A2": {
+     "probe_count": 2,
+     "iters_set": [
+      1500000
+     ],
+     "distinct_digests": 2,
+     "unique_digest_expected": true,
+     "pass": true
+    },
+    "parse": {
+     "bad_lines": 0,
+     "records": 201,
+     "pass": true
+    },
+    "impl": "perl-lite-5.036000",
+    "interval_ms": 100,
+    "raw_bytes": 127875
+   }
+  },
+  "LEC-038": {
+   "A1": {
+    "reps": 3,
+    "ratio_median": 0.975,
+    "ratios": [
+     0.975,
+     1.025,
+     0.975
+    ],
+    "steal_frac_median": 0.0,
+    "cross_source_ratio": null,
+    "floor": 0.8,
+    "verdict": "cpu_time_consistent",
+    "pass": true
+   },
+   "A2_A7": {
+    "digest_set": [
+     "5444833d"
+    ],
+    "canonical_match": true,
+    "ns_per_iter": [
+     400.0,
+     350.0,
+     400.0
+    ],
+    "pass": true
+   },
+   "trace": {
+    "A3": {
+     "violations": 0,
+     "checked": 201,
+     "pass": true
+    },
+    "A4": {
+     "violations": [],
+     "records_after_stop": 0,
+     "pass": true
+    },
+    "A5": {
+     "samples": 195,
+     "expected": 200,
+     "loss_ratio": 0.025,
+     "gap_median_ms": 100.0,
+     "gap_max_ms": 320.0,
+     "pass": true
+    },
+    "A6": {
+     "wall_s_normal": 19.2,
+     "wall_s_probe": 0.63,
+     "cpu_busy_frac_normal": 0.0182,
+     "cpu_busy_frac_probe": 0.0159,
+     "delta": -0.0024,
+     "sampler_cpu_share": 0.030954,
+     "own_cpu_s_probe": 0.62,
+     "tolerance": 0.15,
+     "windows_probe_s": 0.63,
+     "note": "indicative only at 20s; authoritative check runs on the 10-minute trial",
+     "pass": true
+    },
+    "A2": {
+     "probe_count": 2,
+     "iters_set": [
+      666666
+     ],
+     "distinct_digests": 2,
+     "unique_digest_expected": true,
+     "pass": true
+    },
+    "parse": {
+     "bad_lines": 0,
+     "records": 201,
+     "pass": true
+    },
+    "impl": "perl-lite-5.036000",
+    "interval_ms": 100,
+    "raw_bytes": 126322
+   }
+  },
+  "LEC-039": {
+   "A1": {
+    "reps": 3,
+    "ratio_median": 0.9924,
+    "ratios": [
+     0.9924,
+     0.9974,
+     0.9804
+    ],
+    "steal_frac_median": 0.2683,
+    "cross_source_ratio": [
+     0.9784,
+     1.0205,
+     1.0169
+    ],
+    "floor": 0.95,
+    "verdict": "cpu_time_consistent",
+    "pass": true
+   },
+   "A2_A7": {
+    "digest_set": [
+     "5444833d"
+    ],
+    "canonical_match": true,
+    "pass": true
+   },
+   "trace": {
+    "A3": {
+     "violations": 0,
+     "checked": 204,
+     "pass": true
+    },
+    "A4": {
+     "violations": [],
+     "records_after_stop": 0,
+     "pass": true
+    },
+    "A5": {
+     "samples": 199,
+     "expected": 200,
+     "loss_ratio": 0.005,
+     "gap_median_ms": 100.0,
+     "gap_max_ms": 179.4,
+     "pass": true
+    },
+    "A6": {
+     "wall_s_normal": 19.62,
+     "wall_s_probe": 0.18,
+     "cpu_busy_frac_normal": 0.0095,
+     "cpu_busy_frac_probe": 0.0,
+     "delta": -0.0095,
+     "sampler_cpu_share": 0.021132,
+     "own_cpu_s_probe": 0.176,
+     "tolerance": 0.15,
+     "windows_probe_s": 0.18,
+     "note": "indicative only at 20s; authoritative check runs on the 10-minute trial",
+     "pass": true
+    },
+    "A2": {
+     "probe_count": 3,
+     "iters_set": [
+      200000
+     ],
+     "distinct_digests": 3,
+     "unique_digest_expected": true,
+     "pass": true
+    },
+    "parse": {
+     "bad_lines": 0,
+     "records": 204,
+     "pass": true
+    },
+    "impl": "python-3.11.2",
+    "interval_ms": 100.0,
+    "raw_bytes": 165850
+   }
+  },
+  "LEC-045": {
+   "A1": {
+    "reps": 3,
+    "ratio_median": 0.9956,
+    "ratios": [
+     0.9974,
+     0.9956,
+     0.9954
+    ],
+    "steal_frac_median": 0.4872,
+    "cross_source_ratio": [
+     0.991,
+     0.9983,
+     0.9787
+    ],
+    "floor": 0.95,
+    "verdict": "cpu_time_consistent",
+    "pass": true
+   },
+   "A2_A7": {
+    "digest_set": [
+     "5444833d"
+    ],
+    "canonical_match": true,
+    "ns_per_iter": [
+     205.9,
+     457.4,
+     464.4
+    ],
+    "pass": true
+   },
+   "trace": {
+    "A3": {
+     "violations": 0,
+     "checked": 205,
+     "pass": true
+    },
+    "A4": {
+     "violations": [],
+     "records_after_stop": 0,
+     "pass": true
+    },
+    "A5": {
+     "samples": 199,
+     "expected": 200,
+     "loss_ratio": 0.005,
+     "gap_median_ms": 100.0,
+     "gap_max_ms": 102.7,
+     "pass": true
+    },
+    "A6": {
+     "wall_s_normal": 19.8,
+     "wall_s_probe": 0.0,
+     "cpu_busy_frac_normal": 0.0054,
+     "cpu_busy_frac_probe": null,
+     "delta": null,
+     "sampler_cpu_share": 0.008912,
+     "own_cpu_s_probe": 0.0,
+     "tolerance": 0.15,
+     "windows_probe_s": 0.0,
+     "note": "indicative only at 20s; authoritative check runs on the 10-minute trial",
+     "pass": true
+    },
+    "A2": {
+     "probe_count": 4,
+     "iters_set": [
+      200000
+     ],
+     "distinct_digests": 4,
+     "unique_digest_expected": true,
+     "pass": true
+    },
+    "parse": {
+     "bad_lines": 0,
+     "records": 205,
+     "pass": true
+    },
+    "impl": "python-3.13.5",
+    "interval_ms": 100.0,
+    "raw_bytes": 164766
+   }
+  },
+  "LEC-056": {
+   "A1": {
+    "reps": 3,
+    "ratio_median": 0.9999,
+    "ratios": [
+     0.9999,
+     0.9997,
+     1.0
+    ],
+    "steal_frac_median": 0.0063,
+    "cross_source_ratio": [
+     0.9955,
+     0.9986,
+     0.9975
+    ],
+    "floor": 0.95,
+    "verdict": "cpu_time_consistent",
+    "pass": true
+   },
+   "A2_A7": {
+    "digest_set": [
+     "5444833d"
+    ],
+    "canonical_match": true,
+    "ns_per_iter": [
+     128.4,
+     130.9,
+     117.1
+    ],
+    "pass": true
+   },
+   "trace": {
+    "A3": {
+     "violations": 0,
+     "checked": 205,
+     "pass": true
+    },
+    "A4": {
+     "violations": [],
+     "records_after_stop": 0,
+     "pass": true
+    },
+    "A5": {
+     "samples": 199,
+     "expected": 200,
+     "loss_ratio": 0.005,
+     "gap_median_ms": 100.0,
+     "gap_max_ms": 100.6,
+     "pass": true
+    },
+    "A6": {
+     "wall_s_normal": 19.8,
+     "wall_s_probe": 0.0,
+     "cpu_busy_frac_normal": 0.007,
+     "cpu_busy_frac_probe": null,
+     "delta": null,
+     "sampler_cpu_share": 0.004519,
+     "own_cpu_s_probe": 0.0,
+     "tolerance": 0.15,
+     "windows_probe_s": 0.0,
+     "note": "indicative only at 20s; authoritative check runs on the 10-minute trial",
+     "pass": true
+    },
+    "A2": {
+     "probe_count": 4,
+     "iters_set": [
+      200000
+     ],
+     "distinct_digests": 4,
+     "unique_digest_expected": true,
+     "pass": true
+    },
+    "parse": {
+     "bad_lines": 0,
+     "records": 205,
+     "pass": true
+    },
+    "impl": "python-3.13.5",
+    "interval_ms": 100.0,
+    "raw_bytes": 166433
+   }
+  },
+  "LEC-058": {
+   "A1": {
+    "reps": 3,
+    "ratio_median": 0.9996,
+    "ratios": [
+     0.9996,
+     0.9996,
+     0.9998
+    ],
+    "steal_frac_median": 0.0,
+    "cross_source_ratio": [
+     0.9993,
+     0.9916,
+     0.9903
+    ],
+    "floor": 0.95,
+    "verdict": "cpu_time_consistent",
+    "pass": true
+   },
+   "A2_A7": {
+    "digest_set": [
+     "5444833d"
+    ],
+    "canonical_match": true,
+    "ns_per_iter": [
+     214.6,
+     212.9,
+     213.1
+    ],
+    "pass": true
+   },
+   "trace": {
+    "A3": {
+     "violations": 0,
+     "checked": 204,
+     "pass": true
+    },
+    "A4": {
+     "violations": [],
+     "records_after_stop": 0,
+     "pass": true
+    },
+    "A5": {
+     "samples": 199,
+     "expected": 200,
+     "loss_ratio": 0.005,
+     "gap_median_ms": 100.0,
+     "gap_max_ms": 100.9,
+     "pass": true
+    },
+    "A6": {
+     "wall_s_normal": 19.8,
+     "wall_s_probe": 0.0,
+     "cpu_busy_frac_normal": 0.0101,
+     "cpu_busy_frac_probe": null,
+     "delta": null,
+     "sampler_cpu_share": 0.007499,
+     "own_cpu_s_probe": 0.0,
+     "tolerance": 0.15,
+     "windows_probe_s": 0.0,
+     "note": "indicative only at 20s; authoritative check runs on the 10-minute trial",
+     "pass": true
+    },
+    "A2": {
+     "probe_count": 3,
+     "iters_set": [
+      200000
+     ],
+     "distinct_digests": 3,
+     "unique_digest_expected": true,
+     "pass": true
+    },
+    "parse": {
+     "bad_lines": 0,
+     "records": 204,
+     "pass": true
+    },
+    "impl": "python-3.13.5",
+    "interval_ms": 100.0,
+    "raw_bytes": 163185
+   }
+  },
+  "LEC-065": {
+   "A1": {
+    "reps": 3,
+    "ratio_median": 0.9953,
+    "ratios": [
+     0.9942,
+     0.9953,
+     0.9955
+    ],
+    "steal_frac_median": 0.0,
+    "cross_source_ratio": [
+     0.9917,
+     1.0001,
+     1.0025
+    ],
+    "floor": 0.95,
+    "verdict": "cpu_time_consistent",
+    "pass": true
+   },
+   "A2_A7": {
+    "digest_set": [
+     "5444833d"
+    ],
+    "canonical_match": true,
+    "ns_per_iter": [
+     402.6,
+     396.8,
+     354.4
+    ],
+    "pass": true
+   },
+   "trace": {
+    "A3": {
+     "violations": 0,
+     "checked": 205,
+     "pass": true
+    },
+    "A4": {
+     "violations": [],
+     "records_after_stop": 0,
+     "pass": true
+    },
+    "A5": {
+     "samples": 199,
+     "expected": 200,
+     "loss_ratio": 0.005,
+     "gap_median_ms": 100.0,
+     "gap_max_ms": 100.1,
+     "pass": true
+    },
+    "A6": {
+     "wall_s_normal": 19.8,
+     "wall_s_probe": 0.0,
+     "cpu_busy_frac_normal": 0.006,
+     "cpu_busy_frac_probe": null,
+     "delta": null,
+     "sampler_cpu_share": 0.014607,
+     "own_cpu_s_probe": 0.0,
+     "tolerance": 0.15,
+     "windows_probe_s": 0.0,
+     "note": "indicative only at 20s; authoritative check runs on the 10-minute trial",
+     "pass": true
+    },
+    "A2": {
+     "probe_count": 4,
+     "iters_set": [
+      200000
+     ],
+     "distinct_digests": 4,
+     "unique_digest_expected": true,
+     "pass": true
+    },
+    "parse": {
+     "bad_lines": 0,
+     "records": 205,
+     "pass": true
+    },
+    "impl": "python-3.12.14",
+    "interval_ms": 100.0,
+    "raw_bytes": 131979
+   }
+  },
+  "LEC-069": {
+   "A1": {
+    "reps": 3,
+    "ratio_median": 0.9996,
+    "ratios": [
+     0.9996,
+     0.9996,
+     0.9997
+    ],
+    "steal_frac_median": 0.0,
+    "cross_source_ratio": [
+     0.999,
+     1.0149,
+     1.0179
+    ],
+    "floor": 0.95,
+    "verdict": "cpu_time_consistent",
+    "pass": true
+   },
+   "A2_A7": {
+    "digest_set": [
+     "5444833d"
+    ],
+    "canonical_match": true,
+    "ns_per_iter": [
+     234.6,
+     233.3,
+     231.1
+    ],
+    "pass": true
+   },
+   "trace": {
+    "A3": {
+     "violations": 0,
+     "checked": 204,
+     "pass": true
+    },
+    "A4": {
+     "violations": [],
+     "records_after_stop": 0,
+     "pass": true
+    },
+    "A5": {
+     "samples": 199,
+     "expected": 200,
+     "loss_ratio": 0.005,
+     "gap_median_ms": 100.0,
+     "gap_max_ms": 100.0,
+     "pass": true
+    },
+    "A6": {
+     "wall_s_normal": 19.8,
+     "wall_s_probe": 0.0,
+     "cpu_busy_frac_normal": 0.0076,
+     "cpu_busy_frac_probe": null,
+     "delta": null,
+     "sampler_cpu_share": 0.007034,
+     "own_cpu_s_probe": 0.0,
+     "tolerance": 0.15,
+     "windows_probe_s": 0.0,
+     "note": "indicative only at 20s; authoritative check runs on the 10-minute trial",
+     "pass": true
+    },
+    "A2": {
+     "probe_count": 3,
+     "iters_set": [
+      200000
+     ],
+     "distinct_digests": 3,
+     "unique_digest_expected": true,
+     "pass": true
+    },
+    "parse": {
+     "bad_lines": 0,
+     "records": 204,
+     "pass": true
+    },
+    "impl": "python-3.13.5",
+    "interval_ms": 100.0,
+    "raw_bytes": 162746
+   },
+   "A8": {
+    "killed_records": 244,
+    "killed_bad_lines": 0,
+    "restarted_records": 31,
+    "restarted_bad_lines": 0,
+    "last_killed_type": "passive",
+    "pass": true
+   }
+  },
+  "LEC-070": {
+   "A1": {
+    "reps": 3,
+    "ratio_median": 1.0,
+    "ratios": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "steal_frac_median": 0.0,
+    "cross_source_ratio": null,
+    "floor": 0.8,
+    "verdict": "cpu_time_consistent",
+    "pass": true
+   },
+   "A2_A7": {
+    "digest_set": [
+     "5444833d"
+    ],
+    "canonical_match": true,
+    "ns_per_iter": [
+     200.0,
+     200.0,
+     200.0
+    ],
+    "pass": true
+   },
+   "trace": {
+    "A3": {
+     "violations": 0,
+     "checked": 201,
+     "pass": true
+    },
+    "A4": {
+     "violations": [],
+     "records_after_stop": 0,
+     "pass": true
+    },
+    "A5": {
+     "samples": 195,
+     "expected": 200,
+     "loss_ratio": 0.025,
+     "gap_median_ms": 100.0,
+     "gap_max_ms": 310.0,
+     "pass": true
+    },
+    "A6": {
+     "wall_s_normal": 19.2,
+     "wall_s_probe": 0.62,
+     "cpu_busy_frac_normal": 0.0089,
+     "cpu_busy_frac_probe": 0.0161,
+     "delta": 0.0073,
+     "sampler_cpu_share": 0.030969,
+     "own_cpu_s_probe": 0.62,
+     "tolerance": 0.15,
+     "windows_probe_s": 0.62,
+     "note": "indicative only at 20s; authoritative check runs on the 10-minute trial",
+     "pass": true
+    },
+    "A2": {
+     "probe_count": 2,
+     "iters_set": [
+      1500000
+     ],
+     "distinct_digests": 2,
+     "unique_digest_expected": true,
+     "pass": true
+    },
+    "parse": {
+     "bad_lines": 0,
+     "records": 201,
+     "pass": true
+    },
+    "impl": "perl-lite-5.036000",
+    "interval_ms": 100,
+    "raw_bytes": 128114
+   },
+   "A8": {
+    "killed_records": 238,
+    "killed_bad_lines": 0,
+    "restarted_records": 31,
+    "restarted_bad_lines": 0,
+    "last_killed_type": "passive",
+    "pass": true
+   }
+  },
+  "LEC-073": {
+   "A1": {
+    "reps": 3,
+    "ratio_median": 0.975,
+    "ratios": [
+     0.975,
+     0.95,
+     1.0
+    ],
+    "steal_frac_median": 0.0,
+    "cross_source_ratio": null,
+    "floor": 0.8,
+    "verdict": "cpu_time_consistent",
+    "pass": true
+   },
+   "A2_A7": {
+    "digest_set": [
+     "5444833d"
+    ],
+    "canonical_match": true,
+    "ns_per_iter": [
+     200.0,
+     200.0,
+     200.0
+    ],
+    "pass": true
+   },
+   "trace": {
+    "A3": {
+     "violations": 0,
+     "checked": 202,
+     "pass": true
+    },
+    "A4": {
+     "violations": [],
+     "records_after_stop": 0,
+     "pass": true
+    },
+    "A5": {
+     "samples": 198,
+     "expected": 200,
+     "loss_ratio": 0.01,
+     "gap_median_ms": 100.0,
+     "gap_max_ms": 270.0,
+     "pass": true
+    },
+    "A6": {
+     "wall_s_normal": 19.6,
+     "wall_s_probe": 0.27,
+     "cpu_busy_frac_normal": 0.0082,
+     "cpu_busy_frac_probe": 0.0,
+     "delta": -0.0082,
+     "sampler_cpu_share": 0.013487,
+     "own_cpu_s_probe": 0.27,
+     "tolerance": 0.15,
+     "windows_probe_s": 0.27,
+     "note": "indicative only at 20s; authoritative check runs on the 10-minute trial",
+     "pass": true
+    },
+    "A2": {
+     "probe_count": 1,
+     "iters_set": [
+      1333333
+     ],
+     "distinct_digests": 1,
+     "unique_digest_expected": false,
+     "pass": true
+    },
+    "parse": {
+     "bad_lines": 0,
+     "records": 202,
+     "pass": true
+    },
+    "impl": "perl-lite-5.036000",
+    "interval_ms": 100,
+    "raw_bytes": 129446
+   }
+  }
+ }
+}

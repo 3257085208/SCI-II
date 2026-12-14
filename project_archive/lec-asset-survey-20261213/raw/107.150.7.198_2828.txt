@@ -1,0 +1,151 @@
+@SEC|meta
+hostname|localhost
+date_utc|2026-12-13T08:18:11Z
+kernel|6.18.37-x64v3-xanmod1
+arch|x86_64
+uname_all|Linux 6.18.37-x64v3-xanmod1 x86_64 GNU/Linux
+os_name|Debian GNU/Linux
+os_version|12 (bookworm)
+os_id|debian
+os_pretty|Debian GNU/Linux 12 (bookworm)
+uptime_sec|6161273
+uptime_human|16:18:11 up 71 days,  7:27,  0 user,  load average: 0.68, 0.53, 0.66
+@SEC|virt
+virt_detect|kvm
+virt_container|none
+proc1_env_hint|0
+dockerenv|no
+hypervisor_sys|
+hv_type|
+kvm_module|2
+dev_kvm|present
+dev_kvm_perm|crw-rw---- root:kvm
+cgroup_version|cgroup2fs
+cgroup_self|0::/user.slice/user-0.slice/session-2141.scope,
+cgroup_controllers|cpuset cpu io memory hugetlb pids rdma misc dmem
+cgroup_subtree|cpu memory pids
+numa_online|0
+numa_nodes|1
+@SEC|cpu
+cpu_count_total|2
+cpu_model|Intel(R) Xeon(R) Platinum 8168 CPU @ 2.70GHz
+cpu_models_distinct|1
+cpu_vendor|GenuineIntel
+cpu_family|6
+cpu_model_num|85
+cpu_stepping|4
+cpu_mhz_sample|2693.670,
+cpu_flags|fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm arch_perfmon rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat vnmi umip pku ospke md_clear flush_l1d arch_capabilities
+cpu_features_arm|
+cpu_bogomips|5387.34
+nproc|2
+affinity_allowed|	0-1
+cgroup_cpu_max|
+cgroup_cpu_max_self|
+cgroup_cpu_weight|
+cpushares|
+lscpu_summary|Architecture: x86_64;CPU(s): 2;On-line CPU(s) list: 0,1;Vendor ID: GenuineIntel;Model name: Intel(R) Xeon(R) Platinum 8168 CPU @ 2.70GHz;Thread(s) per core: 1;Core(s) per socket: 2;Socket(s): 1;BogoMIPS: 5387.34;Flags: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm arch_perfmon rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm mpx avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat vnmi umip pku ospke md_clear flush_l1d arch_capabilities;Virtualization: VT-x;Hypervisor vendor: KVM;Virtualization type: full;L1d cache: 64 KiB (2 instances);L1i cache: 64 KiB (2 instances);L2 cache: 8 MiB (2 instances);L3 cache: 16 MiB (1 instance);NUMA node(s): 1;NUMA node0 CPU(s): 0,1;
+cache_l1d|32K
+cache_l1i|32K
+cache_l2|4096K
+cache_l3|16384K
+topology_sockets|1
+topology_pkg_ids|0,
+topology_core_ids|2
+topology_thread_siblings|0
+cpufreq_driver|
+cpufreq_cur|
+cpufreq_max|
+cpufreq_governor|
+psi_cpu_some|
+cpu_stat_cg|nr_throttled 0 throttled_usec 0 
+cpu_steal_pct|0.50
+cpu_idle_pct|71.64
+lscpu_model|Architecture: x86_64;Vendor ID: GenuineIntel;Model name: Intel(R) Xeon(R) Platinum 8168 CPU @ 2.70GHz;Virtualization: VT-x;Hypervisor vendor: KVM;Virtualization type: full;
+lscpu_caches|L1d cache: 64 KiB (2 instances);L1i cache: 64 KiB (2 instances);L2 cache: 8 MiB (2 instances);L3 cache: 16 MiB (1 instance);
+kvm_host_mods|1
+dev_kvm_writable|yes
+psi_supported|no
+dmi_sys_vendor|QEMU
+dmi_product|Standard PC (i440FX + PIIX, 1996)
+dmi_bios|SeaBIOS
+kernel_cmdline|BOOT_IMAGE=/boot/vmlinuz-6.18.37-x64v3-xanmod1 root=UUID=7aa22719-e876-4711-8e12-f6781b613ff1 ro console=ttyS0,115200n8 console=tty0 quiet
+swap_devices|/swapfile(3017724KB);
+@SEC|mem
+mem_total_kb|2011980
+mem_free_kb|140568
+mem_available_kb|1734656
+mem_buffers_kb|183612
+mem_cached_kb|1468636
+swap_total_kb|3017724
+swap_free_kb|3017724
+hugepages_total|0
+hugepages_free|0
+hugepages_size_kb|2048
+thp_enabled|always madvise [never]
+psi_mem_some|
+@SEC|disk
+lsblk|sda 20G 1 disk QEMU HARDDISK ;sr0 4M 1 rom QEMU DVD-ROM ata;
+lsblk_tree|sda 20G disk ;`-sda1 20G part ext4 /;sr0 4M rom iso9660 ;
+df|/dev/sda1|ext4|20G|6.7G|12G|37%|/;
+mdstat|
+lvm_pv|
+lvm_vg|
+lvm_lv|
+zfs|
+btrfs|
+diskstats_raw|sda:885368:2123064712;sda1:879072:2123064712;
+psi_io_some|
+mount_count|25
+fs_readonly_root|0
+@SEC|net
+ifaces|ens18:phys:1500:up:1;lo:virt:65536:unknown:772;
+v4_addrs|lo|127.0.0.1/8;ens18|107.150.7.198/24;
+v6_addrs|ens18|2607:9d00:2000:39::95/64;
+v6_default|default via 2607:9d00:2000:39::1 dev ens18 metric 1024 onlink pref medium;
+v4_default|default via 107.150.7.1 dev ens18 onlink initcwnd 32 initrwnd 32 ;
+v6_support|kernel_ipv6
+routes_count|2
+listen_ports|2828,9101,
+listen_count|3
+sock_summary|Total: 89 TCP: 4455 (estab 9, closed 4442, orphaned 1, timewait 4442) Transport Total IP IPv6 RAW	 0 0 0 UDP	 0 0 0 TCP	 13 12 1 INET	 13 12 1 FRAG	 0 0 0 
+conn_established|10
+bgp_179|0
+iface_speed|ens18=-1,lo=,
+link_kinds|
+tunnel_count|0;0;0
+@SEC|biz
+loadavg|0.79 0.56 0.67 1/122 3686224
+top_procs|%CPU %MEM RSS COMMAND;49.4 0.0 52 app_server.elf; 4.4 0.7 15060 python3; 1.8 1.1 23940 nie-sla-agent; 1.2 0.0 1648 sh; 1.1 0.5 11244 sshd; 0.2 0.7 14668 python3; 0.0 0.2 4144 qemu-ga;
+proc_count|98
+services_running|cron.service,dbus.service,getty@tty1.service,nie-sla-agent-manager.service,nie-sla-agent.service,qemu-guest-agent.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,
+services_all_count|30
+failed_units|0
+timers_count|8
+cron_root|0
+cron_system|1
+docker_present|no
+docker_running|0
+docker_all|0
+docker_images|0
+podman_running|
+libvirt_vms|
+qemu_procs|1
+lxc_containers|
+zfs_arc|
+web_nginx|0
+web_apache|
+web_caddy|0
+db_mysql|
+db_pg|0
+db_redis|0
+db_mongo|0
+mq_kafka|0
+bgp_bird|
+bgp_frr|
+vpn_wireguard|0;0
+vpn_xray|
+proxy_squid|0
+panel_proc|1
+cgroup_procs_self|70
+done_collect|1

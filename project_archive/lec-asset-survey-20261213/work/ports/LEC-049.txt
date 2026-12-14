@@ -1,0 +1,11 @@
+127.0.0.1:2019 | users:(("caddy",pid=3694514,fd=3)) 
+0.0.0.0:2828 | users:(("sshd",pid=466,fd=3)) 
+127.0.0.1:9443 | users:(("nkxconsole",pid=3723048,fd=8))
+*:80 | users:(("caddy",pid=3694514,fd=9)) 
+[::]:2828 | users:(("sshd",pid=466,fd=4)) 
+*:50944 | users:(("nk-api",pid=3795129,fd=6)) 
+*:443 | users:(("caddy",pid=3694514,fd=7)) 
+@SVC
+caddy.service,containerd.service,cron.service,dbus.service,docker.service,getty@tty1.service,nk-api.service,nkxlicense.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,
+@CONN
+      1 

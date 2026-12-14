@@ -1,0 +1,151 @@
+@SEC|meta
+hostname|host-172-31-14-241
+date_utc|2026-12-13T08:26:26Z
+kernel|6.17.9-x64v3-xanmod1
+arch|x86_64
+uname_all|Linux 6.17.9-x64v3-xanmod1 x86_64 GNU/Linux
+os_name|Debian GNU/Linux
+os_version|12 (bookworm)
+os_id|debian
+os_pretty|Debian GNU/Linux 12 (bookworm)
+uptime_sec|10848446
+uptime_human|16:26:26 up 125 days, 13:27,  0 user,  load average: 1.13, 1.15, 1.10
+@SEC|virt
+virt_detect|kvm
+virt_container|none
+proc1_env_hint|0
+dockerenv|no
+hypervisor_sys|
+hv_type|
+kvm_module|0
+dev_kvm|absent
+dev_kvm_perm|
+cgroup_version|cgroup2fs
+cgroup_self|0::/user.slice/user-0.slice/session-9454.scope,
+cgroup_controllers|cpuset cpu io memory hugetlb pids rdma misc dmem
+cgroup_subtree|cpuset cpu io memory hugetlb pids rdma misc dmem
+numa_online|0
+numa_nodes|1
+@SEC|cpu
+cpu_count_total|2
+cpu_model|General Purpose Processor
+cpu_models_distinct|1
+cpu_vendor|GenuineIntel
+cpu_family|6
+cpu_model_num|106
+cpu_stepping|6
+cpu_mhz_sample|2599.998,
+cpu_flags|fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves wbnoinvd arat avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq fsrm md_clear arch_capabilities
+cpu_features_arm|
+cpu_bogomips|5199.99
+nproc|2
+affinity_allowed|	0-1
+cgroup_cpu_max|
+cgroup_cpu_max_self|
+cgroup_cpu_weight|
+cpushares|
+lscpu_summary|Architecture: x86_64;CPU(s): 2;On-line CPU(s) list: 0,1;Vendor ID: GenuineIntel;Model name: General Purpose Processor;Thread(s) per core: 2;Core(s) per socket: 1;Socket(s): 1;BogoMIPS: 5199.99;Flags: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves wbnoinvd arat avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq fsrm md_clear arch_capabilities;Hypervisor vendor: KVM;Virtualization type: full;L1d cache: 48 KiB (1 instance);L1i cache: 32 KiB (1 instance);L2 cache: 1.3 MiB (1 instance);L3 cache: 42 MiB (1 instance);NUMA node(s): 1;NUMA node0 CPU(s): 0,1;
+cache_l1d|48K
+cache_l1i|32K
+cache_l2|1280K
+cache_l3|43008K
+topology_sockets|1
+topology_pkg_ids|0,
+topology_core_ids|1
+topology_thread_siblings|0-1
+cpufreq_driver|
+cpufreq_cur|
+cpufreq_max|
+cpufreq_governor|
+psi_cpu_some|
+cpu_stat_cg|nr_throttled 0 throttled_usec 0 
+cpu_steal_pct|0.00
+cpu_idle_pct|46.77
+lscpu_model|Architecture: x86_64;Vendor ID: GenuineIntel;Model name: General Purpose Processor;Hypervisor vendor: KVM;Virtualization type: full;
+lscpu_caches|L1d cache: 48 KiB (1 instance);L1i cache: 32 KiB (1 instance);L2 cache: 1.3 MiB (1 instance);L3 cache: 42 MiB (1 instance);
+kvm_host_mods|0
+dev_kvm_writable|no
+psi_supported|no
+dmi_sys_vendor|OpenStack Foundation
+dmi_product|OpenStack Nova
+dmi_bios|SeaBIOS
+kernel_cmdline|BOOT_IMAGE=/boot/vmlinuz-6.17.9-x64v3-xanmod1 root=UUID=9f85c20e-a2d3-4322-bfa9-3a183f8b3beb ro console=ttyS0,115200n8 console=tty0 quiet
+swap_devices|
+@SEC|mem
+mem_total_kb|4006972
+mem_free_kb|156620
+mem_available_kb|1464940
+mem_buffers_kb|144628
+mem_cached_kb|1317660
+swap_total_kb|0
+swap_free_kb|0
+hugepages_total|0
+hugepages_free|0
+hugepages_size_kb|2048
+thp_enabled|[always] madvise never
+psi_mem_some|
+@SEC|disk
+lsblk|vda 60G 1 disk ;
+lsblk_tree|vda 60G disk ;`-vda1 60G part ext4 /;
+df|/dev/vda1|ext4|59G|57G|0|100%|/;overlay|overlay|59G|57G|0|100%|/var/lib/docker/rootfs/overlayfs/306dfac07918edca4b0482aa67b6d6e59f005175a139cfd58239fc36ae175fd5;overlay|overlay|59G|57G|0|100%|/var/lib/docker/rootfs/overlayfs/af14e4a5570ea63684714150b9dc25853b1c9142b8458473df1202ce0196349c;overlay|overlay|59G|57G|0|100%|/var/lib/docker/rootfs/overlayfs/ca1107cbad4c2fafc7eec01650d9d96453a646c66b249a02ca6cf6213e490935;overlay|overlay|59G|57G|0|100%|/var/lib/docker/rootfs/overlayfs/a1bf0d1181ec49a24dae4cd1dacae6ae67ceb0335f8dafe7561156f7e4bed225;overlay|overlay|59G|57G|0|100%|/var/lib/docker/rootfs/overlayfs/27abe70f6433d5c1b16ea255b7e8f097c76011452d7eb8d0760e4557439eff4a;overlay|overlay|59G|57G|0|100%|/var/lib/docker/rootfs/overlayfs/3f7453271b3dc645f9642b0eb2c0524c064c4c753d64dd2ee043035ffc4b5945;overlay|overlay|59G|57G|0|100%|/var/lib/docker/rootfs/overlayfs/992e81ca1c3b84b39dcf1c232a6a8ac2472eb536cd7ae8244965f0095ea4caac;overlay|overlay|59G|57G|0|100%|/var/lib/docker/rootfs/overlayfs/8475d287fdbec4f860647c145b16a18d05b505a92df48677a50287369f247509;overlay|overlay|59G|57G|0|100%|/var/lib/docker/rootfs/overlayfs/2a68e1d387bff76b2a11e23c6d07e2326cec1255ac8f1964ebbfa96672805f49;overlay|overlay|59G|57G|0|100%|/var/lib/docker/rootfs/overlayfs/0c2e0c8db592dd30fbe9c2902890a4365e0b8b38d575cbb2eb41bcad23f5f22f;overlay|overlay|59G|57G|0|100%|/var/lib/docker/rootfs/overlayfs/68afe32ad06cf5c7ed2ffd16557c1b413ef6c25a407933d54b64c72608c9b543;overlay|overlay|59G|57G|0|100%|/var/lib/docker/rootfs/overlayfs/70f0b82573ab05509c263216dbe779d975ea954e4dd6ebbdd6b031707a21f630;overlay|overlay|59G|57G|0|100%|/var/lib/docker/rootfs/overlayfs/7d5f269d5b74296e85b00b011a754b45a1b2e753340006686d579f55d5b8ea73;
+mdstat|
+lvm_pv|
+lvm_vg|
+lvm_lv|
+zfs|
+btrfs|
+diskstats_raw|vda:31330498532:9444113842;vda1:31329686636:9444113842;
+psi_io_some|
+mount_count|50
+fs_readonly_root|0
+@SEC|net
+ifaces|br-3b6c480389c1:virt:1500:up:1;br-5816f2a5a448:virt:1500:down:1;br-eff078fadfc1:virt:1500:up:1;br-f47936d4433b:virt:1500:down:1;br-f8a62fc2e04a:virt:1500:up:1;docker0:virt:1500:down:1;ens3:phys:1500:up:1;lo:virt:65536:unknown:772;veth0411adf:virt:1500:up:1;veth17f4ec5:virt:1500:up:1;veth17fa55a:virt:1500:up:1;veth3520556:virt:1500:up:1;veth71f6db2:virt:1500:up:1;veth77c7ad3:virt:1500:up:1;veth839b071:virt:1500:up:1;veth8ea0708:virt:1500:up:1;vethbfde114:virt:1500:up:1;vethdd58517:virt:1500:up:1;warp:virt:1420:unknown:65534;
+v4_addrs|lo|127.0.0.1/8;ens3|172.31.14.241/20;ens3|10.0.0.1/24;warp|172.16.0.2/32;br-f47936d4433b|172.22.0.1/16;br-f8a62fc2e04a|172.19.0.1/16;br-3b6c480389c1|172.18.0.1/16;br-5816f2a5a448|172.21.0.1/16;docker0|172.17.0.1/16;br-eff078fadfc1|172.20.0.1/16;
+v6_addrs|warp|2606:4700:110:811a:37f4:6053:26e6:cff9/128;docker0|fd00::1/80;br-eff078fadfc1|fd00:dead:beef::1/48;
+v6_default|
+v4_default|default via 172.31.0.1 dev ens3 ;
+v6_support|kernel_ipv6
+routes_count|10
+listen_ports|80,443,2828,3005,3306,6365,6366,6379,9000,9001,9119,9527,52828,
+listen_count|20
+sock_summary|Total: 268 TCP: 98 (estab 18, closed 58, orphaned 2, timewait 16) Transport Total IP IPv6 RAW	 0 0 0 UDP	 7 4 3 TCP	 40 30 10 INET	 47 34 13 FRAG	 0 0 0 
+conn_established|15
+bgp_179|0
+iface_speed|br-3b6c480389c1=10000,br-5816f2a5a448=-1,br-eff078fadfc1=10000,br-f47936d4433b=-1,br-f8a62fc2e04a=10000,docker0=-1,ens3=-1,lo=,veth0411adf=10000,veth17f4ec5=10000,veth17fa55a=10000,veth3520556=10000,veth71f6db2=10000,veth77c7ad3=10000,veth839b071=10000,veth8ea0708=10000,vethbfde114=10000,vethdd58517=10000,warp=,
+link_kinds|warp::wireguard;br-f47936d4433b::bridge;br-f8a62fc2e04a::bridge;br-3b6c480389c1::bridge;br-5816f2a5a448::bridge;docker0::bridge;br-eff078fadfc1::bridge;veth77c7ad3@if2::veth;veth71f6db2@if2::veth;veth0411adf@if2::veth;vethbfde114@if2::veth;veth839b071@if2::veth;veth8ea0708@if2::veth;veth3520556@if2::veth;veth17fa55a@if2::veth;vethdd58517@if2::veth;veth17f4ec5@if2::veth;
+tunnel_count|0;0;1
+@SEC|biz
+loadavg|1.12 1.14 1.10 3/763 459061
+top_procs|%CPU %MEM RSS COMMAND;95.5 1.9 79212 dockerd; 1.7 0.2 10792 systemd; 0.7 3.3 135488 1panel-agent; 0.2 0.2 11196 sshd; 0.2 0.2 10480 sshd; 0.2 0.2 9128 nodeget-agent; 0.1 0.2 9016 nie-sla-agent;
+proc_count|204
+services_running|1panel-agent.service,1panel-core.service,containerd.service,cron.service,dbus.service,docker.service,fail2ban.service,getty@tty1.service,nie-sla-agent-manager.service,nie-sla-agent.service,nodeget-agent.service,php7.3-fpm.service,qemu-guest-agent.service,rbot.service,rsyslog.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,
+services_all_count|68
+failed_units|28
+timers_count|9
+cron_root|1
+cron_system|2
+docker_present|yes
+docker_running|14
+docker_all|17
+docker_images|17
+podman_running|
+libvirt_vms|
+qemu_procs|1
+lxc_containers|
+zfs_arc|
+web_nginx|2
+web_apache|
+web_caddy|0
+db_mysql|
+db_pg|6
+db_redis|1
+db_mongo|0
+mq_kafka|1
+bgp_bird|
+bgp_frr|
+vpn_wireguard|0;1
+vpn_xray|
+proxy_squid|0
+panel_proc|9
+cgroup_procs_self|92
+done_collect|1

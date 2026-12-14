@@ -1,0 +1,6 @@
+0.0.0.0:2828 | users:(("sshd",pid=507,fd=3))
+[::]:2828 | users:(("sshd",pid=507,fd=4))
+@SVC
+cron.service,dbus.service,getty@tty1.service,nstatus-metrics-tasks.service,nstatus-metrics.service,serial-getty@ttyAMA0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,
+@CONN
+      3 

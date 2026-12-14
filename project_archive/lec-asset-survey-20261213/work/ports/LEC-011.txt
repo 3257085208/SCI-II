@@ -1,0 +1,10 @@
+127.0.0.1:12301 | users:(("opendkim",pid=571,fd=3)) 
+0.0.0.0:22 | users:(("sshd",pid=578,fd=3)) 
+0.0.0.0:25 | users:(("master",pid=1027,fd=12)) 
+0.0.0.0:587 | users:(("master",pid=1027,fd=108))
+[::]:22 | users:(("sshd",pid=578,fd=4)) 
+*:52828 | users:(("xray",pid=2519923,fd=3)) 
+@SVC
+cron.service,dbus.service,fail2ban.service,getty@tty1.service,nie-sla-agent-manager.service,nie-sla-agent.service,nkx-hk01-stall-monitor.service,nkx-netconsole-collector.service,nodeget-agent.service,opendkim.service,postfix@-.service,qemu-guest-agent.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-timesyncd.service,systemd-udevd.service,user@0.service,xray.service,
+@CONN
+      3 

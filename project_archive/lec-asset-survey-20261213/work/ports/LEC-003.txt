@@ -1,0 +1,25 @@
+127.0.0.1:11111 | users:(("xray-linux-amd6",pid=465,fd=10))
+127.0.0.53%lo:53 | users:(("systemd-resolve",pid=220,fd=14))
+127.0.0.54:53 | users:(("systemd-resolve",pid=220,fd=16))
+0.0.0.0:23025 | users:(("gost",pid=379,fd=20)) 
+0.0.0.0:20007 | users:(("gost",pid=379,fd=32)) 
+0.0.0.0:20006 | users:(("gost",pid=379,fd=30)) 
+0.0.0.0:20009 | users:(("gost",pid=379,fd=10)) 
+0.0.0.0:20010 | users:(("gost",pid=379,fd=22)) 
+127.0.0.1:62789 | users:(("xray-linux-amd6",pid=465,fd=3)) 
+0.0.0.0:28282 | users:(("gost",pid=379,fd=3)) 
+0.0.0.0:28288 | users:(("gost",pid=379,fd=16)) 
+0.0.0.0:2828 | users:(("sshd",pid=467,fd=3)) 
+0.0.0.0:22443 | users:(("gost",pid=379,fd=14)) 
+*:2096 | users:(("x-ui",pid=396,fd=9)) 
+*:2228 | users:(("xray-linux-amd6",pid=465,fd=9)) 
+*:32360 | users:(("snell-server",pid=391,fd=13)) 
+*:52828 | users:(("x-ui",pid=396,fd=8)) 
+*:2832 | users:(("xray-linux-amd6",pid=465,fd=8)) 
+[::]:2828 | users:(("sshd",pid=467,fd=4)) 
+*:2831 | users:(("xray-linux-amd6",pid=465,fd=7)) 
+*:2830 | users:(("xray-linux-amd6",pid=465,fd=6)) 
+@SVC
+chrony.service,cron.service,dbus.service,getty@tty1.service,gost.service,haveged.service,hysteria-server.service,nie-sla-agent-manager.service,nie-sla-agent.service,nodeget-agent.service,serial-getty@ttyS0.service,snell.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-resolved.service,systemd-udevd.service,user@0.service,x-ui.service,
+@CONN
+     67 

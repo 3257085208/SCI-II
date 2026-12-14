@@ -1,0 +1,144 @@
+@SEC|meta
+hostname|ns369094
+date_utc|2026-12-13T08:22:40Z
+kernel|7.0.14-26-pve
+arch|x86_64
+uname_all|Linux 7.0.14-26-pve x86_64 GNU/Linux
+os_name|Debian GNU/Linux
+os_version|13 (trixie)
+os_id|debian
+os_pretty|Debian GNU/Linux 13 (trixie)
+uptime_sec|1417308
+uptime_human|08:22:40 up 16 days,  9:41,  3 users,  load average: 0.11, 0.21, 0.25
+@SEC|virt
+virt_detect|none
+virt_container|none
+proc1_env_hint|0
+dockerenv|no
+hypervisor_sys|
+hv_type|
+kvm_module|2
+dev_kvm|present
+dev_kvm_perm|crw-rw---- root:kvm
+cgroup_version|cgroup2fs
+cgroup_self|0::/user.slice/user-0.slice/session-31274.scope,
+cgroup_controllers|cpuset cpu io memory hugetlb pids rdma misc dmem
+cgroup_subtree|cpuset cpu io memory pids
+numa_online|0
+numa_nodes|1
+@SEC|cpu
+cpu_count_total|8
+cpu_model|Intel(R) Xeon(R) CPU E3-1245 V2 @ 3.40GHz
+cpu_models_distinct|1
+cpu_vendor|GenuineIntel
+cpu_family|6
+cpu_model_num|58
+cpu_stepping|9
+cpu_mhz_sample|3591.310,3591.905,3621.857,3627.016,3635.759,3648.978,3672.180,3800.000,
+cpu_flags|fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid fsgsbase smep erms xsaveopt dtherm ida arat pln pts vnmi md_clear flush_l1d
+cpu_features_arm|
+cpu_bogomips|6784.77
+nproc|8
+affinity_allowed|	0-7
+cgroup_cpu_max|
+cgroup_cpu_max_self|
+cgroup_cpu_weight|
+cpushares|
+lscpu_summary|Architecture: x86_64;CPU(s): 8;On-line CPU(s) list: 0-7;Vendor ID: GenuineIntel;Model name: Intel(R) Xeon(R) CPU E3-1245 V2 @ 3.40GHz;Thread(s) per core: 2;Core(s) per socket: 4;Socket(s): 1;CPU(s) scaling MHz: 95%;CPU max MHz: 3800.0000;CPU min MHz: 1600.0000;BogoMIPS: 6784.77;Flags: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid fsgsbase smep erms xsaveopt dtherm ida arat pln pts vnmi md_clear flush_l1d;Virtualization: VT-x;L1d cache: 128 KiB (4 instances);L1i cache: 128 KiB (4 instances);L2 cache: 1 MiB (4 instances);L3 cache: 8 MiB (1 instance);NUMA node(s): 1;NUMA node0 CPU(s): 0-7;
+cache_l1d|32K
+cache_l1i|32K
+cache_l2|256K
+cache_l3|8192K
+topology_sockets|1
+topology_pkg_ids|0,
+topology_core_ids|4
+topology_thread_siblings|0,4
+cpufreq_driver|intel_cpufreq
+cpufreq_cur|3574114
+cpufreq_max|3800000
+cpufreq_governor|performance
+psi_cpu_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=2616735626 
+cpu_stat_cg|nr_throttled 0 throttled_usec 0 
+cpu_steal_pct|0.00
+cpu_idle_pct|97.83
+dmi_sys_vendor|
+dmi_product|
+dmi_bios|Intel Corp.
+kernel_cmdline|BOOT_IMAGE=/vmlinuz-7.0.14-26-pve root=UUID=93176d02-ec92-4dcc-bfe1-b3510a7e5179 ro nomodeset iommu=pt console=tty0
+swap_devices|/dev/sdb4(524284KB);/dev/sda4(524284KB);
+@SEC|mem
+mem_total_kb|32749704
+mem_free_kb|4862076
+mem_available_kb|6450616
+mem_buffers_kb|1022740
+mem_cached_kb|1282028
+swap_total_kb|1048568
+swap_free_kb|187400
+hugepages_total|0
+hugepages_free|0
+hugepages_size_kb|2048
+thp_enabled|always [madvise] never
+psi_mem_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=1089880 
+@SEC|disk
+lsblk|sda 447.1G 0 disk SAMSUNG MZ7LM480HMHQ-00005 sata;sdb 447.1G 0 disk SAMSUNG MZ7LM480HMHQ-00005 sata;
+lsblk_tree|sda 447.1G disk ;|-sda1 1M part ;|-sda2 1G part linux_raid_member ;| `-md2 1022M raid1 ext4 /boot;|-sda3 445.6G part linux_raid_member ;| `-md3 445.5G raid1 ext4 /;|-sda4 512M part swap [SWAP];`-sda5 2M part iso9660 ;sdb 447.1G disk ;|-sdb1 1M part ;|-sdb2 1G part linux_raid_member ;| `-md2 1022M raid1 ext4 /boot;|-sdb3 445.6G part linux_raid_member ;| `-md3 445.5G raid1 ext4 /;`-sdb4 512M part swap [SWAP];
+df|/dev/md3|ext4|438G|69G|347G|17%|/;/dev/md2|ext4|988M|286M|635M|32%|/boot;/dev/fuse|fuse|128M|24K|128M|1%|/etc/pve;
+mdstat|md3 : active raid1 sda3[0] sdb3[1];md2 : active raid1 sda2[0] sdb2[1];
+lvm_pv|
+lvm_vg|
+lvm_lv|
+zfs|
+btrfs|
+diskstats_raw|sda:1181272854:1988969655;sda1:11688:0;sda2:2112091:158223;sda3:1179056902:1987766928;sda4:19568:1044504;sda5:7925:0;sdb:1065791457:1988969863;sdb1:11688:0;sdb2:2105445:158223;sdb3:1063641564:1987766928;sdb4:19568:1044712;md2:12122:158048;md3:374112112:1971007983;
+psi_io_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=116888674 
+mount_count|31
+fs_readonly_root|0
+@SEC|net
+ifaces|bonding_masters:virt:::;eno1:phys:1500:up:1;lo:virt:65536:unknown:772;tap100i0:virt:1500:unknown:1;tap100i1:virt:1500:unknown:1;tap101i0:virt:1500:unknown:1;tap101i1:virt:1500:unknown:1;tap102i0:virt:1500:unknown:1;tap102i1:virt:1500:unknown:1;tap103i0:virt:1500:unknown:1;vmbr0:virt:1500:up:1;vmbr1:virt:1500:up:1;
+v4_addrs|lo|127.0.0.1/8;vmbr0|94.23.40.187/32;vmbr1|10.20.0.1/24;
+v6_addrs|vmbr0|2001:41d0:2:29bb::1/64;
+v6_default|default via 2001:41d0:2:29ff:ff:ff:ff:ff dev vmbr0 proto static metric 1024 onlink pref medium;
+v4_default|default via 94.23.40.254 dev vmbr0 proto static onlink ;
+v6_support|kernel_ipv6
+routes_count|2
+listen_ports|25,53,85,111,443,2828,3128,5355,8006,8899,18755,
+listen_count|17
+sock_summary|Total: 400 TCP: 76 (estab 43, closed 16, orphaned 0, timewait 16) Transport Total IP IPv6 RAW	 2 0 2 UDP	 8 5 3 TCP	 60 50 10 INET	 70 55 15 FRAG	 0 0 0 
+conn_established|43
+bgp_179|0
+iface_speed|eno1=1000,lo=,tap100i0=10000,tap100i1=10000,tap101i0=10000,tap101i1=10000,tap102i0=10000,tap102i1=10000,tap103i0=10000,vmbr0=10000,vmbr1=10000,
+@SEC|biz
+loadavg|0.10 0.21 0.25 1/302 1058157
+top_procs|%CPU %MEM RSS COMMAND; 9.6 19.3 6327968 kvm; 7.8 8.9 2918176 kvm; 7.7 17.8 5858860 kvm; 5.8 25.7 8425296 kvm; 1.0 0.1 34520 python3; 0.5 0.0 1864 sh; 0.2 0.3 125972 pvestatd;
+proc_count|238
+services_running|chrony.service,dbus.service,fail2ban.service,getty@tty1.service,lxc-monitord.service,lxcfs.service,mdmonitor.service,nfs-blkmap.service,nginx.service,postfix.service,proxmox-firewall.service,pve-cluster.service,pve-firewall.service,pve-ha-crm.service,pve-ha-lrm.service,pve-lxc-syscalld.service,pvedaemon.service,pvefw-logger.service,pveproxy.service,pvescheduler.service,pvestatd.service,qmeventd.service,rpcbind.service,rrdcached.service,smartmontools.service,spiceproxy.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-networkd.service,systemd-resolved.service,systemd-udevd.service,unattended-upgrades.service,user@0.service,watchdog-mux.service,zfs-zed.service,
+services_all_count|80
+failed_units|1
+timers_count|15
+cron_root|0
+cron_system|3
+docker_present|no
+docker_running|0
+docker_all|0
+docker_images|0
+podman_running|
+libvirt_vms|
+qemu_procs|0
+lxc_containers|0
+zfs_arc|yes
+web_nginx|10
+web_apache|
+web_caddy|0
+db_mysql|
+db_pg|0
+db_redis|0
+db_mongo|0
+mq_kafka|0
+bgp_bird|
+bgp_frr|
+vpn_wireguard|0;0
+vpn_xray|
+proxy_squid|0
+panel_proc|11
+cgroup_procs_self|165
+done_collect|1

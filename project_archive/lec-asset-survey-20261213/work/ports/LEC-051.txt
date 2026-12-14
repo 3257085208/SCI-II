@@ -1,0 +1,25 @@
+127.0.0.1:4317 | users:(("vector",pid=980,fd=9)) 
+127.0.0.1:4318 | users:(("vector",pid=980,fd=10)) 
+127.0.0.1:4319 | users:(("vector",pid=980,fd=11)) 
+127.0.0.1:2112 | users:(("agent",pid=713376,fd=7)) 
+0.0.0.0:80 | users:(("cyber-aegis",pid=1562238,fd=19),("cyber-aegis",pid=966,fd=19))
+127.0.0.1:9256 | users:(("process_exporte",pid=509,fd=3)) 
+127.0.0.1:1026 | users:(("cyber-aegis",pid=1562238,fd=37),("cyber-aegis",pid=966,fd=37))
+127.0.0.1:6666 | users:(("kvrocks",pid=619,fd=36)) 
+127.0.0.1:6666 | users:(("kvrocks",pid=619,fd=31)) 
+127.0.0.1:6666 | users:(("kvrocks",pid=619,fd=26)) 
+127.0.0.1:6666 | users:(("kvrocks",pid=619,fd=20)) 
+127.0.0.1:9120 | users:(("agentctl",pid=2997012,fd=6)) 
+127.0.0.1:9122 | users:(("node_exporter",pid=508,fd=3)) 
+0.0.0.0:443 | users:(("cyber-aegis",pid=1562238,fd=44),("cyber-aegis",pid=966,fd=44))
+127.0.0.1:8081 | users:(("cyber-aegis",pid=1562238,fd=36),("cyber-aegis",pid=966,fd=36))
+127.0.0.1:9115 | users:(("blackbox_export",pid=507,fd=3)) 
+0.0.0.0:2828 | users:(("sshd",pid=622,fd=3)) 
+[::]:80 | users:(("cyber-aegis",pid=1562238,fd=26),("cyber-aegis",pid=966,fd=26))
+*:52829 | users:(("xray",pid=522,fd=4)) 
+[::]:443 | users:(("cyber-aegis",pid=1562238,fd=45),("cyber-aegis",pid=966,fd=45))
+[::]:2828 | users:(("sshd",pid=622,fd=4)) 
+@SVC
+cron.service,cyber-aegis.service,cyber-blackbox-exporter.service,cyber-node-exporter.service,cyber-process-exporter.service,cyber-vector.service,dbus.service,edge-agent.service,getty@tty1.service,gost.service,nie-sla-agent-manager.service,nie-sla-agent.service,nodeget-agent.service,quicksilver-agent.service,quicksilver-kvrocks-agent.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-timesyncd.service,systemd-udevd.service,tailscaled.service,user@0.service,xray.service,
+@CONN
+     29 

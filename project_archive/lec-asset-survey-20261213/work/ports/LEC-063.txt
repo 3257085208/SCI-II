@@ -1,0 +1,18 @@
+127.0.0.1:6666 | users:(("kvrocks",pid=549,fd=36)) 
+127.0.0.1:6666 | users:(("kvrocks",pid=549,fd=31)) 
+127.0.0.1:6666 | users:(("kvrocks",pid=549,fd=26)) 
+127.0.0.1:6666 | users:(("kvrocks",pid=549,fd=19)) 
+127.0.0.1:9115 | users:(("blackbox_export",pid=503,fd=3))
+127.0.0.1:9122 | users:(("node_exporter",pid=504,fd=3)) 
+0.0.0.0:2828 | users:(("sshd",pid=552,fd=3)) 
+127.0.0.1:9256 | users:(("process_exporte",pid=505,fd=3))
+127.0.0.1:2112 | users:(("agent",pid=141843,fd=7)) 
+127.0.0.1:4317 | users:(("vector",pid=819,fd=46)) 
+127.0.0.1:4318 | users:(("vector",pid=819,fd=9)) 
+127.0.0.1:4319 | users:(("vector",pid=819,fd=11)) 
+*:443 | users:(("origin-forwarde",pid=534,fd=3))
+[::]:2828 | users:(("sshd",pid=552,fd=4)) 
+@SVC
+cron.service,cyber-blackbox-exporter.service,cyber-node-exporter.service,cyber-process-exporter.service,cyber-vector.service,dbus.service,fail2ban.service,getty@tty1.service,nkx-old-origin-forwarder.service,nodeget-agent.service,qemu-guest-agent.service,quicksilver-agent.service,quicksilver-kvrocks-agent.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-timesyncd.service,systemd-udevd.service,user@0.service,
+@CONN
+     16 

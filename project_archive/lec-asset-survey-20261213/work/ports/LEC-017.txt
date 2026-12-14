@@ -1,0 +1,16 @@
+127.0.0.1:85 | users:(("pvedaemon",pid=4076913,fd=6),("pvedaemon worke",pid=1415583,fd=6),("pvedaemon worke",pid=1415079,fd=6),("pvedaemon worke",pid=1415075,fd=6))
+127.0.0.1:9565 | users:(("nkx-vm-metrics",pid=3304937,fd=7)) 
+0.0.0.0:25 | users:(("master",pid=1469,fd=13)) 
+0.0.0.0:111 | users:(("rpcbind",pid=942,fd=4),("systemd",pid=1,fd=564)) 
+0.0.0.0:2828 | users:(("sshd",pid=1179,fd=6)) 
+*:8006 | users:(("pveproxy worker",pid=1423189,fd=6),("pveproxy worker",pid=1422555,fd=6),("pveproxy worker",pid=1420261,fd=6),("pveproxy",pid=1716,fd=6)) 
+[::]:443 | users:(("nkx-panel",pid=1979392,fd=11)) 
+[::]:25 | users:(("master",pid=1469,fd=14)) 
+[::]:111 | users:(("rpcbind",pid=942,fd=6),("systemd",pid=1,fd=566)) 
+*:3128 | users:(("spiceproxy work",pid=1061077,fd=6),("spiceproxy",pid=1726,fd=6)) 
+[::]:2828 | users:(("sshd",pid=1179,fd=7)) 
+*:8443 | users:(("nkx-panel",pid=1979392,fd=18)) 
+@SVC
+chrony.service,containerd.service,cron.service,dbus.service,docker.service,fail2ban.service,getty@tty1.service,lxc-monitord.service,lxcfs.service,nfs-blkmap.service,nkx-dhcpd.service,nkx-panel.service,nkx-radvd.service,nkx-vm-metrics.service,postfix.service,proxmox-firewall.service,pve-cluster.service,pve-firewall.service,pve-ha-crm.service,pve-ha-lrm.service,pve-lxc-syscalld.service,pvedaemon.service,pvefw-logger.service,pveproxy.service,pvescheduler.service,pvestatd.service,qmeventd.service,rpcbind.service,rrdcached.service,serial-getty@ttyS0.service,spiceproxy.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,watchdog-mux.service,zfs-zed.service,
+@CONN
+     33 

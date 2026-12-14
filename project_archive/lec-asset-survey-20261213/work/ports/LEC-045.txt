@@ -1,0 +1,6 @@
+0.0.0.0:22 | users:(("sshd",pid=673,fd=6))
+[::]:22 | users:(("sshd",pid=673,fd=7))
+@SVC
+dbus.service,getty@tty1.service,nie-sla-agent-manager.service,nie-sla-agent.service,qemu-guest-agent.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-networkd.service,systemd-timesyncd.service,systemd-udevd.service,unattended-upgrades.service,user@0.service,
+@CONN
+      4 

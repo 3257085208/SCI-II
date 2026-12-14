@@ -1,0 +1,23 @@
+127.0.0.1:9565 | users:(("nkx-vm-metrics",pid=4668,fd=6)) 
+127.0.0.53%lo:53 | users:(("systemd-resolve",pid=853,fd=19)) 
+127.0.0.1:85 | users:(("pvedaemon worke",pid=4109607,fd=6),("pvedaemon worke",pid=4103056,fd=6),("pvedaemon worke",pid=4102358,fd=6),("pvedaemon",pid=3319,fd=6))
+0.0.0.0:179 | users:(("bird",pid=1359,fd=8)) 
+0.0.0.0:111 | users:(("rpcbind",pid=939,fd=4),("systemd",pid=1,fd=660)) 
+0.0.0.0:25 | users:(("master",pid=2038,fd=13)) 
+0.0.0.0:2828 | users:(("sshd",pid=1344,fd=6)) 
+0.0.0.0:5355 | users:(("systemd-resolve",pid=853,fd=12)) 
+127.0.0.54:53 | users:(("systemd-resolve",pid=853,fd=21)) 
+[2401:b60:e017:1a::2]:18443 | users:(("nkx-nat-router.",pid=1498,fd=9)) 
+[::]:179 | users:(("bird",pid=1359,fd=9)) 
+[::]:111 | users:(("rpcbind",pid=939,fd=6),("systemd",pid=1,fd=662)) 
+[::]:25 | users:(("master",pid=2038,fd=14)) 
+[::]:443 | users:(("nkx-panel",pid=1894,fd=11)) 
+*:3128 | users:(("spiceproxy work",pid=3910995,fd=6),("spiceproxy",pid=4890,fd=6)) 
+[::]:2828 | users:(("sshd",pid=1344,fd=7)) 
+[::]:5355 | users:(("systemd-resolve",pid=853,fd=14)) 
+*:8006 | users:(("pveproxy worker",pid=4111543,fd=6),("pveproxy worker",pid=4111502,fd=6),("pveproxy worker",pid=4111048,fd=6),("pveproxy",pid=4482,fd=6)) 
+*:8443 | users:(("nkx-panel",pid=1894,fd=19)) 
+@SVC
+bird.service,chrony.service,containerd.service,dbus.service,docker.service,fail2ban.service,getty@tty1.service,lxc-monitord.service,lxcfs.service,nfs-blkmap.service,nkx-nat-router.service,nkx-panel.service,nkx-stall-alert.service,nkx-stall-guard.service,nkx-vm-metrics.service,postfix.service,proxmox-firewall.service,pve-cluster.service,pve-firewall.service,pve-ha-crm.service,pve-ha-lrm.service,pve-lxc-syscalld.service,pvedaemon.service,pvefw-logger.service,pveproxy.service,pvescheduler.service,pvestatd.service,qemu-guest-agent.service,qmeventd.service,rpcbind.service,rrdcached.service,serial-getty@ttyS0.service,spiceproxy.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-networkd.service,systemd-resolved.service,systemd-udevd.service,unattended-upgrades.service,user@0.service,watchdog-mux.service,zfs-zed.service,
+@CONN
+     21 

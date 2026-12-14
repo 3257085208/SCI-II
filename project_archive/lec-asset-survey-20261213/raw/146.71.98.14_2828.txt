@@ -1,0 +1,151 @@
+@SEC|meta
+hostname|lec-us-1.internal
+date_utc|2026-12-13T08:27:16Z
+kernel|7.0.14-25-pve
+arch|x86_64
+uname_all|Linux 7.0.14-25-pve x86_64 GNU/Linux
+os_name|Debian GNU/Linux
+os_version|13 (trixie)
+os_id|debian
+os_pretty|Debian GNU/Linux 13 (trixie)
+uptime_sec|4299675
+uptime_human|16:27:16 up 49 days, 18:21,  1 user,  load average: 44.97, 33.30, 31.21
+@SEC|virt
+virt_detect|kvm
+virt_container|none
+proc1_env_hint|0
+dockerenv|no
+hypervisor_sys|
+hv_type|
+kvm_module|2
+dev_kvm|present
+dev_kvm_perm|crw-rw---- root:kvm
+cgroup_version|cgroup2fs
+cgroup_self|0::/user.slice/user-0.slice/session-140402.scope,
+cgroup_controllers|cpuset cpu io memory hugetlb pids rdma misc dmem
+cgroup_subtree|cpuset cpu io memory pids
+numa_online|0-1
+numa_nodes|2
+@SEC|cpu
+cpu_count_total|32
+cpu_model|AMD EPYC 7402 24-Core Processor
+cpu_models_distinct|1
+cpu_vendor|AuthenticAMD
+cpu_family|23
+cpu_model_num|49
+cpu_stepping|0
+cpu_mhz_sample|2799.998,
+cpu_flags|fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat npt lbrv nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload vgif umip rdpid overflow_recov succor
+cpu_features_arm|
+cpu_bogomips|5599.99
+nproc|32
+affinity_allowed|	0-31
+cgroup_cpu_max|
+cgroup_cpu_max_self|
+cgroup_cpu_weight|
+cpushares|
+lscpu_summary|Architecture: x86_64;CPU(s): 32;On-line CPU(s) list: 0-31;Vendor ID: AuthenticAMD;Model name: AMD EPYC 7402 24-Core Processor;Thread(s) per core: 1;Core(s) per socket: 16;Socket(s): 2;BogoMIPS: 5599.99;Flags: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat npt lbrv nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload vgif umip rdpid overflow_recov succor;Virtualization: AMD-V;Hypervisor vendor: KVM;Virtualization type: full;L1d cache: 2 MiB (32 instances);L1i cache: 2 MiB (32 instances);L2 cache: 16 MiB (32 instances);L3 cache: 512 MiB (32 instances);NUMA node(s): 2;NUMA node0 CPU(s): 0-15;NUMA node1 CPU(s): 16-31;
+cache_l1d|64K
+cache_l1i|64K
+cache_l2|512K
+cache_l3|16384K
+topology_sockets|2
+topology_pkg_ids|0,1,
+topology_core_ids|16
+topology_thread_siblings|0
+cpufreq_driver|
+cpufreq_cur|
+cpufreq_max|
+cpufreq_governor|
+psi_cpu_some|some avg10=32.66 avg60=29.69 avg300=22.32 total=97560552020 
+cpu_stat_cg|nr_throttled 0 throttled_usec 0 
+cpu_steal_pct|0.00
+cpu_idle_pct|38.69
+lscpu_model|Architecture: x86_64;Vendor ID: AuthenticAMD;Model name: AMD EPYC 7402 24-Core Processor;Virtualization: AMD-V;Hypervisor vendor: KVM;Virtualization type: full;
+lscpu_caches|L1d cache: 2 MiB (32 instances);L1i cache: 2 MiB (32 instances);L2 cache: 16 MiB (32 instances);L3 cache: 512 MiB (32 instances);
+kvm_host_mods|1
+dev_kvm_writable|yes
+psi_supported|yes
+dmi_sys_vendor|QEMU
+dmi_product|Standard PC (i440FX + PIIX, 1996)
+dmi_bios|SeaBIOS
+kernel_cmdline|BOOT_IMAGE=/boot/vmlinuz-7.0.14-25-pve root=UUID=f78e0173-7be1-488a-9a44-f898165c2878 ro console=ttyS0,115200n8 console=tty0 quiet
+swap_devices|/swapfile-nkx(67108860KB);
+@SEC|mem
+mem_total_kb|264116040
+mem_free_kb|6428416
+mem_available_kb|53138128
+mem_buffers_kb|1104032
+mem_cached_kb|45626748
+swap_total_kb|67108860
+swap_free_kb|3645020
+hugepages_total|0
+hugepages_free|0
+hugepages_size_kb|2048
+thp_enabled|always madvise [never]
+psi_mem_some|some avg10=0.90 avg60=1.15 avg300=0.35 total=265677500 
+@SEC|disk
+lsblk|sda 1.1T 0 disk QEMU HARDDISK ;sr0 4M 1 rom QEMU DVD-ROM ata;sr1 1024M 0 rom QEMU DVD-ROM ata;nbd0 0B 0 disk ;nbd1 0B 0 disk ;nbd2 0B 0 disk ;nbd3 0B 0 disk ;nbd4 0B 0 disk ;nbd5 0B 0 disk ;nbd6 0B 0 disk ;nbd7 0B 0 disk ;nbd8 0B 0 disk ;nbd9 0B 0 disk ;nbd10 0B 0 disk ;nbd11 0B 0 disk ;nbd12 0B 0 disk ;nbd13 0B 0 disk ;nbd14 0B 0 disk ;nbd15 0B 0 disk ;
+lsblk_tree|sda 1.1T disk ;`-sda1 1.1T part ext4 /;sr0 4M rom iso9660 ;sr1 1024M rom ;nbd0 0B disk ;nbd1 0B disk ;nbd2 0B disk ;nbd3 0B disk ;nbd4 0B disk ;nbd5 0B disk ;nbd6 0B disk ;nbd7 0B disk ;nbd8 0B disk ;nbd9 0B disk ;nbd10 0B disk ;nbd11 0B disk ;nbd12 0B disk ;nbd13 0B disk ;nbd14 0B disk ;nbd15 0B disk ;
+df|/dev/sda1|ext4|1.1T|695G|332G|68%|/;/dev/fuse|fuse|128M|236K|128M|1%|/etc/pve;
+mdstat|
+lvm_pv|
+lvm_vg|
+lvm_lv|
+zfs|
+btrfs|
+diskstats_raw|sda:3194586950:42651062310;sda1:3194580726:42651062310;
+psi_io_some|some avg10=2.27 avg60=2.91 avg300=0.94 total=6296511272 
+mount_count|28
+fs_readonly_root|0
+@SEC|net
+ifaces|bonding_masters:virt:::;docker0:virt:1500:down:1;ens18:phys:1500:up:1;erspan0:virt:1450:down:1;gre-gvps:virt:1400:unknown:778;gre-lec:virt:1400:unknown:778;gre0:virt:1476:down:778;gretap0:virt:1462:down:1;ip6gre0:virt:1448:down:823;ip6tnl0:virt:1452:down:769;lo:virt:65536:unknown:772;sit0:virt:1480:down:776;tap100i0:virt:1500:unknown:1;tap101i0:virt:1500:unknown:1;tap102i0:virt:1500:unknown:1;tap103i0:virt:1500:unknown:1;tap104i0:virt:1500:unknown:1;tap105i0:virt:1500:unknown:1;tap106i0:virt:1500:unknown:1;tap107i0:virt:1500:unknown:1;tap108i0:virt:1500:unknown:1;tap109i0:virt:1500:unknown:1;tap109i1:virt:1500:unknown:1;tap110i0:virt:1500:unknown:1;tap111i0:virt:1500:unknown:1;tap112i0:virt:1500:unknown:1;tap113i0:virt:1500:unknown:1;tap114i0:virt:1500:unknown:1;tap115i0:virt:1500:unknown:1;tap116i0:virt:1500:unknown:1;tap117i0:virt:1500:unknown:1;tap118i0:virt:1500:unknown:1;tap119i0:virt:1500:unknown:1;tap120i0:virt:1500:unknown:1;tap121i0:virt:1500:unknown:1;tap122i0:virt:1500:unknown:1;tap123i0:virt:1500:unknown:1;tap124i0:virt:1500:unknown:1;tap125i0:virt:1500:unknown:1;tap126i0:virt:1500:unknown:1;tap127i0:virt:1500:unknown:1;tap128i0:virt:1500:unknown:1;tap129i0:virt:1500:unknown:1;tap130i0:virt:1500:unknown:1;tap131i0:virt:1500:unknown:1;tap132i0:virt:1500:unknown:1;tap133i0:virt:1500:unknown:1;tap134i0:virt:1500:unknown:1;tap135i0:virt:1500:unknown:1;tap136i0:virt:1500:unknown:1;tap136i1:virt:1500:unknown:1;tap138i0:virt:1500:unknown:1;tap139i0:virt:1500:unknown:1;tap140i0:virt:1500:unknown:1;tap141i0:virt:1500:unknown:1;tap142i0:virt:1500:unknown:1;tap143i0:virt:1500:unknown:1;tap144i0:virt:1500:unknown:1;tap145i0:virt:1500:unknown:1;tap147i0:virt:1500:unknown:1;tap150i0:virt:1500:unknown:1;tap151i0:virt:1500:unknown:1;tap152i0:virt:1500:unknown:1;tap154i0:virt:1500:unknown:1;tap155i0:virt:1500:unknown:1;tap156i0:virt:1500:unknown:1;tap157i0:virt:1500:unknown:1;tap159i0:virt:1500:unknown:1;tap160i0:virt:1500:unknown:1;tap161i0:virt:1500:unknown:1;tap162i0:virt:1500:unknown:1;tap163i0:virt:1500:unknown:1;tap164i0:virt:1500:unknown:1;tap165i0:virt:1500:unknown:1;tap167i0:virt:1500:unknown:1;tap168i0:virt:1500:unknown:1;tap169i0:virt:1500:unknown:1;tap170i0:virt:1500:unknown:1;tap171i0:virt:1500:unknown:1;tap172i0:virt:1500:unknown:1;tap173i0:virt:1500:unknown:1;tap175i0:virt:1500:unknown:1;tap177i0:virt:1500:unknown:1;tap178i0:virt:1500:unknown:1;tap180i0:virt:1500:unknown:1;tap181i0:virt:1500:unknown:1;tap184i0:virt:1500:unknown:1;tap185i0:virt:1500:unknown:1;tap186i0:virt:1500:unknown:1;tap187i0:virt:1500:unknown:1;tap188i0:virt:1500:unknown:1;tap189i0:virt:1500:unknown:1;tap190i0:virt:1500:unknown:1;tap191i0:virt:1500:unknown:1;tap192i0:virt:1500:unknown:1;tap193i0:virt:1500:unknown:1;tap194i0:virt:1500:unknown:1;tap195i0:virt:1500:unknown:1;tap196i0:virt:1500:unknown:1;tap197i0:virt:1500:unknown:1;tap198i0:virt:1500:unknown:1;tap200i0:virt:1500:unknown:1;tap201i0:virt:1500:unknown:1;tap203i0:virt:1500:unknown:1;tap205i0:virt:1500:unknown:1;tap206i0:virt:1500:unknown:1;tap207i0:virt:1500:unknown:1;tap208i0:virt:1500:unknown:1;tap209i0:virt:1500:unknown:1;tap210i0:virt:1500:unknown:1;tap211i0:virt:1500:unknown:1;tap213i0:virt:1500:unknown:1;tap214i0:virt:1500:unknown:1;tap215i0:virt:1500:unknown:1;tap216i0:virt:1500:unknown:1;tap217i0:virt:1500:unknown:1;tap218i0:virt:1500:unknown:1;tap219i0:virt:1500:unknown:1;tap220i0:virt:1500:unknown:1;tap221i0:virt:1500:unknown:1;tap222i0:virt:1500:unknown:1;tap223i0:virt:1500:unknown:1;tap224i0:virt:1500:unknown:1;tap225i0:virt:1500:unknown:1;tap226i0:virt:1500:unknown:1;tap227i0:virt:1500:unknown:1;tap228i0:virt:1500:unknown:1;tap229i0:virt:1500:unknown:1;tap230i0:virt:1500:unknown:1;tap231i0:virt:1500:unknown:1;tap232i0:virt:1500:unknown:1;tap234i0:virt:1500:unknown:1;tap235i0:virt:1500:unknown:1;tap236i0:virt:1500:unknown:1;tap237i0:virt:1500:unknown:1;tap238i0:virt:1500:unknown:1;tap239i0:virt:1500:unknown:1;tap240i0:virt:1500:unknown:1;tap241i0:virt:1500:unknown:1;tap242i0:virt:1500:unknown:1;tap243i0:virt:1500:unknown:1;tap244i0:virt:1500:unknown:1;tap245i0:virt:1500:unknown:1;tap246i0:virt:1500:unknown:1;tap247i0:virt:1500:unknown:1;tap248i0:virt:1500:unknown:1;tap249i0:virt:1500:unknown:1;tap250i0:virt:1500:unknown:1;tap251i0:virt:1500:unknown:1;tap252i0:virt:1500:unknown:1;tap253i0:virt:1500:unknown:1;tap254i0:virt:1500:unknown:1;tap255i0:virt:1500:unknown:1;tap256i0:virt:1500:unknown:1;tap257i0:virt:1500:unknown:1;tap259i0:virt:1500:unknown:1;tap260i0:virt:1500:unknown:1;tap261i0:virt:1500:unknown:1;tap262i0:virt:1500:unknown:1;tap263i0:virt:1500:unknown:1;tap264i0:virt:1500:unknown:1;tap266i0:virt:1500:unknown:1;tap267i0:virt:1500:unknown:1;vmbr0:virt:1500:up:1;vmbr1:virt:1500:up:1;
+v4_addrs|lo|127.0.0.1/8;lo|187.7.197.10/32;vmbr0|146.71.98.14/24;vmbr0|10.10.0.1/24;vmbr1|10.82.198.1/24;vmbr1|10.10.4.1/24;gre-lec|172.31.197.2/30;docker0|172.17.0.1/16;gre-gvps|172.31.198.2/30;
+v6_addrs|vmbr0|2a0e:4007:6:1044::1/64;vmbr0|2a0e:4007:6:1043::1/64;vmbr0|2a0e:4007:6:1042::1/64;vmbr0|2a0e:4007:6:1041::1/64;vmbr0|2a0e:4007:6:1040::1/64;vmbr0|2a0e:4007:6:103f::1/64;vmbr0|2a0e:4007:6:103e::1/64;vmbr0|2a0e:4007:6:103d::1/64;vmbr0|2a0e:4007:6:103c::1/64;vmbr0|2a0e:4007:6:103b::1/64;vmbr0|2a0e:4007:6:103a::1/64;vmbr0|2a0e:4007:6:1039::1/64;vmbr0|2a0e:4007:6:1038::1/64;vmbr0|2a0e:4007:6:1037::1/64;vmbr0|2a0e:4007:6:1036::1/64;vmbr0|2a0e:4007:6:1035::1/64;vmbr0|2a0e:4007:6:1034::1/64;vmbr0|2a0e:4007:6:1033::1/64;vmbr0|2a0e:4007:6:1032::1/64;vmbr0|2a0e:4007:6:1031::1/64;vmbr0|2a0e:4007:6:1030::1/64;vmbr0|2a0e:4007:6:102f::1/64;vmbr0|2a0e:4007:6:102e::1/64;vmbr0|2a0e:4007:6:102d::1/64;vmbr0|2a0e:4007:6:102c::1/64;vmbr0|2a0e:4007:6:102b::1/64;vmbr0|2a0e:4007:6:102a::1/64;vmbr0|2a0e:4007:6:1029::1/64;vmbr0|2a0e:4007:6:1028::1/64;vmbr0|2a0e:4007:6:1027::1/64;vmbr0|2a0e:4007:6:1026::1/64;vmbr0|2a0e:4007:6:1025::1/64;vmbr0|2a0e:4007:6:1024::1/64;vmbr0|2a0e:4007:6:1023::1/64;vmbr0|2a0e:4007:6:1022::1/64;vmbr0|2a0e:4007:6:1021::1/64;vmbr0|2a0e:4007:6:1020::1/64;vmbr0|2a0e:4007:6:101f::1/64;vmbr0|2a0e:4007:6:101e::1/64;vmbr0|2a0e:4007:6:101d::1/64;vmbr0|2a0e:4007:6:101c::1/64;vmbr0|2a0e:4007:6:101b::1/64;vmbr0|2a0e:4007:6:101a::1/64;vmbr0|2a0e:4007:6:1019::1/64;vmbr0|2a0e:4007:6:1018::1/64;vmbr0|2a0e:4007:6:1017::1/64;vmbr0|2a0e:4007:6:1016::1/64;vmbr0|2a0e:4007:6:1015::1/64;vmbr0|2a0e:4007:6:1014::1/64;vmbr0|2a0e:4007:6:1013::1/64;vmbr0|2a0e:4007:6:1012::1/64;vmbr0|2a0e:4007:6:1011::1/64;vmbr0|2a0e:4007:6:1010::1/64;vmbr0|2a0e:4007:6:100f::1/64;vmbr0|2a0e:4007:6:100e::1/64;vmbr0|2a0e:4007:6:100d::1/64;vmbr0|2a0e:4007:6:100c::1/64;vmbr0|2a0e:4007:6:100b::1/64;vmbr0|2a0e:4007:6:100a::1/64;vmbr0|2a0e:4007:6:1009::1/64;vmbr0|2a0e:4007:6:1008::1/64;vmbr0|2a0e:4007:6:1007::1/64;vmbr0|2a0e:4007:6:1006::1/64;vmbr0|2a0e:4007:6:1005::1/64;vmbr0|2a0e:4007:6:1004::1/64;vmbr0|2a0e:4007:6:1003::1/64;vmbr0|2a0e:4007:6:1002::1/64;vmbr0|2a0e:4007:6:1001::1/64;vmbr0|2a0e:4007:6:1000::1/64;vmbr0|2a0e:4007:6:8a::1/64;vmbr0|2a0e:4007:6:89::1/64;vmbr0|2a0e:4007:6:88::1/64;vmbr0|2a0e:4007:6:87::1/64;vmbr0|2a0e:4007:6:86::1/64;vmbr0|2a0e:4007:6:85::1/64;vmbr0|2a0e:4007:6:84::1/64;vmbr0|2a0e:4007:6:83::1/64;vmbr0|2a0e:4007:6:82::1/64;vmbr0|2a0e:4007:6:81::1/64;vmbr0|2a0e:4007:6:80::1/64;vmbr0|2a0e:4007:6:7f::1/64;vmbr0|2a0e:4007:6:7e::1/64;vmbr0|2a0e:4007:6:7d::1/64;vmbr0|2a0e:4007:6:7c::1/64;vmbr0|2a0e:4007:6:7b::1/64;vmbr0|2a0e:4007:6:7a::1/64;vmbr0|2a0e:4007:6:79::1/64;vmbr0|2a0e:4007:6:78::1/64;vmbr0|2a0e:4007:6:77::1/64;vmbr0|2a0e:4007:6:76::1/64;vmbr0|2a0e:4007:6:75::1/64;vmbr0|2a0e:4007:6:74::1/64;vmbr0|2a0e:4007:6:73::1/64;vmbr0|2a0e:4007:6:72::1/64;vmbr0|2a0e:4007:6:71::1/64;vmbr0|2a0e:4007:6:70::1/64;vmbr0|2a0e:4007:6:6f::1/64;vmbr0|2a0e:4007:6:6e::1/64;vmbr0|2a0e:4007:6:6d::1/64;vmbr0|2a0e:4007:6:6c::1/64;vmbr0|2a0e:4007:6:6b::1/64;vmbr0|2a0e:4007:6:6a::1/64;vmbr0|2a0e:4007:6:69::1/64;vmbr0|2a0e:4007:6:de9::1/64;vmbr0|2a0e:4007:6:68::1/64;vmbr0|2a0e:4007:6:de8::1/64;vmbr0|2a0e:4007:6:bd4::1/64;vmbr0|2a0e:4007:6:9b2::1/64;vmbr0|2a0e:4007:6:7f9::1/64;vmbr0|2a0e:4007:6:5e1::1/64;vmbr0|2a0e:4007:6:3c7::1/64;vmbr0|2a0e:4007:6:67::1/64;vmbr0|2a0e:4007:6:1a3::1/64;vmbr0|2a0e:4007:6:66::1/64;vmbr0|2a0e:4007:6:65::1/64;vmbr0|2a0e:4007:6:64::1/64;vmbr0|2a0e:4007:6:63::1/64;vmbr0|2a0e:4007:6:62::1/64;vmbr0|2a0e:4007:6:61::1/64;vmbr0|2a0e:4007:6:60::1/64;vmbr0|2a0e:4007:6:5f::1/64;vmbr0|2a0e:4007:6:5e::1/64;vmbr0|2a0e:4007:6:5d::1/64;vmbr0|2a0e:4007:6:5c::1/64;vmbr0|2a0e:4007:6:5b::1/64;vmbr0|2a0e:4007:6:5a::1/64;vmbr0|2a0e:4007:6:59::1/64;vmbr0|2a0e:4007:6:58::1/64;vmbr0|2a0e:4007:6:57::1/64;vmbr0|2a0e:4007:6:56::1/64;vmbr0|2a0e:4007:6:55::1/64;vmbr0|2a0e:4007:6:54::1/64;vmbr0|2a0e:4007:6:53::1/64;vmbr0|2a0e:4007:6:52::1/64;vmbr0|2a0e:4007:6:51::1/64;vmbr0|2a0e:4007:6:50::1/64;vmbr0|2a0e:4007:6:4f::1/64;vmbr0|2a0e:4007:6:4e::1/64;vmbr0|2a0e:4007:6:4d::1/64;vmbr0|2a0e:4007:6:4c::1/64;vmbr0|2a0e:4007:6:4b::1/64;vmbr0|2a0e:4007:6:4a::1/64;vmbr0|2a0e:4007:6:49::1/64;vmbr0|2a0e:4007:6:48::1/64;vmbr0|2a0e:4007:6:47::1/64;vmbr0|2a0e:4007:6:46::1/64;vmbr0|2a0e:4007:6:45::1/64;vmbr0|2a0e:4007:6:44::1/64;vmbr0|2a0e:4007:6:43::1/64;vmbr0|2a0e:4007:6:42::1/64;vmbr0|2a0e:4007:6:41::1/64;vmbr0|2a0e:4007:6:40::1/64;vmbr0|2a0e:4007:6:3f::1/64;vmbr0|2a0e:4007:6:3e::1/64;vmbr0|2a0e:4007:6:3d::1/64;vmbr0|2a0e:4007:6:3c::1/64;vmbr0|2a0e:4007:6:3b::1/64;vmbr0|2a0e:4007:6:3a::1/64;vmbr0|2a0e:4007:6:39::1/64;vmbr0|2a0e:4007:6:38::1/64;vmbr0|2a0e:4007:6:37::1/64;vmbr0|2a0e:4007:6:36::1/64;vmbr0|2a0e:4007:6:35::1/64;vmbr0|2a0e:4007:6:34::1/64;vmbr0|2a0e:4007:6:33::1/64;vmbr0|2a0e:4007:6:32::1/64;vmbr0|2a0e:4007:6:31::1/64;vmbr0|2a0e:4007:6:30::1/64;vmbr0|2a0e:4007:6:2f::1/64;vmbr0|2a0e:4007:6:2e::1/64;vmbr0|2a0e:4007:6:2d::1/64;vmbr0|2a0e:4007:6:2c::1/64;vmbr0|2a0e:4007:6:2b::1/64;vmbr0|2a0e:4007:6:2a::1/64;vmbr0|2a0e:4007:6:29::1/64;vmbr0|2a0e:4007:6:28::1/64;vmbr0|2a0e:4007:6:27::1/64;vmbr0|2a0e:4007:6:26::1/64;vmbr0|2a0e:4007:6:25::1/64;vmbr0|2a0e:4007:6:24::1/64;vmbr0|2a0e:4007:6:23::1/64;vmbr0|2a0e:4007:6:22::1/64;vmbr0|2a0e:4007:6:21::1/64;vmbr0|2a0e:4007:6:20::1/64;vmbr0|2a0e:4007:6:1f::1/64;vmbr0|2a0e:4007:6:1e::1/64;vmbr0|2a0e:4007:6:1d::1/64;vmbr0|2a0e:4007:6:1c::1/64;vmbr0|2a0e:4007:6:1b::1/64;vmbr0|2a0e:4007:6:1a::1/64;vmbr0|2a0e:4007:6:19::1/64;vmbr0|2a0e:4007:6:18::1/64;vmbr0|2a0e:4007:6:17::1/64;vmbr0|2a0e:4007:6:16::1/64;vmbr0|2a0e:4007:6:15::1/64;vmbr0|2a0e:4007:6:13::1/64;vmbr0|2a0e:4007:6:12::1/64;vmbr0|2a0e:4007:6:11::1/64;vmbr0|2a0e:4007:6:10::1/64;vmbr0|2a0e:4007:6:f::1/64;vmbr0|2a0e:4007:6:e::1/64;vmbr0|2a0e:4007:6:d::1/64;vmbr0|2a0e:4007:6:c::1/64;vmbr0|2a0e:4007:6:b::1/64;vmbr0|2a0e:4007:6:a::1/64;vmbr0|2a0e:4007:6:9::1/64;vmbr0|2a0e:4007:6:8::1/64;vmbr0|2a0e:4007:6:7::1/64;vmbr0|2a0e:4007:6:6::1/64;vmbr0|2a0e:4007:6:5::1/64;vmbr0|2a0e:4007:6:4::1/64;vmbr0|2a0e:4007:6:3::1/64;vmbr0|2a0e:4007:6:2::1/64;vmbr0|2a0e:4007:6:1::1/64;vmbr0|2a0e:4007:6::1/64;vmbr0|2606:c700:1:55:be24:11ff:fea2:abbc/64;vmbr1|2a0e:4007:6:f000::1/64;gre-lec|fd42:197:1::1/127;
+v6_default|default via 2606:c700:1:55::1 dev vmbr0 proto kernel metric 1024 onlink pref medium;
+v4_default|default via 146.71.98.9 dev vmbr0 proto kernel onlink initcwnd 32 initrwnd 32 ;
+v6_support|kernel_ipv6
+routes_count|184
+listen_ports|25,85,111,443,2828,3128,8006,8443,9565,
+listen_count|12
+sock_summary|Total: 1789 TCP: 384 (estab 35, closed 337, orphaned 0, timewait 337) Transport Total IP IPv6 RAW	 1 0 1 UDP	 5 3 2 TCP	 47 37 10 INET	 53 40 13 FRAG	 0 0 0 
+conn_established|35
+bgp_179|0
+iface_speed|docker0=-1,ens18=-1,erspan0=,gre-gvps=,gre-lec=,gre0=,gretap0=,ip6gre0=,ip6tnl0=,lo=,sit0=,tap100i0=10000,tap101i0=10000,tap102i0=10000,tap103i0=10000,tap104i0=10000,tap105i0=10000,tap106i0=10000,tap107i0=10000,tap108i0=10000,tap109i0=10000,tap109i1=10000,tap110i0=10000,tap111i0=10000,tap112i0=10000,tap113i0=10000,tap114i0=10000,tap115i0=10000,tap116i0=10000,tap117i0=10000,tap118i0=10000,tap119i0=10000,tap120i0=10000,tap121i0=10000,tap122i0=10000,tap123i0=10000,tap124i0=10000,tap125i0=10000,tap126i0=10000,tap127i0=10000,tap128i0=10000,tap129i0=10000,tap130i0=10000,tap131i0=10000,tap132i0=10000,tap133i0=10000,tap134i0=10000,tap135i0=10000,tap136i0=10000,tap136i1=10000,tap138i0=10000,tap139i0=10000,tap140i0=10000,tap141i0=10000,tap142i0=10000,tap143i0=10000,tap144i0=10000,tap145i0=10000,tap147i0=10000,tap150i0=10000,tap151i0=10000,tap152i0=10000,tap154i0=10000,tap155i0=10000,tap156i0=10000,tap157i0=10000,tap159i0=10000,tap160i0=10000,tap161i0=10000,tap162i0=10000,tap163i0=10000,tap164i0=10000,tap165i0=10000,tap167i0=10000,tap168i0=10000,tap169i0=10000,tap170i0=10000,tap171i0=10000,tap172i0=10000,tap173i0=10000,tap175i0=10000,tap177i0=10000,tap178i0=10000,tap180i0=10000,tap181i0=10000,tap184i0=10000,tap185i0=10000,tap186i0=10000,tap187i0=10000,tap188i0=10000,tap189i0=10000,tap190i0=10000,tap191i0=10000,tap192i0=10000,tap193i0=10000,tap194i0=10000,tap195i0=10000,tap196i0=10000,tap197i0=10000,tap198i0=10000,tap200i0=10000,tap201i0=10000,tap203i0=10000,tap205i0=10000,tap206i0=10000,tap207i0=10000,tap208i0=10000,tap209i0=10000,tap210i0=10000,tap211i0=10000,tap213i0=10000,tap214i0=10000,tap215i0=10000,tap216i0=10000,tap217i0=10000,tap218i0=10000,tap219i0=10000,tap220i0=10000,tap221i0=10000,tap222i0=10000,tap223i0=10000,tap224i0=10000,tap225i0=10000,tap226i0=10000,tap227i0=10000,tap228i0=10000,tap229i0=10000,tap230i0=10000,tap231i0=10000,tap232i0=10000,tap234i0=10000,tap235i0=10000,tap236i0=10000,tap237i0=10000,tap238i0=10000,tap239i0=10000,tap240i0=10000,tap241i0=10000,tap242i0=10000,tap243i0=10000,tap244i0=10000,tap245i0=10000,tap246i0=10000,tap247i0=10000,tap248i0=10000,tap249i0=10000,tap250i0=10000,tap251i0=10000,tap252i0=10000,tap253i0=10000,tap254i0=10000,tap255i0=10000,tap256i0=10000,tap257i0=10000,tap259i0=10000,tap260i0=10000,tap261i0=10000,tap262i0=10000,tap263i0=10000,tap264i0=10000,tap266i0=10000,tap267i0=10000,vmbr0=10000,vmbr1=10000,
+link_kinds|vmbr0::bridge;vmbr1::bridge;gre0@NONE::gre;gretap0@NONE::gretap;gre-lec@NONE::gre;docker0::bridge;gre-gvps@NONE::gre;sit0@NONE::sit;tap100i0::tun;tap100i0::tap;tap103i0::tun;tap103i0::tap;tap105i0::tun;tap105i0::tap;tap106i0::tun;tap106i0::tap;tap108i0::tun;tap108i0::tap;tap110i0::tun;tap110i0::tap;tap111i0::tun;tap111i0::tap;tap112i0::tun;tap112i0::tap;tap113i0::tun;tap113i0::tap;tap114i0::tun;tap114i0::tap;tap115i0::tun;tap115i0::tap;tap117i0::tun;tap117i0::tap;tap118i0::tun;tap118i0::tap;tap119i0::tun;tap119i0::tap;tap121i0::tun;tap121i0::tap;tap124i0::tun;tap124i0::tap;tap127i0::tun;tap127i0::tap;tap130i0::tun;tap130i0::tap;tap132i0::tun;tap132i0::tap;tap135i0::tun;tap135i0::tap;tap138i0::tun;tap138i0::tap;tap139i0::tun;tap139i0::tap;tap140i0::tun;tap140i0::tap;tap141i0::tun;tap141i0::tap;tap131i0::tun;tap131i0::tap;tap143i0::tun;tap143i0::tap;tap125i0::tun;tap125i0::tap;tap144i0::tun;tap144i0::tap;tap109i0::tun;tap109i0::tap;tap109i1::tun;tap109i1::tap;tap136i0::tun;tap136i0::tap;tap136i1::tun;tap136i1::tap;tap145i0::tun;tap145i0::tap;tap150i0::tun;tap150i0::tap;tap151i0::tun;tap151i0::tap;tap152i0::tun;tap152i0::tap;tap154i0::tun;tap154i0::tap;tap155i0::tun;tap155i0::tap;tap159i0::tun;tap159i0::tap;tap160i0::tun;tap160i0::tap;tap162i0::tun;tap162i0::tap;tap164i0::tun;tap164i0::tap;tap167i0::tun;tap167i0::tap;tap147i0::tun;tap147i0::tap;tap169i0::tun;tap169i0::tap;tap170i0::tun;tap170i0::tap;tap173i0::tun;tap173i0::tap;tap175i0::tun;tap175i0::tap;tap178i0::tun;tap178i0::tap;tap180i0::tun;tap180i0::tap;tap184i0::tun;tap184i0::tap;tap186i0::tun;tap186i0::tap;tap187i0::tun;tap187i0::tap;tap185i0::tun;tap185i0::tap;tap188i0::tun;tap188i0::tap;tap189i0::tun;tap189i0::tap;tap190i0::tun;tap190i0::tap;tap191i0::tun;tap191i0::tap;tap192i0::tun;tap192i0::tap;tap193i0::tun;tap193i0::tap;tap194i0::tun;tap194i0::tap;tap195i0::tun;tap195i0::tap;tap196i0::tun;tap196i0::tap;tap197i0::tun;tap197i0::tap;tap198i0::tun;tap198i0::tap;tap200i0::tun;tap200i0::tap;tap201i0::tun;tap201i0::tap;tap172i0::tun;tap172i0::tap;tap168i0::tun;tap168i0::tap;tap205i0::tun;tap205i0::tap;tap101i0::tun;tap101i0::tap;tap207i0::tun;tap207i0::tap;tap209i0::tun;tap209i0::tap;tap210i0::tun;tap210i0::tap;tap211i0::tun;tap211i0::tap;tap213i0::tun;tap213i0::tap;tap208i0::tun;tap208i0::tap;tap142i0::tun;tap142i0::tap;tap214i0::tun;tap214i0::tap;tap215i0::tun;tap215i0::tap;tap216i0::tun;tap216i0::tap;tap217i0::tun;tap217i0::tap;tap218i0::tun;tap218i0::tap;tap219i0::tun;tap219i0::tap;tap220i0::tun;tap220i0::tap;tap221i0::tun;tap221i0::tap;tap222i0::tun;tap222i0::tap;tap223i0::tun;tap223i0::tap;tap224i0::tun;tap224i0::tap;tap161i0::tun;tap161i0::tap;tap225i0::tun;tap225i0::tap;tap226i0::tun;tap226i0::tap;tap227i0::tun;tap227i0::tap;tap228i0::tun;tap228i0::tap;tap229i0::tun;tap229i0::tap;tap230i0::tun;tap230i0::tap;tap231i0::tun;tap231i0::tap;tap163i0::tun;tap163i0::tap;tap157i0::tun;tap157i0::tap;tap235i0::tun;tap235i0::tap;tap248i0::tun;tap248i0::tap;tap249i0::tun;tap249i0::tap;tap250i0::tun;tap250i0::tap;tap236i0::tun;tap236i0::tap;tap237i0::tun;tap237i0::tap;tap238i0::tun;tap238i0::tap;tap239i0::tun;tap239i0::tap;tap240i0::tun;tap240i0::tap;tap241i0::tun;tap241i0::tap;tap244i0::tun;tap244i0::tap;tap245i0::tun;tap245i0::tap;tap246i0::tun;tap246i0::tap;tap247i0::tun;tap247i0::tap;tap254i0::tun;tap254i0::tap;tap262i0::tun;tap262i0::tap;tap255i0::tun;tap255i0::tap;tap263i0::tun;tap263i0::tap;tap253i0::tun;tap253i0::tap;tap234i0::tun;tap234i0::tap;tap260i0::tun;tap260i0::tap;tap102i0::tun;tap102i0::tap;tap257i0::tun;tap257i0::tap;tap264i0::tun;tap264i0::tap;tap266i0::tun;tap266i0::tap;tap267i0::tun;tap267i0::tap;tap256i0::tun;tap256i0::tap;tap252i0::tun;tap252i0::tap;tap203i0::tun;tap203i0::tap;tap133i0::tun;tap133i0::tap;tap251i0::tun;tap251i0::tap;tap171i0::tun;tap171i0::tap;tap232i0::tun;tap232i0::tap;tap242i0::tun;tap242i0::tap;tap107i0::tun;tap107i0::tap;tap259i0::tun;tap259i0::tap;tap206i0::tun;tap206i0::tap;tap261i0::tun;tap261i0::tap;tap165i0::tun;tap165i0::tap;tap181i0::tun;tap181i0::tap;tap156i0::tun;tap156i0::tap;tap177i0::tun;tap177i0::tap;tap243i0::tun;tap243i0::tap;tap120i0::tun;tap120i0::tap;tap122i0::tun;tap122i0::tap;tap116i0::tun;tap116i0::tap;tap123i0::tun;tap123i0::tap;tap126i0::tun;tap126i0::tap;tap128i0::tun;tap128i0::tap;tap129i0::tun;tap129i0::tap;tap104i0::tun;tap104i0::tap;tap134i0::tun;tap134i0::tap;
+tunnel_count|3;151;0
+@SEC|biz
+loadavg|44.33 33.36 31.24 21/2119 1422381
+top_procs|%CPU %MEM RSS COMMAND; 128 3.0 7953336 kvm; 109 2.3 6132916 kvm; 109 2.2 5938880 kvm; 100 0.0 3864 ps;96.4 2.2 6010924 kvm;50.2 0.3 1038444 kvm;34.4 3.0 7989572 kvm;
+proc_count|793
+services_running|chrony.service,containerd.service,cron.service,dbus.service,docker.service,fail2ban.service,getty@tty1.service,lxc-monitord.service,lxcfs.service,nfs-blkmap.service,nkx-dhcpd.service,nkx-panel.service,nkx-radvd.service,nkx-vm-metrics.service,postfix.service,proxmox-firewall.service,pve-cluster.service,pve-firewall.service,pve-ha-crm.service,pve-ha-lrm.service,pve-lxc-syscalld.service,pvedaemon.service,pvefw-logger.service,pveproxy.service,pvescheduler.service,pvestatd.service,qmeventd.service,rpcbind.service,rrdcached.service,serial-getty@ttyS0.service,spiceproxy.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,watchdog-mux.service,zfs-zed.service,
+services_all_count|86
+failed_units|0
+timers_count|11
+cron_root|0
+cron_system|3
+docker_present|yes
+docker_running|0
+docker_all|0
+docker_images|0
+podman_running|
+libvirt_vms|
+qemu_procs|0
+lxc_containers|0
+zfs_arc|yes
+web_nginx|0
+web_apache|
+web_caddy|0
+db_mysql|
+db_pg|0
+db_redis|0
+db_mongo|0
+mq_kafka|0
+bgp_bird|
+bgp_frr|
+vpn_wireguard|0;0
+vpn_xray|
+proxy_squid|0
+panel_proc|158
+cgroup_procs_self|585
+done_collect|1

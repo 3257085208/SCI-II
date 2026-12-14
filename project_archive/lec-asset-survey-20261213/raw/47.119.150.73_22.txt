@@ -1,0 +1,151 @@
+@SEC|meta
+hostname|iZwz9a7qbq8w6z0cj035o1Z
+date_utc|2026-12-13T08:27:24Z
+kernel|6.12.105+deb13-amd64
+arch|x86_64
+uname_all|Linux 6.12.105+deb13-amd64 x86_64 GNU/Linux
+os_name|Debian GNU/Linux
+os_version|13 (trixie)
+os_id|debian
+os_pretty|Debian GNU/Linux 13 (trixie)
+uptime_sec|6055350
+uptime_human|16:27:24 up 70 days,  2:02,  1 user,  load average: 0.01, 0.05, 0.00
+@SEC|virt
+virt_detect|kvm
+virt_container|none
+proc1_env_hint|0
+dockerenv|no
+hypervisor_sys|
+hv_type|
+kvm_module|0
+dev_kvm|absent
+dev_kvm_perm|
+cgroup_version|cgroup2fs
+cgroup_self|0::/user.slice/user-0.slice/session-12054.scope,
+cgroup_controllers|cpuset cpu io memory hugetlb pids rdma misc
+cgroup_subtree|cpu memory pids
+numa_online|0
+numa_nodes|1
+@SEC|cpu
+cpu_count_total|2
+cpu_model|Intel(R) Xeon(R) Platinum
+cpu_models_distinct|1
+cpu_vendor|GenuineIntel
+cpu_family|6
+cpu_model_num|85
+cpu_stepping|4
+cpu_mhz_sample|2500.000,
+cpu_flags|fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat
+cpu_features_arm|
+cpu_bogomips|5000.00
+nproc|2
+affinity_allowed|	0-1
+cgroup_cpu_max|
+cgroup_cpu_max_self|
+cgroup_cpu_weight|
+cpushares|/
+lscpu_summary|Architecture: x86_64;CPU(s): 2;On-line CPU(s) list: 0,1;Vendor ID: GenuineIntel;Model name: Intel(R) Xeon(R) Platinum;Thread(s) per core: 2;Core(s) per socket: 1;Socket(s): 1;BogoMIPS: 5000.00;Flags: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat;Hypervisor vendor: KVM;Virtualization type: full;L1d cache: 32 KiB (1 instance);L1i cache: 32 KiB (1 instance);L2 cache: 1 MiB (1 instance);L3 cache: 33 MiB (1 instance);NUMA node(s): 1;NUMA node0 CPU(s): 0,1;
+cache_l1d|32K
+cache_l1i|32K
+cache_l2|1024K
+cache_l3|33792K
+topology_sockets|1
+topology_pkg_ids|0,
+topology_core_ids|1
+topology_thread_siblings|0-1
+cpufreq_driver|
+cpufreq_cur|
+cpufreq_max|
+cpufreq_governor|
+psi_cpu_some|some avg10=0.00 avg60=0.00 avg300=0.11 total=16696785740 
+cpu_stat_cg|nr_throttled 0 throttled_usec 0 
+cpu_steal_pct|0.00
+cpu_idle_pct|97.03
+lscpu_model|Architecture: x86_64;Vendor ID: GenuineIntel;Model name: Intel(R) Xeon(R) Platinum;Hypervisor vendor: KVM;Virtualization type: full;
+lscpu_caches|L1d cache: 32 KiB (1 instance);L1i cache: 32 KiB (1 instance);L2 cache: 1 MiB (1 instance);L3 cache: 33 MiB (1 instance);
+kvm_host_mods|0
+dev_kvm_writable|no
+psi_supported|yes
+dmi_sys_vendor|Alibaba Cloud
+dmi_product|Alibaba Cloud ECS
+dmi_bios|EFI Development Kit II / OVMF
+kernel_cmdline|BOOT_IMAGE=/boot/vmlinuz-6.12.105+deb13-amd64 root=PARTUUID=c06b4a76-8323-4b5a-a9a1-147bb9a0cb8f ro console=tty0 console=ttyS0,115200n8 earlyprintk=ttyS0,115200 consoleblank=0 net.ifnames=0 noibrs nvme_core.io_timeout=4294967295 nvme_core.admin_timeout=4294967295 iommu=pt intel_idle.max_cstate=1 processor.max_cstate=1 crashkernel=0M-2G:0M,2G-256G:128M,256G-:256M crash_kexec_post_notifiers=1
+swap_devices|
+@SEC|mem
+mem_total_kb|1788812
+mem_free_kb|980040
+mem_available_kb|1484796
+mem_buffers_kb|146648
+mem_cached_kb|472864
+swap_total_kb|0
+swap_free_kb|0
+hugepages_total|0
+hugepages_free|0
+hugepages_size_kb|2048
+thp_enabled|[always] madvise never
+psi_mem_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=74916 
+@SEC|disk
+lsblk|vda 40G 1 disk virtio;
+lsblk_tree|vda 40G disk ;|-vda1 1M part ;|-vda2 191M part vfat /boot/efi;`-vda3 39.8G part ext4 /;
+df|/dev/vda3|ext4|40G|2.2G|36G|6%|/;efivarfs|efivarfs|256K|7.4K|244K|3%|/sys/firmware/efi/efivars;/dev/vda2|vfat|189M|9.0M|180M|5%|/boot/efi;
+mdstat|
+lvm_pv|
+lvm_vg|
+lvm_lv|
+zfs|
+btrfs|
+diskstats_raw|vda:11657500:40823410;vda1:520:0;vda2:8601:2;vda3:11644491:40823304;
+psi_io_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=298028779 
+mount_count|30
+fs_readonly_root|0
+@SEC|net
+ifaces|eth0:phys:1500:up:1;lo:virt:65536:unknown:772;
+v4_addrs|lo|127.0.0.1/8;eth0|172.26.12.22/20;
+v6_addrs|
+v6_default|
+v4_default|default via 172.26.15.253 dev eth0 proto dhcp src 172.26.12.22 metric 100 ;
+v6_support|kernel_ipv6
+routes_count|5
+listen_ports|22,53,5355,
+listen_count|6
+sock_summary|Total: 139 TCP: 9 (estab 2, closed 1, orphaned 0, timewait 1) Transport Total IP IPv6 RAW	 1 0 1 UDP	 7 5 2 TCP	 8 6 2 INET	 16 11 5 FRAG	 0 0 0 
+conn_established|2
+bgp_179|0
+iface_speed|eth0=-1,lo=,
+link_kinds|
+tunnel_count|0;0;0
+@SEC|biz
+loadavg|0.17 0.08 0.02 1/162 155460
+top_procs|%CPU %MEM RSS COMMAND; 7.5 0.6 12420 systemd; 3.6 0.1 1872 sh; 1.8 0.4 8656 sshd-session; 1.3 2.2 40648 AliYunDunMonito; 1.1 0.6 11368 sshd-session; 0.7 0.9 17300 AliYunDun; 0.1 0.4 8260 AliYunDunUpdate;
+proc_count|109
+services_running|aliyun.service,chrony.service,cron.service,dbus.service,getty@tty1.service,haveged.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-networkd.service,systemd-resolved.service,systemd-udevd.service,user@0.service,
+services_all_count|42
+failed_units|0
+timers_count|11
+cron_root|0
+cron_system|2
+docker_present|no
+docker_running|0
+docker_all|0
+docker_images|0
+podman_running|
+libvirt_vms|
+qemu_procs|0
+lxc_containers|
+zfs_arc|
+web_nginx|0
+web_apache|
+web_caddy|0
+db_mysql|
+db_pg|0
+db_redis|0
+db_mongo|0
+mq_kafka|0
+bgp_bird|
+bgp_frr|
+vpn_wireguard|0;0
+vpn_xray|
+proxy_squid|0
+panel_proc|1
+cgroup_procs_self|82
+done_collect|1

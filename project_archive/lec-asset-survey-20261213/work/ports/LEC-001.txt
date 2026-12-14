@@ -1,0 +1,16 @@
+0.0.0.0:20000 | users:(("docker-proxy",pid=57839,fd=4)) 
+0.0.0.0:20001 | users:(("docker-proxy",pid=74831,fd=4)) 
+127.0.0.1:9187 | users:(("nie-agent",pid=189097,fd=6)) 
+0.0.0.0:2828 | users:(("sshd",pid=503,fd=3)) 
+127.0.0.1:3306 | users:(("mariadbd",pid=1457066,fd=20)) 
+0.0.0.0:80 | users:(("nginx",pid=1476915,fd=5),("nginx",pid=1476913,fd=5),("nginx",pid=1476912,fd=5),("nginx",pid=1476911,fd=5),("nginx",pid=1452562,fd=5))
+127.0.0.1:34483 | users:(("containerd",pid=2193,fd=10)) 
+[::]:20000 | users:(("docker-proxy",pid=57846,fd=4)) 
+[::]:20001 | users:(("docker-proxy",pid=74838,fd=4)) 
+[::]:2828 | users:(("sshd",pid=503,fd=4)) 
+[::]:80 | users:(("nginx",pid=1476915,fd=6),("nginx",pid=1476913,fd=6),("nginx",pid=1476912,fd=6),("nginx",pid=1476911,fd=6),("nginx",pid=1452562,fd=6))
+*:443 | users:(("nie-agent",pid=189097,fd=8)) 
+@SVC
+chrony.service,containerd.service,cron.service,dbus.service,docker.service,getty@tty1.service,mariadb.service,nginx.service,nie-agent.service,nie-sla-agent-manager.service,nie-sla-agent.service,nodeping-agent.service,php7.4-fpm.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,tat_agent.service,user@0.service,
+@CONN
+    435 

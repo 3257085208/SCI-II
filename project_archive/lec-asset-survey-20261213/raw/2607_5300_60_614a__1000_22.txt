@@ -1,0 +1,151 @@
+@SEC|meta
+hostname|test-vps
+date_utc|2026-12-13T08:27:15Z
+kernel|6.12.117+deb13-cloud-amd64
+arch|x86_64
+uname_all|Linux 6.12.117+deb13-cloud-amd64 x86_64 GNU/Linux
+os_name|Debian GNU/Linux
+os_version|13 (trixie)
+os_id|debian
+os_pretty|Debian GNU/Linux 13 (trixie)
+uptime_sec|2190952
+uptime_human|08:27:15 up 25 days,  8:35,  1 user,  load average: 0.14, 0.12, 0.04
+@SEC|virt
+virt_detect|kvm
+virt_container|none
+proc1_env_hint|0
+dockerenv|no
+hypervisor_sys|
+hv_type|
+kvm_module|2
+dev_kvm|present
+dev_kvm_perm|crw-rw---- root:kvm
+cgroup_version|cgroup2fs
+cgroup_self|0::/user.slice/user-0.slice/session-3.scope,
+cgroup_controllers|cpuset cpu io memory hugetlb pids rdma misc
+cgroup_subtree|cpu memory pids
+numa_online|0
+numa_nodes|1
+@SEC|cpu
+cpu_count_total|1
+cpu_model|LowEndCloud X900
+cpu_models_distinct|1
+cpu_vendor|GenuineIntel
+cpu_family|6
+cpu_model_num|79
+cpu_stepping|1
+cpu_mhz_sample|3699.996,
+cpu_flags|fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm rdseed adx smap xsaveopt arat vnmi umip md_clear flush_l1d arch_capabilities
+cpu_features_arm|
+cpu_bogomips|7399.99
+nproc|1
+affinity_allowed|	0
+cgroup_cpu_max|
+cgroup_cpu_max_self|
+cgroup_cpu_weight|
+cpushares|/
+lscpu_summary|Architecture: x86_64;CPU(s): 1;On-line CPU(s) list: 0;Vendor ID: GenuineIntel;Model name: LowEndCloud X900;Thread(s) per core: 1;Core(s) per socket: 1;Socket(s): 1;BogoMIPS: 7399.99;Flags: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm rdseed adx smap xsaveopt arat vnmi umip md_clear flush_l1d arch_capabilities;Virtualization: VT-x;Hypervisor vendor: KVM;Virtualization type: full;L1d cache: 32 KiB (1 instance);L1i cache: 32 KiB (1 instance);L2 cache: 4 MiB (1 instance);L3 cache: 16 MiB (1 instance);NUMA node(s): 1;NUMA node0 CPU(s): 0;
+cache_l1d|32K
+cache_l1i|32K
+cache_l2|4096K
+cache_l3|16384K
+topology_sockets|1
+topology_pkg_ids|0,
+topology_core_ids|1
+topology_thread_siblings|0
+cpufreq_driver|
+cpufreq_cur|
+cpufreq_max|
+cpufreq_governor|
+psi_cpu_some|some avg10=0.68 avg60=1.54 avg300=1.31 total=71949733597 
+cpu_stat_cg|nr_throttled 0 throttled_usec 0 
+cpu_steal_pct|1.00
+cpu_idle_pct|99.00
+lscpu_model|Architecture: x86_64;Vendor ID: GenuineIntel;Model name: LowEndCloud X900;Virtualization: VT-x;Hypervisor vendor: KVM;Virtualization type: full;
+lscpu_caches|L1d cache: 32 KiB (1 instance);L1i cache: 32 KiB (1 instance);L2 cache: 4 MiB (1 instance);L3 cache: 16 MiB (1 instance);
+kvm_host_mods|1
+dev_kvm_writable|yes
+psi_supported|yes
+dmi_sys_vendor|LowEndCloud
+dmi_product|LowEndCloud
+dmi_bios|LowEndCloud
+kernel_cmdline|BOOT_IMAGE=/boot/vmlinuz-6.12.117+deb13-cloud-amd64 root=PARTUUID=1efb3312-0992-49cb-8cd7-299ab2d630f6 ro console=tty0 console=ttyS0,115200 earlyprintk=ttyS0,115200 consoleblank=0
+swap_devices|
+@SEC|mem
+mem_total_kb|991164
+mem_free_kb|241004
+mem_available_kb|737480
+mem_buffers_kb|77256
+mem_cached_kb|518196
+swap_total_kb|0
+swap_free_kb|0
+hugepages_total|0
+hugepages_free|0
+hugepages_size_kb|2048
+thp_enabled|[always] madvise never
+psi_mem_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=338586849 
+@SEC|disk
+lsblk|sda 120G 0 disk LowEndCloud ;sr0 4M 1 rom QEMU DVD-ROM ata;
+lsblk_tree|sda 120G disk ;|-sda1 119.9G part ext4 /;|-sda14 3M part ;`-sda15 124M part vfat /boot/efi;sr0 4M rom iso9660 ;
+df|/dev/sda1|ext4|118G|18G|96G|16%|/;/dev/sda15|vfat|124M|8.9M|115M|8%|/boot/efi;
+mdstat|
+lvm_pv|
+lvm_vg|
+lvm_lv|
+zfs|
+btrfs|
+diskstats_raw|sda:5178856:120827929;sda1:1244756:120808762;sda14:1440:0;sda15:9924:18263;
+psi_io_some|some avg10=0.34 avg60=1.08 avg300=1.06 total=117399130908 
+mount_count|27
+fs_readonly_root|0
+@SEC|net
+ifaces|eth0:phys:1500:up:1;lo:virt:65536:unknown:772;warp:virt:1400:unknown:65534;
+v4_addrs|lo|127.0.0.1/8;eth0|10.10.0.2/24;warp|172.16.0.2/32;
+v6_addrs|eth0|2607:5300:60:614a::1000/64;warp|2606:4700:110:8e37:6d11:c596:b072:7f10/128;
+v6_default|default via 2607:5300:60:614a::1 dev eth0 proto static metric 1024 pref medium;
+v4_default|default via 10.10.0.1 dev eth0 proto static ;
+v6_support|kernel_ipv6
+routes_count|2
+listen_ports|22,
+listen_count|2
+sock_summary|Total: 118 TCP: 22 (estab 7, closed 13, orphaned 0, timewait 13) Transport Total IP IPv6 RAW	 1 0 1 UDP	 2 1 1 TCP	 9 3 6 INET	 12 4 8 FRAG	 0 0 0 
+conn_established|2
+bgp_179|0
+iface_speed|eth0=-1,lo=,warp=,
+link_kinds|warp::wireguard;
+tunnel_count|0;0;1
+@SEC|biz
+loadavg|0.14 0.12 0.04 1/108 1968910
+top_procs|%CPU %MEM RSS COMMAND;13.9 1.2 12216 systemd; 1.3 0.0 0 jbd2/sda1-8; 0.5 0.1 1936 sh; 0.2 1.5 14976 systemd; 0.2 1.1 11372 sshd-session; 0.2 0.6 6612 nie-sla-agent; 0.0 0.7 7136 nie-sla-agent;
+proc_count|91
+services_running|dbus.service,getty@tty1.service,nie-sla-agent-manager.service,nie-sla-agent.service,qemu-guest-agent.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-networkd.service,systemd-timesyncd.service,systemd-udevd.service,unattended-upgrades.service,user@0.service,
+services_all_count|41
+failed_units|3
+timers_count|8
+cron_root|0
+cron_system|1
+docker_present|no
+docker_running|0
+docker_all|0
+docker_images|0
+podman_running|
+libvirt_vms|
+qemu_procs|1
+lxc_containers|
+zfs_arc|
+web_nginx|0
+web_apache|
+web_caddy|0
+db_mysql|
+db_pg|0
+db_redis|0
+db_mongo|0
+mq_kafka|0
+bgp_bird|
+bgp_frr|
+vpn_wireguard|0;1
+vpn_xray|
+proxy_squid|0
+panel_proc|1
+cgroup_procs_self|67
+done_collect|1

@@ -1,0 +1,17 @@
+0.0.0.0:8898 | users:(("python3",pid=31756,fd=3)) 
+0.0.0.0:111 | users:(("rpcbind",pid=484,fd=4),("systemd",pid=1,fd=248)) 
+0.0.0.0:443 | users:(("nginx",pid=3939912,fd=5),("nginx",pid=3939911,fd=5),("nginx",pid=3939910,fd=5),("nginx",pid=3939909,fd=5),("nginx",pid=13338,fd=5)) 
+0.0.0.0:2828 | users:(("sshd",pid=766,fd=6)) 
+127.0.0.1:85 | users:(("pvedaemon worke",pid=2428087,fd=6),("pvedaemon worke",pid=2125108,fd=6),("pvedaemon worke",pid=2039854,fd=6),("pvedaemon",pid=961,fd=6))
+127.0.0.1:25 | users:(("master",pid=904,fd=13)) 
+127.0.0.1:19080 | users:(("sale-queue-gate",pid=910353,fd=6)) 
+[::]:111 | users:(("rpcbind",pid=484,fd=6),("systemd",pid=1,fd=250)) 
+[::]:443 | users:(("nginx",pid=3939912,fd=6),("nginx",pid=3939911,fd=6),("nginx",pid=3939910,fd=6),("nginx",pid=3939909,fd=6),("nginx",pid=13338,fd=6)) 
+*:3128 | users:(("spiceproxy work",pid=3171492,fd=6),("spiceproxy",pid=982,fd=6)) 
+[::]:2828 | users:(("sshd",pid=766,fd=7)) 
+[::1]:25 | users:(("master",pid=904,fd=14)) 
+*:8006 | users:(("pveproxy worker",pid=3171497,fd=6),("pveproxy worker",pid=3171496,fd=6),("pveproxy worker",pid=3171495,fd=6),("pveproxy",pid=973,fd=6)) 
+@SVC
+chrony.service,cron.service,dbus.service,fail2ban.service,getty@tty1.service,lxc-monitord.service,lxcfs.service,nfs-blkmap.service,nginx.service,postfix.service,proxmox-firewall.service,pve-cluster.service,pve-firewall.service,pve-ha-crm.service,pve-ha-lrm.service,pve-lxc-syscalld.service,pvedaemon.service,pvefw-logger.service,pveproxy.service,pvescheduler.service,pvestatd.service,qemu-guest-agent.service,qmeventd.service,rpcbind.service,rrdcached.service,serial-getty@ttyS0.service,spiceproxy.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,watchdog-mux.service,zfs-zed.service,
+@CONN
+      7 

@@ -1,0 +1,8 @@
+0.0.0.0:2828 | users:(("sshd",pid=520,fd=3)) 
+*:52828 | users:(("1panel-core",pid=507,fd=23))
+[::]:2828 | users:(("sshd",pid=520,fd=4)) 
+*:9527 | users:(("r_client",pid=7914,fd=9)) 
+@SVC
+1panel-agent.service,1panel-core.service,containerd.service,cron.service,dbus.service,docker.service,getty@tty1.service,nie-sla-agent-manager.service,nie-sla-agent.service,rbot.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,
+@CONN
+      2 

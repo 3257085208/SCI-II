@@ -1,0 +1,30 @@
+0.0.0.0:55851 | users:(("rpc.statd",pid=9979,fd=9)) 
+0.0.0.0:54469 | users:(("rpc.mountd",pid=75620,fd=9)) 
+0.0.0.0:51095 | users:(("rpc.mountd",pid=75620,fd=5)) 
+0.0.0.0:36313 | users:(("rpc.mountd",pid=75620,fd=13)) 
+0.0.0.0:33063 | LISTEN 0 4096 0.0.0.0:33063 0.0.0.0:* 
+127.0.0.1:25 | users:(("master",pid=1515,fd=13)) 
+127.0.0.1:85 | users:(("pvedaemon worke",pid=2544892,fd=6),("pvedaemon worke",pid=2542879,fd=6),("pvedaemon worke",pid=2542878,fd=6),("pvedaemon",pid=1705,fd=6)) 
+127.0.0.1:443 | users:(("nkx-panel",pid=705218,fd=11)) 
+0.0.0.0:2828 | users:(("sshd",pid=12541,fd=8)) 
+0.0.0.0:2049 | LISTEN 0 4096 0.0.0.0:2049 0.0.0.0:* 
+0.0.0.0:111 | users:(("rpcbind",pid=1210,fd=4),("systemd",pid=1,fd=523)) 
+0.0.0.0:22 | users:(("sshd",pid=12541,fd=6)) 
+[::]:59309 | users:(("rpc.statd",pid=9979,fd=11)) 
+[::]:49735 | users:(("rpc.mountd",pid=75620,fd=11)) 
+[::]:44977 | users:(("rpc.mountd",pid=75620,fd=7)) 
+[::]:41171 | users:(("rpc.mountd",pid=75620,fd=15)) 
+[::]:38517 | LISTEN 0 4096 [::]:38517 [::]:* 
+[::1]:25 | users:(("master",pid=1515,fd=14)) 
+*:8443 | users:(("nkx-panel",pid=705218,fd=25)) 
+*:8006 | users:(("pveproxy worker",pid=2545953,fd=6),("pveproxy worker",pid=2545361,fd=6),("pveproxy worker",pid=2544103,fd=6),("pveproxy worker",pid=1058956,fd=6),("pveproxy",pid=1735,fd=6))
+*:5201 | users:(("iperf3",pid=76881,fd=3)) 
+*:3128 | users:(("spiceproxy work",pid=2057020,fd=6),("spiceproxy",pid=1884,fd=6)) 
+[::]:2828 | users:(("sshd",pid=12541,fd=9)) 
+[::]:2049 | LISTEN 0 4096 [::]:2049 [::]:* 
+[::]:111 | users:(("rpcbind",pid=1210,fd=6),("systemd",pid=1,fd=525)) 
+[::]:22 | users:(("sshd",pid=12541,fd=7)) 
+@SVC
+chrony.service,corosync.service,dbus.service,fail2ban.service,fsidd.service,getty@tty1.service,lxc-monitord.service,lxcfs.service,mdmonitor.service,nfs-blkmap.service,nfs-idmapd.service,nfs-mountd.service,nfsdcld.service,nkx-panel.service,postfix.service,proxmox-firewall.service,pve-cluster.service,pve-firewall.service,pve-ha-crm.service,pve-ha-lrm.service,pve-lxc-syscalld.service,pve-notify-worker.service,pvedaemon.service,pvefw-logger.service,pveproxy.service,pvescheduler.service,pvestatd.service,qmeventd.service,rpc-statd.service,rpcbind.service,rrdcached.service,serial-getty@ttyS0.service,smartmontools.service,spiceproxy.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,unattended-upgrades.service,user@0.service,user@1000.service,watchdog-mux.service,zfs-zed.service,
+@CONN
+     28 

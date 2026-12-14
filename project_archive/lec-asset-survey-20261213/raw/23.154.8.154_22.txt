@@ -1,0 +1,151 @@
+@SEC|meta
+hostname|ember-harbor-3648
+date_utc|2026-12-13T08:27:22Z
+kernel|6.18.59-x64v3-xanmod1
+arch|x86_64
+uname_all|Linux 6.18.59-x64v3-xanmod1 x86_64 GNU/Linux
+os_name|Debian GNU/Linux
+os_version|12 (bookworm)
+os_id|debian
+os_pretty|Debian GNU/Linux 12 (bookworm)
+uptime_sec|3796646
+uptime_human|08:27:22 up 43 days, 22:37,  0 user,  load average: 0.00, 0.00, 0.00
+@SEC|virt
+virt_detect|kvm
+virt_container|none
+proc1_env_hint|0
+dockerenv|no
+hypervisor_sys|
+hv_type|
+kvm_module|0
+dev_kvm|absent
+dev_kvm_perm|
+cgroup_version|cgroup2fs
+cgroup_self|0::/user.slice/user-0.slice/session-853.scope,
+cgroup_controllers|cpuset cpu io memory hugetlb pids rdma misc dmem
+cgroup_subtree|cpu memory pids
+numa_online|0
+numa_nodes|1
+@SEC|cpu
+cpu_count_total|4
+cpu_model|QEMU Virtual CPU version 2.5+
+cpu_models_distinct|1
+cpu_vendor|GenuineIntel
+cpu_family|15
+cpu_model_num|107
+cpu_stepping|1
+cpu_mhz_sample|2394.638,
+cpu_flags|fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx pdpe1gb lm rep_good nopl xtopology cpuid tsc_known_freq pni ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c hypervisor lahf_lm abm cpuid_fault pti ssbd ibrs ibpb bmi1 avx2 bmi2 md_clear
+cpu_features_arm|
+cpu_bogomips|4789.27
+nproc|4
+affinity_allowed|	0-3
+cgroup_cpu_max|
+cgroup_cpu_max_self|
+cgroup_cpu_weight|
+cpushares|
+lscpu_summary|Architecture: x86_64;CPU(s): 4;On-line CPU(s) list: 0-3;Vendor ID: GenuineIntel;Model name: QEMU Virtual CPU version 2.5+;Thread(s) per core: 1;Core(s) per socket: 4;Socket(s): 1;BogoMIPS: 4789.27;Flags: fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx pdpe1gb lm rep_good nopl xtopology cpuid tsc_known_freq pni ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c hypervisor lahf_lm abm cpuid_fault pti ssbd ibrs ibpb bmi1 avx2 bmi2 md_clear;Hypervisor vendor: KVM;Virtualization type: full;L1d cache: 128 KiB (4 instances);L1i cache: 128 KiB (4 instances);L2 cache: 16 MiB (4 instances);L3 cache: 16 MiB (1 instance);NUMA node(s): 1;NUMA node0 CPU(s): 0-3;
+cache_l1d|32K
+cache_l1i|32K
+cache_l2|4096K
+cache_l3|16384K
+topology_sockets|1
+topology_pkg_ids|0,
+topology_core_ids|4
+topology_thread_siblings|0
+cpufreq_driver|
+cpufreq_cur|
+cpufreq_max|
+cpufreq_governor|
+psi_cpu_some|
+cpu_stat_cg|nr_throttled 0 throttled_usec 0 
+cpu_steal_pct|0.00
+cpu_idle_pct|95.50
+lscpu_model|Architecture: x86_64;Vendor ID: GenuineIntel;Model name: QEMU Virtual CPU version 2.5+;Hypervisor vendor: KVM;Virtualization type: full;
+lscpu_caches|L1d cache: 128 KiB (4 instances);L1i cache: 128 KiB (4 instances);L2 cache: 16 MiB (4 instances);L3 cache: 16 MiB (1 instance);
+kvm_host_mods|0
+dev_kvm_writable|no
+psi_supported|no
+dmi_sys_vendor|QEMU
+dmi_product|Standard PC (Q35 + ICH9, 2009)
+dmi_bios|Proxmox distribution of EDK II
+kernel_cmdline|BOOT_IMAGE=/boot/vmlinuz-6.18.59-x64v3-xanmod1 root=PARTUUID=edab4cd7-721a-4d00-a97a-a319f170948f ro console=tty0 console=ttyS0,115200 earlyprintk=ttyS0,115200 consoleblank=0
+swap_devices|/swapfile(1049596KB);
+@SEC|mem
+mem_total_kb|8060708
+mem_free_kb|5419836
+mem_available_kb|7622192
+mem_buffers_kb|73736
+mem_cached_kb|2307672
+swap_total_kb|1049596
+swap_free_kb|1049596
+hugepages_total|0
+hugepages_free|0
+hugepages_size_kb|2048
+thp_enabled|always madvise [never]
+psi_mem_some|
+@SEC|disk
+lsblk|sda 60G 1 disk QEMU HARDDISK ;sr0 4M 1 rom QEMU CD-ROM ;
+lsblk_tree|sda 60G disk ;|-sda1 59.9G part ext4 /;|-sda14 3M part ;`-sda15 124M part vfat /boot/efi;sr0 4M rom iso9660 ;
+df|/dev/sda1|ext4|59G|4.7G|52G|9%|/;efivarfs|efivarfs|256K|16K|236K|7%|/sys/firmware/efi/efivars;/dev/sda15|vfat|124M|12M|112M|10%|/boot/efi;
+mdstat|
+lvm_pv|
+lvm_vg|
+lvm_lv|
+zfs|
+btrfs|
+diskstats_raw|sda:1350104:163933179;sda1:1127768:163933178;sda14:1296:0;sda15:10400:1;
+psi_io_some|
+mount_count|27
+fs_readonly_root|0
+@SEC|net
+ifaces|enp6s19:phys:1500:down:1;erspan0:virt:1450:down:1;eth0:phys:1500:up:1;gre-deb:virt:1400:unknown:778;gre-gvps:virt:1400:unknown:778;gre-ksle6:virt:1400:unknown:778;gre0:virt:1476:down:778;gretap0:virt:1462:down:1;ip6gre0:virt:1448:down:823;ip6tnl0:virt:1452:down:769;lo:virt:65536:unknown:772;sit0:virt:1480:down:776;
+v4_addrs|lo|127.0.0.1/8;eth0|23.154.8.154/25;gre-gvps|172.31.198.1/30;gre-ksle6|172.31.198.5/30;gre-deb|172.31.209.1/30;
+v6_addrs|eth0|2602:fa7e:12::154/48;gre-deb|fd42:209:1::1/127;
+v6_default|default proto static metric 1024 pref medium;	nexthop via 2602:fa7e:12::1 dev eth0 weight 1 ;	nexthop via fe80::21c:73ff:fe51:d2ee dev eth0 weight 1 ;
+v4_default|default via 23.154.8.129 dev eth0 proto static initcwnd 32 initrwnd 32 ;
+v6_support|kernel_ipv6
+routes_count|6
+listen_ports|22,53,179,
+listen_count|6
+sock_summary|Total: 124 TCP: 12 (estab 5, closed 1, orphaned 0, timewait 1) Transport Total IP IPv6 RAW	 1 0 1 UDP	 2 2 0 TCP	 11 7 4 INET	 14 9 5 FRAG	 0 0 0 
+conn_established|5
+bgp_179|2
+iface_speed|enp6s19=,erspan0=,eth0=-1,gre-deb=,gre-gvps=,gre-ksle6=,gre0=,gretap0=,ip6gre0=,ip6tnl0=,lo=,sit0=,
+link_kinds|gre0@NONE::gre;gretap0@NONE::gretap;gre-gvps@NONE::gre;sit0@NONE::sit;gre-ksle6@NONE::gre;gre-deb@NONE::gre;
+tunnel_count|4;0;0
+@SEC|biz
+loadavg|0.00 0.00 0.00 1/122 1579672
+top_procs|%CPU %MEM RSS COMMAND; 3.0 0.1 10696 systemd; 2.8 0.1 11004 sshd; 0.6 0.0 1740 sh; 0.0 0.0 4004 qemu-ga; 0.0 0.0 0 kworker/1:2-events; 0.0 0.0 0 kworker/0:0-events; 0.0 1.8 145572 systemd-journal;
+proc_count|124
+services_running|bird.service,dbus.service,getty@tty1.service,qemu-guest-agent.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-networkd.service,systemd-resolved.service,systemd-timesyncd.service,systemd-udevd.service,unattended-upgrades.service,user@0.service,
+services_all_count|40
+failed_units|0
+timers_count|8
+cron_root|0
+cron_system|1
+docker_present|no
+docker_running|0
+docker_all|0
+docker_images|0
+podman_running|
+libvirt_vms|
+qemu_procs|1
+lxc_containers|
+zfs_arc|
+web_nginx|0
+web_apache|
+web_caddy|0
+db_mysql|
+db_pg|0
+db_redis|0
+db_mongo|0
+mq_kafka|0
+bgp_bird|
+bgp_frr|
+vpn_wireguard|0;0
+vpn_xray|
+proxy_squid|0
+panel_proc|1
+cgroup_procs_self|101
+done_collect|1

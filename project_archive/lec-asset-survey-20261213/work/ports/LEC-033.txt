@@ -1,0 +1,19 @@
+0.0.0.0:8080 | users:(("nkx-status",pid=643,fd=18)) 
+0.0.0.0:8082 | users:(("docker-proxy",pid=1895,fd=8))
+172.19.0.1:18015 | users:(("python3",pid=2042,fd=3)) 
+172.19.0.1:18016 | users:(("python3",pid=2042,fd=4)) 
+0.0.0.0:2828 | users:(("sshd",pid=702,fd=6)) 
+127.0.0.1:8025 | users:(("docker-proxy",pid=1809,fd=8))
+0.0.0.0:9090 | users:(("docker-proxy",pid=1844,fd=8))
+0.0.0.0:9093 | users:(("docker-proxy",pid=1931,fd=8))
+0.0.0.0:80 | users:(("docker-proxy",pid=1731,fd=8))
+[::]:8082 | users:(("docker-proxy",pid=1906,fd=8))
+*:52828 | users:(("1panel-core",pid=637,fd=23)) 
+[::]:2828 | users:(("sshd",pid=702,fd=7)) 
+[::]:9090 | users:(("docker-proxy",pid=1850,fd=8))
+[::]:9093 | users:(("docker-proxy",pid=1945,fd=8))
+[::]:80 | users:(("docker-proxy",pid=1768,fd=8))
+@SVC
+1panel-agent.service,1panel-core.service,containerd.service,cron.service,dbus.service,docker.service,getty@tty1.service,nkx-pve-v6fwd.service,nkx-status.service,qemu-guest-agent.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-timesyncd.service,systemd-udevd.service,user@0.service,
+@CONN
+      1 

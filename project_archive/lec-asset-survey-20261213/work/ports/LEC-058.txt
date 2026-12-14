@@ -1,0 +1,10 @@
+127.0.0.53%lo:53 | users:(("systemd-resolve",pid=328,fd=19))
+0.0.0.0:5355 | users:(("systemd-resolve",pid=328,fd=12))
+0.0.0.0:22 | users:(("sshd",pid=1337,fd=6)) 
+127.0.0.54:53 | users:(("systemd-resolve",pid=328,fd=21))
+[::]:5355 | users:(("systemd-resolve",pid=328,fd=14))
+[::]:22 | users:(("sshd",pid=1337,fd=7)) 
+@SVC
+aliyun.service,chrony.service,cron.service,dbus.service,getty@tty1.service,haveged.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-networkd.service,systemd-resolved.service,systemd-udevd.service,user@0.service,
+@CONN
+      2 

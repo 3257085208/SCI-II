@@ -1,0 +1,151 @@
+@SEC|meta
+hostname|DaFuHao
+date_utc|2026-12-13T08:27:08Z
+kernel|6.1.0-31-amd64
+arch|x86_64
+uname_all|Linux 6.1.0-31-amd64 x86_64 GNU/Linux
+os_name|Debian GNU/Linux
+os_version|12 (bookworm)
+os_id|debian
+os_pretty|Debian GNU/Linux 12 (bookworm)
+uptime_sec|4038238
+uptime_human|16:27:08 up 46 days, 17:43,  0 user,  load average: 0.11, 0.03, 0.01
+@SEC|virt
+virt_detect|kvm
+virt_container|none
+proc1_env_hint|0
+dockerenv|no
+hypervisor_sys|
+hv_type|
+kvm_module|2
+dev_kvm|present
+dev_kvm_perm|crw-rw---- root:kvm
+cgroup_version|cgroup2fs
+cgroup_self|0::/user.slice/user-0.slice/session-15648.scope,
+cgroup_controllers|cpuset cpu io memory hugetlb pids rdma misc
+cgroup_subtree|cpu memory pids
+numa_online|0
+numa_nodes|1
+@SEC|cpu
+cpu_count_total|1
+cpu_model|Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz
+cpu_models_distinct|1
+cpu_vendor|GenuineIntel
+cpu_family|6
+cpu_model_num|62
+cpu_stepping|4
+cpu_mhz_sample|2700.000,
+cpu_flags|fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq vmx ssse3 cx16 pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust smep erms xsaveopt arat umip md_clear flush_l1d arch_capabilities
+cpu_features_arm|
+cpu_bogomips|5400.00
+nproc|1
+affinity_allowed|	0
+cgroup_cpu_max|
+cgroup_cpu_max_self|
+cgroup_cpu_weight|
+cpushares|/
+lscpu_summary|Architecture: x86_64;CPU(s): 1;On-line CPU(s) list: 0;Vendor ID: GenuineIntel;Model name: Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz;Thread(s) per core: 1;Core(s) per socket: 1;Socket(s): 1;BogoMIPS: 5400.00;Flags: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology cpuid tsc_known_freq pni pclmulqdq vmx ssse3 cx16 pdcm pcid sse4_1 sse4_2 x2apic popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cpuid_fault pti ssbd ibrs ibpb stibp tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust smep erms xsaveopt arat umip md_clear flush_l1d arch_capabilities;Virtualization: VT-x;Hypervisor vendor: KVM;Virtualization type: full;L1d cache: 32 KiB (1 instance);L1i cache: 32 KiB (1 instance);L2 cache: 256 KiB (1 instance);L3 cache: 30 MiB (1 instance);NUMA node(s): 1;NUMA node0 CPU(s): 0;
+cache_l1d|32K
+cache_l1i|32K
+cache_l2|256K
+cache_l3|30720K
+topology_sockets|1
+topology_pkg_ids|0,
+topology_core_ids|1
+topology_thread_siblings|0
+cpufreq_driver|
+cpufreq_cur|
+cpufreq_max|
+cpufreq_governor|
+psi_cpu_some|some avg10=3.30 avg60=1.80 avg300=1.38 total=28774833982 
+cpu_stat_cg|nr_throttled 0 throttled_usec 0 
+cpu_steal_pct|0.00
+cpu_idle_pct|91.92
+lscpu_model|Architecture: x86_64;Vendor ID: GenuineIntel;Model name: Intel(R) Xeon(R) CPU E5-2697 v2 @ 2.70GHz;Virtualization: VT-x;Hypervisor vendor: KVM;Virtualization type: full;
+lscpu_caches|L1d cache: 32 KiB (1 instance);L1i cache: 32 KiB (1 instance);L2 cache: 256 KiB (1 instance);L3 cache: 30 MiB (1 instance);
+kvm_host_mods|1
+dev_kvm_writable|yes
+psi_supported|yes
+dmi_sys_vendor|Red Hat
+dmi_product|KVM
+dmi_bios|SeaBIOS
+kernel_cmdline|BOOT_IMAGE=/boot/vmlinuz-6.1.0-31-amd64 root=UUID=9a4a0c40-862e-45a3-8c13-e732e6e052e0 ro net.ifnames=0 biosdevname=0 quiet
+swap_devices|/swapfile(1048572KB);
+@SEC|mem
+mem_total_kb|983748
+mem_free_kb|156448
+mem_available_kb|663836
+mem_buffers_kb|78748
+mem_cached_kb|518200
+swap_total_kb|1048572
+swap_free_kb|1017904
+hugepages_total|0
+hugepages_free|0
+hugepages_size_kb|2048
+thp_enabled|[always] madvise never
+psi_mem_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=773461758 
+@SEC|disk
+lsblk|vda 14G 1 disk ;
+lsblk_tree|vda 14G disk ;`-vda1 14G part ext4 /;
+df|/dev/vda1|ext4|14G|7.2G|5.8G|56%|/;
+mdstat|
+lvm_pv|
+lvm_vg|
+lvm_lv|
+zfs|
+btrfs|
+diskstats_raw|vda:53456222:297063186;vda1:53451126:297063186;
+psi_io_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=3533137071 
+mount_count|25
+fs_readonly_root|0
+@SEC|net
+ifaces|eth0:phys:1500:up:1;lo:virt:65536:unknown:772;
+v4_addrs|lo|127.0.0.1/8;eth0|117.55.225.227/24;
+v6_addrs|eth0|2607:f130:0:184::1c56:64ed/64;eth0|2607:f130:0:184::a329:e1f7/64;eth0|2607:f130:0:184::57df:e4c8/64;
+v6_default|default via 2607:f130:0:184::1 dev eth0 metric 1024 onlink pref medium;
+v4_default|default via 117.55.225.1 dev eth0 onlink ;
+v6_support|kernel_ipv6
+routes_count|2
+listen_ports|22,25,587,12301,52828,
+listen_count|6
+sock_summary|Total: 239 TCP: 48 (estab 12, closed 27, orphaned 1, timewait 24) Transport Total IP IPv6 RAW	 0 0 0 UDP	 1 0 1 TCP	 21 14 7 INET	 22 14 8 FRAG	 0 0 0 
+conn_established|8
+bgp_179|0
+iface_speed|eth0=-1,lo=,
+link_kinds|
+tunnel_count|0;0;0
+@SEC|biz
+loadavg|0.11 0.03 0.01 1/132 2232228
+top_procs|%CPU %MEM RSS COMMAND; 3.2 1.0 10668 systemd; 1.5 1.1 11172 sshd; 1.1 0.1 1676 sh; 1.0 1.1 11312 sshd; 1.0 1.1 11164 sshd; 0.9 1.1 11224 sshd; 0.3 0.6 6376 nie-sla-agent;
+proc_count|96
+services_running|cron.service,dbus.service,fail2ban.service,getty@tty1.service,nie-sla-agent-manager.service,nie-sla-agent.service,nkx-hk01-stall-monitor.service,nkx-netconsole-collector.service,nodeget-agent.service,opendkim.service,postfix@-.service,qemu-guest-agent.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-timesyncd.service,systemd-udevd.service,user@0.service,xray.service,
+services_all_count|41
+failed_units|1
+timers_count|11
+cron_root|0
+cron_system|2
+docker_present|no
+docker_running|0
+docker_all|0
+docker_images|0
+podman_running|
+libvirt_vms|
+qemu_procs|1
+lxc_containers|
+zfs_arc|
+web_nginx|0
+web_apache|
+web_caddy|0
+db_mysql|
+db_pg|0
+db_redis|0
+db_mongo|0
+mq_kafka|0
+bgp_bird|
+bgp_frr|
+vpn_wireguard|0;0
+vpn_xray|
+proxy_squid|0
+panel_proc|1
+cgroup_procs_self|55
+done_collect|1

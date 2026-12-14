@@ -1,0 +1,151 @@
+@SEC|meta
+hostname|localhost
+date_utc|2026-12-13T08:27:14Z
+kernel|6.1.0-47-cloud-amd64
+arch|x86_64
+uname_all|Linux 6.1.0-47-cloud-amd64 x86_64 GNU/Linux
+os_name|Debian GNU/Linux
+os_version|12 (bookworm)
+os_id|debian
+os_pretty|Debian GNU/Linux 12 (bookworm)
+uptime_sec|848256
+uptime_human|16:27:14 up 9 days, 19:37,  0 user,  load average: 0.03, 0.03, 0.00
+@SEC|virt
+virt_detect|kvm
+virt_container|none
+proc1_env_hint|0
+dockerenv|no
+hypervisor_sys|
+hv_type|
+kvm_module|2
+dev_kvm|present
+dev_kvm_perm|crw-rw---- root:kvm
+cgroup_version|cgroup2fs
+cgroup_self|0::/user.slice/user-0.slice/session-263.scope,
+cgroup_controllers|cpuset cpu io memory hugetlb pids rdma misc
+cgroup_subtree|cpuset cpu io memory pids
+numa_online|0
+numa_nodes|1
+@SEC|cpu
+cpu_count_total|2
+cpu_model|AMD Ryzen 9 9950X 16-Core Processor
+cpu_models_distinct|1
+cpu_vendor|AuthenticAMD
+cpu_family|26
+cpu_model_num|68
+cpu_stepping|0
+cpu_mhz_sample|4291.928,
+cpu_flags|fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 clzero xsaveerptr wbnoinvd arat npt lbrv nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload vgif avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b overflow_recov succor fsrm avx512_vp2intersect flush_l1d arch_capabilities
+cpu_features_arm|
+cpu_bogomips|8583.85
+nproc|2
+affinity_allowed|	0-1
+cgroup_cpu_max|
+cgroup_cpu_max_self|
+cgroup_cpu_weight|
+cpushares|/user.slice
+lscpu_summary|Architecture: x86_64;CPU(s): 2;On-line CPU(s) list: 0,1;Vendor ID: AuthenticAMD;Model name: AMD Ryzen 9 9950X 16-Core Processor;Thread(s) per core: 1;Core(s) per socket: 2;Socket(s): 1;BogoMIPS: 8583.85;Flags: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 clzero xsaveerptr wbnoinvd arat npt lbrv nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload vgif avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b overflow_recov succor fsrm avx512_vp2intersect flush_l1d arch_capabilities;Virtualization: AMD-V;Hypervisor vendor: KVM;Virtualization type: full;L1d cache: 128 KiB (2 instances);L1i cache: 128 KiB (2 instances);L2 cache: 1 MiB (2 instances);L3 cache: 32 MiB (2 instances);NUMA node(s): 1;NUMA node0 CPU(s): 0,1;
+cache_l1d|64K
+cache_l1i|64K
+cache_l2|512K
+cache_l3|16384K
+topology_sockets|1
+topology_pkg_ids|0,
+topology_core_ids|2
+topology_thread_siblings|0
+cpufreq_driver|
+cpufreq_cur|
+cpufreq_max|
+cpufreq_governor|
+psi_cpu_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=632589715 
+cpu_stat_cg|nr_throttled 0 throttled_usec 0 
+cpu_steal_pct|0.00
+cpu_idle_pct|99.50
+lscpu_model|Architecture: x86_64;Vendor ID: AuthenticAMD;Model name: AMD Ryzen 9 9950X 16-Core Processor;Virtualization: AMD-V;Hypervisor vendor: KVM;Virtualization type: full;
+lscpu_caches|L1d cache: 128 KiB (2 instances);L1i cache: 128 KiB (2 instances);L2 cache: 1 MiB (2 instances);L3 cache: 32 MiB (2 instances);
+kvm_host_mods|1
+dev_kvm_writable|yes
+psi_supported|yes
+dmi_sys_vendor|QEMU
+dmi_product|Standard PC (Q35 + ICH9, 2009)
+dmi_bios|SeaBIOS
+kernel_cmdline|BOOT_IMAGE=/boot/vmlinuz-6.1.0-47-cloud-amd64 root=UUID=2ba190de-77b5-4c7b-83ad-2e82914f155d ro console=ttyS0,115200n8 console=tty0 quiet
+swap_devices|
+@SEC|mem
+mem_total_kb|2026984
+mem_free_kb|1139100
+mem_available_kb|1610080
+mem_buffers_kb|148456
+mem_cached_kb|430996
+swap_total_kb|0
+swap_free_kb|0
+hugepages_total|0
+hugepages_free|0
+hugepages_size_kb|2048
+thp_enabled|[always] madvise never
+psi_mem_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=0 
+@SEC|disk
+lsblk|sda 30G 1 disk QEMU HARDDISK ;
+lsblk_tree|sda 30G disk ;`-sda1 30G part ext4 /;
+df|/dev/sda1|ext4|30G|26G|2.5G|92%|/;
+mdstat|
+lvm_pv|
+lvm_vg|
+lvm_lv|
+zfs|
+btrfs|
+diskstats_raw|sda:679672:68691912;sda1:673384:68691912;
+psi_io_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=2163108898 
+mount_count|25
+fs_readonly_root|0
+@SEC|net
+ifaces|docker0:virt:1500:down:1;enp3s0:phys:1500:up:1;lo:virt:65536:unknown:772;
+v4_addrs|lo|127.0.0.1/8;enp3s0|92.119.167.55/24;docker0|172.17.0.1/16;
+v6_addrs|enp3s0|2a0f:9400:6102:23::55/64;
+v6_default|default via 2a0f:9400:6102::1 dev enp3s0 metric 1024 onlink pref medium;
+v4_default|default via 92.119.167.1 dev enp3s0 onlink ;
+v6_support|kernel_ipv6
+routes_count|3
+listen_ports|80,443,2019,2828,8080,41531,
+listen_count|7
+sock_summary|Total: 139 TCP: 29 (estab 7, closed 15, orphaned 0, timewait 15) Transport Total IP IPv6 RAW	 0 0 0 UDP	 5 2 3 TCP	 14 9 5 INET	 19 11 8 FRAG	 0 0 0 
+conn_established|3
+bgp_179|0
+iface_speed|docker0=-1,enp3s0=-1,lo=,
+link_kinds|docker0::bridge;
+tunnel_count|0;0;0
+@SEC|biz
+loadavg|0.03 0.03 0.00 1/135 623816
+top_procs|%CPU %MEM RSS COMMAND; 0.6 0.0 1676 sh; 0.4 0.5 10616 systemd; 0.2 0.5 11396 sshd; 0.2 0.3 6736 nie-sla-agent; 0.2 1.4 30016 python3; 0.1 0.5 11484 nodeget-agent; 0.0 0.2 4348 qemu-ga;
+proc_count|90
+services_running|avahi-daemon.service,caddy.service,containerd.service,cron.service,dbus.service,docker.service,getty@tty1.service,nie-sla-agent-manager.service,nie-sla-agent.service,nodeget-agent.service,qemu-guest-agent.service,serial-getty@ttyS0.service,shock-restock-bot.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,xuexitong-web.service,
+services_all_count|38
+failed_units|0
+timers_count|8
+cron_root|0
+cron_system|1
+docker_present|yes
+docker_running|0
+docker_all|0
+docker_images|0
+podman_running|
+libvirt_vms|
+qemu_procs|1
+lxc_containers|
+zfs_arc|
+web_nginx|0
+web_apache|
+web_caddy|1
+db_mysql|
+db_pg|0
+db_redis|0
+db_mongo|0
+mq_kafka|0
+bgp_bird|
+bgp_frr|
+vpn_wireguard|0;0
+vpn_xray|
+proxy_squid|0
+panel_proc|3
+cgroup_procs_self|61
+done_collect|1

@@ -1,0 +1,151 @@
+@SEC|meta
+hostname|lec-bero-1
+date_utc|2026-12-13T08:27:18Z
+kernel|7.0.14-24-pve
+arch|x86_64
+uname_all|Linux 7.0.14-24-pve x86_64 GNU/Linux
+os_name|Debian GNU/Linux
+os_version|13 (trixie)
+os_id|debian
+os_pretty|Debian GNU/Linux 13 (trixie)
+uptime_sec|4734191
+uptime_human|16:27:18 up 54 days, 19:03,  6 users,  load average: 0.19, 0.17, 0.22
+@SEC|virt
+virt_detect|kvm
+virt_container|none
+proc1_env_hint|0
+dockerenv|no
+hypervisor_sys|
+hv_type|
+kvm_module|2
+dev_kvm|present
+dev_kvm_perm|crw-rw---- root:kvm
+cgroup_version|cgroup2fs
+cgroup_self|0::/user.slice/user-0.slice/session-28664.scope,
+cgroup_controllers|cpuset cpu io memory hugetlb pids rdma misc dmem
+cgroup_subtree|cpuset cpu io memory pids
+numa_online|0
+numa_nodes|1
+@SEC|cpu
+cpu_count_total|4
+cpu_model|AMD EPYC 9575F 64-Core Processor
+cpu_models_distinct|1
+cpu_vendor|AuthenticAMD
+cpu_family|26
+cpu_model_num|2
+cpu_stepping|1
+cpu_mhz_sample|3299.998,
+cpu_flags|fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx_vnni avx512_bf16 clzero xsaveerptr wbnoinvd arat npt lbrv nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload vgif vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid movdiri movdir64b overflow_recov succor fsrm avx512_vp2intersect flush_l1d
+cpu_features_arm|
+cpu_bogomips|6599.99
+nproc|4
+affinity_allowed|	0-3
+cgroup_cpu_max|
+cgroup_cpu_max_self|
+cgroup_cpu_weight|
+cpushares|
+lscpu_summary|Architecture: x86_64;CPU(s): 4;On-line CPU(s) list: 0-3;Vendor ID: AuthenticAMD;Model name: AMD EPYC 9575F 64-Core Processor;Thread(s) per core: 1;Core(s) per socket: 4;Socket(s): 1;BogoMIPS: 6599.99;Flags: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves user_shstk avx_vnni avx512_bf16 clzero xsaveerptr wbnoinvd arat npt lbrv nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload vgif vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid movdiri movdir64b overflow_recov succor fsrm avx512_vp2intersect flush_l1d;Virtualization: AMD-V;Hypervisor vendor: KVM;Virtualization type: full;L1d cache: 256 KiB (4 instances);L1i cache: 256 KiB (4 instances);L2 cache: 2 MiB (4 instances);L3 cache: 64 MiB (4 instances);NUMA node(s): 1;NUMA node0 CPU(s): 0-3;
+cache_l1d|64K
+cache_l1i|64K
+cache_l2|512K
+cache_l3|16384K
+topology_sockets|1
+topology_pkg_ids|0,
+topology_core_ids|4
+topology_thread_siblings|0
+cpufreq_driver|
+cpufreq_cur|
+cpufreq_max|
+cpufreq_governor|
+psi_cpu_some|some avg10=0.00 avg60=0.00 avg300=0.05 total=8299864449 
+cpu_stat_cg|nr_throttled 0 throttled_usec 0 
+cpu_steal_pct|1.97
+cpu_idle_pct|97.54
+lscpu_model|Architecture: x86_64;Vendor ID: AuthenticAMD;Model name: AMD EPYC 9575F 64-Core Processor;Virtualization: AMD-V;Hypervisor vendor: KVM;Virtualization type: full;
+lscpu_caches|L1d cache: 256 KiB (4 instances);L1i cache: 256 KiB (4 instances);L2 cache: 2 MiB (4 instances);L3 cache: 64 MiB (4 instances);
+kvm_host_mods|1
+dev_kvm_writable|yes
+psi_supported|yes
+dmi_sys_vendor|QEMU
+dmi_product|Standard PC (i440FX + PIIX, 1996)
+dmi_bios|SeaBIOS
+kernel_cmdline|BOOT_IMAGE=/boot/vmlinuz-7.0.14-24-pve root=UUID=312d67ca-e723-4435-bd95-d78f46b7d99e ro console=ttyS0,115200n8 console=tty0 panic=30 quiet
+swap_devices|
+@SEC|mem
+mem_total_kb|20478664
+mem_free_kb|7342004
+mem_available_kb|18573680
+mem_buffers_kb|1046312
+mem_cached_kb|10183744
+swap_total_kb|0
+swap_free_kb|0
+hugepages_total|0
+hugepages_free|0
+hugepages_size_kb|2048
+thp_enabled|always [madvise] never
+psi_mem_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=105460529 
+@SEC|disk
+lsblk|loop0 5G 0 loop ;sda 200G 0 disk QEMU HARDDISK ;sr0 1024M 0 rom QEMU DVD-ROM ata;sr1 4M 1 rom QEMU DVD-ROM ata;nbd0 0B 0 disk ;nbd1 0B 0 disk ;nbd2 0B 0 disk ;nbd3 0B 0 disk ;nbd4 0B 0 disk ;nbd5 0B 0 disk ;nbd6 0B 0 disk ;nbd7 0B 0 disk ;nbd8 0B 0 disk ;nbd9 0B 0 disk ;nbd10 0B 0 disk ;nbd11 0B 0 disk ;nbd12 0B 0 disk ;nbd13 0B 0 disk ;nbd14 0B 0 disk ;nbd15 0B 0 disk ;
+lsblk_tree|loop0 5G loop udf /mnt/winiso;sda 200G disk ;`-sda1 200G part ext4 /;sr0 1024M rom ;sr1 4M rom iso9660 ;nbd0 0B disk ;nbd1 0B disk ;nbd2 0B disk ;nbd3 0B disk ;nbd4 0B disk ;nbd5 0B disk ;nbd6 0B disk ;nbd7 0B disk ;nbd8 0B disk ;nbd9 0B disk ;nbd10 0B disk ;nbd11 0B disk ;nbd12 0B disk ;nbd13 0B disk ;nbd14 0B disk ;nbd15 0B disk ;
+df|/dev/sda1|ext4|196G|89G|98G|48%|/;/dev/fuse|fuse|128M|16K|128M|1%|/etc/pve;/dev/loop0|udf|5.1G|5.1G|0|100%|/mnt/winiso;
+mdstat|
+lvm_pv|
+lvm_vg|
+lvm_lv|
+zfs|
+btrfs|
+diskstats_raw|sda:129371475:2415679995;sda1:129362011:2415679995;
+psi_io_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=11523819718 
+mount_count|30
+fs_readonly_root|0
+@SEC|net
+ifaces|bonding_masters:virt:::;ens18:phys:1500:up:1;lo:virt:65536:unknown:772;vmbr1:virt:1500:down:1;
+v4_addrs|lo|127.0.0.1/8;ens18|45.82.120.52/24;vmbr1|10.82.120.1/24;
+v6_addrs|ens18|2a0e:6a80:3:67f::/64;vmbr1|fd82:120:52::1/64;
+v6_default|default via fe80::1 dev ens18 proto kernel metric 1024 onlink pref medium;
+v4_default|default via 45.82.120.1 dev ens18 proto kernel onlink ;
+v6_support|kernel_ipv6
+routes_count|3
+listen_ports|25,85,111,443,2828,3128,8006,8898,19080,
+listen_count|13
+sock_summary|Total: 294 TCP: 24 (estab 7, closed 3, orphaned 0, timewait 3) Transport Total IP IPv6 RAW	 0 0 0 UDP	 4 2 2 TCP	 21 15 6 INET	 25 17 8 FRAG	 0 0 0 
+conn_established|7
+bgp_179|0
+iface_speed|ens18=-1,lo=,vmbr1=-1,
+link_kinds|vmbr1::bridge;
+tunnel_count|0;0;0
+@SEC|biz
+loadavg|0.17 0.17 0.22 3/231 832361
+top_procs|%CPU %MEM RSS COMMAND; 100 0.0 956 sh; 2.6 0.0 1980 sh; 0.4 0.0 11380 sshd-session; 0.4 0.0 7616 sshd-session; 0.2 0.5 113928 pve-firewall; 0.2 0.6 124844 pvestatd; 0.1 0.3 77580 fail2ban-server;
+proc_count|198
+services_running|chrony.service,cron.service,dbus.service,fail2ban.service,getty@tty1.service,lxc-monitord.service,lxcfs.service,nfs-blkmap.service,nginx.service,postfix.service,proxmox-firewall.service,pve-cluster.service,pve-firewall.service,pve-ha-crm.service,pve-ha-lrm.service,pve-lxc-syscalld.service,pvedaemon.service,pvefw-logger.service,pveproxy.service,pvescheduler.service,pvestatd.service,qemu-guest-agent.service,qmeventd.service,rpcbind.service,rrdcached.service,serial-getty@ttyS0.service,spiceproxy.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,watchdog-mux.service,zfs-zed.service,
+services_all_count|72
+failed_units|0
+timers_count|9
+cron_root|0
+cron_system|3
+docker_present|no
+docker_running|0
+docker_all|0
+docker_images|0
+podman_running|
+libvirt_vms|
+qemu_procs|1
+lxc_containers|0
+zfs_arc|yes
+web_nginx|6
+web_apache|
+web_caddy|0
+db_mysql|
+db_pg|0
+db_redis|0
+db_mongo|0
+mq_kafka|0
+bgp_bird|
+bgp_frr|
+vpn_wireguard|0;0
+vpn_xray|
+proxy_squid|0
+panel_proc|7
+cgroup_procs_self|131
+done_collect|1

@@ -1,0 +1,151 @@
+@SEC|meta
+hostname|localhost
+date_utc|2026-12-13T08:26:08Z
+kernel|6.1.0-47-arm64
+arch|aarch64
+uname_all|Linux 6.1.0-47-arm64 aarch64 GNU/Linux
+os_name|Debian GNU/Linux
+os_version|12 (bookworm)
+os_id|debian
+os_pretty|Debian GNU/Linux 12 (bookworm)
+uptime_sec|14301575
+uptime_human|16:26:08 up 165 days, 12:39,  0 user,  load average: 0.00, 0.00, 0.00
+@SEC|virt
+virt_detect|kvm
+virt_container|none
+proc1_env_hint|0
+dockerenv|no
+hypervisor_sys|
+hv_type|
+kvm_module|0
+dev_kvm|absent
+dev_kvm_perm|
+cgroup_version|cgroup2fs
+cgroup_self|0::/user.slice/user-0.slice/session-4381.scope,
+cgroup_controllers|cpuset cpu io memory hugetlb pids rdma misc
+cgroup_subtree|cpu memory pids
+numa_online|0
+numa_nodes|1
+@SEC|cpu
+cpu_count_total|1
+cpu_model|
+cpu_models_distinct|0
+cpu_vendor|
+cpu_family|
+cpu_model_num|
+cpu_stepping|
+cpu_mhz_sample|
+cpu_flags|
+cpu_features_arm|fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp
+cpu_bogomips|
+nproc|1
+affinity_allowed|	0
+cgroup_cpu_max|
+cgroup_cpu_max_self|
+cgroup_cpu_weight|
+cpushares|/
+lscpu_summary|Architecture: aarch64;CPU(s): 1;On-line CPU(s) list: 0;Vendor ID: ARM;Model name: Neoverse-N1;Thread(s) per core: 1;Core(s) per socket: 1;Socket(s): 1;BogoMIPS: 50.00;Flags: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp;NUMA node(s): 1;NUMA node0 CPU(s): 0;
+cache_l1d|
+cache_l1i|
+cache_l2|
+cache_l3|
+topology_sockets|1
+topology_pkg_ids|36,
+topology_core_ids|1
+topology_thread_siblings|0
+cpufreq_driver|
+cpufreq_cur|
+cpufreq_max|
+cpufreq_governor|
+psi_cpu_some|some avg10=0.36 avg60=0.06 avg300=0.04 total=53590260242 
+cpu_stat_cg|nr_throttled 0 throttled_usec 0 
+cpu_steal_pct|0.00
+cpu_idle_pct|99.00
+lscpu_model|Architecture: aarch64;Vendor ID: ARM;Model name: Neoverse-N1;
+lscpu_caches|
+kvm_host_mods|0
+dev_kvm_writable|no
+psi_supported|yes
+dmi_sys_vendor|QEMU
+dmi_product|KVM Virtual Machine
+dmi_bios|EFI Development Kit II / OVMF
+kernel_cmdline|BOOT_IMAGE=/boot/vmlinuz-6.1.0-47-arm64 root=UUID=6a927a71-0b1f-45fe-ac5e-38d0ad56ea7a ro console=ttyAMA0,115200n8 console=tty0 quiet
+swap_devices|
+@SEC|mem
+mem_total_kb|6070504
+mem_free_kb|199132
+mem_available_kb|5707052
+mem_buffers_kb|310200
+mem_cached_kb|5082536
+swap_total_kb|0
+swap_free_kb|0
+hugepages_total|0
+hugepages_free|0
+hugepages_size_kb|2048
+thp_enabled|[always] madvise never
+psi_mem_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=5490249 
+@SEC|disk
+lsblk|sda 46.6G 1 disk BlockVolume ;
+lsblk_tree|sda 46.6G disk ;|-sda1 100M part vfat /boot/efi;`-sda2 46.5G part ext4 /;
+df|/dev/sda2|ext4|46G|20G|24G|45%|/;/dev/sda1|vfat|100M|13M|88M|13%|/boot/efi;
+mdstat|
+lvm_pv|
+lvm_vg|
+lvm_lv|
+zfs|
+btrfs|
+diskstats_raw|sda:1176083569:4213743711;sda1:4785:1;sda2:1176072320:4213743710;
+psi_io_some|some avg10=0.00 avg60=0.00 avg300=0.00 total=15467563907 
+mount_count|27
+fs_readonly_root|0
+@SEC|net
+ifaces|enp0s6:phys:9000:up:1;lo:virt:65536:unknown:772;
+v4_addrs|lo|127.0.0.1/8;enp0s6|10.0.234.235/16;
+v6_addrs|enp0s6|2603:c02c:4d03:7e00:0:350c:b014:ffc9/128;
+v6_default|default via fe80::200:17ff:fe2c:a0f8 dev enp0s6 proto ra metric 1024 expires 8935sec hoplimit 64 pref medium;
+v4_default|default via 10.0.0.1 dev enp0s6 ;
+v6_support|kernel_ipv6
+routes_count|3
+listen_ports|2828,
+listen_count|2
+sock_summary|Total: 79 TCP: 24 (estab 7, closed 15, orphaned 0, timewait 15) Transport Total IP IPv6 RAW	 0 0 0 UDP	 2 1 1 TCP	 9 6 3 INET	 11 7 4 FRAG	 0 0 0 
+conn_established|4
+bgp_179|0
+iface_speed|enp0s6=-1,lo=,
+link_kinds|
+tunnel_count|0;0;0
+@SEC|biz
+loadavg|0.00 0.00 0.00 1/138 889080
+top_procs|%CPU %MEM RSS COMMAND; 0.9 0.1 9888 systemd; 0.6 0.0 1424 sh; 0.5 0.1 10316 sshd; 0.1 0.1 6444 nie-sla-agent; 0.1 0.3 18288 systemd; 0.0 0.0 0 kworker/0:0-cgroup_release; 0.0 0.0 0 kworker/0:2-events;
+proc_count|123
+services_running|cron.service,dbus.service,getty@tty1.service,nie-sla-agent-manager.service,nie-sla-agent.service,serial-getty@ttyAMA0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,
+services_all_count|1120
+failed_units|1091
+timers_count|8
+cron_root|0
+cron_system|1
+docker_present|no
+docker_running|0
+docker_all|0
+docker_images|0
+podman_running|
+libvirt_vms|
+qemu_procs|0
+lxc_containers|
+zfs_arc|
+web_nginx|0
+web_apache|
+web_caddy|0
+db_mysql|
+db_pg|0
+db_redis|0
+db_mongo|0
+mq_kafka|0
+bgp_bird|
+bgp_frr|
+vpn_wireguard|0;0
+vpn_xray|
+proxy_squid|0
+panel_proc|1
+cgroup_procs_self|100
+done_collect|1

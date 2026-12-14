@@ -1,0 +1,24 @@
+0.0.0.0:443 | users:(("openresty",pid=3110551,fd=17),("openresty",pid=3110550,fd=17),("openresty",pid=1317121,fd=17))
+0.0.0.0:80 | users:(("openresty",pid=3110551,fd=16),("openresty",pid=3110550,fd=16),("openresty",pid=1317121,fd=16))
+0.0.0.0:6365 | users:(("docker-proxy",pid=1315848,fd=7)) 
+0.0.0.0:6366 | users:(("docker-proxy",pid=1316139,fd=7)) 
+127.0.0.1:6379 | users:(("docker-proxy",pid=1317459,fd=7)) 
+127.0.0.1:9000 | users:(("docker-proxy",pid=1316944,fd=7)) 
+127.0.0.1:9001 | users:(("docker-proxy",pid=1316453,fd=7)) 
+0.0.0.0:2828 | users:(("sshd",pid=646,fd=3)) 
+0.0.0.0:3005 | users:(("docker-proxy",pid=1315358,fd=7)) 
+0.0.0.0:9119 | users:(("hermes",pid=1315719,fd=11)) 
+0.0.0.0:3306 | users:(("docker-proxy",pid=1316693,fd=7)) 
+0.0.0.0:52828 | users:(("1panel-core",pid=1317749,fd=22)) 
+[::]:443 | users:(("openresty",pid=3110551,fd=19),("openresty",pid=3110550,fd=19),("openresty",pid=1317121,fd=19))
+[::]:80 | users:(("openresty",pid=3110551,fd=18),("openresty",pid=3110550,fd=18),("openresty",pid=1317121,fd=18))
+[::]:6365 | users:(("docker-proxy",pid=1315853,fd=7)) 
+[::]:6366 | users:(("docker-proxy",pid=1316147,fd=7)) 
+[::]:2828 | users:(("sshd",pid=646,fd=4)) 
+[::]:3005 | users:(("docker-proxy",pid=1315363,fd=7)) 
+*:9527 | users:(("r_client",pid=1318839,fd=13)) 
+[::]:3306 | users:(("docker-proxy",pid=1316699,fd=7)) 
+@SVC
+1panel-agent.service,1panel-core.service,containerd.service,cron.service,dbus.service,docker.service,fail2ban.service,getty@tty1.service,nie-sla-agent-manager.service,nie-sla-agent.service,nodeget-agent.service,php7.3-fpm.service,qemu-guest-agent.service,rbot.service,rsyslog.service,serial-getty@ttyS0.service,ssh.service,systemd-journald.service,systemd-logind.service,systemd-udevd.service,user@0.service,
+@CONN
+     13 
