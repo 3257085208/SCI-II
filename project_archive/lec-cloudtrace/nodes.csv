@@ -1,0 +1,13 @@
+﻿节点ID,分组,角色,采集实现,架构,内核,vCPU,执行器时钟,cgroup,备注
+LEC-005,采集主组(x86-64),可控实验（2c/1.9G，/dev/kvm 可写）,perl-lite-5.036000,x86_64,6.18.37-x64v3-xanmod1,2,10ms jiffies,v2,无PSI
+LEC-038,采集主组(x86-64),泛化验证（1c/1.9G，/dev/kvm 可写）,perl-lite-5.036000,x86_64,6.1.0-42-cloud-amd64,1,10ms jiffies,v2,
+LEC-039,采集主组(x86-64),泛化验证（1c/0.46G 极小内存）,python-3.11.2,x86_64,6.1.0-50-cloud-amd64,1,ns CLOCK_THREAD_CPUTIME,v2,
+LEC-045,采集主组(x86-64),备用（1c/0.9G/120G 大盘）,python-3.13.5,x86_64,6.12.117+deb13-cloud-amd64,1,ns CLOCK_THREAD_CPUTIME,v2,
+LEC-056,采集主组(x86-64),核心开发（4c/19.5G，PVE 待命宿主）,python-3.13.5,x86_64,7.0.14-24-pve,4,ns CLOCK_THREAD_CPUTIME,v2,
+LEC-058,采集主组(x86-64),可控实验（2c/1.7G）,python-3.13.5,x86_64,6.12.105+deb13-amd64,2,ns CLOCK_THREAD_CPUTIME,v2,
+LEC-065,采集主组(x86-64),最小化对照（2c/0.4G Alpine）,python-3.12.14,x86_64,6.18.52-0-virt,2,ns CLOCK_THREAD_CPUTIME,v1,无PSI; cgroup v1
+LEC-069,采集主组(x86-64),可控实验（2c/1.9G）,python-3.13.5,x86_64,6.12.107+deb13-amd64,2,ns CLOCK_THREAD_CPUTIME,v2,
+LEC-018,独立验证组(ARM64),异构对照 / 验证（ARM64 1c/5.8G）,python-3.11.2,aarch64,6.1.0-47-arm64,1,ns CLOCK_THREAD_CPUTIME,v2,
+LEC-021,独立验证组(ARM64),异构对照 / 验证（ARM64 1c/5.8G）,perl-lite-5.036000,aarch64,6.1.0-47-arm64,1,10ms jiffies,v2,
+LEC-070,独立验证组(ARM64),异构对照 / 验证（ARM64 1c/5.8G）,perl-lite-5.036000,aarch64,6.1.0-47-arm64,1,10ms jiffies,v2,
+LEC-073,独立验证组(ARM64),异构对照 / 验证（ARM64 1c/5.8G）,perl-lite-5.036000,aarch64,6.1.0-47-arm64,1,10ms jiffies,v2,

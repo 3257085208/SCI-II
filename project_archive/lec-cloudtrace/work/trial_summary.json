@@ -1,0 +1,55 @@
+{
+ "started_utc": "2026-12-13T09:46:14Z",
+ "duration_s": 600,
+ "nodes": {
+  "LEC-005": {
+   "status": "5975 /tmp/lec-ct/trace.jsonl\n{\"node\":\"LEC-005\",\"samples\":5955,\"probes\":8,\"elapsed_s\":600.0,\"out\":\"/tmp/lec-ct/trace.jsonl\",\"bytes\":3152680}",
+   "bytes": 3152680
+  },
+  "LEC-018": {
+   "status": "6059 /tmp/lec-ct/trace.jsonl\n{\"node\": \"LEC-018\", \"samples\": 5999, \"probes\": 58, \"elapsed_s\": 600.0, \"cpu_duty\": 0.003711, \"out\": \"/tmp/lec-ct/trace.jsonl\", \"bytes\": 4990401}",
+   "bytes": 4990401
+  },
+  "LEC-021": {
+   "status": "5994 /tmp/lec-ct/trace.jsonl\n{\"node\":\"LEC-021\",\"samples\":5978,\"probes\":7,\"elapsed_s\":600.0,\"out\":\"/tmp/lec-ct/trace.jsonl\",\"bytes\":3872381}",
+   "bytes": 3872381
+  },
+  "LEC-038": {
+   "status": "5991 /tmp/lec-ct/trace.jsonl\n{\"node\":\"LEC-038\",\"samples\":5973,\"probes\":8,\"elapsed_s\":600.0,\"out\":\"/tmp/lec-ct/trace.jsonl\",\"bytes\":3838325}",
+   "bytes": 3838325
+  },
+  "LEC-039": {
+   "status": "6057 /tmp/lec-ct/trace.jsonl\n{\"node\": \"LEC-039\", \"samples\": 5993, \"probes\": 57, \"elapsed_s\": 600.07, \"cpu_duty\": 0.012984, \"out\": \"/tmp/lec-ct/trace.jsonl\", \"bytes\": 5006484}",
+   "bytes": 5006484
+  },
+  "LEC-045": {
+   "status": "6056 /tmp/lec-ct/trace.jsonl\n{\"node\": \"LEC-045\", \"samples\": 5993, \"probes\": 59, \"elapsed_s\": 600.05, \"cpu_duty\": 0.005066, \"out\": \"/tmp/lec-ct/trace.jsonl\", \"bytes\": 4938190}",
+   "bytes": 4938190
+  },
+  "LEC-056": {
+   "status": "6062 /tmp/lec-ct/trace.jsonl\n{\"node\": \"LEC-056\", \"samples\": 5999, \"probes\": 61, \"elapsed_s\": 600.0, \"cpu_duty\": 0.002616, \"out\": \"/tmp/lec-ct/trace.jsonl\", \"bytes\": 5003384}",
+   "bytes": 5003384
+  },
+  "LEC-058": {
+   "status": "6062 /tmp/lec-ct/trace.jsonl\n{\"node\": \"LEC-058\", \"samples\": 5999, \"probes\": 61, \"elapsed_s\": 600.0, \"cpu_duty\": 0.006298, \"out\": \"/tmp/lec-ct/trace.jsonl\", \"bytes\": 4904557}",
+   "bytes": 4904557
+  },
+  "LEC-065": {
+   "status": "6060 /tmp/lec-ct/trace.jsonl\n{\"node\": \"LEC-065\", \"samples\": 5999, \"probes\": 59, \"elapsed_s\": 600.0, \"cpu_duty\": 0.006627, \"out\": \"/tmp/lec-ct/trace.jsonl\", \"bytes\": 3958449}",
+   "bytes": 3958449
+  },
+  "LEC-069": {
+   "status": "6059 /tmp/lec-ct/trace.jsonl\n{\"node\": \"LEC-069\", \"samples\": 5999, \"probes\": 58, \"elapsed_s\": 600.0, \"cpu_duty\": 0.004616, \"out\": \"/tmp/lec-ct/trace.jsonl\", \"bytes\": 4890655}",
+   "bytes": 4890655
+  },
+  "LEC-070": {
+   "status": "5994 /tmp/lec-ct/trace.jsonl\n{\"node\":\"LEC-070\",\"samples\":5978,\"probes\":7,\"elapsed_s\":600.0,\"out\":\"/tmp/lec-ct/trace.jsonl\",\"bytes\":3877842}",
+   "bytes": 3877842
+  },
+  "LEC-073": {
+   "status": "5995 /tmp/lec-ct/trace.jsonl\n{\"node\":\"LEC-073\",\"samples\":5979,\"probes\":7,\"elapsed_s\":600.0,\"out\":\"/tmp/lec-ct/trace.jsonl\",\"bytes\":3866392}",
+   "bytes": 3866392
+  }
+ },
+ "finished_utc": "2026-12-13T09:59:05Z"
+}

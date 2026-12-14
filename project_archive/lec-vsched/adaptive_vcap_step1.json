@@ -1,0 +1,362 @@
+[
+ {
+  "mae": 0.0,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.0235,
+  "n_samples": 20,
+  "trace": "stable",
+  "policy": "A_original_vcap"
+ },
+ {
+  "mae": 0.0,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.199,
+  "n_samples": 199,
+  "trace": "stable",
+  "policy": "B_fixed_fast"
+ },
+ {
+  "mae": 0.0,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.095,
+  "n_samples": 19,
+  "trace": "stable",
+  "policy": "C_random_same_budget"
+ },
+ {
+  "mae": NaN,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.0,
+  "n_samples": 0,
+  "trace": "stable",
+  "policy": "D_passive_triggered"
+ },
+ {
+  "mae": 0.0037,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.0235,
+  "n_samples": 20,
+  "trace": "dip100",
+  "policy": "A_original_vcap"
+ },
+ {
+  "mae": 0.0056,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.199,
+  "n_samples": 199,
+  "trace": "dip100",
+  "policy": "B_fixed_fast"
+ },
+ {
+  "mae": 0.0039,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.095,
+  "n_samples": 19,
+  "trace": "dip100",
+  "policy": "C_random_same_budget"
+ },
+ {
+  "mae": NaN,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.0,
+  "n_samples": 0,
+  "trace": "dip100",
+  "policy": "D_passive_triggered"
+ },
+ {
+  "mae": 0.0075,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.0235,
+  "n_samples": 20,
+  "trace": "dip200",
+  "policy": "A_original_vcap"
+ },
+ {
+  "mae": 0.0105,
+  "det_rate": 1.0,
+  "det_lat_ms": 134.0,
+  "probe_duty": 0.199,
+  "n_samples": 199,
+  "trace": "dip200",
+  "policy": "B_fixed_fast"
+ },
+ {
+  "mae": 0.0078,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.095,
+  "n_samples": 19,
+  "trace": "dip200",
+  "policy": "C_random_same_budget"
+ },
+ {
+  "mae": NaN,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.0,
+  "n_samples": 0,
+  "trace": "dip200",
+  "policy": "D_passive_triggered"
+ },
+ {
+  "mae": 0.0475,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.0235,
+  "n_samples": 20,
+  "trace": "dip500",
+  "policy": "A_original_vcap"
+ },
+ {
+  "mae": 0.016,
+  "det_rate": 1.0,
+  "det_lat_ms": 121.0,
+  "probe_duty": 0.199,
+  "n_samples": 199,
+  "trace": "dip500",
+  "policy": "B_fixed_fast"
+ },
+ {
+  "mae": 0.0637,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.095,
+  "n_samples": 19,
+  "trace": "dip500",
+  "policy": "C_random_same_budget"
+ },
+ {
+  "mae": 0.7645,
+  "det_rate": 1.0,
+  "det_lat_ms": 121.0,
+  "probe_duty": 0.005,
+  "n_samples": 1,
+  "trace": "dip500",
+  "policy": "D_passive_triggered"
+ },
+ {
+  "mae": 0.5393,
+  "det_rate": 1.0,
+  "det_lat_ms": 0.0,
+  "probe_duty": 0.028,
+  "n_samples": 20,
+  "trace": "periodic1s",
+  "policy": "A_original_vcap"
+ },
+ {
+  "mae": 0.1593,
+  "det_rate": 1.0,
+  "det_lat_ms": 100.0,
+  "probe_duty": 0.199,
+  "n_samples": 199,
+  "trace": "periodic1s",
+  "policy": "B_fixed_fast"
+ },
+ {
+  "mae": 0.1658,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.095,
+  "n_samples": 19,
+  "trace": "periodic1s",
+  "policy": "C_random_same_budget"
+ },
+ {
+  "mae": 0.65,
+  "det_rate": 0.056,
+  "det_lat_ms": 0.0,
+  "probe_duty": 0.005,
+  "n_samples": 1,
+  "trace": "periodic1s",
+  "policy": "D_passive_triggered"
+ },
+ {
+  "mae": 0.321,
+  "det_rate": 1.0,
+  "det_lat_ms": 0.0,
+  "probe_duty": 0.028,
+  "n_samples": 20,
+  "trace": "periodic2s",
+  "policy": "A_original_vcap"
+ },
+ {
+  "mae": 0.1054,
+  "det_rate": 1.0,
+  "det_lat_ms": 100.0,
+  "probe_duty": 0.199,
+  "n_samples": 199,
+  "trace": "periodic2s",
+  "policy": "B_fixed_fast"
+ },
+ {
+  "mae": 0.1456,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.095,
+  "n_samples": 19,
+  "trace": "periodic2s",
+  "policy": "C_random_same_budget"
+ },
+ {
+  "mae": 0.6875,
+  "det_rate": 1.0,
+  "det_lat_ms": 0.0,
+  "probe_duty": 0.045,
+  "n_samples": 9,
+  "trace": "periodic2s",
+  "policy": "D_passive_triggered"
+ },
+ {
+  "mae": 0.1983,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.0235,
+  "n_samples": 20,
+  "trace": "random",
+  "policy": "A_original_vcap"
+ },
+ {
+  "mae": 0.1664,
+  "det_rate": 1.0,
+  "det_lat_ms": 287.4,
+  "probe_duty": 0.199,
+  "n_samples": 199,
+  "trace": "random",
+  "policy": "B_fixed_fast"
+ },
+ {
+  "mae": 0.3272,
+  "det_rate": 0.562,
+  "det_lat_ms": 897.7,
+  "probe_duty": 0.095,
+  "n_samples": 19,
+  "trace": "random",
+  "policy": "C_random_same_budget"
+ },
+ {
+  "mae": 0.5263,
+  "det_rate": 0.438,
+  "det_lat_ms": 902.1,
+  "probe_duty": 0.015,
+  "n_samples": 3,
+  "trace": "random",
+  "policy": "D_passive_triggered"
+ },
+ {
+  "mae": 0.2656,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.028,
+  "n_samples": 20,
+  "trace": "slow",
+  "policy": "A_original_vcap"
+ },
+ {
+  "mae": 0.1048,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.199,
+  "n_samples": 199,
+  "trace": "slow",
+  "policy": "B_fixed_fast"
+ },
+ {
+  "mae": 0.3084,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.095,
+  "n_samples": 19,
+  "trace": "slow",
+  "policy": "C_random_same_budget"
+ },
+ {
+  "mae": 0.2782,
+  "det_rate": 0.0,
+  "det_lat_ms": null,
+  "probe_duty": 0.03,
+  "n_samples": 6,
+  "trace": "slow",
+  "policy": "D_passive_triggered"
+ },
+ {
+  "trace": "stable",
+  "policy": "E_oracle_full",
+  "mae": 0.0,
+  "det_rate": 1.0,
+  "det_lat_ms": 0.0,
+  "probe_duty": 1.0,
+  "n_samples": 20000
+ },
+ {
+  "trace": "dip100",
+  "policy": "E_oracle_full",
+  "mae": 0.0,
+  "det_rate": 1.0,
+  "det_lat_ms": 0.0,
+  "probe_duty": 1.0,
+  "n_samples": 20000
+ },
+ {
+  "trace": "dip200",
+  "policy": "E_oracle_full",
+  "mae": 0.0,
+  "det_rate": 1.0,
+  "det_lat_ms": 0.0,
+  "probe_duty": 1.0,
+  "n_samples": 20000
+ },
+ {
+  "trace": "dip500",
+  "policy": "E_oracle_full",
+  "mae": 0.0,
+  "det_rate": 1.0,
+  "det_lat_ms": 0.0,
+  "probe_duty": 1.0,
+  "n_samples": 20000
+ },
+ {
+  "trace": "periodic1s",
+  "policy": "E_oracle_full",
+  "mae": 0.0,
+  "det_rate": 1.0,
+  "det_lat_ms": 0.0,
+  "probe_duty": 1.0,
+  "n_samples": 20000
+ },
+ {
+  "trace": "periodic2s",
+  "policy": "E_oracle_full",
+  "mae": 0.0,
+  "det_rate": 1.0,
+  "det_lat_ms": 0.0,
+  "probe_duty": 1.0,
+  "n_samples": 20000
+ },
+ {
+  "trace": "random",
+  "policy": "E_oracle_full",
+  "mae": 0.0,
+  "det_rate": 1.0,
+  "det_lat_ms": 0.0,
+  "probe_duty": 1.0,
+  "n_samples": 20000
+ },
+ {
+  "trace": "slow",
+  "policy": "E_oracle_full",
+  "mae": 0.0,
+  "det_rate": 1.0,
+  "det_lat_ms": 0.0,
+  "probe_duty": 1.0,
+  "n_samples": 20000
+ }
+]
