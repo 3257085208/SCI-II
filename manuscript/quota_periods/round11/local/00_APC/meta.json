@@ -1,0 +1,150 @@
+{
+  "cfg": {
+    "block": 0,
+    "first": "burst",
+    "arm": "APC",
+    "order": 5,
+    "offset": 78236
+  },
+  "version": "v=6.2.14",
+  "kernel": "6.18.64",
+  "seconds": 15,
+  "mode": "local",
+  "events": [
+    {
+      "window": 0,
+      "label": "burst",
+      "n": 15000,
+      "q99": 63.652845,
+      "unsafe": false,
+      "previous": "H5",
+      "target": "H5",
+      "at_ns": 5003343540,
+      "cost_ns": 3356
+    },
+    {
+      "window": 1,
+      "label": "burst",
+      "n": 15000,
+      "q99": 45.094703,
+      "unsafe": false,
+      "previous": "H5",
+      "target": "H100",
+      "at_ns": 10002885091,
+      "cost_ns": 3808
+    },
+    {
+      "window": 2,
+      "label": "burst",
+      "n": 15000,
+      "q99": 54.695724,
+      "unsafe": false,
+      "previous": "H100",
+      "target": "H100",
+      "at_ns": 15003339513,
+      "cost_ns": 752
+    },
+    {
+      "window": 3,
+      "label": "closed",
+      "n": 55380,
+      "q99": 3.383577,
+      "unsafe": false,
+      "previous": "H100",
+      "target": "H100",
+      "at_ns": 20010446599,
+      "cost_ns": 892
+    },
+    {
+      "window": 4,
+      "label": "closed",
+      "n": 51417,
+      "q99": 4.612536,
+      "unsafe": false,
+      "previous": "H100",
+      "target": "H100",
+      "at_ns": 25009227041,
+      "cost_ns": 922
+    },
+    {
+      "window": 5,
+      "label": "closed",
+      "n": 47145,
+      "q99": 5.360676,
+      "unsafe": false,
+      "previous": "H100",
+      "target": "H5",
+      "at_ns": 30008794205,
+      "cost_ns": 2063
+    },
+    {
+      "window": 6,
+      "label": "burst",
+      "n": 15000,
+      "q99": 100.416557,
+      "unsafe": false,
+      "previous": "H5",
+      "target": "H5",
+      "at_ns": 35004782823,
+      "cost_ns": 1302
+    },
+    {
+      "window": 7,
+      "label": "burst",
+      "n": 15000,
+      "q99": 37.756527,
+      "unsafe": false,
+      "previous": "H5",
+      "target": "H5",
+      "at_ns": 40002665857,
+      "cost_ns": 852
+    },
+    {
+      "window": 8,
+      "label": "burst",
+      "n": 15000,
+      "q99": 66.141758,
+      "unsafe": false,
+      "previous": "H5",
+      "target": "H5",
+      "at_ns": 45003725379,
+      "cost_ns": 712
+    },
+    {
+      "window": 9,
+      "label": "closed",
+      "n": 55770,
+      "q99": 3.007001,
+      "unsafe": false,
+      "previous": "H5",
+      "target": "H5",
+      "at_ns": 50010705577,
+      "cost_ns": 782
+    },
+    {
+      "window": 10,
+      "label": "closed",
+      "n": 56992,
+      "q99": 3.124883,
+      "unsafe": false,
+      "previous": "H5",
+      "target": "H5",
+      "at_ns": 55010876401,
+      "cost_ns": 922
+    },
+    {
+      "window": 11,
+      "label": "closed",
+      "n": 55057,
+      "q99": 3.337722,
+      "unsafe": false,
+      "previous": "H5",
+      "target": "H5",
+      "at_ns": 60011011563,
+      "cost_ns": 1193
+    }
+  ],
+  "start": 1233677417468,
+  "prior": "",
+  "final": ""
+}
