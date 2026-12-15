@@ -1,6 +1,6 @@
 # Round 10 — LEC-069
 
-Mechanism contrast (A), workload extension (B) and period-selection screen (C). 20 blocks × 20 configurations = **400 runs**, plus 12 unconstrained controls.
+Mechanism contrast (A), workload extension (B) and period-selection screen (C). 20 blocks × 20 configurations = **400 runs**, including 20 unconstrained and 20 parent-only burst controls.
 
 ## Status
 
@@ -54,5 +54,5 @@ The penalty survives without a parent limit; the parent-level contrast does not 
 ## Notes
 
 - `nginx-light` 1.26.3 was installed on the node for the static-file workload; its system service was stopped and disabled before the run, and the experiment used a temporary instance only.
-- The analysis was not re-run selectively; all 400 runs enter the contrasts.
+- The analysis was not re-run selectively; all 400 runs are retained and each contrast uses its corresponding subset.
 - Only node labels are used; no addresses, ports or credentials appear in the archives.

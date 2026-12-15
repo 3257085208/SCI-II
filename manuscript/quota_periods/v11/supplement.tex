@@ -47,6 +47,9 @@ Static file $H_5/H_{50}$ & 0.967 & 0.745 & 1.232 \\
 
 The selection screen used five periods (5, 10, 25, 50 and 100 ms) for the burst and closed modes, 20 blocks of 20 configurations (400 runs). The training rule minimised the mean log p99 per mode and, separately, the equal-weight mean over both modes; ties went to the smaller period. The first ten blocks trained and the last ten were held out. Throughput is the number of replies received inside the measurement window divided by its length; replies arriving after the window are counted in latency but not in throughput. The screen required different periods for the two modes, a combined held-out ratio at most 0.95 with an interval upper bound below one, each mode's ratio at most 1.05, and both throughput interval lower bounds at least 0.98. All conditions held, with 100 ms selected for bursts, 5 ms for closed clients and 5 ms for the fixed rule.
 
-These are five held-out double-blocks, the labels were supplied rather than inferred, and no switch cost was paid. The screen therefore bounds what a perfect mode oracle could have gained in this setting; it is not an online controller evaluation.
+Only five double-blocks were held out. Labels were supplied and changing periods incurred no cost in the screen.
+
+\paragraph{Exploratory sensitivity to decision delay.}
+Within each held-out block and mode we mixed the empirical latency distributions for the two selected settings. A hypothetical 60 s stage spent $d$ seconds on the previous mode's setting and $60-d$ on the new one. We weighted each distribution by its duration times its observed reply rate, then took the mixture p99 relative to H5. With equal log weights across modes and blocks the ratio rose from 0.597 at zero delay to 0.931, 0.994 and 1.070 at 5, 10 and 15 s. This calculation assumes every stage follows a mode change. It omits transient queues, cooldown and rollback. It illustrates sensitivity to delayed decisions without measuring a live controller.
 \input{appendix}
 \end{document}
