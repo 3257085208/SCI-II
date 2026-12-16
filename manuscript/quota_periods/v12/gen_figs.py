@@ -7,8 +7,10 @@ No external dependencies beyond Python stdlib + numpy + matplotlib.
 from __future__ import annotations
 
 import csv
+import io
 import json
 import math
+import zipfile
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -18,6 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 V11_DATA = ROOT / "v11" / "data"
 RAW_DATA = ROOT / "data"
 R11_DIR = ROOT / "round11"
+R12_RES = ROOT / "round12" / "results"
+V12_DATA = Path(__file__).resolve().parent / "data"
 OUT_DIR = Path(__file__).resolve().parent / "figures"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -561,12 +565,23 @@ def make_fig6() -> None:
     ax_b.plot(lx, l_closed, "s:", color=TEAL, lw=1.4, ms=3.9, label="Closed stage")
 
     r11_real = float(c0["official_comparison_from_part121"]["p99|both|APC"]["ratio_to_H5"])
+    r12_comp = load_csv(R12_RES / "LEC-069" / "comparison.csv")
+    r12_both = float([
+        r for r in r12_comp
+        if r["track"] == "C_fast" and r["scope"] == "both|periodic_200ms|p99_vs_H5" and r["arm"] == "APC_400ms"
+    ][0]["ratio"])
+
     ax_b.scatter([10.0], [r11_real], color=AMBER, s=48, marker="*", zorder=6,
                  label=f"R11 APC realized ({r11_real:.3f}×)")
     ax_b.axvline(0.8, color=BLUE, ls="-.", lw=1.1)
-    ax_b.text(1.4, 2.08, "R12 APC_400ms\n(0.8 s design lag;\nempirical pending)",
-              fontsize=6.7, color=BLUE, fontweight="bold", va="top")
-    ax_b.text(20.8, 2.22, "Closed @ 30 s:\n5.10×", fontsize=6.6, color=TEAL, fontweight="bold", va="top")
+    ax_b.scatter([0.8], [r12_both], color=BLUE, s=34, marker="D", zorder=6,
+                 label=f"R12 APC_400ms ({r12_both:.3f}× raw)")
+    ax_b.annotate("R12 APC_400ms (0.8 s):\n1.014× raw (1.151× steady);\n93 burst rollbacks (q99<45 ms)",
+                  xy=(0.8, r12_both), xytext=(3.6, 2.15),
+                  fontsize=6.3, color=BLUE, fontweight="bold", va="top",
+                  bbox=dict(boxstyle="round,pad=0.22", fc="#f2f7fc", ec="#8aaad0", lw=0.6),
+                  arrowprops=dict(arrowstyle="->", color=BLUE, lw=0.8))
+    ax_b.text(21.2, 2.24, "Closed @ 30 s:\n5.10×", fontsize=6.5, color=TEAL, fontweight="bold", va="top")
 
     ax_b.set_xlim(-1.0, 31.5)
     ax_b.set_ylim(0.25, 2.35)
@@ -574,10 +589,149 @@ def make_fig6() -> None:
     ax_b.set_xlabel("Policy transition lag (s)")
     ax_b.set_ylabel("p99 ratio relative to fixed H5")
     ax_b.grid(alpha=0.2)
-    ax_b.legend(frameon=False, loc="lower right", fontsize=6.7)
-    ax_b.set_title("(b) Switching-lag cliff & sub-second target", loc="left")
+    ax_b.legend(frameon=False, loc="lower right", fontsize=6.3)
+    ax_b.set_title("(b) Switching-lag cliff & realized APC points", loc="left")
 
     save_fig(fig, "fig_r11_c0_apc")
+
+
+# ---------------------------------------------------------------------------
+# Figure 7: Round 12 cross-ISA continuity, mechanism/non-Lua, A2 1ms & C_fast
+# ---------------------------------------------------------------------------
+def make_fig7() -> None:
+    s18 = json.loads((R12_RES / "LEC-018" / "summary.json").read_text(encoding="utf-8"))
+    s69 = json.loads((R12_RES / "LEC-069" / "summary.json").read_text(encoding="utf-8"))
+    s58 = json.loads((R12_RES / "LEC-058" / "summary.json").read_text(encoding="utf-8"))
+    comp69 = {
+        (r["track"], r["scope"], r["arm"]): (float(r["ratio"]), float(r["lo"]), float(r["hi"]))
+        for r in load_csv(R12_RES / "LEC-069" / "comparison.csv")
+    }
+    derived = json.loads((V12_DATA / "r12_derived.json").read_text(encoding="utf-8"))
+
+    fig, ((ax_a, ax_b), (ax_c, ax_d)) = plt.subplots(
+        2, 2, figsize=(7.15, 5.35), layout="constrained",
+        gridspec_kw={"width_ratios": [1.02, 1.08], "height_ratios": [1.05, 1.0]},
+    )
+
+    # Panel (a): Cross-ISA & cpu.max.burst micro1 runnable gaps >= 10 ms
+    m_arms = ["S5_B", "H5", "H5_Bpc", "H10_Bpc", "H25_Bpc", "H50"]
+    m_lbls = ["S5_B", "H5", "H5\nBpc", "H10\nBpc", "H25\nBpc", "H50"]
+    nodes = [
+        ("LEC-018 (ARM64 6.1 CFS)", s18["micro1"]["arm_summary"], TEAL),
+        ("LEC-069 (EPYC 6.12 EEVDF)", s69["micro1"]["arm_summary"], NAVY),
+        ("LEC-058 (Xeon 6.12 EEVDF)", s58["micro1"]["arm_summary"], AMBER),
+    ]
+    xs = np.arange(len(m_arms))
+    w = 0.26
+    for ni, (nlbl, arm_sum, col) in enumerate(nodes):
+        vals = [float(arm_sum[a]["median_ge_10ms"]) for a in m_arms]
+        pos = xs + (ni - 1) * w
+        ax_a.bar(pos, vals, width=w, color=col, alpha=0.88, label=nlbl, zorder=3)
+        for ai, (xi, v) in enumerate(zip(pos, vals)):
+            if m_arms[ai] in ("S5_B", "H5", "H25_Bpc", "H50"):
+                ax_a.text(xi, v + 4, f"{int(round(v))}", ha="center", va="bottom",
+                          fontsize=5.3, color=col, fontweight="bold",
+                          bbox=dict(boxstyle="square,pad=0.04", fc="white", ec="none", alpha=0.82), zorder=5)
+    ax_a.set_xticks(xs)
+    ax_a.set_xticklabels(m_lbls, fontsize=7.0)
+    ax_a.set_ylabel("Median gaps $\\geq 10$ ms per 10 s run")
+    ax_a.set_ylim(0, 295)
+    ax_a.grid(axis="y", alpha=0.22)
+    ax_a.legend(frameon=False, loc="upper left", fontsize=6.2)
+    ax_a.text(0.41, 0.56, "All 3 nodes pass\nburst cap probe\n(cpu.max.burst $\\leq Q_c$)",
+              transform=ax_a.transAxes, ha="center", va="center", fontsize=6.2, color=NAVY,
+              bbox=dict(boxstyle="round,pad=0.24", fc="#f3f6f8", ec="#b4c2cc", lw=0.6))
+    ax_a.set_title("(a) Cross-ISA runnable stalls & burst re-stalling", loc="left")
+
+    # Panel (b): A3 burst headroom, A1 jitter, and non-Lua B1/B4 on LEC-069
+    b_rows = [
+        ("A3: S5_B (5 ms, single)", *comp69[("A3", "burst|periodic_200ms|p99_vs_H5", "S5_B")], SLATE),
+        ("A3: H5_Bc (5 ms, child burst)", *comp69[("A3", "burst|periodic_200ms|p99_vs_H5", "H5_Bc")], AMBER),
+        ("A3: H5_Bpc (5 ms, hier burst)", *comp69[("A3", "burst|periodic_200ms|p99_vs_H5", "H5_Bpc")], AMBER),
+        ("A3: H10_Bpc (10 ms+burst)", *comp69[("A3", "burst|periodic_200ms|p99_vs_H5", "H10_Bpc")], BLUE),
+        ("A3: H25_Bpc (25 ms+burst)", *comp69[("A3", "burst|periodic_200ms|p99_vs_H5", "H25_Bpc")], TEAL),
+        ("A3: H100 (100 ms)", *comp69[("A3", "burst|periodic_200ms|p99_vs_H5", "H100")], NAVY),
+        ("A1: H100 periodic (200 ms)", *comp69[("A1", "burst|periodic_200ms|p99_vs_H5", "H100")], NAVY),
+        ("A1: H100 jitter ($\\pm$50 ms)", *comp69[("A1", "burst|jitter_200ms_pm50ms|p99_vs_H5", "H100")], VERMILION),
+        ("B1: H100 redis_sort", *comp69[("B1", "burst|periodic_200ms|p99_vs_H5", "H100")], TEAL),
+        ("B4: H100 http_work.c", *comp69[("B4", "burst|periodic_200ms|p99_vs_H5", "H100")], TEAL),
+    ]
+    ys = np.arange(len(b_rows))
+    ax_b.axvline(1.0, color="#233240", ls="--", lw=0.95)
+    for y, (_, est, lo, hi, col) in zip(ys, b_rows):
+        ax_b.errorbar(est, y, xerr=[[est - lo], [hi - est]],
+                      fmt="o", color=col, ms=4.3, lw=1.35, capsize=2.5, zorder=4)
+        ax_b.text(hi + 0.014, y, f"{est:.3f}", va="center", ha="left",
+                  fontsize=6.5, fontweight="bold", color=col)
+    ax_b.axhline(5.5, color=LIGHT, lw=0.8)
+    ax_b.axhline(7.5, color=LIGHT, lw=0.8)
+    ax_b.set_yticks(ys)
+    ax_b.set_yticklabels([r[0] for r in b_rows], fontsize=6.6)
+    ax_b.invert_yaxis()
+    ax_b.set_xlim(0.41, 1.15)
+    ax_b.set_xticks([0.5, 0.7, 0.9, 1.0, 1.1])
+    ax_b.set_xlabel("Paired burst $p99$ ratio vs. H5 (< 1 better)")
+    ax_b.grid(axis="x", alpha=0.22)
+    ax_b.set_title("(b) Burst cap, jitter & non-Lua replication", loc="left")
+
+    # Panel (c): A2 1 ms cpu.stat causal correlation on LEC-069 (n=20)
+    with zipfile.ZipFile(R12_RES / "LEC-069" / "round12_VM-16-7-debian_meta.zip") as zm:
+        a2_runs = list(csv.DictReader(io.StringIO(zm.read("tracks/A2/runs.csv").decode())))
+        a2_stg = {(r["block"], r["arm"]): float(r["lat_p99"])
+                  for r in csv.DictReader(io.StringIO(zm.read("tracks/A2/stages.csv").decode()))}
+    a2_styles = {
+        "H100": ("H100 (0.3%)", TEAL, "o"),
+        "H25_Bpc": ("H25_Bpc (1.1%)", BLUE, "s"),
+        "H50": ("H50 (0.9%)", SLATE, "D"),
+        "H5_Bpc": ("H5_Bpc (9.4%)", AMBER, "^"),
+        "H5": ("H5 (9.7%)", VERMILION, "v"),
+    }
+    xs_all, ys_all = [], []
+    for arm, (lbl, col, mk) in a2_styles.items():
+        sub = [r for r in a2_runs if r["arm"] == arm]
+        tx = [float(r["throttled_usec"]) / 1e6 for r in sub]
+        ty = [a2_stg[(r["block"], arm)] for r in sub]
+        xs_all.extend(tx)
+        ys_all.extend(ty)
+        ax_c.scatter(tx, ty, color=col, marker=mk, s=26, alpha=0.88, label=lbl, zorder=4)
+    m_sl, b_ic = np.polyfit(xs_all, ys_all, 1)
+    x_line = np.linspace(0.05, 3.35, 50)
+    ax_c.plot(x_line, m_sl * x_line + b_ic, ls="--", color=NAVY, lw=1.1, zorder=2)
+    r_val = derived["mechanisms"]["a2"]["corr_throttled_s_p99"]
+    ax_c.text(0.06, 0.94, f"Pearson $r = {r_val:.3f}$ ($n=20$)\nLegend: arm (1 ms thr. ticks)",
+              transform=ax_c.transAxes, va="top", fontsize=6.4, color=NAVY,
+              bbox=dict(boxstyle="round,pad=0.22", fc="#f3f6f8", ec="#b4c2cc", lw=0.6))
+    ax_c.set_xlim(-0.05, 3.45)
+    ax_c.set_ylim(45, 112)
+    ax_c.set_xlabel("Child throttled wait per 10 s run (s)")
+    ax_c.set_ylabel("Request $p99$ latency (ms)")
+    ax_c.grid(alpha=0.22)
+    ax_c.legend(frameon=False, loc="lower right", fontsize=6.1, ncol=2, handletextpad=0.3, columnspacing=0.6)
+    ax_c.set_title("(c) Track A2: 1 ms cpu.stat throttling vs. tail", loc="left")
+
+    # Panel (d): C_fast 400 ms burst trajectory & false rollback ceiling
+    traj = derived["c_fast"]["burst_window_traj_q99_ms"]
+    t_win = np.arange(len(traj["H5"])) * 0.4 + 0.2
+    ax_d.axvspan(0.0, 1.0, color=AMBER, alpha=0.14)
+    ax_d.axhline(45.0, color=VERMILION, ls=":", lw=1.0)
+    ax_d.text(15.5, 46.5, "Hardcoded H100$\\to$H5 threshold (45 ms): triggers 93 burst resets",
+              ha="center", va="bottom", fontsize=6.0, color=VERMILION, fontweight="bold")
+    ax_d.plot(t_win, traj["H100"], color=TEAL, ls="--", lw=1.35, label="Fixed H100 (0.671× steady)")
+    ax_d.plot(t_win, traj["H25_Bpc"], color=BLUE, ls="-.", lw=1.35, label="Fixed H25_Bpc (0.687× steady)")
+    ax_d.plot(t_win, traj["H5"], color=SLATE, ls=":", lw=1.35, label="Fixed H5 (98.0 ms steady)")
+    ax_d.plot(t_win, traj["APC_400ms"], color=VERMILION, lw=1.65, label="APC_400ms (1.151× steady)")
+    ax_d.annotate("Closed$\\to$burst\nseam: 320–350 ms", xy=(0.5, 140), xytext=(3.6, 134),
+                  fontsize=6.1, color=AMBER, fontweight="bold", va="center",
+                  arrowprops=dict(arrowstyle="->", color=AMBER, lw=0.8))
+    ax_d.set_xlim(0.0, 30.0)
+    ax_d.set_ylim(38, 148)
+    ax_d.set_xlabel("Burst stage elapsed time (s; 400 ms windows)")
+    ax_d.set_ylabel("Median window $q99$ (ms)")
+    ax_d.grid(alpha=0.22)
+    ax_d.legend(frameon=False, loc="upper right", fontsize=5.9, ncol=1, handlelength=1.5)
+    ax_d.set_title("(d) Track C_fast: seam drain & 45 ms classifier aliasing", loc="left")
+
+    save_fig(fig, "fig_r12_validation")
 
 
 if __name__ == "__main__":
@@ -587,3 +741,5 @@ if __name__ == "__main__":
     make_fig4()
     make_fig5()
     make_fig6()
+    make_fig7()
+

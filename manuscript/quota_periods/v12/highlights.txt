@@ -1,5 +1,6 @@
-- Shorter cgroup CPU periods eliminate >35 ms gaps in continuous compute tasks.
-- Open-loop burst p99 latency degrades by 24%-69% at 5 ms under equal capacity.
-- Closed-loop concurrency inverts the ranking, cutting tail latency up to 73%.
-- Mainline cpu.max.burst ceilings tie absorbable burst credit to child period.
-- Multi-second switching hysteresis forfeits 90% of oracle period-tuning gains.
+- Shorter cgroup CPU periods cut long stalls across ARM64 6.1 CFS and x86 EEVDF.
+- Open bursts degrade at 5 ms across Lua, native Redis SORT, and C11 HTTP services.
+- Closed-loop concurrency inverts tuning, cutting p99 up to 73% at 5 ms vs 50-100 ms.
+- Mainline cpu.max.burst <= quota limits prevent 5 ms periods from buffering bursts.
+- Multi-second hysteresis and static threshold aliasing stall online period tuning.
+

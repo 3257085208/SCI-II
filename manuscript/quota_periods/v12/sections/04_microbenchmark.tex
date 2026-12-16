@@ -56,4 +56,36 @@ Batch / Host & Configuration & Child \texttt{cpu.max} ($\mu$s) & Blocks & $G_{35
 The seven-point parent-only and 51\% period sweep (\texttt{b4} on \texttt{LEC-069}, Fig.~\ref{fig:microbench}b) pinpoints why 50~ms sits directly on a dangerous stability threshold. Without a restrictive child period (\texttt{T7}, parent-only) or with a 100~ms child period (\texttt{T2}), the 50/100~ms parent cap forces one $\sim 50$~ms silent gap every 100~ms ($10.00$ and $9.97~\mathrm{s}^{-1}$, peak $52.32$ and $52.12$~ms). Even setting child ratio equal to parent ratio at 50~ms (\texttt{T1}, 25000/50000~$\mu$s) fails to eliminate long stalls across larger batches ($0.450~\mathrm{s}^{-1}$ in \texttt{c4b}; $0.498~\mathrm{s}^{-1}$ with 2/40 high-stall blocks peaking at $35.4$--$37.3$~ms in B5 independent validation; $0.515~\mathrm{s}^{-1}$ on Intel). Only strict period reduction to $P_c \leq 25$~ms breaks the 50~ms harmonic lock across both 50\% and 51\% child shares, shrinking peak stalls linearly ($23.27 \to 23.10 \to 14.90 \to 10.20$~ms across 25/20/10/5~ms in \texttt{b4}) at the modest price of raising involuntary scheduler context switches from $24{,}914$ (\texttt{T0}) to $25{,}251$ (\texttt{T3}) and $29{,}203$ (\texttt{T6}, $+17.2\%$ switches with comparable saturated throughput).
 
 \subsection{Cross-ISA and Mainline \texttt{cpu.max.burst} Replication (\texttt{micro1})}
-To test whether EEVDF versus CFS or ISA scheduler-tick differences alter these microbenchmark laws---and to verify whether enabling mainline \texttt{cpu.max.burst} reintroduces long parent stalls---Round~12 deploys a dependency-free POSIX C11 compute microbenchmark (\texttt{micro\_work.c}, 3~$\mu$s busy steps timed with \texttt{CLOCK\_MONOTONIC}) across 8 arms (\texttt{H5}, \texttt{H5\_Bc}, \texttt{H5\_Bpc}, \texttt{H10\_Bpc}, \texttt{H25\_Bpc}, \texttt{H50}, \texttt{S5\_B}, and \texttt{free}) on Linux~6.1 CFS (\texttt{LEC-018} \texttt{aarch64} Neoverse-N1) alongside Linux~6.12 EEVDF (\texttt{LEC-069} AMD EPYC and \texttt{LEC-058} Intel Xeon). \pending{Multi-node cross-ISA/kernel \texttt{micro1} aggregate tables (median $\geq 2$~ms and $\geq 10$~ms stall counts, max gaps, Mops/s, and \texttt{cg\_burst\_usec}\slash\allowbreak\texttt{cg\_throttled\_usec} from \texttt{LEC-018}, \texttt{LEC-058}, and \texttt{LEC-069}) will be populated directly from verified \texttt{micro1\_runs.csv} archives upon final push.}
+To test whether EEVDF versus CFS or ISA scheduler-tick differences alter these microbenchmark laws---and to verify whether enabling mainline \texttt{cpu.max.burst} reintroduces long parent stalls---Round~12 deploys a dependency-free POSIX C11 compute microbenchmark (\texttt{micro\_work.c}, 3~$\mu$s busy steps timed with \texttt{CLOCK\_MONOTONIC}) across 8 arms (\texttt{H5}, \texttt{H5\_Bc}, \texttt{H5\_Bpc}, \texttt{H10\_Bpc}, \texttt{H25\_Bpc}, \texttt{H50}, \texttt{S5\_B}, and \texttt{free}; $n=5$ blocks per node) on Linux~6.1 CFS (\texttt{LEC-018} \texttt{aarch64}) alongside Linux~6.12 EEVDF (\texttt{LEC-069} AMD EPYC and \texttt{LEC-058} Intel Xeon), summarized in Table~\ref{tab:r12_micro1} and Fig.~\ref{fig:r12_validation}a.
+
+Three cross-architecture findings establish generality cleanly:
+\begin{enumerate}
+    \item \textbf{Linux~6.1 CFS (ARM64) replicates Linux~6.12 EEVDF (x86\_64):} On \texttt{LEC-018} (\texttt{aarch64} 6.1 CFS), tightening period from \texttt{H50} to \texttt{H5} shrinks $\geq 10$~ms stalls per 10~s run from $200.0$ to $6.0$ (and max gap from $33.13$ to $12.02$~ms; \texttt{H50/H5} ratio $2.789$ $[2.717, 2.864]$), matching \texttt{LEC-069} EEVDF ($158.0 \to 20.0$ stalls, $49.35 \to 11.55$~ms, \texttt{H50/H5} $3.529$ $[2.463, 4.833]$), with single-level \texttt{S5\_B} hitting $0.0$ stalls $\geq 10$~ms on both hosts ($7.33$~ms and $7.41$~ms peak) and throughput invariant within $0.999$--$1.015\times$.
+    \item \textbf{All kernels enforce \texttt{cpu.max.burst} $\leq Q_c$, preventing short-period burst banks:} Preflight probing on every host accepted \texttt{cpu.max.burst} $= 2550~\mu\mathrm{s} = Q_c^{(5)}$ and returned \texttt{EINVAL} for $2551~\mu\mathrm{s}$ (Proposition~\ref{prop:burst_cap}).
+    \item \textbf{Enabling burst headroom on coarser periods reintroduces parent stalls:} Adding child and parent burst buffers (\texttt{H25\_Bpc}, $cb=12.75$~ms) lets continuous workloads consume multi-period debt and hit parent 100~ms boundaries, increasing $\geq 10$~ms gaps from $20.0$ (\texttt{H5}) to $196.0$ (\texttt{LEC-069}, max $50.62$~ms, $4.227\times$), from $6.0$ to $221.0$ (\texttt{LEC-018}, max $44.16$~ms, $3.679\times$), and from $19.0$ to $237.0$ (\texttt{LEC-058}). On shared-cloud \texttt{LEC-058}, stall counts reproduce cleanly, whereas peak gap ratios carry wider intervals (\texttt{H25\_Bpc/H5} $1.210$ $[0.497, 2.613]$) because ambient hypervisor preemption inflated even unthrottled \texttt{free} peak gaps ($22.64$~ms vs.\ $1.94$~ms on \texttt{LEC-069}).
+\end{enumerate}
+
+\begin{table*}[!t]
+\centering
+\caption{Round~12 \texttt{micro1} cross-ISA/kernel replication ($n=5$ blocks per arm, 10~s continuous compute runs).}
+\label{tab:r12_micro1}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|rrr|rrr|rrr@{}}
+\toprule
+ & \multicolumn{3}{c|}{\texttt{LEC-018} (\texttt{aarch64} 6.1 CFS)} & \multicolumn{3}{c|}{\texttt{LEC-069} (EPYC 6.12 EEVDF)} & \multicolumn{3}{c}{\texttt{LEC-058} (Xeon 6.12 EEVDF)} \\
+Arm & $\geq 10$~ms & Max (ms) & Ratio vs \texttt{H5} & $\geq 10$~ms & Max (ms) & Ratio vs \texttt{H5} & $\geq 10$~ms & Max (ms) & Mops/s \\
+\midrule
+\texttt{free}    & 0.0   & 6.54  & 0.535 [0.466, 0.614] & 0.0   & 1.94  & 0.152 [0.098, 0.233] & 1.0   & 22.64 & 404.52 \\
+\texttt{S5\_B}   & 0.0   & 7.33  & 0.623 [0.589, 0.659] & 0.0   & 7.41  & 0.626 [0.530, 0.737] & 10.0  & 66.43 & 197.77 \\
+\texttt{H5}      & 6.0   & 12.02 & 1.000 (368.0 Mops/s) & 20.0  & 11.55 & 1.000 (229.0 Mops/s) & 19.0  & 47.73 & 194.31 \\
+\texttt{H5\_Bc}  & 70.0  & 16.16 & 1.341 [1.335, 1.347] & 98.0  & 19.61 & 1.569 [1.278, 1.914] & 87.0  & 46.63 & 196.33 \\
+\texttt{H5\_Bpc} & 50.0  & 16.05 & 1.363 [1.333, 1.414] & 50.0  & 17.05 & 1.407 [1.227, 1.645] & 22.0  & 38.13 & 194.24 \\
+\texttt{H10\_Bpc}& 64.0  & 28.02 & 2.283 [2.193, 2.363] & 64.0  & 28.52 & 2.373 [1.923, 2.868] & 65.0  & 77.90 & 194.08 \\
+\texttt{H25\_Bpc}& 221.0 & 44.16 & 3.679 [3.665, 3.699] & 196.0 & 50.62 & 4.227 [3.598, 4.971] & 237.0 & 65.92 & 191.10 \\
+\texttt{H50}     & 200.0 & 33.13 & 2.789 [2.717, 2.864] & 158.0 & 49.35 & 3.529 [2.463, 4.833] & 200.0 & 33.21 & 187.35 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

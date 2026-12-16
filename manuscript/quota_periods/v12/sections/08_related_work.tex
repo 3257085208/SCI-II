@@ -33,7 +33,7 @@ Shin \& Lee~\cite{shin2008compositional} & Compositional periodic $\Gamma(\Pi,\T
 Zhang et al.~\cite{zhang2022alibaba} & Production quota tuning & Kubernetes pods & Sub-second bursts & Adopted empirically & Second-scale tracing \\
 Autothrottle~\cite{wang2024autothrottle} & Bi-level quota RL (Tower\slash Captains) & End-to-end microservices & Open-loop traces & Not period-varied & Second-scale feedback \\
 Shenango / Caladan~\cite{ousterhout2019shenango,fried2020caladan} & Custom core-reallocation IOKernel & Host cores (bypass CFS) & Microsecond-scale mixes & Custom bypass & $5$--$10~\mu$s \\
-\textbf{This work} & \textbf{Unmodified Linux CFS \& EEVDF \texttt{cpu.max}} & \textbf{Parent/child ablations (\texttt{free}, \texttt{parent}, \texttt{H}, \texttt{E}, \texttt{S})} & \textbf{Burst ($1.33$--$1.69\times$) vs.\ Poisson ($0.93\times$) vs.\ Closed ($0.27$--$0.54\times$)} & \textbf{Proves $B_{\max}\leq\rho_c P_c$ limitation} & \textbf{\texttt{C0} 5~s collapse ($9.5\%$) vs.\ 400~ms target} \\
+\textbf{This work} & \textbf{Unmodified Linux CFS \& EEVDF \texttt{cpu.max}} & \textbf{Parent/child ablations (\texttt{free}, \texttt{parent}, \texttt{H}, \texttt{E}, \texttt{S})} & \textbf{Burst ($1.33$--$1.69\times$) vs.\ Poisson ($0.93\times$) vs.\ Closed ($0.27$--$0.54\times$)} & \textbf{Proves $B_{\max}\leq\rho_c P_c$ limitation} & \textbf{\texttt{C0} 5~s collapse ($9.5\%$) \& 400~ms aliasing} \\
 \bottomrule
 \end{tabular}%
 }

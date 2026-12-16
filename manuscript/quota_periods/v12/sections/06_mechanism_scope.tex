@@ -55,10 +55,50 @@ Since \texttt{F1} bursts occur every 200~ms---an exact multiple of both $P_c = 5
 Could parent bandwidth exhaustion explain the burst penalty? Round~10 disproves this directly via paired single-level (\texttt{S5} vs.\ \texttt{S50}, 50\% direct cap without parent), equal hierarchical (\texttt{E5} vs.\ \texttt{E50}, 50\%/50\%), and headroom hierarchical (\texttt{H5} vs.\ \texttt{H50}, 51\%/50\%) arms (Fig.~\ref{fig:r9_r10}b). Shortening $P_c$ from 50~ms to 5~ms degrades $p99$ in every case: $\texttt{S5/S50} = 1.977$ ($41.94 \to 78.47$~ms, $[1.796, 2.184]$), $\texttt{E5/E50} = 1.877$ ($44.53 \to 76.79$~ms, $[1.673, 2.169]$), and $\texttt{H5/H50} = 1.691$ ($[1.535, 1.889]$). Neither parent nesting (\texttt{E/S} interaction $0.950$ $[0.827, 1.096]$) nor 1\% child quota headroom (\texttt{H/E} interaction $0.901$ $[0.750, 1.075]$) alters the penalty substantially. Thus, sub-period slicing inside the child group itself (Proposition~\ref{prop:burst_slicing}) is both necessary and sufficient to invert open-burst tail latency.
 
 \subsection{Round 12 Causal Alignment, \texttt{cpu.max.burst}, and Aperiodic Jitter (\texttt{A2}, \texttt{A3}, \texttt{A1})}
-To resolve remaining fine-grained causal questions posed during peer preparation without modifying core scheduling semantics, Round~12 instruments three targeted experiments on 2-vCPU nodes (\texttt{LEC-069} and \texttt{LEC-058}):
+To establish causal timing inside the kernel and resolve edge-case reviewer probes, Round~12 evaluates three targeted mechanism suites (\texttt{A2}, \texttt{A3}, \texttt{A1}; Table~\ref{tab:r12_mechanisms} and Fig.~\ref{fig:r12_validation}b--c):
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_r12_validation.pdf}
+    \caption{Round~12 cross-architecture, causal, and sub-second control verification. (a)~Cross-ISA \texttt{micro1} $\geq 10$~ms gap counts across ARM64 Linux~6.1~CFS (\texttt{LEC-018}) and x86\_64 Linux~6.12~EEVDF (\texttt{LEC-069}, \texttt{LEC-058}), confirming Proposition~\ref{prop:burst_cap}'s re-stalling threshold at \texttt{H25\_Bpc}. (b)~Burst $p99$ ratios vs.\ \texttt{H5} on \texttt{LEC-069} across \texttt{A3} headroom tiers, \texttt{A1} $\pm 50$~ms jitter, and non-Lua \texttt{B1}/\texttt{B4} workloads. (c)~Track~\texttt{A2} 1~ms \texttt{cpu.stat} throttled time vs.\ stage $p99$ ($r = 0.878$, $n=20$), demonstrating why \texttt{H5\_Bpc} clusters with unbuffered \texttt{H5}. (d)~Track~\texttt{C\_fast} 400~ms burst trajectory illustrating both initial closed-to-burst seam drain and \texttt{APC\_400ms}'s 4.0~s oscillation resets triggered by the hardcoded 45~ms classifier limit.}
+    \label{fig:r12_validation}
+\end{figure}
+
 \begin{itemize}
-    \item \textbf{Track \texttt{A2} (1~ms \texttt{cpu.stat} alignment):} Dedicated sampler on CPU~1 reads \texttt{usage\_usec}, \texttt{nr\_throttled}, \texttt{throttled\_usec}, and \texttt{burst\_usec} every 1~ms while requests execute on CPU~0 across \texttt{H5}, \texttt{H5\_Bpc}, \texttt{H25\_Bpc}, \texttt{H50}, and \texttt{H100}, aligning request completion jumps directly against kernel throttling intervals.
-    \item \textbf{Track \texttt{A3} (Factorial \texttt{cpu.max.burst} ablation):} Evaluates \texttt{H5} ($cb=0, pb=0$), child-only burst \texttt{H5\_Bc} ($cb=2550, pb=0$), hierarchical burst \texttt{H5\_Bpc} ($cb=2550, pb=50000$), \texttt{H10\_Bpc} ($cb=5100$), \texttt{H25\_Bpc} ($cb=12750$), and \texttt{S5\_B} ($cb=2500$), empirically testing Proposition~\ref{prop:burst_cap}'s prediction that Linux's $\texttt{cpu.max.burst} \leq Q_c$ ceiling renders \texttt{H5\_Bpc} unable to eliminate burst slicing compared against \texttt{H25\_Bpc} or \texttt{H100}.
-    \item \textbf{Track \texttt{A1} (Uniform $\pm 50$~ms arrival jitter):} Breaks residual periodicity completely by adding uniform $\pm 50$~ms frame onset jitter across a 100~ms range spanning all tested 5/10/25/50/100~ms cgroup timer boundaries.
+    \item \textbf{Track \texttt{A2} (1~ms \texttt{cpu.stat} causal alignment, \texttt{LEC-069}, $n=4$ blocks):} Polling child and parent cgroup counters every 1~ms across 10~s bursts (max dispatch $p99 = 1.61$~ms) demonstrates tight correlation between accumulated child throttled wait and application $p99$ ($r = 0.878$; $\mathrm{corr}(\texttt{nr\_throttled}, p99) = 0.689$, Fig.~\ref{fig:r12_validation}c). Zero parent throttling occurs across \texttt{H5}, \texttt{H5\_Bpc}, and \texttt{H25\_Bpc}, isolating the entire penalty inside the child quota controller. Under \texttt{H5}, $9.71\%$ of 1~ms ticks suffer child throttling ($1{,}248$ events, $3.170$~s cumulative wait, $p99 = 101.38$~ms). Enabling maximum allowable child+parent burst credit under \texttt{H5\_Bpc} ($2.55$~ms) lets the run burn only $176.2$~ms of burst debt in total, trimming throttle ticks merely to $9.42\%$ ($1{,}174$ events, $3.018$~s, $p99 = 97.78$~ms, ratio $0.962$ $[0.949, 0.981]$). By contrast, \texttt{H25\_Bpc} ($cb=12.75$~ms) unlocks $824.3$~ms of burst consumption, collapsing throttled 1~ms ticks to $1.08\%$ ($138$ events, $1.102$~s) and $p99$ to $70.24$~ms ($0.694$ $[0.680, 0.704]$), approaching \texttt{H100} ($0.28\%$ ticks, $45$ events, $0.184$~s, $54.54$~ms, $0.608$).
+    \item \textbf{Track \texttt{A3} (Factorial \texttt{cpu.max.burst} ablation, \texttt{LEC-069}/\texttt{LEC-058}, $n=6$ blocks):} Confirming Proposition~\ref{prop:burst_cap}, adding Linux's ceiling burst credit at 5~ms captures under 6\% burst $p99$ reduction on \texttt{LEC-069} (\texttt{H5\_Bc}: $0.944$ $[0.933, 0.955]$; \texttt{H5\_Bpc}: $0.942$ $[0.921, 0.955]$; single-level \texttt{S5\_B}: $0.972$ $[0.944, 0.992]$ vs.\ \texttt{H5} $95.34$~ms) while raising closed tail by $+42\%$--$44\%$ ($1.422$--$1.443\times$ vs.\ \texttt{H5} $9.11$~ms). Increasing period frees usable burst banks: \texttt{H10\_Bpc} reaches $0.871$ $[0.854, 0.889]$ and \texttt{H25\_Bpc} reaches $0.714$ $[0.670, 0.756]$ (matching \texttt{H100} $0.707$ $[0.576, 0.872]$). On shared-cloud \texttt{LEC-058}, \texttt{H100} replicates cleanly ($0.743$ $[0.636, 0.852]$ burst, $4.314$ $[3.838, 4.841]$ closed), whereas $5/48$ burst stages on blocks \texttt{3--5} (\texttt{S5\_B}, \texttt{H5\_Bc}, \texttt{H5\_Bpc}, \texttt{H25\_Bpc}) experienced host VM preemption (dispatch $p99$ $19.4$--$135.2$~ms), widening unadjusted burst upper CIs ($1.195$--$1.420$).
+    \item \textbf{Track \texttt{A1} (Uniform $\pm 50$~ms arrival jitter, \texttt{LEC-069}, $n=8$ blocks):} Replacing strict 200~ms periodicity with uniform $\pm 50$~ms onset jitter (spanning $100$~ms, covering every cgroup timer multiple) leaves \texttt{H5} ($1.004$ $[0.991, 1.014]$, $96.49 \to 97.14$~ms) and \texttt{H50} ($1.034$ $[0.981, 1.098]$, $89.41 \to 90.14$~ms) essentially unchanged while lifting \texttt{H100} by $1.687\times$ ($[1.523, 1.803]$, $51.43 \to 91.89$~ms). Inter-burst timestamps confirm the cause: across $1{,}776$ jittered inter-burst gaps, spacing contracts down to $104.21$~ms (median $6/74$ gaps $<140$~ms per run), forcing back-to-back burst collisions inside one 100~ms window and multiplying parent throttling ($1 \to 52$ events) and child throttling ($8 \to 45$, wait $55.5 \to 916.6$~ms). Crucially, even when aperiodic jitter destroys all periodic phase alignment, \texttt{H100} ($0.945$ $[0.938, 0.953]$) and \texttt{H50} ($0.930$ $[0.922, 0.939]$) still outperform \texttt{H5} reliably ($p999$ $0.967$ and $0.951$, all CIs strictly $<1.0$), proving sub-period slicing harms latency independently of harmonic phase alignment.
 \end{itemize}
-\pending{Empirical 1~ms \texttt{cpu.stat} correlation metrics (\texttt{A2}), burst-headroom factorial $p99$ contrasts (\texttt{A3}), and $\pm 50$~ms jittered-vs.-periodic contrasts (\texttt{A1}) from Round~12 will be merged directly here once the final \texttt{LEC-069}/\texttt{LEC-058} shard transfers pass \texttt{SHA256SUMS.txt}.}
+
+\begin{table*}[!t]
+\centering
+\caption{Round~12 \texttt{A2}, \texttt{A3}, and \texttt{A1} empirical summary on \texttt{LEC-069} (max dispatch $p99 \leq 1.74$~ms across all arms).}
+\label{tab:r12_mechanisms}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Track & Arm / Condition & Child \texttt{nr\_thr} & Child Thr.\ Time (s) & Burst Used (ms) & $p99$ (ms) & Ratio vs Baseline [95\% CI] \\
+\midrule
+\multirow{5}{*}{\texttt{A2} (1~ms, $n=4$)}
+ & \texttt{H5}        & 1248 & 3.170 & 0.0   & 101.38 & 1.000 (9.71\% 1~ms ticks) \\
+ & \texttt{H5\_Bpc}   & 1174 & 3.018 & 176.2 & 97.78  & 0.962 [0.949, 0.981] (9.42\%) \\
+ & \texttt{H50}       & 127  & 1.934 & 0.0   & 92.32  & 0.923 [0.897, 0.954] (0.94\%) \\
+ & \texttt{H25\_Bpc}  & 138  & 1.102 & 824.3 & 70.24  & 0.694 [0.680, 0.704] (1.08\%) \\
+ & \texttt{H100}      & 45   & 0.184 & 0.0   & 54.54  & 0.608 [0.518, 0.805] (0.28\%) \\
+\midrule
+\multirow{4}{*}{\texttt{A3} (burst, $n=6$)}
+ & \texttt{S5\_B} / \texttt{H5\_Bc} / \texttt{H5\_Bpc} & 3685 / 3285 / 3471 & 10.41 / 8.98 / 9.42 & 195 / 542 / 424 & 93.05 / 89.84 / 90.19 & 0.972 / 0.944 / 0.942 vs \texttt{H5} \\
+ & \texttt{H10\_Bpc}  & 1762 & 7.918 & 787.5  & 83.41 & 0.871 [0.854, 0.889] vs \texttt{H5} \\
+ & \texttt{H25\_Bpc}  & 431  & 4.272 & 2011.3 & 69.73 & 0.714 [0.670, 0.756] vs \texttt{H5} \\
+ & \texttt{H100}      & 86   & 1.077 & 0.0    & 64.82 & 0.707 [0.576, 0.872] vs \texttt{H5} \\
+\midrule
+\multirow{3}{*}{\texttt{A1} (jitter, $n=8$)}
+ & \texttt{H100} periodic $\to$ $\pm 50$~ms & 8 $\to$ 45 & 0.055 $\to$ 0.917 & 0.0 & 51.43 $\to$ 91.89 & 1.687 [1.523, 1.803] (jitter/per.) \\
+ & \texttt{H100} / \texttt{H50} vs \texttt{H5} (jitter) & --- & --- & 0.0 & 91.89 / 90.14 vs 97.14 & \textbf{0.945} [0.938, 0.953] / \textbf{0.930} [0.922, 0.939] \\
+ & \texttt{H50} / \texttt{H5} (jitter/per.) & 155$\to$144 / 1667$\to$1595 & 2.81$\to$2.70 / 4.31$\to$4.28 & 0.0 & 90.14 / 97.14 & 1.034 [0.981, 1.098] / 1.004 [0.991, 1.014] \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
