@@ -32,15 +32,12 @@
 
 \title{Fewer CPU Stalls, Higher Tail Latency? Workload-Dependent Effects of Hierarchical cgroup v2 Quota Periods and Sub-Second Adaptive Control}
 
-\author[inst1]{First Author\corref{cor1}}
-\ead{author1@example.edu}
-\author[inst1]{Second Author}
-\ead{author2@example.edu}
+\author[inst1]{Kaixiang Nie\corref{cor1}}
+\ead{me@niekaixiang.com}
 \cortext[cor1]{Corresponding author.}
-\affiliation[inst1]{organization={School of Computer Science and Technology},
-            addressline={Placeholder University Address},
-            city={City},
-            country={Country}}
+\affiliation[inst1]{organization={Fujian Chuanzheng Communications College},
+            city={Fuzhou},
+            country={China}}
 
 \begin{abstract}
 Kubernetes and Linux container orchestrators enforce CPU limits via hierarchical cgroup v2 \texttt{cpu.max} bandwidth quotas, where shrinking the enforcement period from the 100~ms default to 5--25~ms is widely recommended to curb scheduler throttling stalls. Across Linux kernels (6.1~CFS \texttt{aarch64} and 6.12/6.18~EEVDF \texttt{x86\_64}), cloud virtual machines, and over 50~million request traces, we demonstrate that shorter child periods decouple execution-level continuity from request-level tail latency in opposite directions depending on arrival structure. In CPU-bound microbenchmarks under identical long-term utilization ($\min\{50\%, 51\%\}=50\%$), shortening the child period from 50~ms to 5~ms eliminates runnable stalls $>35$~ms ($4.42$ and $4.25~\mathrm{s}^{-1} \to 0.00~\mathrm{s}^{-1}$) and cuts $\geq 10$~ms stalls similarly under ARM64~CFS ($200 \to 6$) and EEVDF ($158 \to 20$). In contrast, for 3000~req/s open-loop periodic bursts to Redis, shrinking the period from 50~ms to 5~ms degrades $p99$ latency across experimental rounds (+33.3\% primary EPYC, +23.7\% 2nd guest, +28.2\% serialized, +69.1\% \texttt{H5}/\texttt{H50}) and generalizes beyond Redis Lua to native Redis \texttt{SORT} (\texttt{H100}/\texttt{H5} $= 0.538$) and a C11 \texttt{epoll} HTTP SHA256 server ($0.504$). Under Poisson arrivals on the identical host, $p99$ stays neutral ($0.926$, 95\% CI $[0.806, 1.016]$; arrival interaction $I = 1.439$ $[1.263, 1.683]$); under closed-loop concurrency ($c=16, 32$), the ranking inverts ($45.8\%$--$73.1\%$ improvement at 5~ms). Direct 1~ms \texttt{cpu.stat} sampling ($r = 0.878$ throttled-time correlation), $\pm 50$~ms arrival jitter robustness ($0.945\times$ at \texttt{H100}), and Linux's $\texttt{cpu.max.burst} \leq Q_c$ bound prove why 5~ms burst buffers (\texttt{H5\_Bpc}: $0.942\times$) fail to eliminate sub-period burst slicing. Finally, evaluating 5~s (\texttt{APC}: $0.959\times$, capturing 9.5\% of $0.639\times$ hindsight oracle gains with $3.793\times$ overshoot) and zero-aliasing 400~ms (\texttt{APC\_400ms}: $1.014\times$ raw, $1.151\times$ steady due to 93 false rollbacks from hardcoded \texttt{q99 < 45 ms} threshold aliasing) online controllers shows that adaptive period tuning must decouple arrival classification from workload-dependent latency bounds.
@@ -63,17 +60,16 @@ Linux cgroups \sep CPU bandwidth control \sep Tail latency \sep EEVDF scheduler 
 \input{sections/09_threats_conclusion}
 
 \section*{CRediT authorship contribution statement}
-\textbf{First Author}: Conceptualization, Methodology, Software, Investigation, Formal analysis, Writing -- original draft.
-\textbf{Second Author}: Supervision, Validation, Resources, Writing -- review \& editing.
+\textbf{Kaixiang Nie}: Conceptualization, Methodology, Software, Investigation, Formal analysis, Validation, Data curation, Writing -- original draft, Writing -- review \& editing.
 
 \section*{Declaration of competing interest}
-The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+The author declares no competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Data availability}
-All deterministic workload plans, C/Python benchmarking harnesses, raw anonymized summary tables, analysis scripts, and Round 12 preflight/protocol artifacts are maintained in the project reproducibility repository and will be archived with persistent DOI links upon acceptance.
-
-\section*{Acknowledgments}
-Placeholder for funding grant acknowledgments and testbed compute support.
+All deterministic workload plans, C/Python benchmarking harnesses, anonymized summary tables, analysis scripts, and Round~12 preflight/protocol artifacts will be archived in a public repository with persistent DOI links upon acceptance and are available from the corresponding author upon reasonable request.
 
 \bibliographystyle{elsarticle-num}
 \bibliography{refs}

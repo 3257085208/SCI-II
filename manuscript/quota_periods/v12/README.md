@@ -35,5 +35,5 @@ pdflatex -interaction=nonstopmode paper
 pdflatex -interaction=nonstopmode paper
 ```
 
-Fill real author names, affiliations, funding grant number, and persistent repository DOI in `paper.tex` prior to Editorial Manager upload.
+Manuscript frontmatter, CRediT statement, non-funded declaration, and archive availability statements in `paper.tex` are finalized for Editorial Manager submission.
 
