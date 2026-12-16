@@ -698,8 +698,9 @@ def make_fig7() -> None:
     x_line = np.linspace(0.05, 3.35, 50)
     ax_c.plot(x_line, m_sl * x_line + b_ic, ls="--", color=NAVY, lw=1.1, zorder=2)
     r_val = derived["mechanisms"]["a2"]["corr_throttled_s_p99"]
-    ax_c.text(0.06, 0.94, f"Pearson $r = {r_val:.3f}$ ($n=20$)\nLegend: arm (1 ms thr. ticks)",
-              transform=ax_c.transAxes, va="top", fontsize=6.4, color=NAVY,
+    r_rm = derived["mechanisms"]["a2"]["rm_corr_throttled_s_p99"]
+    ax_c.text(0.05, 0.95, f"Within-block $r_{{\\mathrm{{rm}}}} = {r_rm + 1e-9:.3f}$ ($df=15, p<2\\times 10^{{-6}}$)\nPooled $r = {r_val:.3f}$ ($n=20$); legend: 1 ms thr.%",
+              transform=ax_c.transAxes, va="top", fontsize=5.9, color=NAVY,
               bbox=dict(boxstyle="round,pad=0.22", fc="#f3f6f8", ec="#b4c2cc", lw=0.6))
     ax_c.set_xlim(-0.05, 3.45)
     ax_c.set_ylim(45, 112)
@@ -709,27 +710,28 @@ def make_fig7() -> None:
     ax_c.legend(frameon=False, loc="lower right", fontsize=6.1, ncol=2, handletextpad=0.3, columnspacing=0.6)
     ax_c.set_title("(c) Track A2: 1 ms cpu.stat throttling vs. tail", loc="left")
 
-    # Panel (d): C_fast 400 ms burst trajectory & false rollback ceiling
+    # Panel (d): C_fast 400 ms burst trajectory, aliasing failure & rate counterfactual replay
     traj = derived["c_fast"]["burst_window_traj_q99_ms"]
+    replay_traj = derived["c_fast"]["counterfactual_replay"]["rate_2win_08s"]["burst_wl_traj_q99_ms"]
     t_win = np.arange(len(traj["H5"])) * 0.4 + 0.2
     ax_d.axvspan(0.0, 1.0, color=AMBER, alpha=0.14)
     ax_d.axhline(45.0, color=VERMILION, ls=":", lw=1.0)
     ax_d.text(15.5, 46.5, "Hardcoded H100$\\to$H5 threshold (45 ms): triggers 93 burst resets",
-              ha="center", va="bottom", fontsize=6.0, color=VERMILION, fontweight="bold")
-    ax_d.plot(t_win, traj["H100"], color=TEAL, ls="--", lw=1.35, label="Fixed H100 (0.671× steady)")
-    ax_d.plot(t_win, traj["H25_Bpc"], color=BLUE, ls="-.", lw=1.35, label="Fixed H25_Bpc (0.687× steady)")
-    ax_d.plot(t_win, traj["H5"], color=SLATE, ls=":", lw=1.35, label="Fixed H5 (98.0 ms steady)")
-    ax_d.plot(t_win, traj["APC_400ms"], color=VERMILION, lw=1.65, label="APC_400ms (1.151× steady)")
+              ha="center", va="bottom", fontsize=5.9, color=VERMILION, fontweight="bold")
+    ax_d.plot(t_win, traj["H100"], color=TEAL, ls="--", lw=1.3, label="Fixed H100 (0.671× steady)")
+    ax_d.plot(t_win, traj["H5"], color=SLATE, ls=":", lw=1.3, label="Fixed H5 (98.0 ms steady)")
+    ax_d.plot(t_win, traj["APC_400ms"], color=VERMILION, lw=1.55, label="Live APC_400ms (1.151×; aliased)")
+    ax_d.plot(t_win, replay_traj, color=NAVY, lw=1.55, ls="-.", label="Rate-decoupled replay (0.696×)")
     ax_d.annotate("Closed$\\to$burst\nseam: 320–350 ms", xy=(0.5, 140), xytext=(3.6, 134),
-                  fontsize=6.1, color=AMBER, fontweight="bold", va="center",
+                  fontsize=6.0, color=AMBER, fontweight="bold", va="center",
                   arrowprops=dict(arrowstyle="->", color=AMBER, lw=0.8))
     ax_d.set_xlim(0.0, 30.0)
-    ax_d.set_ylim(38, 148)
+    ax_d.set_ylim(38, 152)
     ax_d.set_xlabel("Burst stage elapsed time (s; 400 ms windows)")
     ax_d.set_ylabel("Median window $q99$ (ms)")
     ax_d.grid(alpha=0.22)
-    ax_d.legend(frameon=False, loc="upper right", fontsize=5.9, ncol=1, handlelength=1.5)
-    ax_d.set_title("(d) Track C_fast: seam drain & 45 ms classifier aliasing", loc="left")
+    ax_d.legend(frameon=False, loc="upper right", fontsize=5.8, ncol=1, handlelength=1.6)
+    ax_d.set_title("(d) Track C_fast: aliasing vs. rate-decoupled replay", loc="left")
 
     save_fig(fig, "fig_r12_validation")
 

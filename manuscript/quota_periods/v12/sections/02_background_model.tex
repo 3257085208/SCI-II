@@ -23,28 +23,49 @@ Whenever $\rho_c > \rho_p$ (e.g., $\rho_c = 0.51 > \rho_p = 0.50$), every parent
 
 In real-time compositional scheduling theory \cite{lipari2001hierarchical,shin2003periodic}, a periodic resource supply $\Gamma(\Pi, \Theta)$ incurs at most a blackout delay proportional to $2(\Pi - \Theta)$ in worst-case alignment. For continuous compute tasks (e.g., numerical loops), shortening $P_c$ from 50~ms to 5~ms contracts per-cycle stall gaps proportionally when parent replenishment is active.
 
-\begin{proposition}[Sub-Period Slicing of Bursty Impulses]
+\begin{proposition}[Phase-Resolved Completion Under Periodic Replenishment]
 \label{prop:burst_slicing}
-Suppose an idle service with cumulative remaining quota receives an impulsive batch requiring total CPU work $W > Q_c$ with $\rho_c < 1$, while parent budget permits continuous execution throughout completion. Neglecting context-switch overhead, completion wall time $T_{\mathrm{comp}}(W; Q_c, P_c)$ satisfies:
+Consider a single work-conserving core running a child cgroup $(Q_c, P_c)$ with $\rho_c = Q_c / P_c < 1$ under non-restricting parent budget ($\min\{\rho_p, \rho_c\}$ unthrottled by parent over the burst horizon). Suppose an instantaneous work impulse $W > 0$ arrives at wall time $t = 0$, when remaining unconsumed child quota in the active enforcement window is $r_0 \in [0, Q_c]$ and time remaining until the next period replenishment tick is $\tau_0 \in (0, P_c]$. Define the maximum contiguous work executable before the first throttle barrier as:
+\begin{equation}
+\label{eq:r_init}
+r_{\mathrm{init}}(r_0, \tau_0) = \begin{cases}
+r_0, & r_0 \leq \tau_0 \quad (\text{exhausts } r_0 \text{ prior to tick } \tau_0),\\
+\tau_0 + Q_c, & r_0 > \tau_0 \quad (\text{crosses tick } \tau_0 \text{ unthrottled, refreshing to } Q_c),
+\end{cases}
+\end{equation}
+and the duration of the first throttle stall (reached iff $W > r_{\mathrm{init}}$) as $w_0 = \tau_0 - r_0$ for $r_0 \leq \tau_0$, or $w_0 = P_c - Q_c$ for $r_0 > \tau_0$. Neglecting sub-microsecond scheduling overhead, the exact completion wall time $T_{\mathrm{comp}}(W; Q_c, P_c, r_0, \tau_0)$ is:
 \begin{equation}
 \label{eq:burst_slicing}
-T_{\mathrm{comp}}(W; Q_c, P_c) = \left\lceil \frac{W}{Q_c} - 1 \right\rceil^+ (P_c - Q_c) + W + \Delta_{\mathrm{align}},
+T_{\mathrm{comp}}(W; Q_c, P_c, r_0, \tau_0) = \begin{cases}
+W, & W \leq r_{\mathrm{init}},\\[5pt]
+W + w_0 + \left\lceil \dfrac{W - r_{\mathrm{init}}}{Q_c} - 1 \right\rceil^+ (P_c - Q_c), & W > r_{\mathrm{init}},
+\end{cases}
 \end{equation}
-where $\Delta_{\mathrm{align}} \in [0, P_c - Q_c]$ captures arrival phase relative to current leftover quota, and $\lceil x \rceil^+$ denotes $\max(0, \lceil x \rceil)$ enforced across integer period boundaries. Consequently, under fixed $\rho_c = Q_c / P_c$:
+where $\lceil x \rceil^+ = \max(0, \lceil x \rceil)$. Consequently, holding utilization $\rho_c = Q_c / P_c$ constant:
 \begin{enumerate}
-    \item If $W \leq Q_c^{(50)}$, a 50~ms period completes the entire batch in one replenishment ($T_{\mathrm{comp}} = W$) without hitting a child throttle wall.
-    \item If $P_c$ shrinks ($P_c = 5$~ms, $Q_c^{(5)} = 2.55$~ms) such that $Q_c^{(5)} < W$, the identical burst traverses $\lceil W / Q_c^{(5)} - 1 \rceil$ child throttle barriers. For $W = 20$~ms and $(Q_c, P_c) = (2.55, 5)$~ms, the batch splits across 8 periods, incurring $7 \times 2.45 = 17.15$~ms of forced wait ($T_{\mathrm{comp}} = 37.15$~ms, $+85.8\%$ over $T_{\mathrm{comp}}(50~\mathrm{ms}) = 20.0$~ms).
+    \item \textbf{Zero-stall invariant ($W \leq Q_c$ in an idle cgroup):} Whenever the child enters $t = 0$ idle with intact quota ($r_0 = Q_c$) at any period offset $e = P_c - \tau_0 \in [0, P_c)$, Eq.~\eqref{eq:r_init} yields $r_{\mathrm{init}} \geq Q_c$ across every phase (either $r_{\mathrm{init}} = Q_c$ when $\tau_0 \geq Q_c$, or $r_{\mathrm{init}} = \tau_0 + Q_c > Q_c$). Thus, any demand $W \leq Q_c$ falls strictly in the upper branch of Eq.~\eqref{eq:burst_slicing} with zero phase penalty ($T_{\mathrm{comp}} = W$ identically).
+    \item \textbf{Sub-period fragmentation penalty ($W > r_{\mathrm{init}}$):} For $W = 20$~ms aligned at $(r_0, \tau_0) = (Q_c, P_c)$ with $\rho_c = 0.51$: $P_c = 50$~ms ($Q_c = 25.5$~ms) yields $T_{\mathrm{comp}} = 20.0$~ms, whereas $P_c = 5$~ms ($Q_c = 2.55$~ms) crosses $1 + \lceil (20 - 2.55)/2.55 - 1 \rceil^+ = 7$ throttle barriers ($w_0 = 2.45$~ms plus six $2.45$~ms full waits), delaying completion to $37.15$~ms ($+85.8\%$). Even under the most favorable late-period idle offset ($\tau_0 \to 2.55$~ms$^{-}$, giving $r_{\mathrm{init}} \to 5.10$~ms), $5$~ms still incurs at least six stalls ($\geq 34.70$~ms).
 \end{enumerate}
 \end{proposition}
+
+\begin{corollary}[Extension to Finite-Window Cumulative Arrival Demand $A(t)$]
+\label{cor:finite_arrivals}
+Rather than an instantaneous impulse, consider open-loop requests arriving over finite window $[0, T_{\mathrm{arr}}]$ delivering cumulative CPU demand $A(t) = \min(\alpha t, W_{\mathrm{burst}})$ at intensity $\alpha = W_{\mathrm{burst}} / T_{\mathrm{arr}} > \rho_c$ (in our open bursts, $600$ requests over $T_{\mathrm{arr}} = 40$~ms yield $W_{\mathrm{burst}} \approx 46.8$~ms, so $\alpha \approx 1.17 > 1 > \rho_c$). Let $S(t; r_0, \tau_0)$ be the cumulative CPU execution time supplied by period $(Q_c, P_c)$ on $[0, t]$ (advancing at unit slope up to $r_{\mathrm{init}}$, plateauing for $w_0$, then ascending by $Q_c$ per period $P_c$ in a compositional supply envelope \cite{shin2008compositional}). By standard work-conserving queueing dynamics, instantaneous unfinished CPU work backlog satisfies:
+\begin{equation}
+\label{eq:backlog}
+B(t) = \sup_{0 \leq s \leq t} \Big[\big(A(t) - A(s)\big) - \big(S(t) - S(s)\big)\Big], \qquad T_{\mathrm{comp}} = \inf\{t \geq T_{\mathrm{arr}} : B(t) = 0\}.
+\end{equation}
+Whenever $\alpha \geq 1$, the single-core server remains continuously work-conserving throughout $[0, T_{\mathrm{comp}}]$ ($B(t) > 0$ on $(0, T_{\mathrm{comp}})$), so total busy drain time reduces identically to the inverse cumulative supply $T_{\mathrm{comp}} = \inf\{t : S(t; r_0, \tau_0) \geq W_{\mathrm{burst}}\}$ governed by Proposition~\ref{prop:burst_slicing}: by $t = 40$~ms, $P_c = 5$~ms supplies at most $S^{(5)}(40) = 8 \times 2.55 = 20.40$~ms ($<44\%$ of $W_{\mathrm{burst}}$), whereas $P_c = 100$~ms ($Q_c = 51$~ms) completes the entire $46.8$~ms arrival wave without hitting a single child throttle barrier. Even when $\rho_c < \alpha < 1$, discrete throttle plateaus inside $[0, T_{\mathrm{arr}}]$ accumulate $B(T_{\mathrm{arr}}) > 0$ once offered work per period exceeds $Q_c$.
+\end{corollary}
 
 \begin{figure}[!t]
     \centering
     \includegraphics[width=\textwidth]{figures/fig_budget_model.pdf}
-    \caption{Sub-period demand slicing mechanism and empirical period inversion. (a)~A 20~ms continuous CPU work batch fits uninterrupted inside one 50~ms child budget (25.5/50~ms), whereas a 5~ms child period (2.55/5~ms) forces 7 throttle stalls totaling $+17.15$~ms even without parent contention; Linux mainline caps \texttt{cpu.max.burst} $\leq Q_c = \rho_c P_c$. (b)~Round~10 empirical median $p99$ latency and interquartile range across unthrottled (\texttt{free}), parent-only (\texttt{parent}), and 51\%/50\% hierarchical period settings (\texttt{H100}--\texttt{H5}, $n=20$ blocks per point on \texttt{LEC-069}).}
+    \caption{Sub-period demand slicing mechanism and empirical period inversion. (a)~A 20~ms continuous CPU work batch fits uninterrupted inside one 50~ms child budget (25.5/50~ms, upper branch of Eq.~\eqref{eq:burst_slicing}), whereas a 5~ms child period (2.55/5~ms) forces 7 throttle stalls totaling $+17.15$~ms even without parent contention; Linux mainline caps \texttt{cpu.max.burst} $\leq Q_c = \rho_c P_c$. (b)~Round~10 empirical median $p99$ latency and interquartile range across unthrottled (\texttt{free}), parent-only (\texttt{parent}), and 51\%/50\% hierarchical period settings (\texttt{H100}--\texttt{H5}, $n=20$ blocks per point on \texttt{LEC-069}).}
     \label{fig:budget_model}
 \end{figure}
 
-Proposition~\ref{prop:burst_slicing} directly predicts why open-loop burst tail latency diverges from continuous microbenchmark behavior (Fig.~\ref{fig:budget_model}a). Every request in an impulsive 600-request burst shares queues behind earlier requests in the burst; once aggregate CPU demand $W_{\mathrm{burst}} = N_b \cdot c_{\mathrm{req}}$ exceeds $Q_c^{(5)}$ yet fits under $Q_c^{(50)}$ or $Q_c^{(100)}$, trailing requests wait linearly across child replenishment cycles under $P_c = 5$~ms, whereas $P_c = 50$ or $100$~ms drains most of the burst in one contiguous CPU run.
+Proposition~\ref{prop:burst_slicing} and Corollary~\ref{cor:finite_arrivals} directly predict both the application-level burst inversion (Fig.~\ref{fig:budget_model}b) and why the four outlier blocks (\texttt{B08}, \texttt{B19}, \texttt{B24}, \texttt{B25}) appear at $P_c = 50$~ms: because $W_{\mathrm{burst}} \approx 46.8$~ms exceeds $Q_c^{(50)} = 25.5$~ms yet sits below $2 Q_c^{(50)} = 51.0$~ms, $P_c = 50$~ms exhibits strong phase bifurcation ($r_{\mathrm{init}} = \tau_0 + Q_c$ absorbs almost the entire burst if arriving late in an idle period, versus hitting a full $24.5$~ms stall if arriving near period start), whereas $P_c = 100$~ms ($Q_c = 51$~ms) absorbs the full wave unthrottled and $P_c = 5$~ms fragments it across $>18$ sub-period stalls regardless of arrival phase.
 
 \subsection{Why Mainline \texttt{cpu.max.burst} Cannot Decouple Short Periods}
 A natural engineering question is whether Linux's burstable quota bank (\texttt{cpu.max.burst}) restores single-shot burst draining under short $P_c = 5$~ms periods \cite{chang2021burstable,k8s104516}. Examining Linux kernel validation logic reveals an architectural ceiling documented in \cite{linux2024cgroups} and verified directly against kernel return codes in our Round~12 preflight (\texttt{probe\_burst\_kernel\_cap}, Section~\ref{sec:method}):

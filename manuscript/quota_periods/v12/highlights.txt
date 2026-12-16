@@ -1,6 +1,6 @@
-- Shorter cgroup CPU periods cut long stalls across ARM64 6.1 CFS and x86 EEVDF.
-- Open bursts degrade at 5 ms across Lua, native Redis SORT, and C11 HTTP services.
-- Closed-loop concurrency inverts tuning, cutting p99 up to 73% at 5 ms vs 50-100 ms.
+- Shorter cgroup CPU periods eliminate >35 ms compute stalls across CFS and EEVDF.
+- Period effects invert by arrival: open bursts worsen at 5 ms while c>=16 improves.
 - Mainline cpu.max.burst <= quota limits prevent 5 ms periods from buffering bursts.
-- Multi-second hysteresis and static threshold aliasing stall online period tuning.
+- Finite supply modeling and 1 ms telemetry (r_rm=0.891) trace sub-period slicing.
+- Decoupling rate classification from static q99 cuts false rollbacks in replay.
 

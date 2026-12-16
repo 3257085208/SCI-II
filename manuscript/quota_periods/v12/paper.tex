@@ -30,7 +30,7 @@
 
 \begin{frontmatter}
 
-\title{Fewer CPU Stalls, Higher Tail Latency? Workload-Dependent Effects of Hierarchical cgroup v2 Quota Periods and Sub-Second Adaptive Control}
+\title{Fewer CPU Stalls, Higher Tail Latency? Workload-Dependent Effects and Control Boundaries of Hierarchical cgroup v2 Quota Periods}
 
 \author[inst1]{Kaixiang Nie\corref{cor1}}
 \ead{me@niekaixiang.com}
@@ -40,11 +40,11 @@
             country={China}}
 
 \begin{abstract}
-Kubernetes and Linux container orchestrators enforce CPU limits via hierarchical cgroup v2 \texttt{cpu.max} bandwidth quotas, where shrinking the enforcement period from the 100~ms default to 5--25~ms is widely recommended to curb scheduler throttling stalls. Across Linux kernels (6.1~CFS \texttt{aarch64} and 6.12/6.18~EEVDF \texttt{x86\_64}), cloud virtual machines, and over 50~million request traces, we demonstrate that shorter child periods decouple execution-level continuity from request-level tail latency in opposite directions depending on arrival structure. In CPU-bound microbenchmarks under identical long-term utilization ($\min\{50\%, 51\%\}=50\%$), shortening the child period from 50~ms to 5~ms eliminates runnable stalls $>35$~ms ($4.42$ and $4.25~\mathrm{s}^{-1} \to 0.00~\mathrm{s}^{-1}$) and cuts $\geq 10$~ms stalls similarly under ARM64~CFS ($200 \to 6$) and EEVDF ($158 \to 20$). In contrast, for 3000~req/s open-loop periodic bursts to Redis, shrinking the period from 50~ms to 5~ms degrades $p99$ latency across experimental rounds (+33.3\% primary EPYC, +23.7\% 2nd guest, +28.2\% serialized, +69.1\% \texttt{H5}/\texttt{H50}) and generalizes beyond Redis Lua to native Redis \texttt{SORT} (\texttt{H100}/\texttt{H5} $= 0.538$) and a C11 \texttt{epoll} HTTP SHA256 server ($0.504$). Under Poisson arrivals on the identical host, $p99$ stays neutral ($0.926$, 95\% CI $[0.806, 1.016]$; arrival interaction $I = 1.439$ $[1.263, 1.683]$); under closed-loop concurrency ($c=16, 32$), the ranking inverts ($45.8\%$--$73.1\%$ improvement at 5~ms). Direct 1~ms \texttt{cpu.stat} sampling ($r = 0.878$ throttled-time correlation), $\pm 50$~ms arrival jitter robustness ($0.945\times$ at \texttt{H100}), and Linux's $\texttt{cpu.max.burst} \leq Q_c$ bound prove why 5~ms burst buffers (\texttt{H5\_Bpc}: $0.942\times$) fail to eliminate sub-period burst slicing. Finally, evaluating 5~s (\texttt{APC}: $0.959\times$, capturing 9.5\% of $0.639\times$ hindsight oracle gains with $3.793\times$ overshoot) and zero-aliasing 400~ms (\texttt{APC\_400ms}: $1.014\times$ raw, $1.151\times$ steady due to 93 false rollbacks from hardcoded \texttt{q99 < 45 ms} threshold aliasing) online controllers shows that adaptive period tuning must decouple arrival classification from workload-dependent latency bounds.
+Kubernetes and Linux container orchestrators commonly shrink cgroup~v2 \texttt{cpu.max} quota periods from 100~ms down to 5--25~ms to suppress throttling stalls. Evaluating over 50~million request traces across Linux~6.1~CFS (\texttt{aarch64}) and 6.12\slash 6.18~EEVDF (\texttt{x86\_64}) on pinned single-core servers at equal long-term utilization ($\min\{50\%, 51\%\} = 50\%$), we uncover three findings with direct operational consequences. First, shrinking child periods causes a \emph{workload-dependent tail-latency inversion}: continuous compute loops drop $>35$~ms runnable stalls to zero across architectures, whereas periodic open-loop bursts degrade $p99$ latency at 5~ms across Redis Lua ($1.33\times\text{--}1.69\times$ vs.\ 50~ms; $+98\%$ vs.\ 100~ms), native Redis \texttt{SORT} (\texttt{H100}/\texttt{H5} $= 0.538$), and C11 HTTP SHA256 ($0.504$); smooth Poisson streams remain statistically neutral ($0.926\times$, burst-vs.-Poisson interaction $I = 1.439$ $[1.263, 1.683]$), while saturated closed-loop concurrency ($c \geq 16$) inverts cleanly ($45.8\%$--$73.1\%$ lower $p99$ at 5~ms). Second, phase-resolved periodic supply modeling over finite arrival windows $A(t)$, Linux's $\texttt{cpu.max.burst} \leq Q_c$ kernel ceiling, $\pm 50$~ms jitter ablations, and 1~ms telemetry ($r_{\mathrm{rm}} = 0.891$) trace this penalty to sub-period burst slicing in the child cgroup. Third, online switching trials show that multi-second hysteresis sacrifices 90.5\% of oracle gains ($0.959\times$ with $3.793\times$ overshoot) and sub-second latency-threshold controllers (\texttt{APC\_400ms}) suffer 93 false rollbacks ($1.151\times$ steady) from classifier aliasing; trace-driven counterfactual replay indicates that rate-decoupled 400~ms switching restores $88.6\%$--$98.7\%$ of steady-state oracle log-gains.
 \end{abstract}
 
 \begin{keyword}
-Linux cgroups \sep CPU bandwidth control \sep Tail latency \sep EEVDF scheduler \sep Burst headroom \sep Workload-aware adaptive control
+Linux cgroups \sep CPU bandwidth control \sep Tail latency \sep EEVDF scheduler \sep Burst headroom \sep Workload-aware control boundaries
 \end{keyword}
 
 \end{frontmatter}
@@ -70,6 +70,9 @@ This research did not receive any specific grant from funding agencies in the pu
 
 \section*{Data availability}
 All deterministic workload plans, C/Python benchmarking harnesses, anonymized summary tables, analysis scripts, and Round~12 preflight/protocol artifacts will be archived in a public repository with persistent DOI links upon acceptance and are available from the corresponding author upon reasonable request.
+
+\appendix
+\input{sections/10_appendix}
 
 \bibliographystyle{elsarticle-num}
 \bibliography{refs}

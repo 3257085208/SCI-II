@@ -40,8 +40,9 @@ def extract_c_fast() -> dict:
             stage_meta[(int(r["block"]), r["arm"], int(r["stage"]))] = r["mode"]
         wins = list(csv.DictReader(io.StringIO(zm.read("tracks/C_fast/windows.csv").decode())))
 
-    # Per (block, arm, stage): aggregate burst requests >= 0, seam < 1s, steady >= 1s
+    # Per (block, arm, stage): aggregate all requests >= 0, plus window-indexed latencies for H5/H100 counterfactual replay
     per_stage = {}
+    win_pkts = {}  # (blk, arm, st, wl) -> list[float]
     for p in parts:
         with zipfile.ZipFile(p) as z:
             for name in z.namelist():
@@ -56,8 +57,7 @@ def extract_c_fast() -> dict:
                     for raw in gz:
                         parts_row = raw.decode().split(",")
                         st = int(parts_row[0])
-                        if stage_meta.get((blk, arm, st)) != "burst":
-                            continue
+                        mode = stage_meta.get((blk, arm, st))
                         sched_us = int(parts_row[3])
                         t_rel_us = sched_us - st * 30_000_000
                         if t_rel_us < 0:
@@ -67,6 +67,11 @@ def extract_c_fast() -> dict:
                         lat_ms = (done_us - sched_us) / 1000.0
                         disp_ms = (sent_us - sched_us) / 1000.0
                         resp_ms = (done_us - sent_us) / 1000.0
+                        if arm in ("H5", "H100"):
+                            wl = min(74, t_rel_us // 400_000)
+                            win_pkts.setdefault((blk, arm, st, wl), []).append((t_rel_us, lat_ms))
+                        if mode != "burst":
+                            continue
                         bkt = st_buckets.setdefault(st, ([], [], [], [], [], []))
                         bkt[0].append(lat_ms)
                         if t_rel_us < 1_000_000:
@@ -86,6 +91,135 @@ def extract_c_fast() -> dict:
                         "steady_disp_p99": float(np.percentile(st_disp, 99)),
                         "steady_resp_p99": float(np.percentile(st_resp, 99)),
                     }
+
+    # Closed stage baseline for H5 & H100 (for combined replay comparisons)
+    closed_stage = {}
+    for (blk, arm, st, wl), pkts in win_pkts.items():
+        if stage_meta.get((blk, arm, st)) == "closed":
+            closed_stage.setdefault((blk, arm, st), []).extend(x[1] for x in pkts)
+    closed_p99 = {k: float(np.percentile(v, 99)) for k, v in closed_stage.items()}
+    closed_p999 = {k: float(np.percentile(v, 99.9)) for k, v in closed_stage.items()}
+
+    win_obs = {}
+    for w in wins:
+        if w["arm"] in ("H5", "H100"):
+            win_obs[(int(w["block"]), w["arm"], int(w["stage"]), int(w["win_local"]))] = (
+                int(w["n"]) / 0.4,
+                float(w["q99_ms"]),
+            )
+
+    def run_rate_replay(confirm_win: int) -> dict:
+        replay_stage = {}
+        burst_wl_q99 = [[] for _ in range(75)]
+        sw_burst, sw_closed, rb_burst, rb_closed = 0, 0, 0, 0
+        tgt_h100_burst, tgt_h5_closed = 0, 0
+        for blk in range(6):
+            cur = "H5"
+            cand = None
+            conf = 0
+            cd = 0
+            bad_c = 0
+            h5_c_base = [closed_p99[(blk, "H5", s)] for s in range(4) if stage_meta[(blk, "H5", s)] == "closed"]
+            unsafe_thr = max(35.0, float(np.median(h5_c_base)) * 2.5)
+            for st in range(4):
+                mode = stage_meta[(blk, "H5", st)]
+                st_all, st_steady = [], []
+                for wl in range(75):
+                    pkts = win_pkts.get((blk, cur, st, wl), [])
+                    rps, q99_obs = win_obs[(blk, cur, st, wl)]
+                    # Decoupled arrival-rate classification (immune to static burst latency threshold)
+                    inferred = "burst" if rps <= 3800.0 else "closed"
+                    unsafe = (cur != "H5" and rps > 4200.0 and q99_obs > unsafe_thr)
+                    tgt = "H100" if inferred == "burst" else "H5"
+                    desired = cur
+                    if unsafe:
+                        bad_c += 1
+                        if bad_c >= 2:
+                            desired = "H5"
+                            cand, conf, cd, bad_c = None, 0, 8, 0
+                            if mode == "burst": rb_burst += 1
+                            else: rb_closed += 1
+                    else:
+                        bad_c = 0
+                        if cd > 0:
+                            cd -= 1
+                        elif tgt != cur:
+                            cand, conf = (tgt, conf + 1) if cand == tgt else (tgt, 1)
+                            if conf >= confirm_win:
+                                desired = tgt
+                                cand, conf, cd = None, 0, 1
+                        else:
+                            cand, conf = None, 0
+                    switched = (desired != cur)
+                    if switched:
+                        if mode == "burst": sw_burst += 1
+                        else: sw_closed += 1
+                    cur = desired
+                    if mode == "burst" and cur == "H100": tgt_h100_burst += 1
+                    if mode == "closed" and cur == "H5": tgt_h5_closed += 1
+                    add_ms = 0.3 if switched else 0.0
+                    lats_w = [lat + add_ms for _, lat in pkts]
+                    st_all.extend(lats_w)
+                    if mode == "burst":
+                        st_steady.extend(lat + add_ms for t_rel, lat in pkts if t_rel >= 1_000_000)
+                        if lats_w:
+                            burst_wl_q99[wl].append(float(np.percentile(lats_w, 99)))
+                replay_stage[(blk, mode, st)] = {
+                    "all_p99": float(np.percentile(st_all, 99)),
+                    "all_p999": float(np.percentile(st_all, 99.9)),
+                    "steady_p99": float(np.percentile(st_steady if mode == "burst" else st_all, 99)),
+                    "steady_p999": float(np.percentile(st_steady if mode == "burst" else st_all, 99.9)),
+                }
+
+        b_all_ratios, b_st_ratios, c_ratios, both_all_ratios, both_st_ratios = [], [], [], [], []
+        for blk in range(6):
+            rb_a = math.exp(np.mean([math.log(replay_stage[(blk, "burst", s)]["all_p99"]) for s in range(4) if (blk, "burst", s) in replay_stage])) / math.exp(
+                np.mean([math.log(per_stage[(blk, "H5", s)]["all_p99"]) for s in range(4) if (blk, "H5", s) in per_stage])
+            )
+            rb_s = math.exp(np.mean([math.log(replay_stage[(blk, "burst", s)]["steady_p99"]) for s in range(4) if (blk, "burst", s) in replay_stage])) / math.exp(
+                np.mean([math.log(per_stage[(blk, "H5", s)]["steady_p99"]) for s in range(4) if (blk, "H5", s) in per_stage])
+            )
+            rc = math.exp(np.mean([math.log(replay_stage[(blk, "closed", s)]["all_p99"]) for s in range(4) if (blk, "closed", s) in replay_stage])) / math.exp(
+                np.mean([math.log(closed_p99[(blk, "H5", s)]) for s in range(4) if (blk, "H5", s) in closed_p99])
+            )
+            b_all_ratios.append(rb_a)
+            b_st_ratios.append(rb_s)
+            c_ratios.append(rc)
+            both_all_ratios.append(math.sqrt(rb_a * rc))
+            both_st_ratios.append(math.sqrt(rb_s * rc))
+
+        return {
+            "confirm_windows": confirm_win,
+            "lag_s": round(0.4 * confirm_win, 1),
+            "switches_burst": sw_burst,
+            "switches_closed": sw_closed,
+            "rollbacks_burst": rb_burst,
+            "rollbacks_closed": rb_closed,
+            "burst_in_H100_pct": round(100.0 * tgt_h100_burst / 900.0, 1),
+            "closed_in_H5_pct": round(100.0 * tgt_h5_closed / 900.0, 1),
+            "med_steady_burst_p99_ms": round(float(np.median([v["steady_p99"] for (_, m, _), v in replay_stage.items() if m == "burst"])), 3),
+            "med_steady_burst_p999_ms": round(float(np.median([v["steady_p999"] for (_, m, _), v in replay_stage.items() if m == "burst"])), 3),
+            "med_closed_p99_ms": round(float(np.median([v["all_p99"] for (_, m, _), v in replay_stage.items() if m == "closed"])), 3),
+            "med_closed_p999_ms": round(float(np.median([v["all_p999"] for (_, m, _), v in replay_stage.items() if m == "closed"])), 3),
+            "burst_all_vs_H5": geo_boot(b_all_ratios),
+            "burst_steady_vs_H5": geo_boot(b_st_ratios),
+            "closed_vs_H5": geo_boot(c_ratios),
+            "both_all_vs_H5": geo_boot(both_all_ratios),
+            "both_steady_vs_H5": geo_boot(both_st_ratios),
+            "burst_wl_traj_q99_ms": [round(float(np.median(x)), 3) for x in burst_wl_q99],
+        }
+
+    # Exact hindsight 0s oracle using H100 on burst and H5 on closed
+    oracle_all, oracle_st = [], []
+    for blk in range(6):
+        rb_a = math.exp(np.mean([math.log(per_stage[(blk, "H100", s)]["all_p99"]) for s in range(4) if (blk, "H100", s) in per_stage])) / math.exp(
+            np.mean([math.log(per_stage[(blk, "H5", s)]["all_p99"]) for s in range(4) if (blk, "H5", s) in per_stage])
+        )
+        rb_s = math.exp(np.mean([math.log(per_stage[(blk, "H100", s)]["steady_p99"]) for s in range(4) if (blk, "H100", s) in per_stage])) / math.exp(
+            np.mean([math.log(per_stage[(blk, "H5", s)]["steady_p99"]) for s in range(4) if (blk, "H5", s) in per_stage])
+        )
+        oracle_all.append(math.sqrt(rb_a * 1.0))
+        oracle_st.append(math.sqrt(rb_s * 1.0))
 
     arms = ["H5", "H25_Bpc", "H100", "APC_400ms"]
     arms_summary = {}
@@ -137,13 +271,6 @@ def extract_c_fast() -> dict:
 
     # Check seam stages specifically (stage > 0 preceded by closed vs stage == 0)
     seam_by_prev = {"after_closed": [], "first_stage": []}
-    for b in range(6):
-        for arm in arms:
-            for st in range(4):
-                if stage_meta[(b, arm, st)] != "burst":
-                    continue
-                # find max_disp for this stage from stages.csv? Read directly from meta:
-                pass
     with zipfile.ZipFile(r69 / "round12_VM-16-7-debian_meta.zip") as zm:
         for r in csv.DictReader(io.StringIO(zm.read("tracks/C_fast/stages.csv").decode())):
             if r["mode"] != "burst":
@@ -179,6 +306,12 @@ def extract_c_fast() -> dict:
         "apc_window_telemetry": telemetry,
         "seam_by_preceding_stage": seam_summary,
         "burst_window_traj_q99_ms": traj_burst,
+        "counterfactual_replay": {
+            "rate_2win_08s": run_rate_replay(2),
+            "rate_1win_04s": run_rate_replay(1),
+            "oracle_0s_both_all": geo_boot(oracle_all),
+            "oracle_0s_both_steady": geo_boot(oracle_st),
+        },
     }
 
 
@@ -192,6 +325,52 @@ def extract_a2_and_a1() -> dict:
     nr_thr = [float(r["nr_throttled"]) for r in a2_runs]
     thr_s = [float(r["throttled_usec"]) / 1e6 for r in a2_runs]
     p99 = [st_map[(r["block"], r["arm"])] for r in a2_runs]
+
+    # Within-block repeated-measures correlation (block fixed effects removed)
+    by_blk = {}
+    by_arm = {}
+    for r in a2_runs:
+        blk = int(r["block"])
+        x = float(r["throttled_usec"]) / 1e6
+        xn = float(r["nr_throttled"])
+        y = st_map[(r["block"], r["arm"])]
+        by_blk.setdefault(blk, []).append((x, xn, y))
+        by_arm.setdefault(r["arm"], []).append((x, xn, y))
+
+    xs_dm, xn_dm, ys_dm = [], [], []
+    per_blk_r = {}
+    for blk, pts in sorted(by_blk.items()):
+        bx = np.array([t[0] for t in pts])
+        bn = np.array([t[1] for t in pts])
+        by = np.array([t[2] for t in pts])
+        per_blk_r[f"block_{blk}"] = round(float(np.corrcoef(bx, by)[0, 1]), 4)
+        xs_dm.extend(bx - bx.mean())
+        xn_dm.extend(bn - bn.mean())
+        ys_dm.extend(by - by.mean())
+
+    r_rm = float(np.corrcoef(xs_dm, ys_dm)[0, 1])
+    rn_rm = float(np.corrcoef(xn_dm, ys_dm)[0, 1])
+    df_rm = len(a2_runs) - len(by_blk) - 1
+    t_rm = abs(r_rm) * math.sqrt(df_rm / max(1e-12, 1.0 - r_rm * r_rm))
+
+    def student_t_two_sided_p(t_abs: float, df: int) -> float:
+        # Exact numerical integration of Student-t PDF from 0 to t_abs
+        c = math.exp(math.lgamma((df + 1) / 2.0) - math.lgamma(df / 2.0)) / math.sqrt(df * math.pi)
+        steps = 2000
+        h = t_abs / steps
+        acc = 0.0
+        for i in range(steps + 1):
+            xi = i * h
+            fx = c * ((1.0 + (xi * xi) / df) ** (-(df + 1) / 2.0))
+            w = 1.0 if i in (0, steps) else (4.0 if i % 2 == 1 else 2.0)
+            acc += w * fx
+        cdf_half = (h / 3.0) * acc
+        return max(0.0, 2.0 * (0.5 - cdf_half))
+
+    p_rm = student_t_two_sided_p(t_rm, df_rm)
+    arm_means_x = [float(np.mean([t[0] for t in v])) for v in by_arm.values()]
+    arm_means_y = [float(np.mean([t[2] for t in v])) for v in by_arm.values()]
+    arm_mean_r = float(np.corrcoef(arm_means_x, arm_means_y)[0, 1])
 
     # 1ms sampler tick rate & 200ms cycle profile from parts 27/28
     parts = [r69 / "round12_VM-16-7-debian_part27.zip", r69 / "round12_VM-16-7-debian_part28.zip"]
@@ -253,6 +432,13 @@ def extract_a2_and_a1() -> dict:
             "n_runs": len(a2_runs),
             "corr_nr_throttled_p99": round(float(np.corrcoef(nr_thr, p99)[0, 1]), 4),
             "corr_throttled_s_p99": round(float(np.corrcoef(thr_s, p99)[0, 1]), 4),
+            "rm_corr_throttled_s_p99": round(r_rm, 4),
+            "rm_corr_nr_throttled_p99": round(rn_rm, 4),
+            "rm_df": df_rm,
+            "rm_t_stat": round(t_rm, 3),
+            "rm_p_value": float(f"{p_rm:.3e}"),
+            "per_block_corr_throttled_s_p99": per_blk_r,
+            "arm_mean_corr": round(arm_mean_r, 4),
             "throttled_1ms_tick_pct": {k: round(100.0 * float(np.mean(v)), 2) for k, v in sorted(arm_tick.items())},
         },
         "a1_jitter": {
@@ -311,11 +497,8 @@ def main() -> None:
     }
     OUT_JSON.write_text(json.dumps(res, indent=2), encoding="utf-8")
     print(f"wrote {OUT_JSON}")
-    print("C_fast steady arms:", json.dumps(res["c_fast"]["arms_steady_ge1s"], indent=2))
-    print("C_fast steady ratios:", json.dumps(res["c_fast"]["ratios_vs_H5"], indent=2))
-    print("C_fast seam:", json.dumps(res["c_fast"]["seam_by_preceding_stage"], indent=2))
-    print("C_fast telemetry:", json.dumps(res["c_fast"]["apc_window_telemetry"], indent=2))
-    print("Mechanisms:", json.dumps(res["mechanisms"], indent=2))
+    print("C_fast counterfactual:", json.dumps({k: v for k, v in res["c_fast"]["counterfactual_replay"].items() if k != "burst_wl_traj_q99_ms"}, indent=2))
+    print("Mechanisms A2:", json.dumps(res["mechanisms"]["a2"], indent=2))
 
 
 if __name__ == "__main__":
