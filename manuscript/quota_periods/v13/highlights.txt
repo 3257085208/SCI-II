@@ -1,0 +1,5 @@
+- Shorter cgroup periods cut >35 ms compute stalls on Linux 6.1 CFS & 6.12 EEVDF.
+- Open bursts invert (5 ms worsens p99 up to 106%), while c>=16 closed gains 46-73%.
+- Kernels 6.1/6.12 enforce burst <= Q_c atomically, limiting 5 ms burst banks.
+- Prop. 2 hits 2.52 ms impulse MAE; 100 ms siblings inflate 5 ms bursts 6.30x.
+- Live slot-occupancy switching stops aliasing rollbacks (0.943x joint steady p99).

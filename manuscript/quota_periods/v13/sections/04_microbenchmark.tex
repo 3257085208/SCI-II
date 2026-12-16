@@ -1,0 +1,117 @@
+\section{CPU Microbenchmark Validation: Execution Continuity Across Kernels}
+\label{sec:micro}
+
+We first verify whether shrinking child enforcement periods consistently stabilizes runnable CPU continuity across hardware generations, hypervisors, and scheduler algorithms (CFS vs.\ EEVDF) when long-term steady capacity is fixed at $\min\{\rho_p, \rho_c\} = 50\%$.
+
+\subsection{Cross-Platform Long-Gap Elimination}
+Fig.~\ref{fig:microbench}a and Table~\ref{tab:microbench} summarize paired block microbenchmark experiments from the audit dataset (\texttt{cpu.csv}) on \texttt{LEC-005} (Linux~6.18 XanMod EEVDF, $n=30$ paired blocks), \texttt{LEC-069} (Linux~6.12 AMD EPYC EEVDF, $n=20$), and an Intel Xeon KVM guest (Linux~6.12 EEVDF, $n=20$). Under \texttt{T0} (50~ms child period, 25.5/50~ms over a 50/100~ms parent), runs fall into a pronounced bimodal locking pattern depending on initial parent--child wakeup phase: blocks aligning cleanly avoid multi-period synchronization stalls, whereas phase-locked blocks suffer $\sim 10~\mathrm{s}^{-1}$ pauses exceeding 35~ms (essentially one $\sim 40$--$50$~ms stall every 100~ms parent period). Across blocks, \texttt{T0} yields mean gap frequencies of $G_{35} = 4.42$, $4.25$, and $4.26~\mathrm{s}^{-1}$ and average peak stalls of $40.32$, $39.87$, and $43.34$~ms on the three machines, respectively.
+
+Shortening the child period to 25~ms (\texttt{T3}, 12.75/25~ms) or 5~ms (\texttt{T6}, 2.55/5~ms) eliminates the $50$~ms phase lock completely: $G_{35}$ plunges to $0.00~\mathrm{s}^{-1}$ across all blocks on \texttt{LEC-005} and \texttt{LEC-069} (and $0.015$--$0.020~\mathrm{s}^{-1}$ under rare hypervisor steal on the Intel KVM guest), while average maximum execution gaps shrink linearly from $39.87$~ms down to $21.87$~ms (\texttt{T3}) and $10.42$~ms (\texttt{T6}) on \texttt{LEC-069}.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_microbench.pdf}
+    \caption{Continuous-compute execution gap validation under fixed 50\%/100~ms parent cap. (a)~Per-run scatter and mean frequency of runnable gaps exceeding 35~ms ($G_{35}$) across \texttt{LEC-005} ($n=30$), \texttt{LEC-069} ($n=20$), and the Intel Xeon KVM host ($n=20$), showing bimodal locking at 50~ms and elimination at 25~ms and 5~ms. (b)~Full period sweep (\texttt{b4}, $n=20$ blocks per configuration) showing the parent-lock cliff at 50--100~ms vs.\ monotone maximum-gap contraction from 52.32~ms down to 10.20~ms.}
+    \label{fig:microbench}
+\end{figure}
+
+\begin{table*}[!t]
+\centering
+\caption{Cross-platform CPU microbenchmark summary under $\min\{50\%, 51\%\} = 50\%$ quota (parent 50/100~ms unless noted).}
+\label{tab:microbench}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Batch / Host & Configuration & Child \texttt{cpu.max} ($\mu$s) & Blocks & $G_{35}$ ($\mathrm{s}^{-1}$) & Mean max gap (ms) & Mean work ($\times 10^6~\mathrm{s}^{-1}$) \\
+\midrule
+\texttt{c1} (\texttt{LEC-005}) & \texttt{T0} (50~ms, 51\%) & 25500 / 50000 & 30 & 4.423 & 40.32 & 183.86 \\
+ & \texttt{T3} (25~ms, 51\%) & 12750 / 25000 & 30 & 0.000 & 22.53 & 176.99 \\
+ & \texttt{T6} (5~ms, 51\%)  & 2550 / 5000   & 30 & 0.000 & 10.30 & 187.51 \\
+\midrule
+\texttt{c4b} (\texttt{LEC-069}) & \texttt{T0} (50~ms, 51\%) & 25500 / 50000 & 20 & 4.250 & 39.87 & 224.98 \\
+ & \texttt{T1} (50~ms, 50\%) & 25000 / 50000 & 20 & 0.450 & 26.59 & 225.65 \\
+ & \texttt{T3} (25~ms, 51\%) & 12750 / 25000 & 20 & 0.000 & 21.87 & 225.37 \\
+ & \texttt{T6} (5~ms, 51\%)  & 2550 / 5000   & 20 & 0.000 & 10.42 & 223.96 \\
+\midrule
+\texttt{intel} (Xeon KVM) & \texttt{T0} (50~ms, 51\%) & 25500 / 50000 & 20 & 4.255 & 43.34 & 201.75 \\
+ & \texttt{T1} (50~ms, 50\%) & 25000 / 50000 & 20 & 0.515 & 47.06 & 201.97 \\
+ & \texttt{T3} (25~ms, 51\%) & 12750 / 25000 & 20 & 0.015 & 27.62 & 201.03 \\
+ & \texttt{T6} (5~ms, 51\%)  & 2550 / 5000   & 20 & 0.020 & 26.81 & 201.43 \\
+\midrule
+\texttt{b4} (\texttt{LEC-069} sweep) & \texttt{T7} (Parent only) & \texttt{max} / 100000 & 20 & 10.003 & 52.32 & 190.42 \\
+ & \texttt{T2} (100~ms, 51\%) & 51000 / 100000 & 20 & 9.965 & 52.12 & 191.25 \\
+ & \texttt{T0} (50~ms, 51\%) & 25500 / 50000 & 20 & 2.290 & 36.13 & 179.42 \\
+ & \texttt{T3} (25~ms, 51\%) & 12750 / 25000 & 20 & 0.000 & 23.27 & 176.50 \\
+ & \texttt{T4} (20~ms, 51\%) & 10200 / 20000 & 20 & 0.000 & 23.10 & 178.41 \\
+ & \texttt{T5} (10~ms, 51\%) & 5100 / 10000 & 20 & 0.000 & 14.90 & 189.40 \\
+ & \texttt{T6} (5~ms, 51\%)  & 2550 / 5000 & 20 & 0.000 & 10.20 & 186.87 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Boundary Sensitivity, Phase Bifurcation, and Context-Switch Cost}
+The seven-point parent-only and 51\% period sweep (\texttt{b4} on \texttt{LEC-069}, Fig.~\ref{fig:microbench}b) pinpoints why 50~ms sits directly on a dangerous stability threshold. Without a restrictive child period (\texttt{T7}, parent-only) or with a 100~ms child period (\texttt{T2}), the 50/100~ms parent cap forces one $\sim 50$~ms silent gap every 100~ms ($10.00$ and $9.97~\mathrm{s}^{-1}$, peak $52.32$ and $52.12$~ms). Even setting child ratio equal to parent ratio at 50~ms (\texttt{T1}, 25000/50000~$\mu$s) fails to eliminate long stalls across larger batches ($0.450~\mathrm{s}^{-1}$ in \texttt{c4b}; $0.498~\mathrm{s}^{-1}$ with 2/40 high-stall blocks peaking at $35.4$--$37.3$~ms in B5 independent validation; $0.515~\mathrm{s}^{-1}$ on Intel). Only strict period reduction to $P_c \leq 25$~ms breaks the 50~ms harmonic lock across both 50\% and 51\% child shares, shrinking peak stalls linearly ($23.27 \to 23.10 \to 14.90 \to 10.20$~ms across 25/20/10/5~ms in \texttt{b4}) at the modest price of raising involuntary scheduler context switches from $24{,}914$ (\texttt{T0}) to $25{,}251$ (\texttt{T3}) and $29{,}203$ (\texttt{T6}, $+17.2\%$ switches with comparable saturated throughput).
+
+\subsection{Cross-ISA and Mainline \texttt{cpu.max.burst} Replication (\texttt{micro1})}
+To test whether EEVDF versus CFS or ISA scheduler-tick differences alter these microbenchmark laws---and to verify whether enabling mainline \texttt{cpu.max.burst} reintroduces long parent stalls---Round~12 deploys a dependency-free POSIX C11 compute microbenchmark (\texttt{micro\_work.c}, 3~$\mu$s busy steps timed with \texttt{CLOCK\_MONOTONIC}) across 8 arms (\texttt{H5}, \texttt{H5\_Bc}, \texttt{H5\_Bpc}, \texttt{H10\_Bpc}, \texttt{H25\_Bpc}, \texttt{H50}, \texttt{S5\_B}, and \texttt{free}; $n=5$ blocks per node) on Linux~6.1 CFS (\texttt{LEC-018} \texttt{aarch64}) alongside Linux~6.12 EEVDF (\texttt{LEC-069} AMD EPYC and \texttt{LEC-058} Intel Xeon), summarized in Table~\ref{tab:r12_micro1} and Fig.~\ref{fig:r12_validation}a.
+
+Three cross-architecture findings establish generality cleanly:
+\begin{enumerate}
+    \item \textbf{Linux~6.1 CFS (ARM64) replicates Linux~6.12 EEVDF (x86\_64):} On \texttt{LEC-018} (\texttt{aarch64} 6.1 CFS), tightening period from \texttt{H50} to \texttt{H5} shrinks $\geq 10$~ms stalls per 10~s run from $200.0$ to $6.0$ (and max gap from $33.13$ to $12.02$~ms; \texttt{H50/H5} ratio $2.789$ $[2.717, 2.864]$), matching \texttt{LEC-069} EEVDF ($158.0 \to 20.0$ stalls, $49.35 \to 11.55$~ms, \texttt{H50/H5} $3.529$ $[2.463, 4.833]$), with single-level \texttt{S5\_B} hitting $0.0$ stalls $\geq 10$~ms on both hosts ($7.33$~ms and $7.41$~ms peak) and throughput invariant within $0.999$--$1.015\times$.
+    \item \textbf{All kernels enforce \texttt{cpu.max.burst} $\leq Q_c$, preventing short-period burst banks:} Preflight probing on every host accepted \texttt{cpu.max.burst} $= 2550~\mu\mathrm{s} = Q_c^{(5)}$ and returned \texttt{EINVAL} for $2551~\mu\mathrm{s}$ (Proposition~\ref{prop:burst_cap}).
+    \item \textbf{Enabling burst headroom on coarser periods reintroduces parent stalls:} Adding child and parent burst buffers (\texttt{H25\_Bpc}, $cb=12.75$~ms) lets continuous workloads consume multi-period debt and hit parent 100~ms boundaries, increasing $\geq 10$~ms gaps from $20.0$ (\texttt{H5}) to $196.0$ (\texttt{LEC-069}, max $50.62$~ms, $4.227\times$), from $6.0$ to $221.0$ (\texttt{LEC-018}, max $44.16$~ms, $3.679\times$), and from $19.0$ to $237.0$ (\texttt{LEC-058}). On shared-cloud \texttt{LEC-058}, stall counts reproduce cleanly, whereas peak gap ratios carry wider intervals (\texttt{H25\_Bpc/H5} $1.210$ $[0.497, 2.613]$) because ambient hypervisor preemption inflated even unthrottled \texttt{free} peak gaps ($22.64$~ms vs.\ $1.94$~ms on \texttt{LEC-069}).
+\end{enumerate}
+
+\begin{table*}[!t]
+\centering
+\caption{Round~12 \texttt{micro1} cross-ISA/kernel replication ($n=5$ blocks per arm, 10~s continuous compute runs).}
+\label{tab:r12_micro1}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|rrr|rrr|rrr@{}}
+\toprule
+ & \multicolumn{3}{c|}{\texttt{LEC-018} (\texttt{aarch64} 6.1 CFS)} & \multicolumn{3}{c|}{\texttt{LEC-069} (EPYC 6.12 EEVDF)} & \multicolumn{3}{c}{\texttt{LEC-058} (Xeon 6.12 EEVDF)} \\
+Arm & $\geq 10$~ms & Max (ms) & Ratio vs \texttt{H5} & $\geq 10$~ms & Max (ms) & Ratio vs \texttt{H5} & $\geq 10$~ms & Max (ms) & Mops/s \\
+\midrule
+\texttt{free}    & 0.0   & 6.54  & 0.535 [0.466, 0.614] & 0.0   & 1.94  & 0.152 [0.098, 0.233] & 1.0   & 22.64 & 404.52 \\
+\texttt{S5\_B}   & 0.0   & 7.33  & 0.623 [0.589, 0.659] & 0.0   & 7.41  & 0.626 [0.530, 0.737] & 10.0  & 66.43 & 197.77 \\
+\texttt{H5}      & 6.0   & 12.02 & 1.000 (368.0 Mops/s) & 20.0  & 11.55 & 1.000 (229.0 Mops/s) & 19.0  & 47.73 & 194.31 \\
+\texttt{H5\_Bc}  & 70.0  & 16.16 & 1.341 [1.335, 1.347] & 98.0  & 19.61 & 1.569 [1.278, 1.914] & 87.0  & 46.63 & 196.33 \\
+\texttt{H5\_Bpc} & 50.0  & 16.05 & 1.363 [1.333, 1.414] & 50.0  & 17.05 & 1.407 [1.227, 1.645] & 22.0  & 38.13 & 194.24 \\
+\texttt{H10\_Bpc}& 64.0  & 28.02 & 2.283 [2.193, 2.363] & 64.0  & 28.52 & 2.373 [1.923, 2.868] & 65.0  & 77.90 & 194.08 \\
+\texttt{H25\_Bpc}& 221.0 & 44.16 & 3.679 [3.665, 3.699] & 196.0 & 50.62 & 4.227 [3.598, 4.971] & 237.0 & 65.92 & 191.10 \\
+\texttt{H50}     & 200.0 & 33.13 & 2.789 [2.717, 2.864] & 158.0 & 49.35 & 3.529 [2.463, 4.833] & 200.0 & 33.21 & 187.35 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Round~13 Same-Architecture CFS Control (\texttt{LEC-039}) and Multi-Kernel \texttt{cpu.max.burst} Matrix}
+To eliminate architectural confounding between ARM64 Linux~6.1 CFS (\texttt{LEC-018}) and x86\_64 Linux~6.12 EEVDF (\texttt{LEC-069}/\texttt{058}), and to verify Proposition~\ref{prop:burst_cap} under forward, shrink, and runtime probes (addressing \textbf{R1-2} and \textbf{R1-3}), Round~13 resolved our Round~12 preflight \texttt{ps} self-probe artifact on \texttt{LEC-039} (\texttt{x86\_64}, Linux~6.1.0-50 CFS, idle $100\%$, steal $0\%$) and collected matched \texttt{K\_burst} runs ($n=4$ blocks) plus full Order-A/B/C \texttt{burst\_matrix} probes across all four eligible hosts (Table~\ref{tab:r13_burst_matrix}). Note that Linux~6.18 could not be probed in Round~13 because \texttt{LEC-005} remained externally loaded ($\mathrm{load}_1 = 1.18$, active process at $99.3\%$ CPU).
+
+Across both x86\_64~6.1~CFS (\texttt{LEC-039}: \texttt{H5} max gap $14.00$~ms vs.\ \texttt{H100} $58.92$~ms; \texttt{micro1} \texttt{H50}/\texttt{H5} $1.611\times$) and ARM64~6.1~CFS (\texttt{LEC-018}: $12.02 \to 52.54$~ms), shrinking quota period lowers peak continuous execution gaps consistently with x86\_64~6.12~EEVDF (\texttt{LEC-069}: $13.66 \to 55.59$~ms). Across all four kernels in \texttt{K\_burst}, voluntary context switches stay strictly $0$ (busy loop never yields), whereas nonvoluntary switches drop monotonically with period ($1228 \to 182$ on \texttt{LEC-069} EEVDF, $1585 \to 627$ on \texttt{LEC-039} CFS; \texttt{/proc/<pid>/sched} \texttt{wait\_sum} is unexposed on these distro builds and reported cleanly as \texttt{---}). Crucially, the Order-A/B/C kernel probes establish identical atomic enforcement across all four 6.1 and 6.12 kernels: Order-A writes accept $\texttt{burst}=5000=Q_c$ and reject both $5001$ and $10000=P_c$ with \texttt{EINVAL}; Order-B attempts to shrink \texttt{cpu.max} from $25000/50000$ to $5000/10000$ under $\texttt{burst}=25000$ fail atomically with \texttt{EINVAL} (retaining prior configuration); and Order-C runtime probes confirm that provisioning $\texttt{burst}=Q_c$ expends $5.0$--$12.5$~ms of burst headroom (\texttt{nr\_bursts} $2$--$5$), pushing \texttt{first\_stall\_cpu\_ns} later from $3.28$--$8.09$~ms to $7.56$--$10.61$~ms.
+
+\begin{table*}[!t]
+\centering
+\caption{Round~13 kernel burst-cap matrix (Order-A/B/C probes) and \texttt{K\_burst} CFS-vs.-EEVDF scheduler telemetry.}
+\label{tab:r13_burst_matrix}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll|llll|rrrr@{}}
+\toprule
+ &  & \multicolumn{4}{c|}{\texttt{burst\_matrix} ($Q_c/P_c = 5000/10000~\mu$s)} & \multicolumn{4}{c}{\texttt{K\_burst} medians (\texttt{H5} / \texttt{H25} / \texttt{H50} / \texttt{H100}, $n=4$)} \\
+Node & Kernel (Sched.) & Order-A ($Q$/$Q{+}1$/$P$) & Order-B shrink & Baseline $t_1^{\mathrm{cpu}}$ (ms) & Burst $t_1^{\mathrm{cpu}}$ (nr / $\mu$s) & Max gap (ms) & Thr.\ (s) & Nonvol.\ ctxt & Steal \\
+\midrule
+\texttt{LEC-069} & 6.12.107 (EEVDF) & OK / \texttt{EINVAL} / \texttt{EINVAL} & \texttt{EINVAL} (25k retained) & 8.09 (0 / 0) & 9.00 (2 / 5,000) & 13.7 / 28.7 / 50.6 / 55.6 & 4.11 / 2.59 / 2.21 / 0.40 & 1228 / 389 / 196 / 182 & 0.00\% \\
+\texttt{LEC-058} & 6.12.105 (EEVDF) & OK / \texttt{EINVAL} / \texttt{EINVAL} & \texttt{EINVAL} (25k retained) & 3.28 (0 / 0) & 10.61 (3 / 7,550) & 43.7 / 42.4 / 47.9 / 64.4 & 4.16 / 2.58 / 1.86 / 0.17 & 1296 / 342 / 258 / 134 & 0.00\% \\
+\texttt{LEC-018} & 6.1.0-47 (CFS, ARM) & OK / \texttt{EINVAL} / \texttt{EINVAL} & \texttt{EINVAL} (25k retained) & 3.78 (0 / 0) & 8.01 (2 / 5,000) & 12.0 / 20.4 / 32.4 / 52.5 & 4.13 / 3.07 / 2.10 / 0.28 & 1569 / 909 / 819 / 799 & 0.11--0.14\% \\
+\texttt{LEC-039} & 6.1.0-50 (CFS, x86) & OK / \texttt{EINVAL} / \texttt{EINVAL} & \texttt{EINVAL} (25k retained) & 3.99 (0 / 0) & 7.56 (5 / 12,459) & 14.0 / 30.6 / 35.4 / 58.9 & 4.07 / 2.92 / 2.02 / 0.00 & 1585 / 863 / 857 / 627 & 0.19--0.55\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

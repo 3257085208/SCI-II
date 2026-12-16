@@ -1,0 +1,70 @@
+\section{Methodology, Testbeds, and Experimental Safeguards}
+\label{sec:method}
+
+\subsection{Infrastructure Matrix and Isolation Guardrails}
+All measurements were conducted across isolated Linux nodes spanning both CFS and EEVDF schedulers, dual-vCPU KVM guests, single-vCPU KVM guests, and two processor ISAs (\texttt{x86\_64} and \texttt{aarch64}). Bare-metal non-virtualized servers were unavailable in our cluster pool during Round~12--13; we report virtualization type, CPU model, frequency governor, and measured \texttt{steal\%} explicitly across every host in Table~\ref{tab:testbeds} and bound external generality accordingly in Section~\ref{sec:threats}. On dual-vCPU hosts serving application experiments (\texttt{LEC-069}, \texttt{LEC-058}), the server process was strictly pinned to CPU~0 via affinity masks while the asynchronous driver and kernel telemetry pollers executed on CPU~1, eliminating driver-vs.-server scheduling interference. Every delegated hierarchy resided under an isolated empty subtree (\texttt{/sys/fs/cgroup/r12\_delegated} or \texttt{r13\_delegated}) with zero competing background processes. Hosts exhibiting missing cgroup~v2 delegation, active host load, or unreachable SSH endpoints were excluded via automated preflight without \texttt{-{-}allow-busy} overrides (complete 11-node Round~12 and Round~13 admission ledger in \ref{app:codebook}, Table~\ref{tab:app_preflight}). Round~12 retained \texttt{69} files ($373.5$~MB) and Round~13 retained \texttt{66} files ($250.8$~MB), with all SHA-256 checksums passing unchanged (\texttt{32/32}, \texttt{11/11}, \texttt{7/7}, \texttt{7/7} OK in Round~13).
+
+\begin{table*}[!t]
+\centering
+\caption{Hardware, kernel, hypervisor metadata, and experimental track coverage across active testbed hosts.}
+\label{tab:testbeds}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll>{\raggedright\arraybackslash}p{6.5cm}@{}}
+\toprule
+Node ID & Architecture / Virt. & Kernel (Scheduler) & vCPU / Steal & Validated Coverage (Rounds 5--13) \\
+\midrule
+\texttt{LEC-069} & x86\_64 (EPYC 7K62, KVM) & 6.12.107 (EEVDF) & 2 / $0.00\%$ & Primary app host: R5--R11, R12 \texttt{full}, R13 \texttt{full} (\texttt{K\_burst}, \texttt{M\_model}, \texttt{Q\_sens}, \texttt{W\_ratio}, \texttt{H\_sib}, \texttt{B\_mix}, \texttt{C\_live\_rate}) \\
+\texttt{LEC-058} & x86\_64 (Xeon Plat., KVM) & 6.12.105 (EEVDF) & 2 / $0.00\%$ & R6 \texttt{intel}, R12 \texttt{core} (\texttt{micro1}, \texttt{A3}, \texttt{B1}, \texttt{B4}), R13 \texttt{core} (\texttt{micro1}, \texttt{K\_burst}, \texttt{M\_model}, \texttt{Q\_sens}, \texttt{H\_sib}, \texttt{B\_mix}) \\
+\texttt{LEC-005} & x86\_64 (Intel, KVM) & 6.18.37 (XanMod EEVDF) & 2 / --- & Continuous gap continuity validation ($n=30/20$ blocks, R5--R6); skipped in R12/R13 due to host load ($\mathrm{load}_1=1.18$--$1.45$) \\
+2nd Guest & x86\_64 (KVM) & 6.12 (EEVDF) & 2 / --- & Independent second-guest periodic burst replication (\texttt{F1r}, $n=20$ blocks) \\
+\texttt{LEC-018} & aarch64 (Neoverse-N1, KVM) & 6.1.0-47 (CFS) & 1 / $0.11$--$0.14\%$ & R12 \texttt{micro1}, R13 \texttt{micro1} + \texttt{K\_burst} + Order-A/B/C \texttt{burst\_matrix} \\
+\texttt{LEC-039} & x86\_64 (QEMU vCPU, KVM) & 6.1.0-50 (CFS) & 1 / $0.19$--$0.55\%$ & Same-ISA 6.1~CFS contrast in R13 (\texttt{micro1}, \texttt{K\_burst}, \texttt{burst\_matrix}; clean preflight after fixing \texttt{ps} self-probe) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Workload Drivers, Statistical Rigor, and Global Data Audit}
+\label{sec:audit_method}
+Understanding open- vs.\ closed-loop response behavior requires strict clock accounting \cite{schroeder2006open}. Let request $i$ have scheduled arrival timestamp $a_i$, client socket write-dispatch timestamp $s_i$, and reply-completion timestamp $c_i$ measured by \texttt{CLOCK\_MONOTONIC}. End-to-end latency decomposes additively into client-side dispatch backlog plus service/network response:
+\begin{equation}
+\label{eq:clock_decomp}
+L_i = c_i - a_i = (s_i - a_i) + (c_i - s_i).
+\end{equation}
+Early Round~7 anomalies exhibited extreme client-side queue stalls ($1201.78$~ms pre-send backlog out of $1201.97$~ms total latency, $99.98\%$ client stall) because synchronous serial sends blocked behind stalled replies. Beginning in Round~8, our primary asynchronous driver maintains $c=16$ persistent Unix-domain connections with decoupled \texttt{asyncio} write/read coroutines and enforces a strict pilot gate requiring dispatch backlog $p99(s_i - a_i) \leq 25$~ms (empirically $\sim 1.08$--$1.95$~ms on \texttt{LEC-069} open bursts), isolating server execution plus kernel queueing inside $(c_i - s_i)$.
+
+Three critical instrumentation lessons emerged during raw-trace auditing and were rectified across the study: (i)~filtering Round~8 open bursts strictly to formal window $[5, 35)$~s ($90{,}000$ scheduled requests/run) with worst-case permutation bounds \cite{georges2007rigorous}; (ii)~excluding Round~8 \texttt{F6} Redis \texttt{GET} due to line-by-line \texttt{readline()} bulk-reply desynchronization ($1.91\mathrm{M}/2.10\mathrm{M}$ replies) and deploying full recursive RESP2 parsing + \texttt{Content-Length} HTTP framing in Rounds~10--13; and (iii)~resolving earlier closed-loop median/mean CI inconsistencies by standardizing all paired block estimates and bootstrap CIs onto geometric means of block log-ratios \cite{maricq2018taming}, disclosing missing logs (\texttt{f3c1\_00T6}, \texttt{f3c16\_36T0}). Table~\ref{tab:global_audit} summarizes our exact global accounting ledger verified by \texttt{audit\_global\_traces.py}: \textbf{223,202,506} total generated requests and \textbf{219,805,044} formally analyzed requests across \textbf{1,817} run/stage units.
+
+For statistical rigor: within every randomized block, arm evaluation order is permuted via deterministic SHA-derived seeds to guard against temporal drift; block bootstrap resamples strictly at the paired block level ($B=50{,}000$ replicates in primary Rounds~8--11 contrasts, $B=10{,}000$ in Round~12--13 tracks) without sub-sampling intra-block bursts as independent; primary confirmatory endpoints ($p99$ log-ratios under uniform workload contrast) sit cleanly outside multiple exploratory sub-tracks (\texttt{M\_model}, \texttt{W\_ratio}, \texttt{Q\_sens}, \texttt{H\_sib}), which report full 95\% intervals alongside raw distributions without selective outlier removal.
+
+\begin{table*}[!t]
+\centering
+\caption{Audited global request-trace and experimental ledger across Rounds~5--13 (verified via \texttt{audit\_global\_traces.py}).}
+\label{tab:global_audit}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrr>{\raggedright\arraybackslash}p{4.8cm}@{}}
+\toprule
+Round & Category & Runs/Units & Generated Reqs & Excluded (Warm/Pilot) & Formally Analyzed & Auditing \& Scope Notes \\
+\midrule
+R5--R6 & Compute gap sweeps & 634 & 0 & 0 & 0 & Interval gap runs on Xeon, EPYC (\texttt{LEC-069}), \texttt{LEC-005} \\
+R8 & Redis Lua (\texttt{F1--F4}) & 299 & 24,827,074 & 1,800,396 & 23,026,678 & Clipped $[5,35)$~s; \texttt{F6} multi-line \texttt{GET} excluded separately \\
+R9 & Phase-drift schedules & 120 & 14,760,000 & 360,000 & 14,400,000 & 120 formal alternating/fixed/sweep runs + 3 preflights \\
+R10 & Controls, \texttt{S}/\texttt{E}/\texttt{H}, I/O & 400 & 45,264,086 & 1,237,066 & 44,027,020 & Burst, closed, \texttt{GET}, \texttt{nginx}; 6 pilot + 4 preflights excluded \\
+R11 & \texttt{C0} 5~s online APC & 60 & 62,135,742 & 0 & 62,135,742 & 240 formal 60~s stages across 2,880 windows on \texttt{LEC-069} \\
+R12 & Cross-ISA, \texttt{B1/B4}, \texttt{C\_fast} & 120 & 37,993,266 & 0 & 37,993,266 & 120 \texttt{micro1} + 27.26M (\texttt{069}) + 10.73M (\texttt{058}) app reqs \\
+R13 & Kernel matrix, model, live \texttt{APC\_rate} & 184 & 38,222,338 & 0 & 38,222,338 & 184 \texttt{micro1}/\texttt{K\_burst} + 27.88M (\texttt{069}) + 10.35M (\texttt{058}) app reqs \\
+\midrule
+\textbf{Total} & \textbf{Rounds 5--13} & \textbf{1,817} & \textbf{223,202,506} & \textbf{3,397,462} & \textbf{219,805,044} & \textbf{All summaries \& checksums archived publicly} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Workload Design Overview and Core Nomenclature}
+To eliminate acronym lookup burden before results, core configuration labels follow one uniform convention (extended track identifiers appear in \ref{app:codebook}, Table~\ref{tab:app_codebook}): \texttt{H}\textit{k} (\texttt{H5}, \texttt{H10}, \texttt{H25}, \texttt{H50}, \texttt{H100}) denotes a two-level \emph{hierarchical} tree pairing a 50\%/100~ms parent with a 51\% child running at period $P_c = k$~ms (corresponding to Round~8 baseline labels \texttt{T6} $= 5$~ms and \texttt{T0} $= 50$~ms); \texttt{S} denotes \emph{single-level} (no parent, 50\% cap); \texttt{E} denotes \emph{equal-quota} hierarchy (50\%/50\%); and suffix \texttt{\_Bc} / \texttt{\_Bpc} enables maximum $\texttt{cpu.max.burst} = Q$ on child only or both parent and child.
+
+Empirically, our pipeline spans five cohesive stages: (i)~continuous-compute gap continuity across CFS (6.1 ARM64/x86\_64) and EEVDF (6.12/6.18), plus Order-A/B/C kernel burst probes; (ii)~paired open bursts ($600$ reqs/40~ms per 200~ms frame $= 3000$~req/s mean) contrasted on identical hosts against Poisson, short I/O, Redis \texttt{SORT}, C11 HTTP SHA256, 4~MiB memory-mixed HTTP (\texttt{http\_mem}), list ops (\texttt{redis\_mix}), four quota pairings (\texttt{Q\_sens}), and closed concurrency ($c=1$--$32$); (iii)~mechanistic attribution via control arms, phase drift, $\pm 50$~ms jitter, burst-ratio scaling (\texttt{W\_ratio}), direct model error (\texttt{M\_model}), 1~ms \texttt{cpu.stat} polling, and two-child shared-parent contention (\texttt{H\_sib}); and (iv)~5~s (\texttt{C0}), 400~ms latency-gated (\texttt{APC\_400ms}), counterfactual replay, and genuine live slot-occupancy switching (\texttt{C\_live\_rate}).

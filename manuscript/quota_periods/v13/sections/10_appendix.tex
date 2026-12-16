@@ -1,0 +1,61 @@
+\section{Experimental Protocol Codebook and Preflight Admission Ledger}
+\label{app:codebook}
+
+To keep the main text focused on workload structures and system mechanisms without acronym overload, Table~\ref{tab:app_codebook} catalogs all experimental tracks referenced in Sections~\ref{sec:micro}--\ref{sec:adaptive}, and Table~\ref{tab:app_preflight} summarizes the complete 11-node Round~12--13 preflight admission audit.
+
+\begin{table*}[!ht]
+\centering
+\caption{Complete cross-round experimental track codebook (Rounds~5--13).}
+\label{tab:app_codebook}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Track ID & Round & Narrative Name in Text & Host(s) & Scale / Blocks & Primary Purpose \\
+\midrule
+\texttt{c1}, \texttt{c4b}, \texttt{intel}, \texttt{b4} & R5--R6 & CPU continuity sweeps & \texttt{LEC-005}, \texttt{LEC-069}, Xeon & $n=20$--$30$ & $>35$~ms runnable gap elimination ($P_c \in [5,100]$~ms) \\
+\texttt{F1}, \texttt{F1r}, \texttt{F2} & R8 & Periodic open bursts (Lua) & \texttt{LEC-069}, 2nd Guest & $n=40 / 20 / 20$ & 3000~rps bursts (600 reqs/40~ms per 200~ms), $[5,35)$~s \\
+\texttt{F4} & R8 & Smooth Poisson stream & \texttt{LEC-069} & $n=20$ & Same-host arrival interaction vs.\ \texttt{F1} ($I=1.439$) \\
+\texttt{F3} (\texttt{c1}--\texttt{c32}) & R8 & Closed-loop concurrency & \texttt{LEC-069} & $n=9$--$39$ & Saturated backpressure inversion ($c \in \{1,4,16,32\}$) \\
+\texttt{F6} (excluded) & R8 & Faulty multi-line RESP \texttt{GET} & \texttt{LEC-069} & Excluded & Line parser desynchronized $1.91\mathrm{M}/2.10\mathrm{M}$ replies \\
+\texttt{R9} & R9 & Phase-drift schedules & \texttt{LEC-069} & $120$ runs ($14.4\mathrm{M}$) & Fixed vs.\ 199/201~ms alternating vs.\ sweep frames \\
+\texttt{R10} & R10 & Controls, \texttt{S}/\texttt{E}/\texttt{H} \& short I/O & \texttt{LEC-069} & $400$ runs ($n=20$) & \texttt{free}, \texttt{parent}, \texttt{H5}--\texttt{H100}, \texttt{S5/E5}, \texttt{GET}, \texttt{nginx} \\
+\texttt{C0} (\texttt{APC} 5~s) & R11 & Multi-second online switching & \texttt{LEC-069} & $10$ blocks ($2{,}880$ win) & Online 5~s hysteresis vs.\ \texttt{H5}, \texttt{H100}, oracle \\
+\texttt{micro1} & R12/13 & Cross-ISA continuous compute & \texttt{LEC-018/039/058/069} & $n=5$ per host & C11 \texttt{micro\_work.c} across 6.1 CFS \& 6.12 EEVDF \\
+\texttt{A1} & R12 & Uniform $\pm 50$~ms arrival jitter & \texttt{LEC-069} & $n=8$ & Aperiodic burst collisions vs.\ 200~ms periodicity \\
+\texttt{A2} & R12 & 1~ms \texttt{cpu.stat} causal trace & \texttt{LEC-069} & $n=4$ ($20$ runs) & High-rate throttle sampling + repeated-measures check \\
+\texttt{A3} & R12 & Factorial \texttt{cpu.max.burst} tiers & \texttt{LEC-069}, \texttt{LEC-058} & $n=6$ per host & Child/parent burst-credit validation vs.\ Prop.~\ref{prop:burst_cap} \\
+\texttt{B1}, \texttt{B4} & R12 & Native Redis \texttt{SORT} \& C11 HTTP & \texttt{LEC-069}, \texttt{LEC-058} & $n=8$ per track & Calibrated non-Lua burst + closed replication \\
+\texttt{C\_fast} (\texttt{APC\_400ms}) & R12 & Sub-second online + replay & \texttt{LEC-069} & $6$ blocks ($1{,}800$ win) & $W=400$~ms controller + offline rate counterfactual replay \\
+\texttt{Order-A/B/C}, \texttt{K\_burst} & R13 & Burst write matrix \& schedstats & \texttt{LEC-018/039/058/069} & Matrix + $n=4$ blocks & \texttt{errno 22} shrink rules, runtime tokens, nonvol ctxt \\
+\texttt{M\_model}, \texttt{W\_ratio} & R13 & Model MAE \& burst/quota sweep & \texttt{LEC-069}, \texttt{LEC-058} & $136$/host; $n=4$ & Impulses vs.\ waves; $W_{\mathrm{burst}}/Q_c$ sensitivity \\
+\texttt{Q\_sens}, \texttt{B\_mix} & R13 & Quota ratios \& mixed/mem loads & \texttt{LEC-069}, \texttt{LEC-058} & $n=4$ / $n=6$ & 4 $(\rho_p, \rho_c, P_p)$ configs; \texttt{http\_mem} (4~MiB) \& \texttt{redis\_mix} \\
+\texttt{H\_sib} & R13 & Multi-child parent contention & \texttt{LEC-069}, \texttt{LEC-058} & $n=4$ per host & Two 35\% siblings under 60\% parent (\texttt{none}/\texttt{H5}/\texttt{H100}) \\
+\texttt{C\_live\_rate} & R13 & Live slot-occupancy switching & \texttt{LEC-069} & $4$ blocks ($896$ win/arm) & Live \texttt{APC\_rate\_1w} / \texttt{APC\_rate\_2w} vs.\ \texttt{APC\_400ms} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[!ht]
+\centering
+\caption{Pre-registered 11-node preflight admission audit across Rounds~12 and~13 (\texttt{LEC-065} excluded prior by instruction; physical bare-metal unmeasured).}
+\label{tab:app_preflight}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Node & Arch / Kernel & Role / Action & $\mathrm{load}_1$ & Idle / Steal & Round~12--13 Outcome \& Verification Basis \\
+\midrule
+\texttt{LEC-069} & x86\_64 / 6.12.107 & Accepted (\texttt{full}, R12/13) & 0.00--0.09 & 98--100\% / 0.0\% & EPYC KVM; R12 $35/35$ + R13 $32/32$ SHA-256 OK; R13 \texttt{app13} full ($27.88\mathrm{M}$ reqs) \\
+\texttt{LEC-058} & x86\_64 / 6.12.105 & Accepted (\texttt{core}, R12/13) & 0.05--0.11 & 96--100\% / 0.0\% & Xeon KVM; R12 $18/18$ + R13 $11/11$ SHA-256 OK; noisier \texttt{micro1} preserved unfiltered \\
+\texttt{LEC-018} & aarch64 / 6.1.0-47 & Accepted (\texttt{micro}, R12/13) & 0.00--0.26 & 98--100\% / 0--1.96\% & Neoverse-N1 CFS KVM; R12 $9/9$ + R13 $7/7$ SHA-256 OK \\
+\texttt{LEC-039} & x86\_64 / 6.1.0-50 & R12 \texttt{SKIP} $\to$ R13 Accepted & 0.00--0.24 & 98--100\% / 0.0\% & R12 probe \texttt{ps} spike fixed; R13 passed cleanly for \texttt{micro13+micro1} ($7/7$ SHA-256 OK) \\
+\texttt{LEC-005} & x86\_64 / 6.18.37 & Skipped (R12/13 \texttt{not run}) & 1.18--1.45 & --- & Active $99.3\%$ CPU \texttt{bash} process ($>3$ days) + missing \texttt{python3}/\texttt{gcc}; untouched \\
+\texttt{LEC-021,070,073,038,045} & aarch64 / x86\_64 & Excluded (unreachable) & --- & --- & Public-key SSH auth failed across all keys; zero data gathered in R12 or R13 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
