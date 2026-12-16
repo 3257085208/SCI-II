@@ -1,0 +1,50 @@
+\section{Methodology, Testbeds, and Experimental Safeguards}
+\label{sec:method}
+
+\subsection{Infrastructure Matrix and Isolation Guardrails}
+All measurements were conducted across isolated Linux nodes spanning both CFS and EEVDF schedulers, dual-vCPU KVM instances, single-vCPU microbenchmark nodes, and cross-ISA architectures (\texttt{x86\_64} AMD EPYC / Intel Xeon and \texttt{aarch64} Neoverse-N1 in Round~12). Table~\ref{tab:testbeds} summarizes active hosts, kernels, workloads, and strict admission/exclusion rules. On 2-vCPU hosts running application benchmarks (\texttt{LEC-069}, \texttt{LEC-058}), the server under test was strictly pinned to CPU~0 via process affinity while the asynchronous workload driver and telemetry samplers executed on CPU~1, eliminating application-vs-harness scheduling interference. Every delegated hierarchy sat explicitly below an isolated subtree with the \texttt{cpu} controller enabled and zero resident background processes; host steal time, idle percentage, load average, and free disk space were audited prior to every round. Nodes exhibiting active background load or missing kernel cgroup~v2 \texttt{cpu} controllers (\texttt{LEC-065}, \texttt{LEC-005} under Round~12 load, \texttt{LEC-039} memory-bound contention) or unreachable SSH endpoints were cleanly excluded before data collection without manual parameter tampering.
+
+\begin{table*}[!t]
+\centering
+\caption{Hardware, kernel, and experimental track coverage across testbed hosts.}
+\label{tab:testbeds}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+Node ID & Architecture & Kernel (Scheduler) & vCPUs & Roles and Validated Coverage \\
+\midrule
+\texttt{LEC-069} & x86\_64 (AMD EPYC) & 6.12.107 (EEVDF) & 2 & Primary app host: R8 (\texttt{F1,F2,F3,F4}), R9 phase drift, R10 controls/hierarchy, R11 \texttt{C0} (\texttt{APC} 5~s), R12 \texttt{full} (\texttt{micro1,A1--A3,B1,B4,C\_fast}) \\
+\texttt{LEC-058} & x86\_64 (Intel Xeon) & 6.12.105 (EEVDF) & 2 & Cross-vendor microbench (\texttt{intel}) + R12 \texttt{core} (\texttt{micro1,A3,B1,B4}) \\
+\texttt{LEC-005} & x86\_64 (Intel) & 6.18.37 (XanMod EEVDF) & 2 & Microbench continuity validation (\texttt{c1}, \texttt{b4}, $n=30/20$ blocks) \\
+2nd Guest & x86\_64 (KVM) & 6.12 (EEVDF) & 2 & Cross-guest burst replication (\texttt{F1r}, $n=20$ pairs) \\
+\texttt{LEC-018} & aarch64 (Neoverse-N1) & 6.1.0-47 (CFS) & 1 & Cross-ISA/kernel \texttt{micro1} track (\pending{awaiting multi-node push}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Workload Drivers, Clock Decomposition, and Data Integrity Auditing}
+\label{sec:audit_method}
+Understanding open- vs.\ closed-loop response behavior requires strict clock accounting \cite{schroeder2006open}. Let request $i$ have scheduled arrival timestamp $a_i$, client socket write-dispatch timestamp $s_i$, and reply-completion timestamp $c_i$ measured by a monotonic clock (\texttt{CLOCK\_MONOTONIC}). End-to-end latency decomposes additively into client-side dispatch backlog plus service/network response:
+\begin{equation}
+\label{eq:clock_decomp}
+L_i = c_i - a_i = (s_i - a_i) + (c_i - s_i).
+\end{equation}
+Early Round~7 anomalies exhibited extreme client-side queue stalls ($1201.78$~ms pre-send backlog out of $1201.97$~ms total latency, $99.98\%$ client stall) because synchronous serial sends blocked behind stalled replies. Beginning in Round~8, our primary asynchronous driver maintains $c=16$ persistent Unix-domain connections with decoupled \texttt{asyncio} write/read coroutines and enforces a strict pilot gate requiring dispatch backlog $p99(s_i - a_i) \leq 25$~ms (empirically $\sim 1.08$--$1.48$~ms in formal Round~9/10 open bursts), isolating server execution plus kernel queueing inside $(c_i - s_i)$.
+
+Three critical instrumentation lessons emerged during independent raw-trace auditing prior to journal submission, and all three were rectified permanently across Rounds~8--12:
+\begin{enumerate}
+    \item \textbf{Formal measurement window isolation:} Round~8 raw traces included a 5~s warm-up before the $[5, 35)$~s measurement window ($90{,}000$ scheduled open-loop requests at $3000$~req/s), slightly inflating initial unfiltered $p99$ summaries. Section~\ref{sec:reversal} restricts all Round~8 F1/F4/F1r comparisons strictly to requests satisfying $5\,\mathrm{s} \leq a_i < 35\,\mathrm{s}$ and verifies robustness via worst-case permutation bounds over warm-up contamination \cite{georges2007rigorous}.
+    \item \textbf{RESP multi-line protocol framing exclusion:} Redis \texttt{GET} returns two-line RESP bulk replies (\texttt{\$<len>\textbackslash r\textbackslash n<val>\textbackslash r\textbackslash n}). Round~8's initial line-by-line \texttt{readline()} parser mismatched multi-line responses across pipelined requests ($1{,}914{,}875$ of $2{,}098{,}810$ responses in F6); hence, Round~8 F6 \texttt{GET} was completely excluded. Fixed RESP/HTTP framing was validated in Round~10 (Round~10 \texttt{GET} and \texttt{nginx} static GET) and hardened in Round~12 using native integer-reply Redis \texttt{SORT} (\texttt{B1}) and a standalone compiled C11 \texttt{epoll} HTTP/1.1 Keep-Alive SHA256 microservice (\texttt{B4}, \texttt{http\_work.c}).
+    \item \textbf{Estimator vs.\ interval consistency and missing files:} Earlier closed-loop summaries paired median point estimates with mean-based bootstrap CIs (yielding e.g.\ $0.504 \notin [0.518, 0.805]$ in F3-c16), and audit tracking uncovered one empty run file (\texttt{f3c1\_00T6}) and one missing completion log (\texttt{f3c16\_36T0}). Here, point estimators and confidence intervals strictly match on the same estimator (geometric mean of paired block log-ratios via 50{,}000 block bootstrap replicates \cite{maricq2018taming}), with incomplete blocks explicitly reported ($n=39$ complete pairs in F3-c16, $n=9$ in F3-c1).
+\end{enumerate}
+
+\subsection{Experimental Tracks Across Rounds 5--12}
+\begin{itemize}
+    \item \textbf{CPU continuity microbenchmarks (Rounds~5--6, R12 \texttt{micro1}):} Tight compute loops recording wall intervals between consecutive $\sim 3~\mu$s progress ticks, yielding stall frequency $>35$~ms ($G_{35}$, $\mathrm{s}^{-1}$), peak execution gap (ms), and throughput (\texttt{work/s}, Mops/s).
+    \item \textbf{Redis open/closed workload matrix (Round~8):} Lua~10k compute script ($\sim 100~\mu$s/req) under \texttt{F1} periodic burst (600 reqs in 40~ms every 200~ms, 40 blocks), \texttt{F1r} second-guest replication (20 blocks), \texttt{F2} serialized burst (20 blocks), \texttt{F4} Poisson arrivals (3000~req/s, 20 blocks), and \texttt{F3} closed-loop ($c \in \{1, 4, 16, 32\}$).
+    \item \textbf{Phase drift \& hierarchy ablations (Rounds~9--10):} Round~9 ($120$ runs, $14.4\mathrm{M}$ reqs) compares fixed 200~ms, alternating 199/201~ms, and sweep $100\times 199 + 100\times 201$~ms frames. Round~10 ($400$ runs, $20$ blocks) compares \texttt{free}, \texttt{parent}-only, hierarchical \texttt{H100}--\texttt{H5} (51\%/50\%), equal \texttt{E5}/\texttt{E50} (50\%/50\%), single-level \texttt{S5}/\texttt{S50} (50\%), closed-loop \texttt{H100}--\texttt{H5}, \texttt{GET}, and \texttt{nginx}.
+    \item \textbf{Adaptive period switching (Rounds~11--12):} Round~11 evaluates online \texttt{APC} (5~s windows, 10~blocks, 240~stages, 2880~windows) across alternating \texttt{burst}/\texttt{closed} 60~s stages against fixed \texttt{H5} and \texttt{H100}. Round~12 adds 1~ms \texttt{cpu.stat} sampling (\texttt{A2}), \texttt{cpu.max.burst} ablation (\texttt{A3}), $\pm 50$~ms arrival jitter (\texttt{A1}), \texttt{redis\_sort} (\texttt{B1}), \texttt{http\_c} (\texttt{B4}), and sub-second \texttt{APC\_400ms} (\texttt{C\_fast}).
+\end{itemize}

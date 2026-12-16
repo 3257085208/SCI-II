@@ -1,0 +1,106 @@
+\section{Application-Layer Tail Latency Inversion}
+\label{sec:reversal}
+
+Having established that shortening the child quota period from 50~ms to 5~ms reliably eliminates long execution stalls in continuous compute benchmarks, we evaluate the identical configuration contrast across event-driven Redis and HTTP network services under open-loop and closed-loop regimes.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_workload_inversion.pdf}
+    \caption{Application tail-latency inversion under shorter CPU quota periods (5~ms vs.\ 50~ms). (a)~Same-host paired block slopes comparing \texttt{F1} periodic burst ($n=40$, 36/40 worse at 5~ms) against \texttt{F4} Poisson arrivals ($n=20$) on \texttt{LEC-069}, annotated with formal-window $[5,35)$~s interaction $I = 1.439$ $[1.263, 1.683]$. (b)~Forest plot of paired geometric $p99$ ratios and 95\% block-bootstrap confidence intervals across all Round~8 and Round~10 workloads, separating open-loop bursts (degraded under 5~ms), Poisson/short-service I/O (neutral), and closed-loop concurrency (improved under 5~ms).}
+    \label{fig:inversion}
+\end{figure}
+
+\subsection{Periodic Bursts vs.\ Poisson Arrivals: Same-Node Interaction}
+In Round~8 on \texttt{LEC-069} (formal measurement window $[5,35)$~s, $90{,}000$ scheduled requests per run), periodic open-loop bursts (\texttt{F1}, 3000~req/s delivered as 600-request bursts in 40~ms every 200~ms over 16 persistent Unix-socket connections executing a 10{,}000-iteration Lua compute kernel) exhibit a sharp reversal opposite to the microbenchmark result (Fig.~\ref{fig:inversion} and Table~\ref{tab:app_contrasts}). Shortening $P_c$ from 50~ms (\texttt{T0}) to 5~ms (\texttt{T6}) increases median $p99$ latency from $62.94$~ms to $86.80$~ms, yielding a paired geometric ratio of $1.333$ (95\% CI $[1.227, 1.437]$; arithmetic ratio $1.373$; fraction of requests exceeding 35~ms rises by $+46.43$~percentage points). Out of 40 independent paired blocks, 36 degrade under \texttt{T6} ($90\%$), while four outlier blocks (\texttt{08, 19, 24, 25}) invert because unfavorable initial phase locking inflated \texttt{T0} baseline tail latency to $113.87$--$138.85$~ms (\texttt{T6}: $80.03$--$113.47$~ms; analyzed in Section~\ref{sec:mechanism}).
+
+Two independent replications confirm that this reversal is neither host-specific nor an artifact of asynchronous pipelining:
+\begin{itemize}
+    \item On a separate KVM guest running the identical Redis Lua burst workload (\texttt{F1r}, $n=20$ blocks, formal window), 5~ms raises median $p99$ from $137.35$~ms to $148.99$~ms (geometric ratio $1.237$ $[1.035, 1.467]$, 15/20 blocks worse).
+    \item Serializing client burst submissions one connection at a time (\texttt{F2}, $n=20$) degrades $p99$ from $64.85$~ms to $79.38$~ms (geometric ratio $1.282$ $[1.192, 1.391]$, arithmetic $1.304$, 19/20 blocks worse).
+\end{itemize}
+
+Crucially, \texttt{F4} holds every infrastructure parameter constant relative to \texttt{F1}---\emph{same \texttt{LEC-069} host, kernel, Redis server, 16 Unix sockets, 10k-iteration Lua script, and 3000~req/s mean rate}---replacing only periodic bursts with smooth homogeneous Poisson arrivals ($n=20$ blocks). Under Poisson arrivals, \texttt{T0} and \texttt{T6} achieve near-identical low latency ($1.94$~ms vs.\ $1.97$~ms, geometric ratio $0.926$ $[0.806, 1.016]$). Comparing log-ratio shifts directly yields a formal-window burst-vs.-Poisson interaction of:
+\begin{equation}
+\label{eq:interaction}
+I = \exp\!\big(\theta_{\mathrm{Burst}} - \theta_{\mathrm{Poisson}}\big) = 1.439 \qquad \big(95\%~\text{CI } [1.263,\; 1.683]\big).
+\end{equation}
+Even when unclipped audit traces were compared prior to warm-up filtering ($1.376$ vs.\ $0.974$, interaction $1.384$ $[1.252, 1.533]$), the confidence interval clearly excludes unity, confirming that \emph{arrival shape alone reverses the impact of CPU quota-period tuning}.
+
+\begin{table*}[!t]
+\centering
+\caption{Summary of paired formal contrasts ($5~\mathrm{ms} / 50~\mathrm{ms}$ geometric $p99$ ratios and 95\% bootstrap CIs) across Round~8 and Round~10 workloads.}
+\label{tab:app_contrasts}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrlrl@{}}
+\toprule
+Experiment & Workload \& Arrival & Pairs & $T_{50}$ $p99$ (ms) & $T_{5}$ $p99$ (ms) & Ratio (95\% CI) & Direction \\
+\midrule
+R8 \texttt{F1} & Periodic burst, async ($c=16$) & 40 & 62.94 & 86.80 & 1.333 [1.227, 1.437] & Worse (36/40) \\
+R8 \texttt{F1r} & Periodic burst, 2nd guest & 20 & 137.35 & 148.99 & 1.237 [1.035, 1.467] & Worse (15/20) \\
+R8 \texttt{F2} & Periodic burst, serialized & 20 & 64.85 & 79.38 & 1.282 [1.192, 1.391] & Worse (19/20) \\
+R10 Burst & Periodic burst (\texttt{H5/H50}) & 20 & 46.26 & 74.70 & 1.691 [1.535, 1.889] & Worse (20/20) \\
+\midrule
+R8 \texttt{F4} & Poisson 3000~req/s (\texttt{F1} match) & 20 & 1.94 & 1.97 & 0.926 [0.806, 1.016] & Indistinguishable \\
+R10 \texttt{GET} & Periodic burst, Redis \texttt{GET} & 20 & 1.26 & 1.26 & 1.006 [0.991, 1.021] & Null effect \\
+R10 \texttt{nginx} & Periodic burst, static HTTP & 20 & 0.52 & 0.53 & 0.967 [0.745, 1.232] & Null effect \\
+\midrule
+R8 \texttt{F3-c16} & Closed loop, $c=16$ conns & 39 & 34.52 & 18.40 & 0.542 [0.444, 0.660] & Improved (6/40 worse) \\
+R8 \texttt{F3-c32} & Closed loop, $c=32$ conns & 10 & 35.98 & 16.64 & 0.450 [0.415, 0.481] & Improved (0/10 worse) \\
+R10 Closed & Closed loop, $c=16$ (\texttt{H5/H50}) & 20 & 36.76 & 10.75 & 0.269 [0.244, 0.295] & Improved (20/20) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Control-Arm Baseline Table and Boundary Conditions (\texttt{free}, \texttt{parent}, and Short I/O)}
+A central methodological question is whether parent throttling or Linux container overhead itself drives burst latency, or whether the 50~ms vs.\ 5~ms comparison masks absolute costs relative to an unthrottled server. Round~10 directly pairs unthrottled (\texttt{free}), parent-only (\texttt{parent}, 50/100~ms with unlimited child), and hierarchical child periods (\texttt{H100}, \texttt{H50}, \texttt{H25}, \texttt{H10}, \texttt{H5}) across 20 blocks on \texttt{LEC-069} (Table~\ref{tab:r10_controls} and Fig.~\ref{fig:budget_model}b).
+
+\begin{table*}[!t]
+\centering
+\caption{Round~10 medians (IQRs) for request $p99$, client dispatch $p99$, and realized throughput across control arms and workloads on \texttt{LEC-069} ($n=20$ blocks per arm).}
+\label{tab:r10_controls}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Workload & Control / Arm & $p99$ Median (ms) & $p99$ IQR (ms) & Dispatch $p99$ (ms) & Achieved RPS \\
+\midrule
+\multirow{7}{*}{Open Burst (Lua 10k)}
+ & \texttt{free} (unthrottled)   & 26.614 & [24.111, 29.722] & 1.085 & 3000.0 \\
+ & \texttt{parent} (50/100~ms)   & 24.498 & [22.667, 26.281] & 1.083 & 3000.0 \\
+ & \texttt{H100} (51/100~ms)     & 24.685 & [22.872, 27.400] & 1.084 & 3000.0 \\
+ & \texttt{H50} (25.5/50~ms)     & 46.261 & [41.921, 49.480] & 1.083 & 3000.0 \\
+ & \texttt{H25} (12.75/25~ms)    & 58.943 & [51.093, 63.852] & 1.080 & 3000.0 \\
+ & \texttt{H10} (5.1/10~ms)      & 70.102 & [65.537, 73.467] & 1.083 & 3000.0 \\
+ & \texttt{H5} (2.55/5~ms)       & 74.701 & [73.934, 77.093] & 1.079 & 3000.0 \\
+\midrule
+\multirow{5}{*}{Closed Loop ($c=16$)}
+ & \texttt{H100} (51/100~ms)     & 52.132 & [50.842, 52.918] & 0.000 & 5638.0 \\
+ & \texttt{H50} (25.5/50~ms)     & 36.756 & [31.061, 51.574] & 0.000 & 5657.9 \\
+ & \texttt{H25} (12.75/25~ms)    & 18.762 & [17.455, 24.232] & 0.000 & 5678.9 \\
+ & \texttt{H10} (5.1/10~ms)      & 16.498 & [13.297, 17.328] & 0.000 & 5657.6 \\
+ & \texttt{H5} (2.55/5~ms)       & 10.745 & [8.720, 11.561]  & 0.000 & 5673.9 \\
+\midrule
+Open Burst (\texttt{GET})   & \texttt{H5} / \texttt{H50} & 1.259 / 1.257 & [1.220, 1.268] / [1.205, 1.267] & 1.053 / 1.029 & 3000.0 / 3000.0 \\
+Open Burst (\texttt{nginx}) & \texttt{H5} / \texttt{H50} & 0.530 / 0.523 & [0.450, 1.069] / [0.483, 1.181] & 0.211 / 0.206 & 3000.0 / 3000.0 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+Two insights stand out directly from Table~\ref{tab:r10_controls}:
+\begin{enumerate}
+    \item \textbf{Control equivalence proves sub-period slicing:} Both \texttt{parent} ($24.50$~ms) and \texttt{H100} ($24.69$~ms) track unthrottled \texttt{free} ($26.61$~ms) closely because the aggregate burst demand ($\sim 40$--$50$~ms inside a 200~ms frame) fits inside one 50~ms parent quota cycle. Slicing the child quota into 50~ms (\texttt{H50}, $46.26$~ms), 25~ms (\texttt{H25}, $58.94$~ms), 10~ms (\texttt{H10}, $70.10$~ms), and 5~ms (\texttt{H5}, $74.70$~ms) creates monotonic tail escalation ($+205\%$ over \texttt{parent}) strictly because requests wait repeatedly across child replenishment intervals.
+    \item \textbf{I/O-bound short-demand boundaries:} Under short per-request compute demands (\texttt{GET} and static \texttt{nginx} HTTP, $\ll Q_c^{(5)} = 2.55$~ms even summed over 600 burst arrivals), neither \texttt{H5} nor \texttt{H50} saturates the 2.55~ms child quota ($p99 = 1.26$~ms vs.\ $1.26$~ms for \texttt{GET}; $0.53$~ms vs.\ $0.52$~ms for \texttt{nginx}). Period tuning impacts tail latency only when intra-burst compute work crosses sub-period quota thresholds.
+\end{enumerate}
+
+\subsection{Closed-Loop Inversion and Low-Concurrency Variance Caveat}
+Under closed-loop load (\texttt{F3} in Round~8 and \texttt{closed} in Round~10, where 16--32 concurrent connections continuously maintain backpressure so CPU utilization tracks the 50\% boundary), shorter periods decisively outperform longer ones because active connections never sit idle waiting through a 25--50~ms throttled period blackout. In Round~10, achieved median throughput remains essentially invariant across all periods ($5638$--$5679$~req/s), yet $p99$ drops monotonically from $52.13$~ms (\texttt{H100}) and $36.76$~ms (\texttt{H50}) down to $18.76$~ms (\texttt{H25}), $16.50$~ms (\texttt{H10}), and $10.75$~ms (\texttt{H5}, ratio $0.269$ $[0.244, 0.295]$).
+
+Similarly, Round~8 \texttt{F3-c16} improves $p99$ from $34.52$~ms to $18.40$~ms (geometric ratio $0.542$ $[0.444, 0.660]$, $n=39$ complete pairs) and \texttt{F3-c32} improves from $35.98$~ms to $16.64$~ms (geometric ratio $0.450$ $[0.415, 0.481]$, $n=10$). Crucially, low-concurrency closed arms (\texttt{F3-c1} and \texttt{F3-c4}) show heavy-tailed outliers (e.g., \texttt{F3-c1} arithmetic mean ratio $22.910$ $[0.948, 66.701]$ vs.\ median $1.023$ $[0.882, 1.362]$; \texttt{F3-c4} arithmetic $1.823$ $[0.465, 4.488]$ vs.\ median $0.514$ $[0.457, 0.567]$, geometric ratio $0.687$ $[0.460, 1.378]$). Consequently, we do not claim strictly monotonic benefit at very low closed-loop concurrency ($c \leq 4$), where single-stall alignment outliers dominate infrequent round trips.
+
+\subsection{Generalization Beyond Redis Lua: Native \texttt{redis\_sort} and C HTTP/1.1 (\texttt{B1}, \texttt{B4})}
+Because a reviewer could question whether Redis's embedded Lua VM triggers unusual memory or interpreter behavior, Round~12 evaluates two non-Lua workloads calibrated via stage-0 pipelined benchmarking to match host per-request CPU demand ($\sim 95$--$110~\mu$s/req): Track~\texttt{B1} running native C Redis \texttt{SORT ... STORE} returning single-line integer RESP replies (\texttt{:<n>\textbackslash r\textbackslash n}), and Track~\texttt{B4} running a custom C11 \texttt{epoll} HTTP/1.1 Keep-Alive JSON+SHA256 microservice (\texttt{http\_work.c}) with explicit \texttt{Content-Length} framing across \texttt{H5}, \texttt{H25\_Bpc}, \texttt{H50}, and \texttt{H100} in both burst and closed stages on \texttt{LEC-069} and \texttt{LEC-058}. \pending{Paired geometric $p99$ ratios and closed/burst inversion confirmation for native \texttt{redis\_sort} (\texttt{B1}) and C \texttt{http\_work.c} (\texttt{B4}) from Round~12 will be inserted upon verified archive arrival.}

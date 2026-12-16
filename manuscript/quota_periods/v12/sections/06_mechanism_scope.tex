@@ -1,0 +1,64 @@
+\section{Causal Mechanisms, Burst Trajectories, and Hierarchy Dissection}
+\label{sec:mechanism}
+
+This section moves from existence proofs to causal mechanism: tracing how each burst drains across 10--200~ms, bounding any residual warm-up leakage, testing inter-burst phase drift, and separating parent quota limits from child slicing.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_burst_progress.pdf}
+    \caption{Within-burst completion collapse and per-block pairing. (a)~Mean cumulative replies finished vs.\ milliseconds after 600-request burst onset across \texttt{LEC-069} (\texttt{primary}, solid) and the second KVM guest (dotted), showing a 302.1-reply deficit at 70~ms on \texttt{primary}. (b)~Block-by-block reply loss at 40~ms vs.\ paired $p99$ ratio on \texttt{LEC-069} ($n=40$): all 40 blocks complete fewer replies at 40~ms under 5~ms (\texttt{T6}), and 36/40 exhibit $p99 > 1.0$, with exceptions (\texttt{B08, B19, B24, B25}) flagged.}
+    \label{fig:burst_progress}
+\end{figure}
+
+\subsection{Within-Burst Reply Deficit and Warm-Up Invariance}
+Inspecting all $5{,}992$ paired bursts on \texttt{LEC-069} (\texttt{F1}) and $2{,}994$ bursts on the second guest (\texttt{F1r}) reveals exactly where 5~ms (\texttt{T6}) loses latency (Fig.~\ref{fig:burst_progress}a). Over the 40~ms arrival window on \texttt{LEC-069}, both configurations dispatch identically ($591.66$ vs.\ $591.60$ sends by 40~ms, difference $-0.06$, CI $[-0.59, 0.48]$), ruling out client pacing bias. Yet \texttt{T6} completes less than half as many replies by 40~ms ($270.06$ under \texttt{T0} vs.\ $117.01$ under \texttt{T6}; change $-153.05$, CI $[-168.98, -137.00]$; worse in \textbf{40/40 blocks}). The cumulative deficit widens to $-302.10$ replies at $t=70$~ms ($505.75$ vs.\ $203.65$), delaying the last burst reply from $74.50$~ms (\texttt{T0}) to $97.39$~ms (\texttt{T6}; $+22.89$~ms, CI $[18.62, 27.11]$, worse in 37/40 blocks; Table~\ref{tab:burst_mechanics}).
+
+Grouped by request arrival rank within a 600-request burst, requests arriving early (ranks 1--30) rarely breach 35~ms ($0.1\%$ at 50~ms vs.\ $0.5\%$ at 5~ms), whereas trailing ranks 271--300 jump from $30.7\%$ exceedance (\texttt{T0}) to $88.6\%$ (\texttt{T6}), and the final ranks (571--600) jump from $38.6\%$ to $91.0\%$. On the slower second guest, early deficit still persists ($104.78$ vs.\ $50.40$ replies at 40~ms, $-54.38$), and carryover across 200~ms frames increases from 40 bursts (\texttt{T0}) to 63 bursts (\texttt{T6}), pushing the worst frame completion time to $665.54$~ms (cross-guest reply contrast $-98.68$, $[-118.05, -78.94]$; $p99$ ratio contrast $1.078$ $[0.891, 1.308]$).
+
+Kernel \texttt{cpu.stat} counters sampled in Round~8 corroborate the micro-level slicing mechanism: during \texttt{F1} bursts, reducing $P_c$ from 50~ms to 5~ms increases child throttle events from $237.03$ to $2917.43$ ($\times 12.3$) and total child throttled wait time from $3.212$~s ($13.55$~ms/event) to $7.712$~s ($2.64$~ms/event), while parent throttle events fall from $68.03$ to $6.75$. Because 5~ms slices force continuous throttling during the 40~ms active arrival phase, the tail backlog never clears quickly. The four outlier blocks (\texttt{B08, B19, B24, B25}) occur when \texttt{T0}'s random phase offset locks unfavorably against the fixed 200~ms burst frame across runs; notably, even in those 4 blocks, \texttt{T6} still finishes fewer replies at 40~ms (Fig.~\ref{fig:burst_progress}b).
+
+To confirm mathematically that earlier Round~8 audit packages containing unclipped 5~s warm-up records ($105{,}000$ vs.\ $90{,}000$ formal requests) could not explain this gap, we computed adversarial greedy permutation bounds allocating slow requests across warm-up vs.\ formal partitions (\texttt{bounds.csv}). Even under worst-case placement, exceedance above 35~ms rises by $+37.64$ to $+68.58$~percentage points ($39/40$ blocks strictly worse), and exceedance above 50~ms rises by $+43.67$ to $+68.29$~percentage points ($40/40$ blocks strictly worse), reinforcing the formal $[5,35)$~s isolation in Section~\ref{sec:reversal}.
+
+\begin{table*}[!t]
+\centering
+\caption{Within-burst reply accumulation, kernel throttle counts, and greedy warm-up bounds on \texttt{LEC-069} (\texttt{F1}, $n=40$ blocks).}
+\label{tab:burst_mechanics}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Metric & \texttt{T0} (50~ms) & \texttt{T6} (5~ms) & Paired Difference / Bound & Consistency \\
+\midrule
+Sent by 40~ms (reqs/burst)        & 591.66 & 591.60 & $-0.06$ [$-0.59, 0.48$] & Matched pacing \\
+Replies by 40~ms (reqs/burst)     & 270.06 & 117.01 & $-153.05$ [$-168.98, -137.00$] & 40/40 fewer \\
+Last reply in burst (ms)          & 74.50  & 97.39  & $+22.89$ [$18.62, 27.11$] & 37/40 slower \\
+Replies at 70~ms (reqs/burst)     & 505.75 & 203.65 & $-302.10$ & Deficit peak \\
+Child \texttt{nr\_throttled} / wait (s)  & 237.03 / 3.212 & 2917.43 / 7.712 & $+1131\%$ events / $+140\%$ wait & Sub-period slicing \\
+Adversarial $>50$~ms shift bounds & --- & --- & $+43.67$ to $+68.29$~pp & 40/40 guaranteed worse \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Round 9 Inter-Burst Phase Drift and Harmonic Locking}
+Since \texttt{F1} bursts occur every 200~ms---an exact multiple of both $P_c = 50$~ms and $P_p = 100$~ms---Round~9 ($120$~runs, $14.4$~million requests) tested whether \texttt{T0}'s advantage disappears if burst arrival periods drift relative to cgroup timers (Fig.~\ref{fig:r9_r10}a). Under fixed 200~ms frames, \texttt{T6}/\texttt{T0} is $2.045$ ($[1.820, 2.281]$, $40.65 \to 75.13$~ms), matching alternating 199/201~ms frames ($2.019$ $[1.766, 2.302]$, $44.75 \to 74.99$~ms). Sweeping across 100 frames at 199~ms plus 100 frames at 201~ms (\texttt{sweep}) leaves \texttt{T6} virtually unchanged ($76.01$~ms, interaction $0.995$ $[0.964, 1.023]$), while shifting \texttt{T0} upward by $23.1\%$ ($29.56 \to 44.97$~ms at $Q_1$; median $46.04$~ms; \texttt{T0} sweep/fixed ratio $1.231$ $[1.094, 1.386]$). This attenuates the \texttt{T6}/\texttt{T0} ratio to $1.631$ $[1.607, 1.658]$ (sweep-vs.-fixed interaction $0.808$ $[0.710, 0.920]$; leave-one-block-out range $0.779$--$0.835$; direction-invariant $+1$: $0.755$, $-1$: $0.865$), confirming that harmonic alignment explains part of \texttt{T0}'s best-case phase win, yet \emph{\texttt{T6} remains substantially slower ($1.631\times$) even under systematic cross-period sweep}.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_r9_r10_hierarchy.pdf}
+    \caption{Phase-drift attenuation and hierarchy dissection. (a)~Round~9 \texttt{T0} vs.\ \texttt{T6} medians and IQRs across \texttt{fixed}, \texttt{alternating}, and \texttt{sweep} arrival schedules ($14.4\mathrm{M}$ reqs): \texttt{T0} degrades under systematic phase drift ($40.6 \to 46.0$~ms) while \texttt{T6} stays elevated ($\sim 75$--$76$~ms). (b)~Round~10 hierarchy contrasts ($n=20$ blocks): single-level \texttt{S5/S50} ($1.977\times$) and equal-quota \texttt{E5/E50} ($1.877\times$) reproduce the hierarchical \texttt{H5/H50} inversion ($1.691\times$) with null parent/headroom interactions, while an oracle period screen (\texttt{H100} in burst, \texttt{H5} in closed) predicts $0.597\times$ combined latency.}
+    \label{fig:r9_r10}
+\end{figure}
+
+\subsection{Round 10 Hierarchy Ablation (\texttt{S}, \texttt{E}, \texttt{H})}
+Could parent bandwidth exhaustion explain the burst penalty? Round~10 disproves this directly via paired single-level (\texttt{S5} vs.\ \texttt{S50}, 50\% direct cap without parent), equal hierarchical (\texttt{E5} vs.\ \texttt{E50}, 50\%/50\%), and headroom hierarchical (\texttt{H5} vs.\ \texttt{H50}, 51\%/50\%) arms (Fig.~\ref{fig:r9_r10}b). Shortening $P_c$ from 50~ms to 5~ms degrades $p99$ in every case: $\texttt{S5/S50} = 1.977$ ($41.94 \to 78.47$~ms, $[1.796, 2.184]$), $\texttt{E5/E50} = 1.877$ ($44.53 \to 76.79$~ms, $[1.673, 2.169]$), and $\texttt{H5/H50} = 1.691$ ($[1.535, 1.889]$). Neither parent nesting (\texttt{E/S} interaction $0.950$ $[0.827, 1.096]$) nor 1\% child quota headroom (\texttt{H/E} interaction $0.901$ $[0.750, 1.075]$) alters the penalty substantially. Thus, sub-period slicing inside the child group itself (Proposition~\ref{prop:burst_slicing}) is both necessary and sufficient to invert open-burst tail latency.
+
+\subsection{Round 12 Causal Alignment, \texttt{cpu.max.burst}, and Aperiodic Jitter (\texttt{A2}, \texttt{A3}, \texttt{A1})}
+To resolve remaining fine-grained causal questions posed during peer preparation without modifying core scheduling semantics, Round~12 instruments three targeted experiments on 2-vCPU nodes (\texttt{LEC-069} and \texttt{LEC-058}):
+\begin{itemize}
+    \item \textbf{Track \texttt{A2} (1~ms \texttt{cpu.stat} alignment):} Dedicated sampler on CPU~1 reads \texttt{usage\_usec}, \texttt{nr\_throttled}, \texttt{throttled\_usec}, and \texttt{burst\_usec} every 1~ms while requests execute on CPU~0 across \texttt{H5}, \texttt{H5\_Bpc}, \texttt{H25\_Bpc}, \texttt{H50}, and \texttt{H100}, aligning request completion jumps directly against kernel throttling intervals.
+    \item \textbf{Track \texttt{A3} (Factorial \texttt{cpu.max.burst} ablation):} Evaluates \texttt{H5} ($cb=0, pb=0$), child-only burst \texttt{H5\_Bc} ($cb=2550, pb=0$), hierarchical burst \texttt{H5\_Bpc} ($cb=2550, pb=50000$), \texttt{H10\_Bpc} ($cb=5100$), \texttt{H25\_Bpc} ($cb=12750$), and \texttt{S5\_B} ($cb=2500$), empirically testing Proposition~\ref{prop:burst_cap}'s prediction that Linux's $\texttt{cpu.max.burst} \leq Q_c$ ceiling renders \texttt{H5\_Bpc} unable to eliminate burst slicing compared against \texttt{H25\_Bpc} or \texttt{H100}.
+    \item \textbf{Track \texttt{A1} (Uniform $\pm 50$~ms arrival jitter):} Breaks residual periodicity completely by adding uniform $\pm 50$~ms frame onset jitter across a 100~ms range spanning all tested 5/10/25/50/100~ms cgroup timer boundaries.
+\end{itemize}
+\pending{Empirical 1~ms \texttt{cpu.stat} correlation metrics (\texttt{A2}), burst-headroom factorial $p99$ contrasts (\texttt{A3}), and $\pm 50$~ms jittered-vs.-periodic contrasts (\texttt{A1}) from Round~12 will be merged directly here once the final \texttt{LEC-069}/\texttt{LEC-058} shard transfers pass \texttt{SHA256SUMS.txt}.}

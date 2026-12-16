@@ -1,0 +1,58 @@
+\section{Control-Timescale Mismatch in Adaptive Period Switching}
+\label{sec:adaptive}
+
+Because no fixed quota period minimizes tail latency simultaneously under impulsive open-loop bursts (\texttt{H100} optimal: $24.69$~ms) and saturated closed-loop concurrency (\texttt{H5} optimal: $10.75$~ms), an obvious architectural remedy is runtime adaptive period switching. In this section, we quantify the theoretical hindsight oracle upside, report the complete failure decomposition of a 5~s online controller in Round~11, and derive sub-second design bounds implemented in Round~12.
+
+\subsection{Hindsight Screen Potential and Online Hysteresis Collapse (\texttt{C0})}
+Using the Round~10 multi-period matrix split evenly into 10 training and 10 held-out blocks, an offline hindsight oracle that assigns \texttt{H100} under burst mode and \texttt{H5} under closed mode achieves a combined held-out geometric $p99$ ratio of $0.597$ ($95\%$ CI $[0.569, 0.623]$) over fixed \texttt{H5}, delivering $0.356$ ($[0.323, 0.388]$) in burst mode and $1.000$ in closed mode without throughput degradation (Fig.~\ref{fig:r9_r10}b).
+
+To test whether a lightweight online userspace controller can capture these gains without prior workload labels, Round~11 evaluated an adaptive policy controller (\texttt{APC}) on \texttt{LEC-069} (10 paired blocks, 60 runs, 240 stages of 60~s each, 2{,}880 monitoring windows, 124 SHA-256-verified archive files). Every 5~s window, \texttt{APC} read completion statistics and used two-window confirmation/rollback hysteresis ($2 \times 5~\mathrm{s} = 10~\mathrm{s}$ lag) to switch dynamically between \texttt{H5} and \texttt{H100}.
+
+\begin{table*}[!t]
+\centering
+\caption{Round~11 \texttt{C0} online adaptive control (\texttt{APC}, 5~s window) vs.\ fixed \texttt{H5}, fixed \texttt{H100}, and hindsight oracle across transition regimes on \texttt{LEC-069}.}
+\label{tab:r11_c0}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Transition Regime & Stages & \texttt{H5} $p99$ (ms) & \texttt{APC} $p99$ (ms) & \texttt{H100} $p99$ (ms) & \texttt{APC}/\texttt{H5} $p99$ & \texttt{APC}/\texttt{H5} $p99.9$ \\
+\midrule
+\texttt{burst}               & 20 & 76.41 & 70.10 & 31.86 & 0.896 [0.851, 0.928] & 0.945 \\
+\texttt{closed\_after\_burst} & 15 & 11.43 & 11.91 & 52.28 & 1.040 & \textbf{3.793} \\
+\texttt{closed\_initial}     & 5  & 11.41 & 10.75 & 51.96 & 0.982 & 1.017 \\
+\texttt{closed\_all}         & 20 & 11.42 & 11.44 & 52.13 & 1.025 [0.931, 1.142] & 2.730 [2.179, 3.413] \\
+\midrule
+Overall (\texttt{both}) & 40 & --- & --- & --- & \textbf{0.959} [0.908, 1.016] & \textbf{1.606} \\
+Oracle (\texttt{posthoc}) & 40 & --- & --- & --- & \textbf{0.639} [0.594, 0.690] & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_r11_c0_apc.pdf}
+    \caption{Round~11 \texttt{C0} loss decomposition and switching-lag cliff. (a)~Median 5~s window $q99$ trajectory across consecutive 60~s \texttt{burst} and \texttt{closed\_after\_burst} stages: 10~s confirmation lag keeps \texttt{APC} at $\sim 76.8$~ms during windows \texttt{w0--w1} before dropping to $25.25$~ms (\texttt{w2--w11}), and post-burst overshoot leaves $15/15$ transitions in \texttt{H100} for 10~s ($51.98$~ms), driving closed $p99.9$ to $3.793\times$. (b)~Combined and mode-specific $p99$ ratio vs.\ transition lag (\texttt{lag\_summary.csv}), contrasting Round~11's realized 10~s point ($0.959\times$) against Round~12's sub-second 0.8~s design point (\texttt{APC\_400ms}).}
+    \label{fig:r11_c0}
+\end{figure}
+
+As shown in Table~\ref{tab:r11_c0} and Fig.~\ref{fig:r11_c0}a, online \texttt{APC} realizes a combined $p99$ ratio of only $0.959$ ($[0.908, 1.016]$) against fixed \texttt{H5}, capturing just \textbf{9.5\%} of the hindsight log-ratio improvement ($-0.0423$ realized log-gain vs.\ $-0.4474$ hindsight). Exact \texttt{C0} decomposition isolates two structural bottlenecks:
+\begin{enumerate}
+    \item \textbf{Burst confirmation lag (96.9\% of missed $p99$ gain):} Kernel actuation via \texttt{cgroupfs} writes is negligible (median $254.5~\mu\mathrm{s}$, max $294.6~\mu\mathrm{s}$), and supervisor wakeup delay averages $3.97$~ms (max $5.72$~ms). However, waiting two 5~s windows leaves \texttt{APC} pinned in \texttt{H5} for \texttt{w0--w1} ($0$--$10$~s, 16.7\% of burst requests) at median $q99 = 76.81$~ms ($0.989\times$ \texttt{H5}) before switching for \texttt{w2--w11} ($25.25$~ms, $0.329\times$ \texttt{H5}). Because 16.7\% of traffic executes in the high-latency regime, the stage-wide 99th percentile saturates near the unswitched early windows ($70.10$~ms vs.\ $31.86$~ms for fixed \texttt{H100}).
+    \item \textbf{Post-burst closed rollback overshoot (3.793$\times$ extreme tail):} Across all $15/15$ closed stages entered immediately after a burst stage (\texttt{closed\_after\_burst}), \texttt{APC} begins in \texttt{H100} and remains stalled at $50.95$--$51.98$~ms ($4.492\times$ \texttt{H5}) throughout \texttt{w0--w1} ($16.73\%$ of stage requests) until unsafe-latency rollback fires at $t=10$~s. Windows \texttt{w2--w11} recover to $10.77$~ms ($1.004\times$ \texttt{H5}), and initial closed stages (\texttt{closed\_initial}, 0 rollbacks) stay clean at $10.75$~ms ($1.017\times$ $p99.9$). Yet that 10~s overshoot window elevates \texttt{closed\_after\_burst} $p99.9$ to $51.98$~ms ($3.793\times$ vs.\ $13.27$~ms for \texttt{H5}), pushing overall \texttt{closed} $p99.9$ to $2.730\times$ ($[2.179, 3.413]$). Total CPU consumption per run remains virtually invariant (\texttt{H5}: $89.94$~s, \texttt{APC}: $90.98$~s, \texttt{H100}: $91.40$~s; capacity ratio $1.012$ $[1.002, 1.029]$).
+\end{enumerate}
+
+\subsection{Switching-Lag Cliff and Zero-Aliasing Sub-Second Design (\texttt{APC\_400ms})}
+Evaluating transition lag explicitly over Round~10 request distributions (\texttt{lag\_summary.csv}, Fig.~\ref{fig:r11_c0}b) explains why coarse second-scale cluster controllers fail to track sub-second bursts: once switching lag reaches 5~s ($8.3\%$ of a 60~s stage), combined $p99$ ratio jumps from $0.597$ ($0$~s) to $0.931$; at 10~s lag it hits $0.994$, and by 30~s lag it degrades to $2.227\times$ ($5.10\times$ in closed mode).
+
+Because physical kernel switching costs $<0.3$~ms, sub-second adaptation is hardware-feasible once window alignment avoids arrival aliasing. Specifically, choosing a control window $W$ shorter than the 200~ms burst inter-arrival period produces false empty/quiet windows between bursts and oscillatory switches. In Round~12 Track~\texttt{C\_fast}, \texttt{APC\_400ms} aligns $W = 400~\mathrm{ms} = 2 \times 200$~ms burst frames with zero arrival aliasing, pairing 2-window confirmation ($0.8$~s lag $\approx 2.7\%$ of a 30~s stage) with passive comparison against fixed \texttt{H5}, \texttt{H100}, and intermediate burst-enabled \texttt{H25\_Bpc} across balanced 4-stage alternating workloads. \pending{Realized \texttt{APC\_400ms} stage $p99$, closed-after-burst $p99.9$, switch frequency, and comparison against passive \texttt{H25\_Bpc} from Round~12 \texttt{C\_fast} on \texttt{LEC-069} will be integrated upon verified shard upload.}
+
+\subsection{Operational Configuration Guidelines for Cluster Engineers}
+Synthesizing Sections~\ref{sec:micro}--\ref{sec:adaptive} yields three actionable architecture rules for Linux cgroup~v2 and Kubernetes (\texttt{-{-}cpu-cfs-quota-period}) administrators:
+\begin{enumerate}
+    \item \textbf{Do not apply 5--10~ms periods uniformly:} Reducing \texttt{cpu.max} period to 5~ms benefits continuous compute pipelines (cutting $>35$~ms stalls by $99\%$--$100\%$) and saturated high-concurrency closed pools ($45.8\%$--$73.1\%$ lower $p99$), but degrades open-loop burst tail latency by $+24\%$--$69\%$ and caps mainline \texttt{cpu.max.burst} headroom at $\rho_c P_c$.
+    \item \textbf{Favor 25--50~ms or burst-aware intermediate periods under mixed traffic:} When workloads mix continuous compute with periodic bursts and dynamic adaptation is unavailable, intermediate periods (25~ms or 50~ms, paired with mainline \texttt{cpu.max.burst}) eliminate multi-period 100~ms parent stalls while retaining $5$--$10\times$ larger burst banks than 5~ms.
+    \item \textbf{Keep hysteresis below the tail percentile budget:} If deploying adaptive quota-period controllers over \texttt{cgroupfs}, total confirmation plus rollback time must remain comfortably below $(1 - 0.99) = 1\%$--$3\%$ of regime duration (sub-second control synchronized to burst frame multiples), preventing transitional overshoot from monopolizing $p99$ and $p99.9$.
+\end{enumerate}

@@ -1,0 +1,5 @@
+- Shorter cgroup CPU periods eliminate >35 ms gaps in continuous compute tasks.
+- Open-loop burst p99 latency degrades by 24%-69% at 5 ms under equal capacity.
+- Closed-loop concurrency inverts the ranking, cutting tail latency up to 73%.
+- Mainline cpu.max.burst ceilings tie absorbable burst credit to child period.
+- Multi-second switching hysteresis forfeits 90% of oracle period-tuning gains.
