@@ -1,0 +1,32 @@
+\section{Related Work}
+\label{sec:related}
+
+Our findings intersect Linux fair-share bandwidth scheduling, real-time compositional theory, cloud tail-latency management, and rigorous benchmarking methodology (Table~\ref{tab:related_compare}).
+
+In Linux proportional-share scheduling \cite{waldspurger1994lottery,goyal1996sfq}, CFS bandwidth control \cite{turner2010cfs} introduced hard per-period group quotas. Later kernel studies diagnosed SMP quota slice borrowing waste \cite{lozi2016wasted,ugedal2022mitigating}, cross-scheduler reversals \cite{bouron2018battle}, container throttling trade-offs \cite{luu2021throttling}, burstable quota headroom (\texttt{cpu.max.burst} \cite{chang2021burstable}), EEVDF virtual-deadline dispatch \cite{stoica1995eevdf,corbet2023eevdf}, and upstream \texttt{cpu.max.runtime} write decoupling proposals \cite{sieber2026runtime}. We complement this body of work by validating atomic $\texttt{burst} \leq Q_c$ rules across LTS 6.1 (CFS) and 6.12 (EEVDF), isolating child burst truncation independent of SMP runqueue skew, and demonstrating $6.300\times$ cross-sibling parent starvation.
+
+In real-time scheduling, CBS \cite{abeni1998cbs}, hierarchical servers \cite{lipari2001hierarchical}, periodic resource theory \cite{shin2003periodic,shin2008compositional}, Linux synchronization automata \cite{deoliveira2020ecrts,deoliveira2020demystifying}, container RT interfaces \cite{xi2011rtxen,abeni2019container,lee2021qcsf}, and adaptive RT frameworks \cite{kim2014sharedpage,burns2017mcs,park2025ares} prove that finer periodic supplies cap continuous blackout intervals ($2(\Pi-\Theta)$). While our continuous compute microbenchmarks corroborate those bounds, we show that best-effort \texttt{SCHED\_NORMAL} cloud servers absorbing bursts ($W > Q_c$) invert completely under finer periods.
+
+Cluster interference and SLO controllers \cite{dean2013tail,barroso2017killer,lo2015heracles,chen2019parties,patel2020clite,ali2018cedule,qiu2020firm,zhang2021sinan,wang2024autothrottle,kuranage2024auto} adjust \emph{quota capacity ratios} ($\rho_c$) or microarchitectural partitions at second scales using SLO monitors, while custom dataplanes \cite{prekas2017zygos,ousterhout2019shenango,kaffes2019shinjuku,fried2020caladan} bypass CFS entirely. Complementary to Zhang et al.'s finding that 1~s monitoring hides millisecond throttling \cite{zhang2022alibaba}, we show that holding capacity constant while varying \emph{period} flips tail behavior across open bursts vs.\ closed loops \cite{schroeder2006open,georges2007rigorous,maricq2018taming}, and prove sub-second 20~ms slot-occupancy switching across dual-host hardware trials.
+
+\begin{table*}[!t]
+\centering
+\caption{Positioning across kernel, real-time, cluster capacity control, and kernel-bypass system layers.}
+\label{tab:related_compare}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.7cm}@{}}
+\toprule
+Work / Layer & Scope & Control Knob & Arrival / Inversion Focus & Burst / Hierarchy & Control Validation \\
+\midrule
+Turner~\cite{turner2010cfs}; Chang~\cite{chang2021burstable}; \cite{sieber2026runtime} \textit{(Kernel)} & Stock CFS BWC + \texttt{cpu.max.burst} & Static global/local period & Not workload-inverted & $\texttt{burst} \leq Q_c$ / \texttt{runtime} RFC & Static kernel / RFC \\
+Ugedal~\cite{ugedal2022mitigating}; Luu~\cite{luu2021throttling} \textit{(Kernel)} & Multicore CFS / containers & SMP slice / static period & Throttle--latency trade-off & No sibling coupling & Static empirical \\
+Shin \& Lee~\cite{shin2008compositional} \textit{(RTOS)} & Compositional periodic $\Gamma$ & Worst-case supply bound & Hard periodic tasks & Compositional tree bound & Analytical RTOS \\
+Zhang~\cite{zhang2022alibaba}; Sinan~\cite{zhang2021sinan}; Autothrottle~\cite{wang2024autothrottle} \textit{(Cluster)} & Microservices (K8s) & \emph{Capacity share} $\rho$ & Open cluster traffic & 1~s aggregate \texttt{cpu.stat} & Multi-node ML/RL \\
+Shenango / Caladan~\cite{ousterhout2019shenango,fried2020caladan} \textit{(Bypass)} & Dedicated host cores & Custom IOKernel & Microsecond mixes & Bypasses CFS completely & Live $5$--$10~\mu$s \\
+\textbf{This work \textit{(Intra-Period)}} & \textbf{Stock 6.1 CFS \& 6.12 EEVDF} & \textbf{Child \emph{period} $P_c$ at fixed $\rho_c$} & \textbf{Burst vs.\ Poisson ($I=1.439$) vs.\ Closed ($0.27$--$0.54\times$)} & \textbf{Prop.~\ref{prop:burst_cap} + \texttt{Q\_sens}/\texttt{H\_sib} ($6.30\times$)} & \textbf{\texttt{C\_ablation} + dual-host $n=10$ \texttt{C\_live\_10} ($0.870$--$0.886\times$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

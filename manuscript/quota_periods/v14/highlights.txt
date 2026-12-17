@@ -1,0 +1,5 @@
+- 295.0M analyzed requests show shorter cgroup periods flip tail latency across loads.
+- Compute stalls (>35 ms) vanish and c>=16 closed p99 falls 46-73%, yet open bursts degrade.
+- Tested 6.1/6.12 kernels enforce burst <= Q_c; 100 ms siblings inflate 5 ms bursts 6.30x.
+- At equal 3,000 req/s rate, 20 ms slot sensing separates Poisson (0.6% H100) from bursts.
+- Live 400 ms switching cuts joint steady p99 on EPYC (0.870x) & Xeon (0.886x).

@@ -1,0 +1,81 @@
+\documentclass[preprint,11pt,number]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\makeatletter\if@twocolumn\else\usepackage[a4paper,margin=2.25cm]{geometry}\fi\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=tealcol,urlcolor=navy]{hyperref}
+\pdfstringdefDisableCommands{\def\corref#1{}\def\cnotenum{}}
+
+\definecolor{navy}{HTML}{1B3A57}
+\definecolor{vermilion}{HTML}{C84B18}
+\definecolor{tealcol}{HTML}{00806E}
+\definecolor{amberfg}{HTML}{B45309}
+\definecolor{amberbg}{HTML}{FEF3C7}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\journal{Journal of Systems Architecture}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Fewer CPU Stalls, Higher Tail Latency? Workload-Dependent Effects and Control Boundaries of Hierarchical cgroup v2 Quota Periods}
+
+\author[inst1]{Kaixiang Nie\corref{cor1}}
+\ead{me@niekaixiang.com}
+\cortext[cor1]{Corresponding author.}
+\affiliation[inst1]{organization={Fujian Chuanzheng Communications College},
+            city={Fuzhou},
+            state={Fujian},
+            country={China}}
+
+\begin{abstract}
+Container orchestrators frequently shrink cgroup~v2 \texttt{cpu.max} periods from 100~ms to 5--25~ms to suppress throttling stalls. Evaluating 295.0~million formally analyzed requests (out of 298.4~million generated across Rounds~5--14) on pinned virtualized single-core servers running Linux~6.1~CFS (\texttt{aarch64}/\texttt{x86\_64}) and 6.12/6.18~EEVDF at equal capacity ($\min\{\rho_p, \rho_c\}$), we establish two core discoveries and a live control architecture. First, shorter periods invert tail latency across workloads: 5~ms eliminates $>35$~ms continuous compute stalls across kernels and cuts $c \geq 16$ closed-loop $p99$ by $45.8\%$--$73.1\%$, yet degrades open-loop periodic burst $p99$ across Redis Lua ($+33.3\%$--$69.1\%$ vs.\ 50~ms), native Redis \texttt{SORT} (\texttt{H100}/\texttt{H5} $=0.538$), C11 HTTP SHA256 ($0.504$), 4~MiB RAM-mixed HTTP ($0.764$), and list ops ($0.798$) across four quota ratios; smooth Poisson arrivals stay neutral ($0.926\times$, interaction $I=1.439$). Second, phase-resolved replenishment modeling ($2.52$--$2.61$~ms impulse MAE), atomic \texttt{cpu.max.burst} $\leq Q_c$ enforcement on tested 6.1/6.12 kernels, 1~ms telemetry ($r_{\mathrm{rm}}=0.8905$), and sibling contention ($6.300\times$ burst inflation at 5~ms) attribute degradation to sub-period slicing. Third, whereas 5~s hysteresis ($0.959\times$) and static \texttt{q99<45 ms} thresholds (88--93 resets) fail, a 400~ms controller sensing 20~ms sub-slot occupancy isolates equal-rate 3,000~req/s Poisson from bursts ($0.6\%$ vs.\ $100.0\%$ \texttt{H100} for rate-only) and cuts joint $p99$ across 10 paired blocks on both EPYC ($0.897\times$ whole-stage, $0.870\times$ steady) and Xeon ($0.914\times$ whole-stage, $0.8855\times$ steady).
+\end{abstract}
+
+\begin{keyword}
+Linux cgroups \sep CPU bandwidth control \sep Tail latency \sep EEVDF scheduler \sep Burst headroom \sep Sub-second adaptive control
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_background_model}
+\input{sections/03_methodology}
+\input{sections/04_microbenchmark}
+\input{sections/05_application_reversal}
+\input{sections/06_mechanism_scope}
+\input{sections/07_adaptive_control}
+\input{sections/08_related_work}
+\input{sections/09_threats_conclusion}
+
+\section*{CRediT authorship contribution statement}
+\textbf{Kaixiang Nie}: Conceptualization, Methodology, Software, Investigation, Formal analysis, Validation, Data curation, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The author declares no competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data availability}
+All deterministic workload plans, C11 workers, Python harnesses (Rounds~8--14), global audit scripts, figure generators, anonymized per-run/per-stage/per-block summaries spanning 298,423,879 generated requests (295,026,417 formally analyzed), 1~ms \texttt{cpu.stat} timelines, controller window traces, and SHA-256 verification manifests are archived publicly at \url{https://github.com/3257085208/cgroup-period-tail-latency} (release tag \texttt{v1.4.0}, ready for persistent Zenodo DOI deposit upon publication). Granular protocol codebooks, host preflight ledgers, and per-block CSV breakdowns are provided in the accompanying online \emph{Supplementary Material} (\texttt{supplementary.pdf}); multi-gigabyte raw compressed packet dumps exceeding repository file limits remain stored institutionally and are available via persistent archive upon acceptance or reasonable request.
+
+{\small
+\setlength{\bibsep}{2.5pt plus 0.3ex}
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+}
+
+\end{document}
