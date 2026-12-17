@@ -1,0 +1,5 @@
+- 295.0M analyzed EEVDF requests show shorter periods flip tail latency across loads.
+- Compute stalls (>35 ms) vanish and c>=16 p99 drops 46-73%, yet open bursts worsen.
+- Tested 6.1/6.12 kernels cap burst <= Q_c; 100 ms siblings bloat bursts 6.30x.
+- 20 ms slot sensing isolates 3k Poisson (0.6% H100) from bursts, avoiding hangovers.
+- Live 400 ms switching cuts steady joint p99 on EPYC (0.870x) & Xeon (0.886x).

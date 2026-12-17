@@ -1,0 +1,66 @@
+\section{Background and Analytical Replenishment Model}
+\label{sec:model}
+
+\subsection{Linux cgroup v2 Bandwidth Control and EEVDF Interaction}
+Mainline Linux enforces hard upper CPU limits on \texttt{SCHED\_NORMAL} tasks via hierarchical \texttt{cfs\_bandwidth} accounting \cite{turner2010cfs,linux2024bwc}. Each non-root cgroup exposes \texttt{cpu.max}, written $(Q, P)$ in microseconds (replenishment quota $Q$ per period $P$). An hrtimer refreshes the global group pool every $P~\mu\text{s}$; on SMP systems, per-CPU runqueues borrow slices (\texttt{sysctl\_sched\_cfs\_bandwidth\_slice}, typically 5~ms) during \texttt{update\_curr()} \cite{turner2010cfs,ugedal2022mitigating} until the pool empties and runnable tasks throttle until the next tick. Starting in Linux~6.6, Earliest Eligible Virtual Deadline First (EEVDF) replaced CFS wakeup heuristics \cite{stoica1995eevdf,corbet2023eevdf}; crucially, while EEVDF alters task virtual deadlines and eligibility ($\mathrm{lag} \geq 0$), it retains hierarchical \texttt{cfs\_bandwidth} throttling \cite{linux2024bwc}. Our cross-kernel design tests empirically whether quota-period reversals hold across tested 6.1~CFS and 6.12~EEVDF systems rather than claiming identical internal preemption traces. Additionally, Linux~5.14 added \texttt{cpu.max.burst} to accumulate unused quota across idle windows \cite{chang2021burstable,linux2024cgroups}, tracked via \texttt{nr\_bursts}/\texttt{burst\_usec} in \texttt{cpu.stat}. In Kubernetes clusters, runtimes nest containers inside tenant/QoS parent slices often retaining $P_p = 100$~ms even when leaf container periods shrink to 5--25~ms \cite{k8s67577,luu2021throttling,k8s104516}.
+
+\subsection{Two-Level Discrete Replenishment Model}
+Consider a two-level cgroup tree: parent $(Q_p, P_p)$ and child $(Q_c, P_c)$ pinned to one physical/virtual core running a single-threaded event loop or compute worker, with bandwidth shares $\rho_p = Q_p / P_p$ and $\rho_c = Q_c / P_c$. Closed-form completion analysis rests on four explicit assumptions: (\textbf{A1})~a single work-conserving CPU runqueue pinned away from load drivers, avoiding cross-CPU runtime slice borrowing \cite{ugedal2022mitigating}; (\textbf{A2})~negligible sub-millisecond hrtimer wakeup/context-switch costs relative to millisecond periods; (\textbf{A3})~non-binding parent quota over an isolated single-burst horizon (sibling exhaustion is examined in \texttt{H\_sib}, Section~\ref{sec:mechanism}); and (\textbf{A4})~an instantaneous work impulse $W$, relaxed to finite waves $A(t)$ in Corollary~\ref{cor:finite_arrivals}.
+
+\begin{proposition}[Long-Term Capacity Equivalence and Throttling Dominance]
+\label{prop:capacity}
+Under sustained work over $T \gg \max(P_p, P_c)$, aggregate throughput obeys $U_{\mathrm{eff}} = \min\{\rho_p, \rho_c\}$. Whenever $\rho_c > \rho_p$ (e.g., $0.51 > 0.50$), continuous demand eventually triggers parent throttling across multi-period windows, whereas whenever parent replenishment is active, execution inside child period $P_c$ runs uninterrupted until $Q_c$ exhausts.
+\end{proposition}
+
+By real-time compositional theory \cite{lipari2001hierarchical,shin2003periodic}, a periodic supply $\Gamma(\Pi, \Theta)$ caps worst-case continuous blackout delay at $2(\Pi - \Theta)$, so shrinking $P_c$ from 50~ms to 5~ms proportionally eliminates long runnable compute gaps. Discrete request bursts, however, follow a discontinuous phase-resolved law:
+
+\begin{proposition}[Phase-Resolved Completion Under Periodic Replenishment]
+\label{prop:burst_slicing}
+Under \textbf{A1}--\textbf{A4}, let child $(Q_c, P_c)$ ($\rho_c < 1$) receive instantaneous CPU work $W > 0$ at $t=0$ with remaining quota $r_0 \in [0, Q_c]$ and time to next tick $\tau_0 \in (0, P_c]$. The initial contiguous execution before the first throttle barrier is
+\begin{equation}
+\label{eq:r_init}
+r_{\mathrm{init}}(r_0, \tau_0) = \begin{cases}
+r_0, & r_0 \leq \tau_0 \quad (\text{exhausts } r_0 \text{ before tick } \tau_0),\\
+\tau_0 + Q_c, & r_0 > \tau_0 \quad (\text{crosses tick } \tau_0 \text{ unthrottled}),
+\end{cases}
+\end{equation}
+with initial throttle stall $w_0 = \tau_0 - r_0$ if $r_0 \leq \tau_0$ and $w_0 = P_c - Q_c$ if $r_0 > \tau_0$ (reached iff $W > r_{\mathrm{init}}$). Completion wall time is:
+\begin{equation}
+\label{eq:burst_slicing}
+T_{\mathrm{comp}}(W; Q_c, P_c, r_0, \tau_0) = \begin{cases}
+W, & W \leq r_{\mathrm{init}},\\[4pt]
+W + w_0 + \left\lceil \dfrac{W - r_{\mathrm{init}}}{Q_c} - 1 \right\rceil^+ (P_c - Q_c), & W > r_{\mathrm{init}},
+\end{cases}
+\end{equation}
+where $\lceil x \rceil^+ = \max(0, \lceil x \rceil)$. Holding $\rho_c$ constant: (1)~\textbf{Zero-stall invariant:} entering idle ($r_0 = Q_c$) at any offset yields $r_{\mathrm{init}} \geq Q_c$, so every $W \leq Q_c$ satisfies $T_{\mathrm{comp}} = W$ identically regardless of arrival phase; (2)~\textbf{Fragmentation penalty:} for $W = 20$~ms aligned at $(Q_c, P_c)$ with $\rho_c = 0.51$, $P_c = 50$~ms ($Q_c = 25.5$~ms) completes in $20.0$~ms, whereas $P_c = 5$~ms ($Q_c = 2.55$~ms) hits $7$ throttle waits ($7 \times 2.45$~ms), stretching completion to $37.15$~ms ($+85.8\%$, and $\geq 34.70$~ms across all idle phases).
+\end{proposition}
+
+\begin{corollary}[Finite-Window Arrival Wave $A(t)$ and Three-Tier Validation Scope]
+\label{cor:finite_arrivals}
+Consider cumulative offered CPU demand $A(t) = \min(\alpha t, W_{\mathrm{burst}})$ over arrival window $[0, T_{\mathrm{arr}}]$ at intensity $\alpha = W_{\mathrm{burst}} / T_{\mathrm{arr}} > \rho_c$ (our open bursts inject $W_{\mathrm{burst}} \approx 46.8$~ms over $T_{\mathrm{arr}} = 40$~ms, so $\alpha \approx 1.17 > 1$), against cumulative cgroup supply envelope $S(t; r_0, \tau_0)$ \cite{shin2008compositional}. By work-conserving queueing, unfinished backlog obeys $B(t) = \sup_{0 \leq s \leq t}[(A(t)-A(s))-(S(t)-S(s))]$ and $T_{\mathrm{comp}} = \inf\{t \geq T_{\mathrm{arr}} : B(t) = 0\}$. For $\alpha > 1$, the single-core queue stays strictly non-empty ($B(t) > 0$) across $(0, T_{\mathrm{comp}})$; at the boundary $\alpha = 1$, $B(t) = 0$ during any active unthrottled prefix $(0, r_{\mathrm{init}} \wedge T_{\mathrm{arr}}]$ whenever $r_0 > 0$ before growing strictly positive across throttle plateaus—in both $\alpha \geq 1$ cases, active supply matches arrival up to exhaustions, so busy drain reduces to the inverse envelope $T_{\mathrm{comp}} = \inf\{t : S(t; r_0, \tau_0) \geq W_{\mathrm{burst}}\}$ (by $t = 40$~ms, $P_c = 5$~ms supplies $\leq 20.40$~ms vs.\ $P_c = 100$~ms completing the full wave unthrottled). Even for $\rho_c < \alpha < 1$, throttle plateaus create non-zero backlog once per-period demand exceeds $Q_c$.
+
+To avoid overclaiming analytical tail prediction across real network stacks, we explicitly separate three validation tiers (\texttt{M\_model}, Section~\ref{sec:mechanism}): (i)~the \emph{idealized CPU impulse model} (Eq.~\eqref{eq:burst_slicing}, empirically validated within $2.52$--$2.61$~ms MAE), (ii)~the \emph{zero-dispersion finite-window fluid bound} (here, capturing qualitative period scaling and $W_{\mathrm{burst}} \approx Q_c$ step edges while showing $+18$ to $+37$~ms socket/serialization dispersion residuals on 40~ms waves), and (iii)~measured application request $p99$.
+\end{corollary}
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig_budget_model.pdf}
+    \caption{Sub-period demand slicing mechanism and empirical period inversion. (a)~A 20~ms CPU batch completes unthrottled inside one 50~ms slice (25.5/50~ms), whereas 5~ms (2.55/5~ms) forces 7 throttle stalls ($+17.15$~ms wait). (b)~Round~10 median $p99$ latency (IQR) across \texttt{free}, \texttt{parent} (50/100~ms), and 51\%/50\% hierarchical period sweeps ($n=20$ blocks, \texttt{LEC-069}).}
+    \label{fig:budget_model}
+\end{figure}
+
+Proposition~\ref{prop:burst_slicing} and Corollary~\ref{cor:finite_arrivals} explain both the burst penalty curve (Fig.~\ref{fig:budget_model}b) and why $P_c = 50$~ms exhibits phase sensitivity when $Q_c^{(50)} = 25.5 < W_{\mathrm{burst}} \approx 46.8 < 2Q_c^{(50)}$ (late-phase arrivals absorb $r_{\mathrm{init}} = \tau_0 + Q_c$ vs.\ early-phase full stalls, creating outlier blocks \texttt{B08/19/24/25}).
+
+\subsection{Tested Kernel Burst Semantics vs.\ Evolving Upstream Design}
+Can Linux's \texttt{cpu.max.burst} offset 5~ms fragmentation? Probing kernel boundary rules distinguishes configuration checks from future upstream changes:
+
+\begin{proposition}[Period-Coupled Burst Ceiling in Tested LTS Kernels]
+\label{prop:burst_cap}
+Across all tested Linux~6.1 (\texttt{6.1.0-47}, \texttt{6.1.0-50}) and Linux~6.12 (\texttt{6.12.105}, \texttt{6.12.107}) releases, \texttt{cgroupfs} atomically enforces $\texttt{cpu.max.burst} \leq Q_c$: forward writes with $\texttt{burst} > Q_c$ and reverse shrinks setting $Q_c < \texttt{burst}$ fail with \texttt{EINVAL}, preserving prior limits. Thus both configured headroom and single-burst runtime credit $B_{\mathrm{effective}}$ scale with $P_c$:
+\begin{equation}
+\label{eq:burst_cap}
+B_{\mathrm{effective}}(P_c) \leq B_{\max}(P_c) \leq Q_c = \rho_c P_c, \qquad \text{peak continuous runtime} \leq 2 Q_c = 2 \rho_c P_c.
+\end{equation}
+\end{proposition}
+
+At $\rho_c = 0.51$ and $P_c = 5$~ms ($Q_c = 2550~\mu\text{s}$), single-burst runtime stays bounded below $5.10$~ms---far too small for $25$--$50$~ms application waves. \emph{Scope caveat:} recent upstream kernel proposals such as Sieber's \texttt{cpu.max.runtime} and idle-refill patch series \cite{sieber2026runtime} aim to decouple write-time burst ordering from \texttt{cpu.max} while capping effective runtime refills; even if future releases relax write-time rejection, multi-tenant bursts remain constrained by parent burst provisioning (Section~\ref{sec:mechanism}) and offer no relief to saturated closed loops lacking idle credit intervals.
