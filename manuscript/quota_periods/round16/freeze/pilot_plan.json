@@ -50,7 +50,7 @@
   "seed": 169690,
   "stages": [
    {
-    "dur_s": 8.0,
+    "dur_s": 5.6,
     "kind": "burst",
     "label": "B350",
     "period_ms": 350,
@@ -58,12 +58,12 @@
     "width_ms": 40
    },
    {
-    "dur_s": 8.0,
+    "dur_s": 5.6,
     "kind": "closed",
     "label": "Closed16"
    },
    {
-    "dur_s": 8.0,
+    "dur_s": 5.6,
     "kind": "burst",
     "label": "B200",
     "period_ms": 200,
@@ -71,7 +71,7 @@
     "width_ms": 40
    },
    {
-    "dur_s": 8.0,
+    "dur_s": 5.6,
     "kind": "closed",
     "label": "Closed16"
    }
@@ -130,7 +130,7 @@
   "seed": 169690,
   "stages": [
    {
-    "dur_s": 8.0,
+    "dur_s": 5.6,
     "kind": "burst",
     "label": "B350",
     "period_ms": 350,
@@ -138,12 +138,12 @@
     "width_ms": 40
    },
    {
-    "dur_s": 8.0,
+    "dur_s": 5.6,
     "kind": "closed",
     "label": "Closed16"
    },
    {
-    "dur_s": 8.0,
+    "dur_s": 5.6,
     "kind": "burst",
     "label": "B200",
     "period_ms": 200,
@@ -151,7 +151,7 @@
     "width_ms": 40
    },
    {
-    "dur_s": 8.0,
+    "dur_s": 5.6,
     "kind": "closed",
     "label": "Closed16"
    }
