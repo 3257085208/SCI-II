@@ -1,0 +1,4 @@
+- Shorter CPU quota periods can raise burst p99 while helping saturated clients.
+- The burst penalty persists when the parent CPU limit is removed.
+- A live period selector improves burst tails at a possible closed-mode cost.
+- Synthetic arrivals reveal switching sensitivity to burst spacing.

@@ -1,0 +1,5 @@
+digraph policy {
+rankdir=LR; graph [bgcolor="white",pad=.25];node [shape=box,style="rounded,filled",fontname="Helvetica",color="#214262",fillcolor="#e8f3fb"];edge [fontname="Helvetica",fontsize=11,color="#335875"];
+start [shape=point];short [label="H5 ready"];pending [label="H5 pending\n(two-window rule)"];long [label="H100\nentry cooldown k",fillcolor="#d5f3de"];hold [label="H5 cooldown\n3 windows",fillcolor="#fff1d9"];
+start -> short; short -> pending [label="burst, k = 2"]; pending -> short [label="no burst"];pending -> long [label="second burst"];short -> long [label="burst, k = 1"];long -> hold [label="immediate exit\neven in cooldown"];hold -> short [label="after 3 windows"];
+}

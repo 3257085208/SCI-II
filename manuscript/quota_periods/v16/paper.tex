@@ -1,0 +1,80 @@
+\documentclass[preprint,11pt,number]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\makeatletter\if@twocolumn\else\usepackage[a4paper,margin=2.25cm]{geometry}\fi\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=tealcol,urlcolor=navy]{hyperref}
+\pdfstringdefDisableCommands{\def\corref#1{}\def\cnotenum{}}
+
+\definecolor{navy}{HTML}{1B3A57}
+\definecolor{vermilion}{HTML}{C84B18}
+\definecolor{tealcol}{HTML}{00806E}
+\definecolor{amberfg}{HTML}{B45309}
+\definecolor{amberbg}{HTML}{FEF3C7}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\journal{Journal of Systems Architecture}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{When Shorter CPU Quota Periods Raise Tail Latency: Workload Effects and Live Period Selection}
+
+\author[inst1]{Kaixiang Nie\corref{cor1}}
+\ead{me@niekaixiang.com}
+\cortext[cor1]{Corresponding author.}
+\affiliation[inst1]{organization={Fujian Chuanzheng Communications College},
+            city={Fuzhou},
+            state={Fujian},
+            country={China}}
+
+\begin{abstract}
+A shorter Linux CPU quota period can reduce scheduling gaps yet delay responses to a burst. We study this reversal at fixed nominal CPU fractions with single-core services on two dual-vCPU Linux 6.12 KVM guests. In paired Redis Lua experiments, shortening the child period from 50 to 5 ms increased periodic-burst p99 by 24--69\% across host and protocol comparisons but decreased saturated closed-loop p99 by 46--73\%. At the same mean offered rate, a Poisson comparison was inconclusive. A periodic supply model explains how a short budget can interrupt a batch repeatedly. The penalty persisted without a parent limit. We then tested a controller that selects between 5 and 100 ms using dispatch counts in 20 ms slots. Across ten paired blocks per guest, the equal-weight geometric mean of whole-stage p99 ratios against fixed 5 ms was 0.897 on EPYC and 0.914 on Xeon. The Xeon interval included unity. Bursts benefited while closed-mode point estimates increased. A separate synthetic replay exposed sensitivity to 350 ms bursts under the 400 ms decision clock. These results motivate evaluating quota periods with the intended arrival process and including transitions in controller assessment.
+\end{abstract}
+
+\begin{keyword}
+Linux cgroups \sep CPU bandwidth control \sep Tail latency \sep EEVDF scheduler \sep Burst headroom \sep Sub-second adaptive control
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_background_model}
+\input{sections/03_methodology}
+\input{sections/04_microbenchmark}
+\input{sections/05_application_reversal}
+\input{sections/06_mechanism_scope}
+\input{sections/07_adaptive_control}
+\input{sections/08_related_work}
+\input{sections/09_threats_conclusion}
+
+\section*{CRediT authorship contribution statement}
+\textbf{Kaixiang Nie}: Conceptualization, Methodology, Software, Investigation, Formal analysis, Validation, Data curation, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The author declares no competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data availability}
+The \href{https://github.com/3257085208/cgroup-period-tail-latency/tree/v1.5.0}{public artifact v1.5.0} (commit \texttt{88dbb8a}) contains experimental code, summary tables and window logs. It excludes the full request-level archive. The additional synthetic and shadow analyses in this revision use the Round~14 classifier and are supplied separately with the manuscript.
+{\small
+\setlength{\bibsep}{2.5pt plus 0.3ex}
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+}
+
+\end{document}
