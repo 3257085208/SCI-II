@@ -1,0 +1,42 @@
+LEC-069 60 240 43146000 36000
+mode
+B200    [3000.0]
+B350    [2992.5]
+Name: sched_rps, dtype: object
+B200 completion ratio, one-sided 95% lower 1.0000633006837303 0.9999028250061
+stage p99 geometric means {'APC_orig': 75.14, 'APC_rate_only': 84.46, 'APC_sparse': 87.56, 'H100': 79.21, 'H5': 104.86}
+B350 completion ratio, one-sided 95% lower 1.0000224827979234 0.9999325390080176
+stage p99 geometric means {'APC_orig': 190.27, 'APC_rate_only': 185.22, 'APC_sparse': 158.15, 'H100': 164.46, 'H5': 184.38}
+B350 APC_orig 0.83122 0.78323 0.88782 0.00098 11
+B350 H100 0.96169 0.90765 1.01729 0.22217 7
+B200 APC_orig 1.16526 1.03347 1.33053 0.04297 5
+B200 H100 1.10541 0.9203 1.33395 0.3208 4
+both APC_orig 0.98417 0.91947 1.0581 0.67236 7
+both H100 1.03105 0.93583 1.13866 0.56787 5
+B200 mismatch target,previous 4 8
+{'APC_orig': 10, 'APC_rate_only': 10, 'APC_sparse': 6, 'H100': 0, 'H5': 0}
+B200 stage-specific ratios {0: 1.088, 1: 1.101, 2: 1.359, 3: 1.132}
+B350 mismatch target,previous 1686 1680
+{'APC_orig': 846, 'APC_rate_only': 842, 'APC_sparse': 6, 'H100': 0, 'H5': 0}
+matched B350 planned vs live 35.333333333333336 35.25 0.5305555555555556 0.5316666666666666 4
+LEC-058 60 240 43146000 36000
+mode
+B200    [3000.0]
+B350    [2992.5]
+Name: sched_rps, dtype: object
+B200 completion ratio, one-sided 95% lower 0.9998367301992128 0.999653252419056
+stage p99 geometric means {'APC_orig': 76.72, 'APC_rate_only': 87.8, 'APC_sparse': 76.45, 'H100': 87.94, 'H5': 107.69}
+B350 completion ratio, one-sided 95% lower 1.0001031930026276 1.0
+stage p99 geometric means {'APC_orig': 187.0, 'APC_rate_only': 196.44, 'APC_sparse': 160.97, 'H100': 171.49, 'H5': 180.06}
+B350 APC_orig 0.86082 0.80566 0.92842 0.00586 10
+B350 H100 0.93864 0.82944 1.04098 0.34766 7
+B200 APC_orig 0.99648 0.84271 1.1773 0.97021 7
+B200 H100 0.86935 0.68911 1.08075 0.27881 8
+both APC_orig 0.92617 0.84777 1.01817 0.14258 9
+both H100 0.90333 0.78274 1.03471 0.20264 8
+B200 mismatch target,previous 4 8
+{'APC_orig': 10, 'APC_rate_only': 10, 'APC_sparse': 6, 'H100': 0, 'H5': 0}
+B200 stage-specific ratios {0: 0.826, 1: 1.197, 2: 1.279, 3: 0.78}
+B350 mismatch target,previous 1690 1684
+{'APC_orig': 848, 'APC_rate_only': 850, 'APC_sparse': 6, 'H100': 0, 'H5': 0}
+matched B350 planned vs live 35.333333333333336 35.333333333333336 0.5305555555555556 0.5305555555555556 0

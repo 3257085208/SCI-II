@@ -1,0 +1,15 @@
+# Round 15 independent review
+
+Source revision 60762c3. Run python audit.py PATH_TO_EXTRACTED_REVIEW_ROUND15 PATH_TO_ROUND14 using the original Round 14 directory containing clients.py. The review archive's 64 files matched their Git blob IDs and its seven kit checks passed. This is a recomputation from stage and window summaries, not a full request-level audit. Only block zero per guest was archived at request granularity.
+
+## Corrections for the next manuscript
+
+* The two guests supplied 120 arm runs, 480 stages (240 per guest), 72,000 windows and 86,292,000 formal requests. Each 60 s B350 stage schedules 171 frames of 1,050 requests, or 2,992.5/s. B200 schedules 3,000/s. Arm comparisons within a schedule remain paired.
+* Reconstruct the 12 offsets, finite stage endpoints and alternating orders rather than comparing against the unweighted 70-phase v16 sweep. Replaying planned arrivals through the original policy predicts 848 changes over 24 B350 minutes per guest. Observed counts were 846 and 848. Of 3,600 B350 target decisions per guest only four and zero differ. This supports timing sensitivity of the decision rule. It does not establish that switches alone caused the latency difference.
+* Sparse made one initial promotion per run with no subsequent changes. It effectively selected H100 for both burst types. It did not reliably beat static H100. Include a static comparator in every controller figure.
+* In B200, four of 3,600 targets and eight preceding states per guest differed between policies. The EPYC comparison is an adverse observation, with unadjusted sign-flip p=0.043 and reported Holm p=0.859. Avoid attributing this to the classifier alone. Prior-stage state, placement within the sequence, and unobserved quota phase remain possible influences.
+* B350 sign-flip p-values were 0.00098 and 0.00586. The reported 33-test Holm values are 0.0293 and 0.1699. Keep the primary contrast separate from family-wide claims. Equal-weight B200/B350 intervals include unity on both guests. The 50,000-draw paired percentile bounds in paired.csv use an independent seed. Window completion rates satisfy the 0.98 lower-bound criterion for the offered workload. No capacity frontier was measured.
+
+## Proposed manuscript text
+
+With 350 ms bursts, the original controller switched 35.25 and 35.33 times per minute on EPYC and Xeon. Replaying the actual schedules predicted 35.33 on both guests. Sparse priority reduced the geometric mean of stage p99 values from 190.27 to 158.15 ms and from 187.00 to 160.97 ms, respectively. Each host contributed twelve matched blocks. At 200 ms the corresponding ratios were 1.165 and 0.996. The original and modified policies issued identical targets in 3,596 of 3,600 windows per guest at this spacing. At 350 ms the modified policy remained near the fixed 100 ms setting after startup, and its advantage over that static policy was inconclusive. These observations support a targeted mitigation of decision oscillation under periodic input. Dynamic transitions to closed clients, isolated monitoring overhead and multicore scaling remain open.
