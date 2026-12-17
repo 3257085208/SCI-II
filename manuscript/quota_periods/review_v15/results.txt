@@ -1,0 +1,54 @@
+LEC-058 C_live_10 160 stages 29409050 requests
+mixed 80 pure wrong label 80
+APC_rate_1w logged burst 2240 target H100 2218 previous H100 2199
+APC_rate_1w logged closed 2240 target H100 7 previous H100 22
+APC_rate_1w pure burst 2230 target H100 2223 previous H100 2209
+APC_rate_1w pure closed 2230 target H100 2 previous H100 2
+APC_rate_2w logged burst 2240 target H100 2200 previous H100 2180
+APC_rate_2w logged closed 2240 target H100 6 previous H100 21
+APC_rate_2w pure burst 2230 target H100 2206 previous H100 2190
+APC_rate_2w pure closed 2230 target H100 0 previous H100 1
+H100 switch nominal end ms modulo 45000 {600: 10, 400: 9, 43400: 1, 0: 1}
+lat_p99 burst ratio 0.812095 wins 9 sign flip 0.00390625
+lat_p99 closed ratio 1.028225 wins 4 sign flip 0.68359375
+lat_p99 joint ratio 0.913792 wins 8 sign flip 0.08984375
+steady_p99 burst ratio 0.769716 wins 9 sign flip 0.00390625
+steady_p99 closed ratio 1.018604 wins 4 sign flip 0.775390625
+steady_p99 joint ratio 0.885458 wins 8 sign flip 0.048828125
+LEC-069 C_ablation 90 stages 15377375 requests
+mixed 30 pure wrong label 30
+APC_combined logged burst 672 target H100 668 previous H100 662
+APC_combined logged closed 672 target H100 0 previous H100 0
+APC_combined logged poisson_3k 672 target H100 4 previous H100 8
+APC_combined pure burst 670 target H100 670 previous H100 664
+APC_combined pure closed 670 target H100 0 previous H100 0
+APC_combined pure poisson_3k 670 target H100 0 previous H100 4
+APC_rate_only logged burst 672 target H100 668 previous H100 662
+APC_rate_only logged closed 672 target H100 3 previous H100 7
+APC_rate_only logged poisson_3k 672 target H100 672 previous H100 670
+APC_rate_only pure burst 670 target H100 670 previous H100 664
+APC_rate_only pure closed 670 target H100 0 previous H100 3
+APC_rate_only pure poisson_3k 670 target H100 670 previous H100 668
+APC_slot_only logged burst 672 target H100 670 previous H100 664
+APC_slot_only logged closed 672 target H100 0 previous H100 0
+APC_slot_only logged poisson_3k 672 target H100 4 previous H100 8
+APC_slot_only pure burst 670 target H100 670 previous H100 666
+APC_slot_only pure closed 670 target H100 0 previous H100 0
+APC_slot_only pure poisson_3k 670 target H100 0 previous H100 4
+LEC-069 C_live_10 160 stages 30434948 requests
+mixed 80 pure wrong label 80
+APC_rate_1w logged burst 2240 target H100 2220 previous H100 2200
+APC_rate_1w logged closed 2240 target H100 6 previous H100 21
+APC_rate_1w pure burst 2230 target H100 2226 previous H100 2210
+APC_rate_1w pure closed 2230 target H100 0 previous H100 1
+APC_rate_2w logged burst 2240 target H100 2200 previous H100 2180
+APC_rate_2w logged closed 2240 target H100 5 previous H100 20
+APC_rate_2w pure burst 2230 target H100 2205 previous H100 2190
+APC_rate_2w pure closed 2230 target H100 0 previous H100 0
+H100 switch nominal end ms modulo 45000 {400: 10, 600: 10}
+lat_p99 burst ratio 0.739302 wins 10 sign flip 0.001953125
+lat_p99 closed ratio 1.087806 wins 3 sign flip 0.255859375
+lat_p99 joint ratio 0.896781 wins 7 sign flip 0.052734375
+steady_p99 burst ratio 0.698518 wins 9 sign flip 0.005859375
+steady_p99 closed ratio 1.082811 wins 3 sign flip 0.283203125
+steady_p99 joint ratio 0.869691 wins 7 sign flip 0.041015625
