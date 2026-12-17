@@ -1,0 +1,34 @@
+{
+ "tracks/A/runs.csv": {
+  "sha256": "1707c268ad8825bb856597de974fa760886d125cdb71010c9408f9c5f9605bce",
+  "bytes": 14707
+ },
+ "tracks/A/stages.csv": {
+  "sha256": "711ed210360a81919ca7ae1ede368dc4e3ad6d6d145672eb18320be1a641ef7a",
+  "bytes": 76974
+ },
+ "tracks/A/traces/b00_APC_orig.csv.gz": {
+  "sha256": "dc40d6b5e01d4ade1700dd672c3dec4edcb09738ee39d137e031d0c020ae3a49",
+  "bytes": 14327620
+ },
+ "tracks/A/traces/b00_APC_rate_only.csv.gz": {
+  "sha256": "202f28b82d3c307ab25a5c9f47bb61b814838cec13bf16241c69a6ffde7fe606",
+  "bytes": 14323290
+ },
+ "tracks/A/traces/b00_APC_sparse.csv.gz": {
+  "sha256": "7f730439847842cb7a1e593edf37f65bf16b4205d6d574ab50098f9d9b1b01b0",
+  "bytes": 14344532
+ },
+ "tracks/A/traces/b00_H100.csv.gz": {
+  "sha256": "97368723e03aadbe47523d65b36e98bce315625694cf4c9e456a492d234c8ffe",
+  "bytes": 14355290
+ },
+ "tracks/A/traces/b00_H5.csv.gz": {
+  "sha256": "459878e32640f11ddcf5568de8088f10ebfaf4d901e72c1b78366b38ea7ed374",
+  "bytes": 14314225
+ },
+ "tracks/A/windows.csv": {
+  "sha256": "3113313bc1b99200e553fc9cb62388aac6f8bc256f898700db79f6ee49d94255",
+  "bytes": 7427483
+ }
+}

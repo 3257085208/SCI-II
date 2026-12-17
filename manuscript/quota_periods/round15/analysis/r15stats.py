@@ -14,7 +14,7 @@ CONTRASTS = [
     ("APC_sparse_vs_H100", "APC_sparse", "H100"),
     ("APC_orig_vs_H100", "APC_orig", "H100"),
 ]
-METRICS = ["p99", "steady_p99", "p999", "steady_p999", "p50", "p95", "max", "comp_rps", "disp_p99", "resp_p99", "late_per_1k"]
+METRICS = ["p99", "steady_p99", "p999", "steady_p999", "p50", "p95", "max", "comp_rps", "ach_rps", "disp_p99", "resp_p99", "late_per_1k"]
 MODES = ["B200", "B350", "JOINT"]
 
 
@@ -130,6 +130,19 @@ def main():
                 "n": n, "sched_n": sum(int(x["sched_n"]) for x in rows), "late": late,
                 "late_per_1k": late * 1000.0 / n if n else float("nan"),
             }
+    # window-based achieved completion throughput (replies observed inside the measured 400 ms windows)
+    stg_mode = {(int(r["block"]), r["arm"], int(r["stage"])): r["mode"] for r in stages}
+    wbe = {}
+    for w in windows:
+        key = (int(w["block"]), w["arm"], stg_mode[(int(w["block"]), w["arm"], int(w["stage"]))])
+        for k2 in (key, (key[0], key[1], "JOINT")):
+            a = wbe.setdefault(k2, [0, 0]); a[0] += int(w["n_completed"]); a[1] += 1
+    for k2, (c, nw) in wbe.items():
+        BE[k2]["ach_rps"] = c / (nw * 0.4)
+        BE[k2]["windows"] = nw
+        BE[k2]["window_completed"] = c
+    for (b, arm, mode), v in BE.items():
+        v["ach_rps"] = v.get("ach_rps", float("nan"))
     # block_effects.csv
     be_rows = []
     for (b, arm, mode), v in sorted(BE.items()):
@@ -199,24 +212,32 @@ def main():
             sw = [w for w in sel if w["switched"] == "True" and str(w["action"]).startswith("write_")]
             rb = [w for w in sel if w["rollback"] == "True"]
             tgt100 = sum(1 for w in sel if w["target"] == "H100")
-            # residency from readback timeline (all windows of the arm, absolute rel ns)
-            boundaries = [(0, "2550 5000" if arm in ("H5", "APC_orig", "APC_sparse", "APC_rate_only", "APC_slot_only") else "51000 100000")]
+            # actual H100 residency: per run (block), intervals from readback timestamps; intersect with each window [start,end)
+            run_map = {}
             for w in w_arm:
-                if w["switched"] == "True" and str(w["action"]).startswith("write_"):
-                    boundaries.append((int(w["readback_ns"]), w["actual_setting"]))
-            boundaries.sort()
-            # time interval for this selection
-            ref = int(w_arm[0]["win_start_ns"])
-            if mode == "ALL":
-                t0 = 0; t1 = int(w_arm[-1]["win_end_ns"]) - ref
-            else:
-                t0 = min(int(w["win_start_ns"]) for w in sel) - ref; t1 = max(int(w["win_end_ns"]) for w in sel) - ref
-            h100 = 0; total = t1 - t0
-            for i, (ts, setting) in enumerate(boundaries):
-                te = boundaries[i + 1][0] if i + 1 < len(boundaries) else 10 ** 30
-                a = max(t0, ts); b = min(t1, te)
-                if b > a and setting.startswith("51000"):
-                    h100 += b - a
+                run_map.setdefault(int(w["block"]), []).append(w)
+            h100 = 0; total = 0
+            initial = "2550 5000" if arm in ("H5", "APC_orig", "APC_sparse", "APC_rate_only", "APC_slot_only") else "51000 100000"
+            for bkey, ws_run in run_map.items():
+                ws_run.sort(key=lambda x: int(x["win_global"]))
+                ref_run = int(ws_run[0]["win_start_ns"])
+                bnd = [(0, initial)]
+                for w in ws_run:
+                    if w["switched"] == "True" and str(w["action"]).startswith("write_"):
+                        bnd.append((int(w["readback_ns"]), w["actual_setting"]))
+                bnd.sort(key=lambda x: x[0])
+                for w in ws_run:
+                    if mode != "ALL" and stages_by[(bkey, arm, int(w["stage"]))]["mode"] != mode:
+                        continue
+                    a = int(w["win_start_ns"]) - ref_run
+                    e = int(w["win_end_ns"]) - ref_run
+                    total += e - a
+                    for i, (ts, setting) in enumerate(bnd):
+                        te = bnd[i + 1][0] if i + 1 < len(bnd) else 10 ** 30
+                        lo = max(a, ts); hi = min(e, te)
+                        if hi > lo and setting.startswith("51000"):
+                            h100 += hi - lo
+
             dc = [int(w["decision_cost_ns"]) for w in sel if w["decision_cost_ns"] not in ("", "0")]
             wn = [int(w["write_ns"]) for w in sw if w.get("write_ns") not in ("", None)]
             rn = [int(w["readback_dur_ns"]) for w in sw if w.get("readback_dur_ns") not in ("", None)]

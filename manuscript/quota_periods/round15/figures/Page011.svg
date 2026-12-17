@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540pt" height="292pt" viewBox="0 0 540 292">
+<rect x="0" y="0" width="540" height="292" fill="#ffffff"/>
+<text x="14.00" y="16.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="9.60" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">Figure 11. Measured switching activity and per-window controller cost (Experiment A, 350 ms stages).</text>
+<text x="14.00" y="28.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.90" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="italic">Switching counts over the 24 measured minutes of B350 stages (3,600 windows of 400 ms per arm and host); timing bars are means over all 7,200 windows of each adaptive arm.</text>
+<line x1="48.00" y1="212.00" x2="262.00" y2="212.00" stroke="#dddddd" stroke-width="0.30"/>
+<text x="44.00" y="214.20" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.40" fill="#444444" text-anchor="end" font-weight="normal" font-style="normal">0</text>
+<line x1="48.00" y1="174.50" x2="262.00" y2="174.50" stroke="#dddddd" stroke-width="0.30"/>
+<text x="44.00" y="176.70" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.40" fill="#444444" text-anchor="end" font-weight="normal" font-style="normal">10</text>
+<line x1="48.00" y1="137.00" x2="262.00" y2="137.00" stroke="#dddddd" stroke-width="0.30"/>
+<text x="44.00" y="139.20" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.40" fill="#444444" text-anchor="end" font-weight="normal" font-style="normal">20</text>
+<line x1="48.00" y1="99.50" x2="262.00" y2="99.50" stroke="#dddddd" stroke-width="0.30"/>
+<text x="44.00" y="101.70" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.40" fill="#444444" text-anchor="end" font-weight="normal" font-style="normal">30</text>
+<line x1="48.00" y1="62.00" x2="262.00" y2="62.00" stroke="#dddddd" stroke-width="0.30"/>
+<text x="44.00" y="64.20" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.40" fill="#444444" text-anchor="end" font-weight="normal" font-style="normal">40</text>
+<line x1="48.00" y1="212.00" x2="262.00" y2="212.00" stroke="#333333" stroke-width="0.60"/>
+<line x1="48.00" y1="62.00" x2="48.00" y2="212.00" stroke="#333333" stroke-width="0.60"/>
+<text x="33.00" y="137.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="7.10" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="italic" transform="rotate(-90.00 33.00 137.00)">Writes per minute (B350 stages)</text>
+<text x="48.00" y="44.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.80" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">(a) Write rate and rollbacks from logged decisions</text>
+<rect x="66.00" y="79.81" width="24.00" height="132.19" fill="#D55E00" stroke="#D55E00" stroke-width="0.50"/>
+<text x="78.00" y="76.81" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.90" fill="#D55E00" text-anchor="middle" font-weight="bold" font-style="normal">35.25</text>
+<text x="78.00" y="221.50" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.80" fill="#D55E00" text-anchor="middle" font-weight="normal" font-style="normal">APC_orig</text>
+<rect x="106.00" y="211.06" width="24.00" height="0.94" fill="#0072B2" stroke="#0072B2" stroke-width="0.50"/>
+<text x="118.00" y="208.06" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.90" fill="#0072B2" text-anchor="middle" font-weight="bold" font-style="normal">0.25</text>
+<text x="118.00" y="221.50" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.80" fill="#0072B2" text-anchor="middle" font-weight="normal" font-style="normal">APC_sparse</text>
+<text x="98.00" y="231.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.30" fill="#444444" text-anchor="middle" font-weight="normal" font-style="normal">rollbacks/min: Orig 17.62, Sparse 0.00</text>
+<text x="98.00" y="239.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.30" fill="#444444" text-anchor="middle" font-weight="normal" font-style="normal">H100 target: Orig 53.167%, Sparse 100.0%</text>
+<text x="98.00" y="251.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="7.20" fill="#1a1a1a" text-anchor="middle" font-weight="bold" font-style="normal">LEC-069</text>
+<rect x="178.00" y="79.50" width="24.00" height="132.50" fill="#D55E00" stroke="#D55E00" stroke-width="0.50"/>
+<text x="190.00" y="76.50" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.90" fill="#D55E00" text-anchor="middle" font-weight="bold" font-style="normal">35.33</text>
+<text x="190.00" y="221.50" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.80" fill="#D55E00" text-anchor="middle" font-weight="normal" font-style="normal">APC_orig</text>
+<rect x="218.00" y="211.06" width="24.00" height="0.94" fill="#0072B2" stroke="#0072B2" stroke-width="0.50"/>
+<text x="230.00" y="208.06" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.90" fill="#0072B2" text-anchor="middle" font-weight="bold" font-style="normal">0.25</text>
+<text x="230.00" y="221.50" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.80" fill="#0072B2" text-anchor="middle" font-weight="normal" font-style="normal">APC_sparse</text>
+<text x="210.00" y="231.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.30" fill="#444444" text-anchor="middle" font-weight="normal" font-style="normal">rollbacks/min: Orig 17.67, Sparse 0.00</text>
+<text x="210.00" y="239.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.30" fill="#444444" text-anchor="middle" font-weight="normal" font-style="normal">H100 target: Orig 53.056%, Sparse 100.0%</text>
+<text x="210.00" y="251.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="7.20" fill="#1a1a1a" text-anchor="middle" font-weight="bold" font-style="normal">LEC-058</text>
+<line x1="306.00" y1="212.00" x2="526.00" y2="212.00" stroke="#dddddd" stroke-width="0.30"/>
+<text x="302.00" y="214.20" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.40" fill="#444444" text-anchor="end" font-weight="normal" font-style="normal">1</text>
+<line x1="306.00" y1="151.45" x2="526.00" y2="151.45" stroke="#dddddd" stroke-width="0.30"/>
+<text x="302.00" y="153.65" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.40" fill="#444444" text-anchor="end" font-weight="normal" font-style="normal">10</text>
+<line x1="306.00" y1="90.89" x2="526.00" y2="90.89" stroke="#dddddd" stroke-width="0.30"/>
+<text x="302.00" y="93.09" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.40" fill="#444444" text-anchor="end" font-weight="normal" font-style="normal">100</text>
+<line x1="306.00" y1="212.00" x2="526.00" y2="212.00" stroke="#333333" stroke-width="0.60"/>
+<line x1="306.00" y1="62.00" x2="306.00" y2="212.00" stroke="#333333" stroke-width="0.60"/>
+<text x="294.00" y="137.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="7.10" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="italic" transform="rotate(-90.00 294.00 137.00)">Mean wall time per window (us), log scale</text>
+<text x="300.00" y="44.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.80" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">(b) Decision, cpu.max write and readback cost</text>
+<rect x="312.00" y="156.28" width="5.20" height="55.72" fill="#009E73" stroke="#009E73" stroke-width="0.35"/>
+<text x="314.60" y="153.88" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.60" fill="#009E73" text-anchor="middle" font-weight="normal" font-style="normal">8.3</text>
+<rect x="319.00" y="98.36" width="5.20" height="113.64" fill="#0072B2" stroke="#0072B2" stroke-width="0.35"/>
+<text x="321.60" y="95.96" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.60" fill="#0072B2" text-anchor="middle" font-weight="normal" font-style="normal">75.3</text>
+<rect x="326.00" y="113.03" width="5.20" height="98.97" fill="#E69F00" stroke="#E69F00" stroke-width="0.35"/>
+<text x="328.60" y="110.63" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.60" fill="#E69F00" text-anchor="middle" font-weight="normal" font-style="normal">43.1</text>
+<text x="322.00" y="221.50" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.80" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">Orig</text>
+<rect x="366.00" y="158.56" width="5.20" height="53.44" fill="#009E73" stroke="#009E73" stroke-width="0.35"/>
+<text x="368.60" y="156.16" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.60" fill="#009E73" text-anchor="middle" font-weight="normal" font-style="normal">7.6</text>
+<rect x="373.00" y="100.18" width="5.20" height="111.82" fill="#0072B2" stroke="#0072B2" stroke-width="0.35"/>
+<text x="375.60" y="97.78" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.60" fill="#0072B2" text-anchor="middle" font-weight="normal" font-style="normal">70.2</text>
+<rect x="380.00" y="111.69" width="5.20" height="100.31" fill="#E69F00" stroke="#E69F00" stroke-width="0.35"/>
+<text x="382.60" y="109.29" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.60" fill="#E69F00" text-anchor="middle" font-weight="normal" font-style="normal">45.3</text>
+<text x="376.00" y="221.50" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.80" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">Sparse</text>
+<rect x="434.00" y="152.81" width="5.20" height="59.19" fill="#009E73" stroke="#009E73" stroke-width="0.35"/>
+<text x="436.60" y="150.41" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.60" fill="#009E73" text-anchor="middle" font-weight="normal" font-style="normal">9.5</text>
+<rect x="441.00" y="87.95" width="5.20" height="124.05" fill="#0072B2" stroke="#0072B2" stroke-width="0.35"/>
+<text x="443.60" y="85.55" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.60" fill="#0072B2" text-anchor="middle" font-weight="normal" font-style="normal">111.8</text>
+<rect x="448.00" y="105.54" width="5.20" height="106.46" fill="#E69F00" stroke="#E69F00" stroke-width="0.35"/>
+<text x="450.60" y="103.14" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.60" fill="#E69F00" text-anchor="middle" font-weight="normal" font-style="normal">57.3</text>
+<text x="444.00" y="221.50" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.80" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">Orig</text>
+<rect x="488.00" y="154.89" width="5.20" height="57.11" fill="#009E73" stroke="#009E73" stroke-width="0.35"/>
+<text x="490.60" y="152.49" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.60" fill="#009E73" text-anchor="middle" font-weight="normal" font-style="normal">8.8</text>
+<rect x="495.00" y="86.96" width="5.20" height="125.04" fill="#0072B2" stroke="#0072B2" stroke-width="0.35"/>
+<text x="497.60" y="84.56" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.60" fill="#0072B2" text-anchor="middle" font-weight="normal" font-style="normal">116.1</text>
+<rect x="502.00" y="105.10" width="5.20" height="106.90" fill="#E69F00" stroke="#E69F00" stroke-width="0.35"/>
+<text x="504.60" y="102.70" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.60" fill="#E69F00" text-anchor="middle" font-weight="normal" font-style="normal">58.3</text>
+<text x="498.00" y="221.50" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.80" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">Sparse</text>
+<text x="349.00" y="232.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="7.10" fill="#1a1a1a" text-anchor="middle" font-weight="bold" font-style="normal">LEC-069</text>
+<text x="471.00" y="232.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="7.10" fill="#1a1a1a" text-anchor="middle" font-weight="bold" font-style="normal">LEC-058</text>
+<rect x="312.00" y="234.00" width="5.20" height="5.20" fill="#009E73" stroke="#009E73" stroke-width="0.35"/>
+<text x="319.50" y="238.80" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.50" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">decision</text>
+<rect x="356.96" y="234.00" width="5.20" height="5.20" fill="#0072B2" stroke="#0072B2" stroke-width="0.35"/>
+<text x="364.46" y="238.80" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.50" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">write</text>
+<rect x="392.56" y="234.00" width="5.20" height="5.20" fill="#E69F00" stroke="#E69F00" stroke-width="0.35"/>
+<text x="400.06" y="238.80" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.50" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">readback</text>
+<text x="14.00" y="256.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.40" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="italic">Panel (b) values (LEC-069 Orig / Sparse, LEC-058 Orig / Sparse): decision 8.3 / 7.6 / 9.5 / 8.8 us; write 75.3 / 70.2 / 111.8 / 116.1 us; readback 43.1 / 45.3 / 57.3 / 58.3 us.</text>
+<text x="14.00" y="267.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.40" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="italic">Timings are measured inside the single Python driver thread; they exclude scheduling of the driver itself. A separate thread-CPU / D-series overhead decomposition (D0-D5) was not run in Round 15.</text>
+<text x="14.00" y="280.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.40" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="italic">Sparse-priority performs 12 writes in 48 measured minutes (one per run); the original performs 846-856 writes and 423-424 rollbacks. Write cost is about 0.07-0.12 ms per switch.</text>
+</svg>

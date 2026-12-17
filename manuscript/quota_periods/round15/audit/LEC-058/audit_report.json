@@ -1,0 +1,137 @@
+{
+ "node": "LEC-058",
+ "track": "A",
+ "checks": {
+  "plan_order_matches_frozen_plan": {
+   "ok": true,
+   "detail": {
+    "runs": 60,
+    "planned": 60,
+    "first_mismatch": null
+   }
+  },
+  "stage_row_count": {
+   "ok": true,
+   "detail": {
+    "stages": 240,
+    "expected": 240
+   }
+  },
+  "window_row_count": {
+   "ok": true,
+   "detail": {
+    "windows": 36000,
+    "expected": 36000,
+    "windows_per_stage": 150
+   }
+  },
+  "failures_absent": {
+   "ok": true,
+   "detail": {
+    "failures_csv_exists": false
+   }
+  },
+  "stage_duration_geometry": {
+   "ok": true,
+   "detail": {
+    "bad_duration": 0,
+    "bad_coverage": 0
+   }
+  },
+  "stages_contiguous_per_run": {
+   "ok": true,
+   "detail": {
+    "violations": 0
+   }
+  },
+  "windows_absolute_clock_and_class": {
+   "ok": true,
+   "detail": {
+    "gw_order": 0,
+    "arith": 0,
+    "wake": 0,
+    "class": 0,
+    "actual": 0,
+    "parent": 0,
+    "write_order": 0,
+    "prev_target": 0,
+    "ref": 0
+   }
+  },
+  "window_counts_vs_stage_counts": {
+   "ok": true,
+   "detail": {
+    "offered_diff_runs": 0,
+    "done_diff_runs": 15,
+    "tail_runs": 0,
+    "worst": 578,
+    "drain_tail_matches_traced": 5,
+    "drain_tail_mismatch_traced": 0,
+    "untraced_runs_with_tail": 10
+   }
+  },
+  "raw_trace_recomputation": {
+   "ok": true,
+   "detail": {
+    "files": 5,
+    "rows": 3595500,
+    "id_gaps": 0,
+    "dup": 0,
+    "conn_map": 0,
+    "sched_order": 0,
+    "done_before_sent": 0,
+    "missing_reply": 0,
+    "p99_mismatch": 0,
+    "p999_mismatch": 0,
+    "steady_p99_mismatch": 0,
+    "max_mismatch": 0,
+    "max_abs_err_ms": 0.0010000000000047748,
+    "schedule_vs_plan": 0,
+    "drain_tail_APC_orig": 0,
+    "drain_tail_matches": 5,
+    "drain_tail_APC_rate_only": 0,
+    "drain_tail_APC_sparse": 0,
+    "drain_tail_H100": 0,
+    "drain_tail_H5": 0
+   }
+  },
+  "controller_replay_matches_logged_decisions": {
+   "ok": true,
+   "detail": {
+    "runs": 36,
+    "windows": 21600,
+    "fields": 0,
+    "examples": []
+   }
+  },
+  "child_quota_ratio_51pct_and_parent_50pct": {
+   "ok": true,
+   "detail": {
+    "child_ratios": [
+     0.51
+    ],
+    "parent": "50000 100000 (0.50)",
+    "effective_long_term": "min(0.50, 0.51) = 0.50"
+   }
+  }
+ },
+ "file_count": 8,
+ "independent_primary_ratio_B350_p99_sparse_over_orig": {
+  "n_blocks": 12,
+  "geo_mean": 0.86082,
+  "per_block": [
+   0.758503,
+   0.807145,
+   1.07971,
+   0.77415,
+   0.859165,
+   0.929664,
+   0.916994,
+   1.103645,
+   0.813375,
+   0.845804,
+   0.786462,
+   0.739722
+  ]
+ }
+}
