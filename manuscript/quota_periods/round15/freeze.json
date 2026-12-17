@@ -1,0 +1,27 @@
+{
+ "round": "15",
+ "frozen_at_utc": "2026-12-17T13:46:42+00:00",
+ "repo_baseline": "f7c44456004b22941141754f4bf5a94bc108fe01",
+ "seed": 202615,
+ "blocks_per_node": 12,
+ "arms": [
+  "H5",
+  "H100",
+  "APC_orig",
+  "APC_sparse",
+  "APC_rate_only"
+ ],
+ "primary_endpoint": "paired block geometric-mean ratio of whole-stage p99, APC_sparse/APC_orig at B350 (350 ms period, 40 ms width, 3000 req/s mean)",
+ "bootstrap_resamples": 50000,
+ "bootstrap_seed": 202615,
+ "throughput_noninferiority_margin": 0.02,
+ "deadline_ms": 250.0,
+ "files_sha256": {
+  "PROTOCOL.md": "6a099be3c1947575f7a6bd6554b1a01f787a7dc685e7b1b93a62c003b7109597",
+  "harness/r15core.py": "13ac98f0e9839b66edb13ef314bcbda85671cb1c75c6d47c39423782d50a1705",
+  "harness/r15run.py": "cab3e017143b3af2a698f0759963cd16103f2b0d6900fde491664a39d3ad4978",
+  "harness/test_r15.py": "02af44b948a33e16771a18b8727a14e3195c494ed77b33c0df2b2ba16f093622",
+  "freeze/plan.json": "a361a079dd51d04580834342d56758e1fbc4019a10852ee887e6e1e99fdc7769",
+  "freeze/plan.csv": "9c5a7a676e1c63ed67b9cb1e46c15585d761e9f0adf9c38ae7e9c7d328da974b"
+ }
+}
