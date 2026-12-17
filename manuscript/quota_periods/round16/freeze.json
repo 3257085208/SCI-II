@@ -1,0 +1,28 @@
+{
+ "baseline_commit": "169359c62167550b0d3a1b46dbdeb2ab752e1124",
+ "bootstrap_resamples": 50000,
+ "bootstrap_seed": 202616,
+ "closed_noninf_margin": 0.98,
+ "created_utc": "2026-12-17T23:41:22+00:00",
+ "deadline_ms": 250.0,
+ "formal_plan_items": 256,
+ "kit_files": {
+  "PROTOCOL.md": "282f4408b3c0c179c1c462d233bd755f3a29b66cd107f3ffc1cf888e46b08f39",
+  "README.md": "2e54d969786b8cbdc23d7cf54d0043c00f172ccb5378baa3ede8f83f907b5222",
+  "freeze/pilot_plan.json": "a70a212eff8e6e3fa4796e23dd94b4333780be6051339b698174b2144dbe8b08",
+  "freeze/plan.csv": "884cd33ba1b505360ed3acde52a89da159ccf7ba75e9654f39e6c08ca1b4a739",
+  "freeze/plan.json": "64b08f3dcb510ce04e154ded94b23075b12b7b61962397cbb5c65f81399a7f0f",
+  "harness/make_plan.py": "5b1649964c5338a6e0b0be4dff4893f38000f3b1e1849ed837a01ac83a693e77",
+  "harness/r16core.py": "f7b3df01242201b7623e8c74b6362a12f3b3c05875da1bacf958edeeb0feee19",
+  "harness/r16run.py": "6867a22d3e640d4b4f9423456fe2cc0096825a34b7d5e4e6fa31694ebf19c1bc",
+  "harness/test_r16.py": "50d68a86100465fb2efb735fd74391ae3c58017769370dd8ef495fb1dbf56070"
+ },
+ "kit_sha256": "KIT.sha256",
+ "per_node_arm_runs": 128,
+ "per_node_measured_seconds": 17920,
+ "pilot_plan_items": 10,
+ "round": 16,
+ "signflip_blocks_control_overhead": 8,
+ "signflip_blocks_transition": 14,
+ "warm_s": 5.0
+}
