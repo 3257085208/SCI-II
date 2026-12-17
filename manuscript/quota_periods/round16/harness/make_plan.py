@@ -40,14 +40,14 @@ def main():
         pilot.append({"track": track, "node": "PILOT_LEC-069", "block": block, "order": order, "arm": arm,
                       "offset_ms": offset_ms, "offset_us": offset_ms * 1000, "seed": seed, "warm_s": warm,
                       "stages": [stage_spec(lbl, dur) for lbl in seq], "role": "pilot_not_formal"})
-    add("PILOT", 0, 0, "H100", ["B350", "Closed16", "B200", "Closed16"], 8.0, 3.0, 25, 169690)
+    add("PILOT", 0, 0, "H100", ["B350", "Closed16", "B200", "Closed16"], 5.6, 3.0, 25, 169690)
     add("PILOT", 0, 1, "Original", ["B350", "Closed16", "B200", "Closed16"], 8.0, 3.0, 25, 169690)
-    add("PILOT", 0, 2, "Sparse", ["Closed16", "B200", "Closed16", "B350"], 8.0, 3.0, 325, 169690)
+    add("PILOT", 0, 2, "Sparse", ["Closed16", "B200", "Closed16", "B350"], 5.6, 3.0, 325, 169690)
     add("PILOT", 0, 3, "H5", ["B350", "Closed16", "B200", "Closed16"], 8.0, 3.0, 25, 169690)
     for o, (arm, seq) in enumerate([("off", ["B350", "Closed16", "B200"]), ("count", ["B350", "Closed16", "B200"]),
                                     ("shadow_original", ["B350", "Closed16", "B200"]), ("shadow_sparse", ["B350", "Closed16", "B200"]),
                                     ("live_original", ["B200", "Closed16", "B350"]), ("live_sparse", ["B350", "Closed16", "B200"])]):
-        add("PILOT_OVERHEAD", 1, o, arm, seq, 4.0, 3.0, 100, 169700)
+        add("PILOT_OVERHEAD", 1, o, arm, seq, 2.8, 3.0, 100, 169700)
     (ROOT / "freeze" / "pilot_plan.json").write_text(json.dumps(pilot, indent=1, sort_keys=True) + "\n")
     print("plan items", len(items), "pilot items", len(pilot))
 
