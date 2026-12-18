@@ -1,0 +1,11 @@
+track,node,block,order,arm,direction,file,bytes,sha256,records
+calib,LEC-069,0,0,H5,burst_calib,calib/b00_o0_H5.r18.gz,100124,0b57431651ef644c90976909276e2ff4bff8cdc0236a5dd08e00491914abe1da,24000
+calib,LEC-069,0,1,H5,burst_calib,calib/b00_o1_H5.r18.gz,206820,2277f2575058b97f5e2ab87d3fefd9f4dee831d13f89e975d9ce3fba0e99f08e,48000
+calib,LEC-069,0,2,H5,burst_calib,calib/b00_o2_H5.r18.gz,305477,c1e08ac36acc3d4a29b9e413bbf94afcfa2cc4298c6d0013a7a8ed5209b0e6eb,72000
+calib,LEC-069,0,3,H5,burst_calib,calib/b00_o3_H5.r18.gz,434594,74fee9aeffeb161ced5532e71e850a2f0087c2c801396d9b70b1a578c9565209,96000
+calib,LEC-069,0,4,H5,think_calib,calib/b00_o4_H5.r18.gz,380853,259e420a0503bd86bc66cc194627062c39a4272b1d93b4184a928af84f40f50b,111081
+calib,LEC-069,0,5,H5,think_calib,calib/b00_o5_H5.r18.gz,390968,7da7e4250ce188c4497435c22313d812c44dbab9e633d1e7915e98309e30cdbb,122902
+calib,LEC-069,0,6,H5,think_calib,calib/b00_o6_H5.r18.gz,315944,bb30ab5c68ef0d1429c82d6b596709526ddaab05aa19bdd7a8e574ecd4dc1684,98563
+calib,LEC-069,0,7,H5,think_calib,calib/b00_o7_H5.r18.gz,203542,cc8752596bf37f56d290548ac73ae5f10945c9ea6c85feae3410c9c0cced575c,58344
+calib,LEC-069,0,8,H5,think_calib,calib/b00_o8_H5.r18.gz,115743,13a6148d29a02593158e265a6f96517e6a068f3d731641bce6c860d13231cac2,32607
+calib,LEC-069,0,9,H5,think_calib,calib/b00_o9_H5.r18.gz,62070,90ae2774a571c42f90d23974b60572d9b3b7a6cbe21eb9b87a27eace4a9cf850,17031
