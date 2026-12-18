@@ -1,0 +1,15 @@
+\subsection{Switching between bursts and saturated clients}
+\label{sec:r16}
+Round~16 tested whether sparse priority helped when the preferred period changed. Each guest ran 14 paired blocks with four randomized arms (H5, H100, original and sparse). Each run alternated 56 s stages of 350 ms bursts, 16 closed clients, 200 ms bursts and 16 closed clients, reversing the order in odd blocks. Each stage contained 140 complete windows. The primary endpoint weighted the three modes equally after taking the geometric mean of the two closed-stage p99 values. It includes transitions.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/Page009.pdf}
+\caption{Round~16. (a) Whole-stage composite with paired 95\% bootstrap intervals. (b) Estimated H100 time from successful write readbacks. Each series is sorted separately. Open symbols denote the original controller. Overlapping points near zero represent short or absent H100 exposure.}
+\label{fig:r16}
+\end{figure}
+
+Sparse priority improved on H100 in 13 of 14 EPYC blocks and all 14 Xeon blocks. Ratios were 0.670 [0.611, 0.741] and 0.591 [0.525, 0.663] (Fig.~\ref{fig:r16}). Both two-sided sign-flip tests gave Holm-adjusted $p=0.000244$ across the two primary comparisons. Closed-loop p99 ratios of 0.317 and 0.261 drove much of this gain. Against H5 the composite ratios were 0.972 and 1.021, and against the original rule they were 1.053 and 0.909. All four secondary intervals included unity. Closed completion-rate ratios against H100 had one-sided 95\% lower bounds of 0.995 and 0.986, above the prespecified 0.98 margin.
+
+The dispatch signal depends on service. Under H100, saturated clients waiting for replies can leave empty slots despite high average demand. Sparse priority bypasses the rate guard at low occupancy. It remained at H100 for the full 56 s in 7 of 28 closed stages on EPYC and 4 of 28 on Xeon, compared with zero for the original rule on both guests. Closed p99 relative to the original rose to 1.624 and 1.273, respectively. The Xeon interval included unity. Preserving an independent saturation signal merits further study.
+
+In eight separate 200 ms blocks per guest the sparse/original ratios were 0.942 and 0.776, with both intervals spanning unity. The earlier EPYC regression did not recur. Eight additional overhead blocks per guest attributed 0.105 and 0.157 percentage points of one core to slot counting over the instrumented baseline. Direct sparse shadow decisions averaged 8.00 and 9.76 microseconds per window. Supplementary Table~S15 gives the comparative estimates and limitations.

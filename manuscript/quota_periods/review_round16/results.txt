@@ -1,0 +1,62 @@
+LEC-069
+transition B200 differing targets 0 1960
+control200 B200 differing targets 0 1120
+count-off ms 88.56376600000044
+decision us arm
+count               0.000000
+live_original       8.666462
+live_sparse        10.961983
+off                 0.000000
+shadow_original     8.693106
+shadow_sparse       7.999432
+Name: decision_cost_ns, dtype: float64
+LEC-058
+transition B200 differing targets 0 1960
+control200 B200 differing targets 4 1120
+count-off ms 132.07688262499983
+decision us arm
+count               0.000000
+live_original      11.607788
+live_sparse         9.895239
+off                 0.000000
+shadow_original    12.184359
+shadow_sparse       9.756156
+Name: decision_cost_ns, dtype: float64
+                  seconds_H100  first_H5_s  target100  previous100  exits
+host    arm                                                              
+LEC-058 Original      0.357934          28          9           25     16
+        Sparse        9.072411          24        618          635     17
+LEC-069 Original      0.243430          28          0           17     17
+        Sparse       16.029202          21       1108         1122     14
+                          count    median        max
+host    arm      initial                            
+LEC-058 Original H100        16  0.401336   4.001485
+                 H5          12  0.000000   0.399547
+        Sparse   H100        21  0.401899  56.000000
+                 H5           7  0.000000   0.000000
+LEC-069 Original H100        17  0.400988   0.401646
+                 H5          11  0.000000   0.398843
+        Sparse   H100        21  0.801190  56.000000
+                 H5           7  0.000000   0.000000
+   host      track     metric reference  n   ratio      lo  lower_one      hi       p  below_one
+LEC-069 transition      joint      H100 14 0.66982 0.61110    0.61912 0.74063 0.00024         13
+LEC-069 transition      joint        H5 14 0.97214 0.83662    0.85646 1.13465 0.73157          8
+LEC-069 transition      joint  Original 14 1.05278 0.94701    0.96226 1.17481 0.39270          7
+LEC-069 transition throughput      H100 14 1.00267 0.99351    0.99487 1.01295 0.62170          7
+LEC-069 transition throughput        H5 14 1.00479 0.99744    0.99857 1.01290 0.28088          5
+LEC-069 transition throughput  Original 14 1.00882 0.99900    1.00075 1.01782 0.10083          2
+LEC-069 control200       B200      H100  8 0.91988 0.73998    0.76487 1.15269 0.50781          5
+LEC-069 control200       B200  Original  8 0.94212 0.84184    0.85539 1.08158 0.40625          7
+LEC-058 transition      joint      H100 14 0.59138 0.52414    0.53473 0.66295 0.00012         14
+LEC-058 transition      joint        H5 14 1.02119 0.91033    0.92559 1.15481 0.74402          8
+LEC-058 transition      joint  Original 14 0.90864 0.74402    0.77060 1.09535 0.37793          8
+LEC-058 transition throughput      H100 14 0.99044 0.98456    0.98555 0.99643 0.00684         13
+LEC-058 transition throughput        H5 14 1.00771 0.99442    0.99577 1.02870 0.58276          6
+LEC-058 transition throughput  Original 14 1.00505 0.99634    0.99762 1.01479 0.30371          4
+LEC-058 control200       B200      H100  8 0.77895 0.46755    0.51300 1.16407 0.41406          5
+LEC-058 control200       B200  Original  8 0.77566 0.48738    0.51167 1.04120 0.31250          4
+runs              256
+stages            784
+windows         89600
+requests    142314799
+dtype: int64

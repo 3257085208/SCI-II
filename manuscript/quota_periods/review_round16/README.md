@@ -1,0 +1,9 @@
+# Round 16 independent check
+
+Private source 44c219f. Run python audit.py PATH_TO_EXTRACTED_REVIEW_ROUND16 from this folder. Input files in the extracted review bundle matched 120 Git blob identifiers. This assessment uses stages, runs and windows. It did not independently reassemble the raw request volumes. The frozen KIT matched in 12 of 13 entries. The original r16stats.py in 9b38e43 matched the missing digest. Its diff to 7f65294 adds an empty-group guard and switches block key unpacking to a scalar. The new calculation uses neither script.
+
+effects.csv contains paired geometric ratios. The below_one column counts ratios below one even for throughput, for which a lower value is adverse. Resampling uses 50,000 draws and seed 1617. The prespecified primary comparisons against H100 survive two-host Holm correction. The data do not establish an advantage over H5 or Original.
+
+episodes.csv estimates H100 exposure from write readbacks, preserving late changes from the preceding stage. A missing first_H5_s means no return before stage end. Both guests had 28 closed stages per policy. Seven EPYC and four Xeon Sparse stages stayed at H100 throughout. No Original stage did. A zero rollback count conditional on a post-decision H100 state is not a valid estimate of exits. Window-entry H100 with rollback occurred 14 and 17 times for Sparse. The mean residence estimates are 16.03 and 9.07 seconds. Scheduling effects and closed-client feedback are consistent with the pattern, without identifying timer-level causality.
+
+The isolated 200 ms regression was not reproduced. Original and Sparse targets differed in zero transition B200 windows on either guest. The Xeon isolated control differed in four windows. The full-stage closed case counts are descriptive, not independent statistical units. Restoring the original high-rate priority also risks restoring its burst oscillations. No new controller is validated here.
