@@ -1,0 +1,11 @@
+track,node,block,order,arm,direction,file,bytes,sha256,records
+pilot,LEC-069,0,0,busy_only,forward,pilot/b00_o0_busy_only.r18.gz,3540546,be7f0723d4c11968026905eb28ff8d535a45de439ec362096e8859653b723aa2,942407
+pilot,LEC-069,0,1,H5,forward,pilot/b00_o1_H5.r18.gz,3481362,2f1da9ae1472c4e56b9ba8a2fcf5c507d98208ee3c0555af79dc7ecc4e0e7f33,935901
+pilot,LEC-069,0,2,Original,forward,pilot/b00_o2_Original.r18.gz,3504883,d9393a208c917aaa17bb5956078f2e5e666d24ff79f4fe2c775ae7e568685905,942552
+pilot,LEC-069,0,3,Sparse,forward,pilot/b00_o3_Sparse.r18.gz,3339774,4f85bd99aca44263556e8d81c99857d1799fcb415b4f72f74593fa5e92969a57,938349
+pilot,LEC-069,0,4,H100,forward,pilot/b00_o4_H100.r18.gz,3287347,f4f386f04ff9567947e0b2bd73a7fe43a274dce3088f13bfe3779dede2ddfb05,944269
+pilot,LEC-069,1,0,H5,reverse,pilot/b01_o0_H5.r18.gz,3497931,f7d0900c519550db8fa6200fd932e062b0a42a5f7ae8b0bf105dc99f9723287d,940941
+pilot,LEC-069,1,1,H100,reverse,pilot/b01_o1_H100.r18.gz,3214612,45b3f0c091a22e8092301b152e324e9a1a2db91e725fddb554dac330f02d4370,943717
+pilot,LEC-069,1,2,Original,reverse,pilot/b01_o2_Original.r18.gz,3475474,07b486279a2e2da21f94b4c2951dff15c7e65a7a25ceaf0723e544406b08f3f3,935395
+pilot,LEC-069,1,3,Sparse,reverse,pilot/b01_o3_Sparse.r18.gz,3575462,9c953dfd5399f0e2c3f9a183149fe23058124c71c19b608bab99975d4b5fc313,953514
+pilot,LEC-069,1,4,busy_only,reverse,pilot/b01_o4_busy_only.r18.gz,3556608,dcf4336500d02e9d873efc94448cdb6848a0ea7a09091f175fb51f7111a77899,953039
