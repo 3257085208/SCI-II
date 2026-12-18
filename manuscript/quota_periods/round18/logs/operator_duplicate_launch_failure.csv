@@ -1,0 +1,2 @@
+track,node,block,order,arm,direction,utc,stage,error
+pilot,LEC-058,0,0,H100,forward,2026-12-18T09:26:29+00:00,run,"RuntimeError(""DELEGATED_SUBTREE must be empty before run; found: ['study18_pilot']"")"

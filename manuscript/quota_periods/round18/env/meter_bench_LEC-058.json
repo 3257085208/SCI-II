@@ -1,0 +1,1 @@
+{"advance_calls": 200000, "advance_cpu_ns": 69523750, "event_cpu_ns": 660844547, "events": 2000000, "ns_per_advance": 347.61875, "ns_per_event": 330.4222735, "ns_per_policy_step": 577.970015, "policy_cpu_ns": 115594003, "policy_steps": 200000, "windows_emitted": 249}

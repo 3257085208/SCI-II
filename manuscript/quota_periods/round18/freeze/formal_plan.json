@@ -1,0 +1,8002 @@
+[
+  {
+    "arm": "busy_only",
+    "block": 0,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 0,
+    "seed": 801380888,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 0,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 1,
+    "seed": 801380888,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 0,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 2,
+    "seed": 801380888,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 0,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 3,
+    "seed": 801380888,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 4,
+    "seed": 801380888,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 1,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 0,
+    "seed": 286025422,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 1,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 1,
+    "seed": 286025422,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 1,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 2,
+    "seed": 286025422,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 1,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 3,
+    "seed": 286025422,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 1,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 4,
+    "seed": 286025422,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 2,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 0,
+    "seed": 233113199,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 2,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 1,
+    "seed": 233113199,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 2,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 2,
+    "seed": 233113199,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 2,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 3,
+    "seed": 233113199,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 2,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 4,
+    "seed": 233113199,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 3,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 0,
+    "seed": 252957152,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 3,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 1,
+    "seed": 252957152,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 3,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 2,
+    "seed": 252957152,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 3,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 3,
+    "seed": 252957152,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 3,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 4,
+    "seed": 252957152,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 4,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 0,
+    "seed": 890398203,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 4,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 1,
+    "seed": 890398203,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 4,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 2,
+    "seed": 890398203,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 4,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 3,
+    "seed": 890398203,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 4,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 4,
+    "seed": 890398203,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 5,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 0,
+    "seed": 160796996,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 5,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 1,
+    "seed": 160796996,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 5,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 2,
+    "seed": 160796996,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 5,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 3,
+    "seed": 160796996,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 5,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 4,
+    "seed": 160796996,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 6,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 0,
+    "seed": 92698122,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 6,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 1,
+    "seed": 92698122,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 6,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 2,
+    "seed": 92698122,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 6,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 3,
+    "seed": 92698122,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 6,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 4,
+    "seed": 92698122,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 7,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 200,
+    "offset_us": 200000,
+    "order": 0,
+    "seed": 999180990,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 7,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 200,
+    "offset_us": 200000,
+    "order": 1,
+    "seed": 999180990,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 7,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 200,
+    "offset_us": 200000,
+    "order": 2,
+    "seed": 999180990,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 7,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 200,
+    "offset_us": 200000,
+    "order": 3,
+    "seed": 999180990,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 7,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 200,
+    "offset_us": 200000,
+    "order": 4,
+    "seed": 999180990,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 8,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 0,
+    "seed": 953227831,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 8,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 1,
+    "seed": 953227831,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 8,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 2,
+    "seed": 953227831,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 8,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 3,
+    "seed": 953227831,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 8,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 4,
+    "seed": 953227831,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 9,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 0,
+    "seed": 346540445,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 9,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 1,
+    "seed": 346540445,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 9,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 2,
+    "seed": 346540445,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 9,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 3,
+    "seed": 346540445,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 9,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 4,
+    "seed": 346540445,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 10,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 0,
+    "seed": 273281768,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 10,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 1,
+    "seed": 273281768,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 10,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 2,
+    "seed": 273281768,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 10,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 3,
+    "seed": 273281768,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 10,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 4,
+    "seed": 273281768,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 11,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 0,
+    "seed": 1017224349,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 11,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 1,
+    "seed": 1017224349,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 11,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 2,
+    "seed": 1017224349,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 11,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 3,
+    "seed": 1017224349,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 11,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 4,
+    "seed": 1017224349,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 12,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 0,
+    "seed": 222096920,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 12,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 1,
+    "seed": 222096920,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 12,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 2,
+    "seed": 222096920,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 12,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 3,
+    "seed": 222096920,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 12,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 4,
+    "seed": 222096920,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 13,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 0,
+    "seed": 365010013,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 13,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 1,
+    "seed": 365010013,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 13,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 2,
+    "seed": 365010013,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 13,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 3,
+    "seed": 365010013,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 13,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 4,
+    "seed": 365010013,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 14,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 0,
+    "seed": 458488414,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 14,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 1,
+    "seed": 458488414,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 14,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 2,
+    "seed": 458488414,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 14,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 3,
+    "seed": 458488414,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 14,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 4,
+    "seed": 458488414,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 15,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 0,
+    "seed": 139814346,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 15,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 1,
+    "seed": 139814346,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 15,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 2,
+    "seed": 139814346,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 15,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 3,
+    "seed": 139814346,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 15,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 4,
+    "seed": 139814346,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 16,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 0,
+    "seed": 816604831,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 16,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 1,
+    "seed": 816604831,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 16,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 2,
+    "seed": 816604831,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 16,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 3,
+    "seed": 816604831,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 16,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 4,
+    "seed": 816604831,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 17,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 0,
+    "seed": 1014442720,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 17,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 1,
+    "seed": 1014442720,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 17,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 2,
+    "seed": 1014442720,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 17,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 3,
+    "seed": 1014442720,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 17,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 4,
+    "seed": 1014442720,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 18,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 0,
+    "seed": 1001840844,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 18,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 1,
+    "seed": 1001840844,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 18,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 2,
+    "seed": 1001840844,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 18,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 3,
+    "seed": 1001840844,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 18,
+    "direction": "forward",
+    "node": "LEC-058",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 4,
+    "seed": 1001840844,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 19,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 0,
+    "seed": 478485852,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 19,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 1,
+    "seed": 478485852,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 19,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 2,
+    "seed": 478485852,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 19,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 3,
+    "seed": 478485852,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 19,
+    "direction": "reverse",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 4,
+    "seed": 478485852,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 0,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 0,
+    "seed": 21341038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 0,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 1,
+    "seed": 21341038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 0,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 2,
+    "seed": 21341038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 0,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 3,
+    "seed": 21341038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 4,
+    "seed": 21341038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 1,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 0,
+    "seed": 539025488,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 1,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 1,
+    "seed": 539025488,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 1,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 2,
+    "seed": 539025488,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 1,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 3,
+    "seed": 539025488,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 1,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 4,
+    "seed": 539025488,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 2,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 0,
+    "seed": 531508828,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 2,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 1,
+    "seed": 531508828,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 2,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 2,
+    "seed": 531508828,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 2,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 3,
+    "seed": 531508828,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 2,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 4,
+    "seed": 531508828,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 3,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 0,
+    "seed": 355887689,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 3,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 1,
+    "seed": 355887689,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 3,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 2,
+    "seed": 355887689,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 3,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 3,
+    "seed": 355887689,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 3,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 4,
+    "seed": 355887689,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 4,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 0,
+    "seed": 87465983,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 4,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 1,
+    "seed": 87465983,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 4,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 2,
+    "seed": 87465983,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 4,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 3,
+    "seed": 87465983,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 4,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 4,
+    "seed": 87465983,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 5,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 200,
+    "offset_us": 200000,
+    "order": 0,
+    "seed": 990953046,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 5,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 200,
+    "offset_us": 200000,
+    "order": 1,
+    "seed": 990953046,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 5,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 200,
+    "offset_us": 200000,
+    "order": 2,
+    "seed": 990953046,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 5,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 200,
+    "offset_us": 200000,
+    "order": 3,
+    "seed": 990953046,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 5,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 200,
+    "offset_us": 200000,
+    "order": 4,
+    "seed": 990953046,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 6,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 0,
+    "seed": 634913596,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 6,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 1,
+    "seed": 634913596,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 6,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 2,
+    "seed": 634913596,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 6,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 3,
+    "seed": 634913596,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 6,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 4,
+    "seed": 634913596,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 7,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 0,
+    "seed": 739041610,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 7,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 1,
+    "seed": 739041610,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 7,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 2,
+    "seed": 739041610,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 7,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 3,
+    "seed": 739041610,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 7,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 4,
+    "seed": 739041610,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 8,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 0,
+    "seed": 580426695,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 8,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 1,
+    "seed": 580426695,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 8,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 2,
+    "seed": 580426695,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 8,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 3,
+    "seed": 580426695,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 8,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 4,
+    "seed": 580426695,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 9,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 0,
+    "seed": 905969794,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 9,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 1,
+    "seed": 905969794,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 9,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 2,
+    "seed": 905969794,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 9,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 3,
+    "seed": 905969794,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 9,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 4,
+    "seed": 905969794,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 10,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 0,
+    "seed": 522205663,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 10,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 1,
+    "seed": 522205663,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 10,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 2,
+    "seed": 522205663,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 10,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 3,
+    "seed": 522205663,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 10,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 4,
+    "seed": 522205663,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 11,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 0,
+    "seed": 1574849,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 11,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 1,
+    "seed": 1574849,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 11,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 2,
+    "seed": 1574849,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 11,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 3,
+    "seed": 1574849,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 11,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 4,
+    "seed": 1574849,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 12,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 50,
+    "offset_us": 50000,
+    "order": 0,
+    "seed": 761104294,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 12,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 50,
+    "offset_us": 50000,
+    "order": 1,
+    "seed": 761104294,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 12,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 50,
+    "offset_us": 50000,
+    "order": 2,
+    "seed": 761104294,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 12,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 50,
+    "offset_us": 50000,
+    "order": 3,
+    "seed": 761104294,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 12,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 50,
+    "offset_us": 50000,
+    "order": 4,
+    "seed": 761104294,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 13,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 0,
+    "seed": 444917723,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 13,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 1,
+    "seed": 444917723,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 13,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 2,
+    "seed": 444917723,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 13,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 3,
+    "seed": 444917723,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 13,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 4,
+    "seed": 444917723,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 14,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 50,
+    "offset_us": 50000,
+    "order": 0,
+    "seed": 171506825,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 14,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 50,
+    "offset_us": 50000,
+    "order": 1,
+    "seed": 171506825,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 14,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 50,
+    "offset_us": 50000,
+    "order": 2,
+    "seed": 171506825,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 14,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 50,
+    "offset_us": 50000,
+    "order": 3,
+    "seed": 171506825,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 14,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 50,
+    "offset_us": 50000,
+    "order": 4,
+    "seed": 171506825,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 15,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 0,
+    "seed": 42995701,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 15,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 1,
+    "seed": 42995701,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 15,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 2,
+    "seed": 42995701,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 15,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 3,
+    "seed": 42995701,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 15,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 4,
+    "seed": 42995701,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 16,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 0,
+    "seed": 1658521,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 16,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 1,
+    "seed": 1658521,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 16,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 2,
+    "seed": 1658521,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 16,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 3,
+    "seed": 1658521,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 16,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 275,
+    "offset_us": 275000,
+    "order": 4,
+    "seed": 1658521,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 17,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 0,
+    "seed": 904912953,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 17,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 1,
+    "seed": 904912953,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 17,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 2,
+    "seed": 904912953,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 17,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 3,
+    "seed": 904912953,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 17,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 250,
+    "offset_us": 250000,
+    "order": 4,
+    "seed": 904912953,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 18,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 0,
+    "seed": 598624990,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 18,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 1,
+    "seed": 598624990,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 18,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 2,
+    "seed": 598624990,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 18,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 3,
+    "seed": 598624990,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 18,
+    "direction": "forward",
+    "node": "LEC-069",
+    "offset_ms": 125,
+    "offset_us": 125000,
+    "order": 4,
+    "seed": 598624990,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H5",
+    "block": 19,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 0,
+    "seed": 515823081,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Original",
+    "block": 19,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 1,
+    "seed": 515823081,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "Sparse",
+    "block": 19,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 2,
+    "seed": 515823081,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "H100",
+    "block": 19,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 3,
+    "seed": 515823081,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  },
+  {
+    "arm": "busy_only",
+    "block": 19,
+    "direction": "reverse",
+    "node": "LEC-069",
+    "offset_ms": 175,
+    "offset_us": 175000,
+    "order": 4,
+    "seed": 515823081,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "track": "main",
+    "warm_s": 5.0
+  }
+]
