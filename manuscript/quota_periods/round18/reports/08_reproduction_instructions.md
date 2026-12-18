@@ -19,6 +19,8 @@ For pilot (excluded from formal stats): same with --track pilot --out audit/<nod
 
 ## 2. Recompute formal statistics, figures, exploration tables
 
+Note: results/<host>/tracks/main/windows.csv is stored compressed as windows.csv.gz to keep every delivered file <=12 MiB. Before running audit or stats from the archive, decompress into the working checkout (for example: for h in LEC-069 LEC-058; do gzip -dk results/$h/tracks/main/windows.csv.gz; done). Other result CSVs are plain text. Raw R18RAW1 archives are stored intact (each max3.64 MB<12 MiB) under raw/<host>/{main,pilot,calib,explore}/ with raw_index files.
+
     $PY analysis/r18stats.py --root . --track main --nodes LEC-069,LEC-058
     # writes data/stats_summary.json, data/<host>/{arm_block_metrics,ratio_bootstrap,stage_p99_summary,stage_position_summary,switches,switch_summary,recovery_*,late_summary,cpu_summary,monitoring_timing_summary,data_quality.json,...}
     $PY analysis/r18figures.py --root . --out figures     # six SVG+PDF figures
