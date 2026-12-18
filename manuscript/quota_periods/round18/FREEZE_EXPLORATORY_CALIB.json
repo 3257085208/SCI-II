@@ -1,0 +1,37 @@
+{
+  "phase": "exploratory_calibration",
+  "created_utc": "2026-12-18T16:55:14Z",
+  "seed": 17018,
+  "files": [
+    {
+      "path": "PROTOCOL_EXPLORATORY.md",
+      "bytes": 6370,
+      "sha256": "f4adebb57528ae9489fbb8113a24f623e90369493e414997b19a408b2f84d3b0"
+    },
+    {
+      "path": "freeze/calib_plan.json",
+      "bytes": 7611,
+      "sha256": "cbcf83c2f6f9782434c7fd99b767df57af2ea301eaf5d7467c9b600176fe3b34"
+    },
+    {
+      "path": "explore/analyze_explore.py",
+      "bytes": 4226,
+      "sha256": "f2f6091bd873e514f22da5182c15121d021c63f0f35c9f89edebecf10bfc1608"
+    },
+    {
+      "path": "explore/make_explore_plans.py",
+      "bytes": 2577,
+      "sha256": "06e109f354776b6d700c2f23b4b396a92af50bbc739b180c5cbc86c7d20bfc34"
+    },
+    {
+      "path": "explore/r18xcore.py",
+      "bytes": 33529,
+      "sha256": "3e8645ae3d8cb65a740dcbb5308be6a8c16bec43dd15b146cb4f256196210ff5"
+    },
+    {
+      "path": "explore/r18xrun.py",
+      "bytes": 19093,
+      "sha256": "b2eb0369685c7f09555a036a86eafbce86290ca359a021b923ec9d0e1806cb46"
+    }
+  ]
+}

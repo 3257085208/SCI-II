@@ -1,0 +1,418 @@
+[
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "burst_calib",
+    "node": "LEC-069",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 0,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "burst",
+        "label": "B275_R300",
+        "period_ms": 275,
+        "reqs": 300,
+        "width_ms": 40
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "burst_calib",
+    "node": "LEC-069",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 1,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "burst",
+        "label": "B275_R600",
+        "period_ms": 275,
+        "reqs": 600,
+        "width_ms": 40
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "burst_calib",
+    "node": "LEC-069",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 2,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "burst",
+        "label": "B275_R900",
+        "period_ms": 275,
+        "reqs": 900,
+        "width_ms": 40
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "burst_calib",
+    "node": "LEC-069",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 3,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "burst",
+        "label": "B275_R1200",
+        "period_ms": 275,
+        "reqs": 1200,
+        "width_ms": 40
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "think_calib",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 4,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "closed_think",
+        "label": "ClosedThink_T0.2",
+        "think_ms": 0.2
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "think_calib",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 5,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "closed_think",
+        "label": "ClosedThink_T1",
+        "think_ms": 1
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "think_calib",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 6,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "closed_think",
+        "label": "ClosedThink_T2",
+        "think_ms": 2
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "think_calib",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 7,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "closed_think",
+        "label": "ClosedThink_T5",
+        "think_ms": 5
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "think_calib",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 8,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "closed_think",
+        "label": "ClosedThink_T10",
+        "think_ms": 10
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "think_calib",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 9,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "closed_think",
+        "label": "ClosedThink_T20",
+        "think_ms": 20
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "burst_calib",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 0,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "burst",
+        "label": "B275_R300",
+        "period_ms": 275,
+        "reqs": 300,
+        "width_ms": 40
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "burst_calib",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 1,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "burst",
+        "label": "B275_R600",
+        "period_ms": 275,
+        "reqs": 600,
+        "width_ms": 40
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "burst_calib",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 2,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "burst",
+        "label": "B275_R900",
+        "period_ms": 275,
+        "reqs": 900,
+        "width_ms": 40
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "burst_calib",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 3,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "burst",
+        "label": "B275_R1200",
+        "period_ms": 275,
+        "reqs": 1200,
+        "width_ms": 40
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "think_calib",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 4,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "closed_think",
+        "label": "ClosedThink_T0.2",
+        "think_ms": 0.2
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "think_calib",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 5,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "closed_think",
+        "label": "ClosedThink_T1",
+        "think_ms": 1
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "think_calib",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 6,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "closed_think",
+        "label": "ClosedThink_T2",
+        "think_ms": 2
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "think_calib",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 7,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "closed_think",
+        "label": "ClosedThink_T5",
+        "think_ms": 5
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "think_calib",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 8,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "closed_think",
+        "label": "ClosedThink_T10",
+        "think_ms": 10
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "direction": "think_calib",
+    "node": "LEC-058",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 9,
+    "seed": 17018,
+    "stages": [
+      {
+        "dur_s": 22.0,
+        "kind": "closed_think",
+        "label": "ClosedThink_T20",
+        "think_ms": 20
+      }
+    ],
+    "track": "calib",
+    "warm_s": 2.0
+  }
+]
