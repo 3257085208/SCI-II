@@ -1,0 +1,16 @@
+R16 runner start utc=2026-12-17T23:43:13+00:00 node=PILOT_LEC-069 track=PILOT items=4 pid=1686223
+[PILOT] b=00 o=0 arm=H100            off=25ms wall=25.6s raw=0.3MB n=92415 B350:p99=172.2(st=174.0,1s=144.1) Closed16:p99=52.7(st=52.7,1s=52.7) B200:p99=112.1(st=50.9,1s=126.8) Closed16:p99=52.7(st=52.7,1s=52.6)
+[PILOT] b=00 o=1 arm=Original        off=25ms wall=25.6s raw=0.3MB n=92232 B350:p99=172.2(st=168.8,1s=176.7) Closed16:p99=9.7(st=9.7,1s=47.9) B200:p99=83.5(st=53.3,1s=100.4) Closed16:p99=10.2(st=9.8,1s=37.9)
+[PILOT] b=00 o=2 arm=Sparse          off=325ms wall=25.7s raw=0.3MB n=91959 Closed16:p99=13.3(st=13.4,1s=9.5) B200:p99=84.8(st=72.6,1s=93.8) Closed16:p99=13.5(st=13.4,1s=28.3) B350:p99=146.0(st=146.9,1s=139.8)
+[PILOT] b=00 o=3 arm=H5              off=25ms wall=25.6s raw=0.3MB n=92201 B350:p99=171.6(st=172.1,1s=162.6) Closed16:p99=10.0(st=10.0,1s=9.0) B200:p99=107.3(st=108.6,1s=103.2) Closed16:p99=10.0(st=10.0,1s=8.8)
+R16 runner done utc=2026-12-17T23:44:56+00:00 node=PILOT_LEC-069 track=PILOT
+PILOT1_EXIT=0
+R16 runner start utc=2026-12-17T23:44:56+00:00 node=PILOT_LEC-069 track=PILOT_OVERHEAD items=6 pid=1686651
+[PILOT_OVERHEAD] b=01 o=0 arm=off             off=100ms wall=11.6s raw=0.1MB n=32166 B350:p99=173.8(st=172.4,1s=174.8) Closed16:p99=9.9(st=10.0,1s=9.1) B200:p99=98.5(st=96.8,1s=100.8)
+[PILOT_OVERHEAD] b=01 o=1 arm=count           off=100ms wall=11.5s raw=0.1MB n=31674 B350:p99=181.5(st=182.4,1s=172.2) Closed16:p99=11.7(st=12.0,1s=8.4) B200:p99=101.6(st=101.6,1s=103.7)
+[PILOT_OVERHEAD] b=01 o=2 arm=shadow_original off=100ms wall=11.6s raw=0.1MB n=32435 B350:p99=174.5(st=175.1,1s=175.8) Closed16:p99=8.6(st=8.4,1s=10.4) B200:p99=98.9(st=99.3,1s=99.8)
+[PILOT_OVERHEAD] b=01 o=3 arm=shadow_sparse   off=100ms wall=11.6s raw=0.1MB n=32202 B350:p99=174.2(st=172.4,1s=176.3) Closed16:p99=9.9(st=9.9,1s=9.4) B200:p99=142.6(st=140.9,1s=143.6)
+[PILOT_OVERHEAD] b=01 o=4 arm=live_original   off=100ms wall=11.6s raw=0.1MB n=32321 B200:p99=99.5(st=98.8,1s=100.9) Closed16:p99=8.5(st=8.5,1s=49.6) B350:p99=201.1(st=202.3,1s=168.6)
+[PILOT_OVERHEAD] b=01 o=5 arm=live_sparse     off=100ms wall=11.6s raw=0.1MB n=31910 B350:p99=168.6(st=139.6,1s=171.4) Closed16:p99=16.9(st=12.5,1s=33.7) B200:p99=99.0(st=98.7,1s=98.5)
+R16 runner done utc=2026-12-17T23:46:06+00:00 node=PILOT_LEC-069 track=PILOT_OVERHEAD
+PILOT2_EXIT=0
