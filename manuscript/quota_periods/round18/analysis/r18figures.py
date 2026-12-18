@@ -47,10 +47,10 @@ def main():
     if len(nodes) == 1: axes = [axes]
     for ax, node in zip(axes, nodes):
         st = pd.read_csv(data / node / "stage_p99_summary.csv")
-        labels = ["s0 B350", "s1 Closed16", "s2 B200", "s3 Closed16"]
-        x = np.arange(4)
+        labels = ["B350", "B200", "Closed16"]
+        x = np.arange(3)
         for base in ["H5", "H100", "Original", "Sparse"]:
-            g = st[st["arm"] == "busy_only/" + base].sort_values("stage")
+            g = st[st["arm"] == "busy_only/" + base].set_index("mode").reindex(["B350","B200","Closed16"]).reset_index()
             ax.plot(x, g["geo_mean_ratio"], marker="o", color=COLS[base], label="busy_only/" + base)
             ax.fill_between(x, g["ci95_lo"], g["ci95_hi"], color=COLS[base], alpha=.08)
         ax.axhline(1.0, color="#333", ls="--", lw=.9)

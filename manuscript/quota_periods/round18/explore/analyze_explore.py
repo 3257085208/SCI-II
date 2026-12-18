@@ -17,7 +17,7 @@ def main():
             for r in st.itertuples():
                 lab=r.mode
                 if lab.startswith("B275_R"):
-                    R=int(lab.split("_R")[1]); metric=f"burst275_R{R}"; val=R/0.275
+                    R=int(lab.split("_R")[1]); metric=f"burst275_R{R}"; val=float(R)
                 else:
                     T=float(lab.split("_T")[1]); metric=f"closed_think_T{T:g}"; val=T
                 rows.append({"node":node,"kind":"burst275" if lab.startswith("B275") else "closed_think","candidate":val,"label":lab,"n":r.n,"planned_n":r.planned_n if pd.notna(r.planned_n) else "", "p99_ms":r.lat_p99,"mean_ms":r.lat_mean,"late_replies":r.late_replies,"comp_rps":r.comp_rps,"sched_rps":r.sched_rps,"deadline_ok":bool(r.lat_p99<=DEADLINE)})

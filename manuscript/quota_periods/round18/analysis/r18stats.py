@@ -66,7 +66,7 @@ def arch_recovery(windows):
         base = "H100" if arm == "H100" else "H5"
         events = [(0, base, "initial")] + [(int(r["readback_ns"]), r["target"], "write") for _, r in sw.iterrows()]
         events.sort(key=lambda x: x[0])
-        for stg in (1, 3):
+        for stg in sorted(int(x) for x in g.loc[g["mode"] == "Closed16", "stage"].unique()):
             rows = g[g["stage"] == stg]
             if rows.empty: continue
             s0 = int(rows["win_start_ns"].iloc[0]); s1 = int(rows["win_end_ns"].iloc[-1]) + 400_000_000
@@ -120,11 +120,13 @@ def main():
             p = [float(x) for x in g["lat_p99"].tolist()]
             if len(p) != 4: raise RuntimeError("stage count for %s b%d arm %s" % (node, block, arm))
             g4 = float(np.exp(np.mean(np.log(p))))
-            gc = float(np.exp(np.mean(np.log([p[1], p[3]]))))
+            closed_stage_ids = sorted(int(x) for x in g.loc[g["mode"] == "Closed16", "stage"].unique())
+            if len(closed_stage_ids) != 2: raise RuntimeError("expected two Closed16 stages per run, got %r" % (closed_stage_ids,))
+            gc = float(np.exp(np.mean(np.log([p[i] for i in closed_stage_ids]))))
             wr = windows[(windows["block"] == block) & (windows["order"] == order) & (windows["arm"] == arm)]
             closed_w = wr[wr["mode"] == "Closed16"]
             rates_stage = []
-            for stg in (1, 3):
+            for stg in closed_stage_ids:
                 ws = wr[(wr["stage"] == stg) & (wr["mode"] == "Closed16")]
                 if len(ws) != 140: raise RuntimeError("closed stage window count %d" % len(ws))
                 rates_stage.append(float(ws["n_completed"].sum()) / (len(ws) * 0.4))
@@ -169,33 +171,46 @@ def main():
             ratio_rows.append({"node": node, "contrast": contrast, "metric": metric, **s})
         rt = pd.DataFrame(ratio_rows)
         rt.to_csv(nd / "ratio_bootstrap.csv", index=False)
-        # per-stage arm geo means and busy_only ratios vs all baselines
+        # per-mode and per-position summaries (forward and reverse stages have different order)
+        bm_rows = []
+        stg2 = stages.copy(); stg2["node"] = node
+        for (block, order, arm, direction, mode), g in stg2.groupby(["block", "order", "arm", "direction", "mode"], sort=True):
+            vals = g["lat_p99"].astype(float).values
+            bm_rows.append({"node": node, "block": int(block), "order": int(order), "arm": arm, "direction": direction, "mode": mode,
+                            "n_stage_values": len(vals), "G_mode_p99": float(np.exp(np.mean(np.log(vals))))})
+        bm = pd.DataFrame(bm_rows); bm.to_csv(nd / "block_mode_p99.csv", index=False)
         stage_arm_rows = []
-        for stg in (0, 1, 2, 3):
-            col = "p99_s%d" % stg
-            mat = pivot(col)
+        for mode in ["B350", "B200", "Closed16"]:
+            mat = bm[bm["mode"] == mode].pivot_table(index="block", columns="arm", values="G_mode_p99")
             for arm in ARMS:
-                vals = mat[arm].values
-                stage_arm_rows.append({"node": node, "stage": stg, "mode": MODE_ORDER[stg], "arm": arm, "n_blocks": len(vals),
+                vals = mat[arm].astype(float).values
+                stage_arm_rows.append({"node": node, "mode": mode, "arm": arm, "n_blocks": len(vals),
                                        "geo_mean_p99_ms": float(np.exp(np.mean(np.log(vals)))),
                                        "median_p99_ms": float(np.median(vals)), "min_p99_ms": float(vals.min()), "max_p99_ms": float(vals.max())})
             for base in ["H5", "H100", "Original", "Sparse"]:
-                s = summarize_ratio(mat["busy_only"].values / mat[base].values)
-                stage_arm_rows.append({"node": node, "stage": stg, "mode": MODE_ORDER[stg], "arm": "busy_only/" + base, "n_blocks": len(mat),
+                s = summarize_ratio(mat["busy_only"].astype(float).values / mat[base].astype(float).values)
+                stage_arm_rows.append({"node": node, "mode": mode, "arm": "busy_only/" + base, "n_blocks": len(mat),
                                        "geo_mean_p99_ms": float("nan"), "median_p99_ms": float("nan"), "min_p99_ms": float("nan"), "max_p99_ms": float("nan"),
                                        **s})
-        stage_arm = pd.DataFrame(stage_arm_rows)
-        stage_arm.to_csv(nd / "stage_p99_summary.csv", index=False)
-        # all ordered contrasts per-stage for completeness
+        pd.DataFrame(stage_arm_rows).to_csv(nd / "stage_p99_summary.csv", index=False)
+        # all ordered mode contrasts for completeness
         stage_contr = []
-        for stg in (0, 1, 2, 3):
-            mat = pivot("p99_s%d" % stg)
+        for mode in ["B350", "B200", "Closed16"]:
+            mat = bm[bm["mode"] == mode].pivot_table(index="block", columns="arm", values="G_mode_p99")
             for a in ARMS:
                 for b in ARMS:
                     if a == b: continue
-                    s = summarize_ratio(mat[a].values / mat[b].values)
-                    stage_contr.append({"node": node, "stage": stg, "mode": MODE_ORDER[stg], "contrast": a + "/" + b, **s})
+                    s = summarize_ratio(mat[a].astype(float).values / mat[b].astype(float).values)
+                    stage_contr.append({"node": node, "mode": mode, "contrast": a + "/" + b, **s})
         pd.DataFrame(stage_contr).to_csv(nd / "stage_p99_all_contrasts.csv", index=False)
+        # stage-position arm means by direction (actual stage order): 4 positions x forward/reverse x 5 arms
+        pos_rows = []
+        for (direction, stage, mode, arm), g in stg2.groupby(["direction", "stage", "mode", "arm"], sort=True):
+            vals = g["lat_p99"].astype(float).values
+            pos_rows.append({"node": node, "direction": direction, "stage": int(stage), "mode": mode, "arm": arm, "n_blocks": len(vals),
+                             "geo_mean_p99_ms": float(np.exp(np.mean(np.log(vals)))), "median_p99_ms": float(np.median(vals)),
+                             "min_p99_ms": float(vals.min()), "max_p99_ms": float(vals.max())})
+        pd.DataFrame(pos_rows).to_csv(nd / "stage_position_summary.csv", index=False)
         # switches and recovery
         sw = list_switches(windows, node); sw.to_csv(nd / "switches.csv", index=False)
         sw_sum = sw.groupby(["node", "arm"]).agg(n_switches=("win_global", "size"), n_rollbacks=("rollback", lambda x: int(x.astype(str).str.lower().eq("true").sum())), max_write_ns=("write_ns", "max"), median_write_ns=("write_ns", "median"), median_readback_ns=("readback_dur_ns", "median"), max_readback_ns=("readback_dur_ns", "max"), median_effective_delay_ns=("effective_proxy_delay_ns", "median")).reset_index() if len(sw) else pd.DataFrame(columns=["node", "arm"])

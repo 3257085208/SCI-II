@@ -1,0 +1,12 @@
+{
+  "LEC-069": {
+    "burst_reqs": 1200,
+    "think_ms": 0.2,
+    "burst_offered_rps": 4363.636363636363
+  },
+  "LEC-058": {
+    "burst_reqs": 1200,
+    "think_ms": 0.2,
+    "burst_offered_rps": 4363.636363636363
+  }
+}

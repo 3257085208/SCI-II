@@ -1,0 +1,54 @@
+{
+  "phase": "exploratory_run",
+  "created_utc": "2026-12-18T17:17:49Z",
+  "seed": 17018,
+  "calibration_rule": "largest R with fixed-H5 stage p99<=250 ms; smallest think_ms with p99<=250 ms",
+  "calib_fix": "candidate stored as R req/frame after initial analyzer unit bug; calibration raw unchanged; choice R=1200, think_ms=0.2 both hosts",
+  "files": [
+    {
+      "path": "PROTOCOL_EXPLORATORY.md",
+      "bytes": 6370,
+      "sha256": "f4adebb57528ae9489fbb8113a24f623e90369493e414997b19a408b2f84d3b0"
+    },
+    {
+      "path": "freeze/calib_plan.json",
+      "bytes": 7611,
+      "sha256": "cbcf83c2f6f9782434c7fd99b767df57af2ea301eaf5d7467c9b600176fe3b34"
+    },
+    {
+      "path": "freeze/explore_plan.json",
+      "bytes": 21425,
+      "sha256": "21c1adc7d2bfd3153bca751d45877b5370bf360669c8a94c2a9dc2c6fbc8430e"
+    },
+    {
+      "path": "data/calibration_summary.csv",
+      "bytes": 1755,
+      "sha256": "5c13503bd372fdb8acc493f1d143f252c661fdd1f6fc346de64e968dafb4bc90"
+    },
+    {
+      "path": "data/calib_choice.json",
+      "bytes": 219,
+      "sha256": "8f2ce23e3184d171aaf5c38f97e4349624eb9943737e1335861675983741aef9"
+    },
+    {
+      "path": "explore/analyze_explore.py",
+      "bytes": 4226,
+      "sha256": "b29b44bf1b8c9d9eb9767a3c9aaa0a964cf99c4fc488a7d63b8cdece3800dae6"
+    },
+    {
+      "path": "explore/make_explore_plans.py",
+      "bytes": 2577,
+      "sha256": "06e109f354776b6d700c2f23b4b396a92af50bbc739b180c5cbc86c7d20bfc34"
+    },
+    {
+      "path": "explore/r18xcore.py",
+      "bytes": 33529,
+      "sha256": "3e8645ae3d8cb65a740dcbb5308be6a8c16bec43dd15b146cb4f256196210ff5"
+    },
+    {
+      "path": "explore/r18xrun.py",
+      "bytes": 19093,
+      "sha256": "b2eb0369685c7f09555a036a86eafbce86290ca359a021b923ec9d0e1806cb46"
+    }
+  ]
+}
