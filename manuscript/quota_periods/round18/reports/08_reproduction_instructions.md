@@ -4,7 +4,7 @@ All file paths below are relative to manuscript/quota_periods/round18/ (reposito
 
 ## 1. Verify integrity and audit raw records
 
-    sha256sum -c MANIFEST_SHA256SUMS.txt          # final archive manifest (see final sync report for names)
+    sha256sum -c SHA256SUMS.txt          # final archive manifest (see final sync report for names)
     sha256sum -c KIT_PILOT.sha256                  # frozen pilot kit (16 files; pilot logs env)
     sha256sum -c KIT_FORMAL.sha256                # frozen formal kit (r18stats/r18figures differ by disclosed post-data fixes; see sync)
     python3 -c 'import hashlib,glob;...'           # or use MANIFEST.csv SHA list

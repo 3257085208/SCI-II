@@ -1,0 +1,34 @@
+# 11 — Round 18 final synchronization report
+
+## 1. Commit and remote state
+
+- Baseline prior to Round 18: origin/master 73f81571cbf2e0e3129591abb6c28e48890194fd. All Round 18 changes are under manuscript/quota_periods/round18/ only; 0 outside-path diffs. V17/V18/V19 manuscript and earlier rounds untouched.
+- Pilot freeze: 2d7ee6518c38e5145b0d91c8ce3001020d73f263 (after initial hashes/kits and random table; logs committed separately). Formal freeze: f696a8fbe7db4564bee48a3390d623cf68113407. Exploratory addendum freeze: 0e0a9e97ab442b9429d3a835d720a690d9ac3c9e; calibrated exploratory plan/result freeze: 8829c175eb8709a8c0b653c18494141059bb3802.
+- Formal results first archive: 474149c9b5f5f2178a7510d486e62ae677d21d41. Raw formal/pilot/calib batch archive: 111 commits totalling752.2 MB pushed (8 MB batch target; no force pushes). Exploratory results/audits/figure/status commit: c09afe95 (full hash via git show c09afe9). Exploratory raw archive: 9 commits /63.1 MB ending 0cbe2f52c80b908a5609d228505fd4d6e43a8d0c at the time this report was prepared. As of 0cbe2f5 there were 126 commits above baseline (120 raw archive commits + 6 content/documentation/status commits).
+- This final metadata commit adds reports/11_sync_report.md, reports/08 correction, MANIFEST.csv, SHA256SUMS.txt and dist/review_round18.zip; its own commit SHA is verified via git ls-remote in the final response (a file cannot contain its own commit hash). All pushes were ordinary fast-forward HEAD:master; every batch verified remote origin/master==HEAD.
+
+## 2. What is archived
+
+- Documented formal execution: 200/200 arm-runs rc=0 (LEC-069 100, LEC-058 100); 0 failures/retries/exclusions; 800 stages; 112,000 formal 400 ms windows; raw request records 94,076,123 + 89,545,734 =183,621,857 (679,066,404 gzip bytes). Independent formal audits mismatch_sum=0 both (audit/<node>/<node>_main_audit.json).
+- Pilot (excluded): 20 arm-runs, raw 9,430,084 + 8,946,885=18,376,969 records, audits mismatch0; operator duplicate launch failure preserved separately (zero measurement).
+- Calibration (exploratory): 20 arm-runs (10/host), raw 680,528+648,601=1,329,129, verifier mismatch0, windows550/host; chosen R=1200 reqs/frame at275 ms / think0.2 ms both hosts.
+- Exploration (excluded from formal): 40 arm-runs (20/host), raw 8,203,988+7,823,921=16,027,909, verifier mismatch0, windows4400/host; logged as descriptive n=4 only; reports/exploration.md, figure R18_Fig7_exploration.
+- Raw archives: raw/<node>/{pilot,main,calib,explore}/*.r18.gz, 280 files, 815,192,677 bytes, each 1-to-1 stored intact as a volume <=3,644,109 bytes<12 MiB (280 rows raw/RAWVOLUMES.csv, reassembly_ok=True); every archived raw SHA256/size was recomputed against its per-track raw_index (all bad0): LEC-069 pilot10/main100/calib10/explore20; LEC-058 pilot10/main100/calib10/explore20. Track indexes stored raw/<node>/{pilot,main,calib,explore}_raw_index.csv (pilot index reconstructed from audited runs.csv metadata because the remote pilot index filename was overwritten during the long run; raw hashes independently verified; disclosure in report07 context).
+- Raw data are request event records with aliases/numeric fields only (no IPs, hostnames, usernames, keys). Main results windows.csv (19,589,118 / 19,610,990 bytes plain) are stored compressed as windows.csv.gz (3,675,318 max bytes) to satisfy every delivered file <=12 MiB; decompress before offline audit/stats. All other result/data/audit/figures/report/code files are smaller; dist/review_round18.zip excludes raw archives and keeps the review bundle under12 MiB. No archive file exceeds 12 MiB (verified by find after packaging; see final verification).
+
+## 3. Checksums and verification
+
+- MANIFEST.csv lists every delivered regular file under round18/ (path, category, bytes, sha256), including raw volumes, results, audits, figures, reports, code, logs, manifests and dist zip; SHA256SUMS.txt lists every manifest-listed file plus MANIFEST.csv itself. Local verification: sha256sum -c SHA256SUMS.txt all OK; manifest row count equals regular-file count minus the two self-referential checksum files; raw volume manifest agrees with files; raw SHA verify all280 bad0; exploratory/formal audit records zero mismatches.
+- Privacy scan on all non-raw text/code/CSV/report/log files for actual node IPs, cloud hostnames/IDs, SSH key names/contents, local macOS user path or repository remote tokens: 0 hits. Real connection IPs were used only transiently in shell commands, never in archived artifacts; only aliases LEC-069/LEC-058 and pre-existing Redis reference (127.0.0.1 loopback where relevant) appear.
+- Frozen-kit hashes: KIT_PILOT.sha256 (16 files) and KIT_FORMAL.sha256 reflect original freeze. Later analysis/reporting fixes disclosed in reports/05,07: r18stats.py mode-label Closed16 selection and per-mode stage reporting; r18figures Fig2; exploratory calibration candidate units, exploratory verifier duration and figure script. Measurement harness (r18core/r18run/online_meter/policy/clients/cgroups/protocol), r18_audit.py/r18decode.cpp, protocol/plans/random table/budget unchanged after formal freeze. Final file SHA256 are authoritative in MANIFEST.csv/SHA256SUMS.txt.
+
+## 4. Node cleanup verification (after all pulls and raw re-verification)
+
+Both nodes verified: r18run/r18xrun process count0; /sys/fs/cgroup/r18_delegated had0 children and was removed (cgroup_exists=0); /root/r18 removed (root_r18_exists=0); /tmp/r18_work removed (tmp_r18_work_exists=0). Pre-existing host redis-server count1 untouched on each; pre-existing /root/r14 left untouched (=1, not created by Round18). Root disk free after cleanup: LEC-069 38,499 MB; LEC-058 34,076 MB. No global/network/service/key/production configuration was changed; no automatic submission or payment.
+
+## 5. Final contents summary
+
+- reports/00_executive_summary.md, 00_executive_summary_zh.md, 01_preflight_and_environment.md, 02_formal_protocol_and_freeze.md, 03_formal_main_results.md, 04_closed_recovery_secondary.md, 05_statistical_analysis.md, 06_independent_audit.md, 07_deviations_and_negative_results.md, 08_reproduction_instructions.md, 10_final_report_zh.md, exploration.md, pilot_preflight.md, 11_sync_report.md.
+- PROTOCOL docs (PROTOCOL_PILOT/FORMAL/EXPLORATORY), BUDGET_FORMAL.md, ENVIRONMENT_PILOT.md, FREEZE_*.json, KIT_*.sha256, freeze/*.json|random_table.csv.
+- results/{LEC-069,LEC-058}/tracks/{pilot,main,calib,explore}/{runs,stages,windows}.csv (+main windows.csv.gz), data/, audit/, figures/ (14 files: Fig1-6 formal SVG+PDF, Fig7 exploratory SVG+PDF), raw/ (280 R18RAW1 archives + indexes + RAWVOLUMES.csv), logs/, env/, harness/, analysis/, explore/, dist/review_round18.zip, MANIFEST.csv, SHA256SUMS.txt.
+- Verdict remains NOT SATISFIED (protocol_satisfied=false); exact formal criteria/results/negative findings in reports/00zh,03,04,07,10. Exploration is independent and neither rescue nor modification of formal results.
