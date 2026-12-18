@@ -1,0 +1,10 @@
+{
+  "node": "LEC-069",
+  "track": "calib",
+  "runs": 10,
+  "raw_rows": 680528,
+  "windows_rows": 550,
+  "mismatch_count": 0,
+  "max_stage_p99_err_ms": 0.0006400000000326145,
+  "examples": []
+}

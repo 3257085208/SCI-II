@@ -1,0 +1,10 @@
+{
+  "node": "LEC-058",
+  "track": "explore",
+  "runs": 20,
+  "raw_rows": 7823921,
+  "windows_rows": 4400,
+  "mismatch_count": 0,
+  "max_stage_p99_err_ms": 0.0009299999998972908,
+  "examples": []
+}

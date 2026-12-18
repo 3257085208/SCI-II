@@ -40,7 +40,8 @@ def main():
                 if int(sr["planned_n"])!=n or int(hdr["stages"][si]["planned_n"])!=n: fail(run["raw_file"]+" burst planned count")
                 # exact schedule count formula for 275ms/44s/reqs
                 if hdr["stages"][si].get("period_ms")==275:
-                    if n != (44_000_000_000//(275*1_000_000))*int(hdr["stages"][si]["reqs"]): fail(run["raw_file"]+" expected B275 count")
+                    dur_ns=int(round(float(hdr["stages"][si]["dur_s"])*1e9)); exp=(dur_ns//(275*1_000_000))*int(hdr["stages"][si]["reqs"])
+                    if n != exp: fail(run["raw_file"]+" expected B275 count")
             if hdr["stages"][si].get("kind")=="closed_think":
                 if not np.array_equal(g[:,0],g[:,1]): fail(run["raw_file"]+" think a!=s")
         if off!=N: fail(run["raw_file"]+" total records")
