@@ -1,0 +1,80 @@
+\documentclass[preprint,11pt,number]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\makeatletter\if@twocolumn\else\usepackage[a4paper,margin=2.25cm]{geometry}\fi\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=tealcol,urlcolor=navy]{hyperref}
+\pdfstringdefDisableCommands{\def\corref#1{}\def\cnotenum{}}
+
+\definecolor{navy}{HTML}{1B3A57}
+\definecolor{vermilion}{HTML}{C84B18}
+\definecolor{tealcol}{HTML}{00806E}
+\definecolor{amberfg}{HTML}{B45309}
+\definecolor{amberbg}{HTML}{FEF3C7}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\journal{Journal of Systems Architecture}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{When Shorter CPU Quota Periods Raise Tail Latency: Workload Effects and Live Period Selection}
+
+\author[inst1]{Kaixiang Nie\corref{cor1}}
+\ead{me@niekaixiang.com}
+\cortext[cor1]{Corresponding author.}
+\affiliation[inst1]{organization={Fujian Chuanzheng Communications College},
+            city={Fuzhou},
+            state={Fujian},
+            country={China}}
+
+\begin{abstract}
+A shorter Linux CPU quota period can reduce scheduling gaps yet delay responses to a burst. On two dual-vCPU Linux 6.12 KVM guests, shortening the child period from 50 to 5 ms at fixed nominal CPU fractions raised periodic-burst Redis p99 by 24--69\% across comparisons and reduced saturated closed-loop p99 by 46--73\%. A periodic supply model explains how short budgets interrupt batches. The burst penalty persisted without a parent limit. We used dispatch counts in 20 ms slots to choose between 5 and 100 ms. With bursts every 350 ms, a 400 ms decision clock induced repeated switching. Giving sparse occupancy priority reduced p99 by 17\% and 14\% relative to the original rule. When bursts alternated with closed clients, sparse priority lowered the equal-weight three-mode p99 ratio to 0.670 and 0.591 relative to fixed 100 ms. Its advantage over fixed 5 ms or the original rule was inconclusive. In 11 of 56 closed stages it stayed at 100 ms throughout. Waiting for replies can itself produce sparse dispatches, limiting the use of occupancy alone for period selection.
+\end{abstract}
+
+\begin{keyword}
+Linux cgroups \sep CPU bandwidth control \sep Tail latency \sep EEVDF scheduler \sep Burst headroom \sep Sub-second adaptive control
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_background_model}
+\input{sections/03_methodology}
+\input{sections/04_microbenchmark}
+\input{sections/05_application_reversal}
+\input{sections/06_mechanism_scope}
+\input{sections/07_adaptive_control}
+\input{sections/08_related_work}
+\input{sections/09_threats_conclusion}
+
+\section*{CRediT authorship contribution statement}
+\textbf{Kaixiang Nie}: Conceptualization, Methodology, Software, Investigation, Formal analysis, Validation, Data curation, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The author declares no competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Data availability}
+The \href{https://github.com/3257085208/cgroup-period-tail-latency/tree/v1.5.0}{public artifact v1.5.0} (commit \texttt{88dbb8a}) contains experimental code, summary tables and window logs. It excludes the full request-level archive. The companion materials include the synthetic and shadow analyses and Round~15 paired estimates. The public release predates Rounds~15 and~16. The companion analysis includes Round~16 stage-level diagnostics. For Round~15, only block zero on each guest retained request-level traces. All blocks retained stage and window summaries.
+{\small
+\setlength{\bibsep}{2.5pt plus 0.3ex}
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+}
+
+\end{document}

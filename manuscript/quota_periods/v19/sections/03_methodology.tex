@@ -1,0 +1,67 @@
+\section{Methodology, Testbeds, and Global Trace Audit}
+\label{sec:method}
+
+\subsection{Testbed Matrix, Hardware Disclosure, and Isolation Guardrails}
+CPU identifiers are guest-visible. Physical placement, host kernel and hypervisor configuration, SMT mapping and host clock policies were not independently verified. Experiments ran across six isolated Linux KVM guests spanning CFS (\texttt{6.1}) and EEVDF (\texttt{6.12}, \texttt{6.18}), two processor ISAs (\texttt{x86\_64}, \texttt{aarch64}), and two CPU vendors (AMD EPYC \texttt{7K62} and Intel Xeon Platinum; physical bare-metal servers were unavailable). Table~\ref{tab:testbeds} explicitly documents every host's architecture, exposed CPU model/clock, KVM host-managed frequency governance (no guest \texttt{cpufreq} sysfs interface exposed; reported transparently as \texttt{N/A (KVM)}), kernel scheduler, and measured \texttt{steal\%}. On dual-vCPU application hosts (\texttt{LEC-069}, \texttt{LEC-058}), servers pinned exclusively to \texttt{CPU~0} while load generators and \texttt{cpu.stat} pollers ran on \texttt{CPU~1}, inside empty delegated subtrees (\texttt{/sys/fs/cgroup/r12\_delegated}, \texttt{r13\_delegated}, \texttt{r14\_delegated}). Preflight safety gates rejected busy or unreachable hosts untouched without \texttt{-{-}allow-busy} overrides (complete 11-node admission audit across Rounds~12--14 appears in \emph{Supplementary Material} Table~S1).
+
+\begin{table*}[!t]
+\centering
+\caption{Active Linux KVM testbed hardware, frequency governance, scheduler metadata, and cross-round experimental coverage.}
+\label{tab:testbeds}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+Node & CPU Model / MHz (Virt.) & Kernel (Sched.) & Governor & vCPU / Steal & Validated Experimental Coverage (R5--R14) \\
+\midrule
+\texttt{LEC-069} & AMD EPYC 7K62, 2595~MHz (KVM) & 6.12.107 (EEVDF) & Host (\texttt{N/A}) & 2 / $0.00\%$ & Primary app host: R5--R11, R12 \texttt{full}, R13 \texttt{full}, R14 \texttt{C\_ablation} + \texttt{C\_live\_10} \\
+\texttt{LEC-058} & Intel Xeon Plat.\ (Fam.6 M85), 2500~MHz & 6.12.105 (EEVDF) & Host (\texttt{N/A}) & 2 / $0.00\%$ & R6 \texttt{intel}, R12 \texttt{core}, R13 \texttt{core}, R14 \texttt{C\_live\_10} ($n=10$ blocks) \\
+\texttt{LEC-005} & Intel vCPU (KVM) & 6.18.37 (EEVDF) & Host (\texttt{N/A}) & 2 / --- & R5--R6 continuity ($n=30/20$); skipped R12--14 ($\mathrm{load}_1=1.18$--$1.45$) \\
+2nd Guest & x86\_64 (KVM) & 6.12 (EEVDF) & Host (\texttt{N/A}) & 2 / --- & Independent second-guest periodic burst replication (\texttt{F1r}, $n=20$) \\
+\texttt{LEC-018} & ARM Neoverse-N1 (KVM) & 6.1.0-47 (CFS) & Host (\texttt{N/A}) & 1 / $0.11$--$0.14\%$ & R12 \texttt{micro1}, R13 \texttt{micro13+micro1} + \texttt{Order-A/B/C} + \texttt{K\_burst} \\
+\texttt{LEC-039} & QEMU vCPU 2.5+, 2100~MHz (KVM) & 6.1.0-50 (CFS) & Host (\texttt{N/A}) & 1 / $0.19$--$0.55\%$ & Same-ISA 6.1~CFS contrast in R13 (\texttt{micro13}, \texttt{Order-A/B/C}, \texttt{K\_burst}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Clock Accounting, Instrumentation Safeguards, and Global Audit}
+\label{sec:audit_method}
+Following \cite{schroeder2006open}, every request $i$ logs scheduled time $a_i$, socket dispatch write $s_i$, and reply completion $c_i$ under \texttt{CLOCK\_MONOTONIC}, separating client dispatch backlog from kernel/service response:
+\begin{equation}
+\label{eq:clock_decomp}
+L_i = c_i - a_i = (s_i - a_i) + (c_i - s_i).
+\end{equation}
+Round~7 serial anomalies stemmed $99.98\%$ from client-side queueing ($1201.78 / 1201.97$~ms). From Round~8 onward, decoupled \texttt{asyncio} write/read tasks maintain $c=16$ persistent Unix sockets under strict dispatch gating (median $\max \mathrm{disp}_{p99} \approx 1.08$--$1.95$~ms on clean \texttt{LEC-069} bursts). Auditing raw logs caught and resolved three historical instrumentation issues: (i)~trimming Round~8 open streams cleanly to the formal $[5,35)$~s window ($90{,}000$ scheduled requests/run) plus worst-case warm-up permutation bounds \cite{georges2007rigorous}; (ii)~excluding Round~8 \texttt{F6} Redis \texttt{GET} due to multi-line \texttt{readline()} framing drift ($1.91\mathrm{M}/2.10\mathrm{M}$) and enforcing recursive RESP2 + \texttt{Content-Length} framing in Rounds~10--14; and (iii)~standardizing all paired block CIs onto geometric means of block log-ratios ($B=50{,}000$ replicates in R8--R11; $B=10{,}000$ in R12--R14), resampled strictly at the paired block unit without intra-block pseudo-replication \cite{maricq2018taming} and disclosing missing Round~8 closed logs (\texttt{f3c1\_00T6}, \texttt{f3c16\_36T0}). We separate primary confirmatory contrasts, post-hoc discovery (\texttt{F1}-vs.-\texttt{F4}), and exploratory sub-tracks (\texttt{M\_model}, \texttt{W\_ratio}, \texttt{Q\_sens}, \texttt{H\_sib}), retaining all pre-registered blocks unfiltered. Table~\ref{tab:global_audit} summarizes the verified global ledger (\texttt{audit\_global\_traces.py}): \textbf{298,423,879} generated and \textbf{295,026,417} formally analyzed requests across \textbf{1,927} run units (\emph{Supplementary Table~S2} provides the full R5--R14 track codebook).
+
+\begin{table*}[!t]
+\centering
+\caption{Verified global request-trace and experimental ledger across Rounds~5--14 (\texttt{audit\_global\_traces.py}).}
+\label{tab:global_audit}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrr>{\raggedright\arraybackslash}p{4.9cm}@{}}
+\toprule
+Round & Scope / Tracks & Runs & Generated Reqs & Excluded (Warm/Pilot) & Formally Analyzed & Auditing \& Scope Notes \\
+\midrule
+R5--R6 & CPU gap sweeps (\texttt{c1,c4b,intel,b4}) & 634 & 0 & 0 & 0 & Continuous interval gap sweeps across 3 hosts \\
+R8 & Redis Lua (\texttt{F1--F4}) & 299 & 24,827,074 & 1,800,396 & 23,026,678 & Clipped $[5,35)$~s; \texttt{F6} buggy \texttt{GET} excluded separately \\
+R9 & Phase-drift schedules & 120 & 14,760,000 & 360,000 & 14,400,000 & 120 formal fixed/alt/sweep runs + 3 preflights \\
+R10 & Controls, \texttt{S}/\texttt{E}/\texttt{H}, \texttt{GET}, \texttt{nginx} & 400 & 45,264,086 & 1,237,066 & 44,027,020 & 400 formal + 6 pilot + 4 preflight runs excluded \\
+R11 & \texttt{C0} 5~s online APC (\texttt{LEC-069}) & 60 & 62,135,742 & 0 & 62,135,742 & 240 formal 60~s stages across 2,880 windows \\
+R12 & Cross-ISA, \texttt{B1/B4}, \texttt{A1--A3}, \texttt{C\_fast} & 120 & 37,993,266 & 0 & 37,993,266 & 120 \texttt{micro1} + 27.26M (\texttt{069}) + 10.73M (\texttt{058}) \\
+R13 & Burst matrix, model, \texttt{Q/W/H/B/C\_live} & 184 & 38,222,338 & 0 & 38,222,338 & 184 \texttt{micro1/K\_burst} + 27.88M (\texttt{069}) + 10.35M (\texttt{058}) \\
+\textbf{R14} & \textbf{\texttt{C\_ablation} + dual-host \texttt{C\_live\_10}} & \textbf{110} & \textbf{75,221,373} & \textbf{0} & \textbf{75,221,373} & \textbf{410 stages (45~s): 45.81M (\texttt{069}) + 29.41M (\texttt{058})} \\
+\midrule
+\textbf{Total} & \textbf{Rounds 5--14} & \textbf{1,927} & \textbf{298,423,879} & \textbf{3,397,462} & \textbf{295,026,417} & \textbf{All summaries, checksums \& scripts archived} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Conventions and Experimental Pipeline}
+The historical audit through Round~14 excludes the subsequent Round~15 experiment (Section~\ref{sec:r15}). This additional experiment contributes 120 runs, 480 stages, 72,000 windows and 86,292,000 requests. Round~16 adds 256 runs, 784 stages, 89,600 windows and 142,314,799 requests (Section~\ref{sec:r16}). The combined count is 523,633,216 requests. Statistical replication is at block level.
+
+Throughout the paper, \texttt{H}\textit{k} (\texttt{H5}--\texttt{H100}) pairs a 50\%/100~ms parent with a 51\% child of period $P_c=k$~ms (matching Round~8 \texttt{T6}=5~ms and \texttt{T0}=50~ms); \texttt{S} denotes single-level (50\% direct); \texttt{E} denotes equal 50\%/50\% hierarchy; and suffix \texttt{\_Bc}/\texttt{\_Bpc} provisions maximum $\texttt{cpu.max.burst} = Q$ on child or both tiers. Note that Table~\ref{tab:app_contrasts_main} reports both the Round~8/10 $5~\mathrm{ms}/50~\mathrm{ms}$ convention (where $>1$ indicates 5~ms degradation) and the unified \texttt{P100/P5} (\texttt{arm/H5}) speedup convention ($<1$ improves over \texttt{H5}) used across Rounds~10--14.

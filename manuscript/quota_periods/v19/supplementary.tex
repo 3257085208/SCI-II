@@ -1,0 +1,479 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=navy,urlcolor=navy]{hyperref}
+
+\definecolor{navy}{HTML}{1B3A57}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+
+\title{\textbf{Online Supplementary Material}\\[4pt]
+\large When Shorter CPU Quota Periods Raise Tail Latency: Workload Effects and Live Period Selection}
+\author{Kaixiang Nie (\texttt{me@niekaixiang.com}) \\ \small Fujian Chuanzheng Communications College, Fuzhou, Fujian, China}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This Supplementary Material provides the granular host admission ledgers, experimental protocol codebook (Rounds~5--14), full cross-platform microbenchmark tables, extended application workload distributions across primary and secondary KVM hosts, adversarial warm-up permutation bounds, cell-by-cell analytical error audits (\texttt{M\_model}), and complete unfiltered per-block experimental tables for Round~14 (\texttt{C\_ablation} and dual-host 10-block \texttt{C\_live\_10}). Historical code and derived tables are available at \url{https://github.com/3257085208/cgroup-period-tail-latency/tree/v1.5.0} (release tag \texttt{v1.5.0}).
+
+\tableofcontents
+\clearpage
+
+\section{Host Admission and Protocols}
+
+\begin{table*}[!ht]
+\centering
+\caption{Complete 11-node preflight admission ledger across Rounds~12, 13, and~14 (\texttt{LEC-065} pre-excluded; bare-metal unavailable).}
+\label{tab:supp_preflight}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrll@{}}
+\toprule
+Node & Arch / Kernel & Role / Action (R12 $\to$ R13 $\to$ R14) & $\mathrm{load}_1$ & Idle / Steal & Verification Basis & Scope \\
+\midrule
+\texttt{LEC-069} & x86\_64 / 6.12.107 & Accepted (\texttt{full}, R12/13/14) & 0.00--0.09 & 96--100\% / 0.0\% & EPYC 7K62 KVM; R12 $35/35$, R13 $32/32$, R14 $26/26$ SHA-256 OK \\
+\texttt{LEC-058} & x86\_64 / 6.12.105 & Accepted (\texttt{core}, R12/13/14) & 0.05--0.34 & 96--100\% / 0.0\% & Xeon Plat.\ (F6 M85) KVM; R12 $18/18$, R13 $11/11$, R14 $15/15$ SHA-256 OK \\
+\texttt{LEC-018} & aarch64 / 6.1.0-47 & Accepted (\texttt{micro}, R12/13) & 0.00--0.26 & 98--100\% / 0--1.96\% & Neoverse-N1 CFS KVM; R12 $9/9$, R13 $7/7$ SHA-256 OK (R14 N/A) \\
+\texttt{LEC-039} & x86\_64 / 6.1.0-50 & R12 \texttt{SKIP} $\to$ R13 Accepted & 0.00--0.24 & 98--100\% / 0.0\% & Fixed \texttt{ps} self-probe; R13 \texttt{micro13+micro1} $7/7$ OK (R14 N/A) \\
+\texttt{LEC-005} & x86\_64 / 6.18.37 & Skipped (R12--14 \texttt{not run}) & 1.18--1.45 & --- & Active $99.3\%$ \texttt{bash} process ($>3$ days) + missing toolchain; untouched \\
+\texttt{LEC-021,070,073,038,045} & aarch64 / x86\_64 & Excluded (unreachable) & --- & --- & Public-key SSH auth failed across all keys; zero data gathered \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[!ht]
+\centering
+\caption{Complete cross-round experimental track codebook (Rounds~5--14).}
+\label{tab:supp_codebook}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Track ID & Round & Narrative Scope & Host(s) & Scale / Blocks & Primary Purpose \\
+\midrule
+\texttt{c1}, \texttt{c4b}, \texttt{intel}, \texttt{b4} & R5--R6 & CPU continuity sweeps & \texttt{LEC-005}, \texttt{LEC-069}, Xeon & $n=20$--$30$ & $>35$~ms runnable gap elimination ($P_c \in [5,100]$~ms) \\
+\texttt{F1}, \texttt{F1r}, \texttt{F2} & R8 & Periodic open bursts (Lua) & \texttt{LEC-069}, 2nd Guest & $n=40 / 20 / 20$ & 3000~rps bursts (600 reqs/40~ms per 200~ms), $[5,35)$~s \\
+\texttt{F4} & R8 & Smooth Poisson stream & \texttt{LEC-069} & $n=20$ & Same-host arrival interaction vs.\ \texttt{F1} ($I=1.439$) \\
+\texttt{F3} (\texttt{c1}--\texttt{c32}) & R8 & Closed-loop concurrency & \texttt{LEC-069} & $n=9$--$39$ & Saturated backpressure inversion ($c \in \{1,4,16,32\}$) \\
+\texttt{F6} (excluded) & R8 & Faulty multi-line RESP \texttt{GET} & \texttt{LEC-069} & Excluded & Line parser desynchronized $1.91\mathrm{M}/2.10\mathrm{M}$ replies \\
+\texttt{R9} & R9 & Phase-drift schedules & \texttt{LEC-069} & $120$ runs ($14.4\mathrm{M}$) & Fixed vs.\ 199/201~ms alternating vs.\ sweep frames \\
+\texttt{R10} & R10 & Controls, \texttt{S}/\texttt{E}/\texttt{H} \& short I/O & \texttt{LEC-069} & $400$ runs ($n=20$) & \texttt{free}, \texttt{parent}, \texttt{H5}--\texttt{H100}, \texttt{S5/E5}, \texttt{GET}, \texttt{nginx} \\
+\texttt{C0} (\texttt{APC} 5~s) & R11 & Multi-second online switching & \texttt{LEC-069} & $10$ blocks ($2{,}880$ win) & Online 5~s hysteresis vs.\ \texttt{H5}, \texttt{H100}, oracle \\
+\texttt{micro1} & R12/13 & Cross-ISA continuous compute & \texttt{LEC-018/039/058/069} & $n=5$ per host & C11 \texttt{micro\_work.c} across 6.1~CFS \& 6.12~EEVDF \\
+\texttt{A1}, \texttt{A2}, \texttt{A3} & R12 & Jitter, 1~ms telemetry, burst tiers & \texttt{LEC-069}, \texttt{LEC-058} & $n=8 / 4 / 6$ & $\pm 50$~ms jitter, $r_{\mathrm{rm}}=0.8905$, \texttt{cpu.max.burst} tiers \\
+\texttt{B1}, \texttt{B4} & R12 & Native Redis \texttt{SORT} \& C11 HTTP & \texttt{LEC-069}, \texttt{LEC-058} & $n=8$ per track & Calibrated non-Lua burst + closed replication \\
+\texttt{C\_fast} (\texttt{APC\_400ms}) & R12 & Sub-second online + replay & \texttt{LEC-069} & $6$ blocks ($1{,}800$ win) & $W=400$~ms controller + offline rate counterfactual replay \\
+\texttt{Order-A/B/C}, \texttt{K\_burst} & R13 & Burst write matrix \& schedstats & \texttt{LEC-018/039/058/069} & Matrix + $n=4$ & \texttt{EINVAL} shrink rules, runtime tokens, nonvol ctxt \\
+\texttt{M\_model}, \texttt{W\_ratio} & R13 & Model MAE \& burst/quota sweep & \texttt{LEC-069}, \texttt{LEC-058} & $136$/host; $n=4$ & Impulses vs.\ waves; $W_{\mathrm{burst}}/Q_c$ sensitivity \\
+\texttt{Q\_sens}, \texttt{B\_mix} & R13 & Quota ratios \& mixed/RAM loads & \texttt{LEC-069}, \texttt{LEC-058} & $n=4$ / $n=6$ & 4 $(\rho_p, \rho_c, P_p)$ configs; \texttt{http\_mem} (4~MiB) \& \texttt{redis\_mix} \\
+\texttt{H\_sib} & R13 & Multi-child parent contention & \texttt{LEC-069}, \texttt{LEC-058} & $n=4$ per host & Two 35\% siblings under 60\% parent (\texttt{none}/\texttt{H5}/\texttt{H100}) \\
+\texttt{C\_live\_rate} & R13 & Live slot-occupancy switching & \texttt{LEC-069} & $4$ blocks ($896$ win/arm) & Live \texttt{APC\_rate\_1w} / \texttt{APC\_rate\_2w} vs.\ \texttt{APC\_400ms} \\
+\textbf{\texttt{C\_ablation}} & \textbf{R14} & \textbf{Equal-rate classifier ablation} & \textbf{\texttt{LEC-069}} & \textbf{$6$ blocks ($672$ win)} & \textbf{\texttt{rate\_only} vs.\ \texttt{slot\_only} vs.\ \texttt{combined} at 3k RPS} \\
+\textbf{\texttt{C\_live\_10}} & \textbf{R14} & \textbf{10-block dual-host live control} & \textbf{\texttt{LEC-069}, \texttt{LEC-058}} & \textbf{$10$ blocks/host ($2{,}240$ win)} & \textbf{Independent EPYC \& Xeon live validation ($D=45$~s)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\section{Extended Continuous-Compute Microbenchmarks and Kernel Matrix Details}
+
+\begin{table*}[!ht]
+\centering
+\caption{Complete cross-platform continuous CPU microbenchmark summary (Rounds~5--6, $\min\{50\%, 51\%\} = 50\%$ unless noted).}
+\label{tab:supp_microbench}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Batch / Host & Configuration & Child \texttt{cpu.max} ($\mu$s) & Blocks & $G_{35}$ ($\mathrm{s}^{-1}$) & Mean max gap (ms) & Mean work ($\times 10^6~\mathrm{s}^{-1}$) \\
+\midrule
+\texttt{c1} (\texttt{LEC-005}) & \texttt{T0} (50~ms, 51\%) & 25500 / 50000 & 30 & 4.423 & 40.32 & 183.86 \\
+ & \texttt{T3} (25~ms, 51\%) & 12750 / 25000 & 30 & 0.000 & 22.53 & 176.99 \\
+ & \texttt{T6} (5~ms, 51\%)  & 2550 / 5000   & 30 & 0.000 & 10.30 & 187.51 \\
+\midrule
+\texttt{c4b} (\texttt{LEC-069}) & \texttt{T0} (50~ms, 51\%) & 25500 / 50000 & 20 & 4.250 & 39.87 & 224.98 \\
+ & \texttt{T1} (50~ms, 50\%) & 25000 / 50000 & 20 & 0.450 & 26.59 & 225.65 \\
+ & \texttt{T3} (25~ms, 51\%) & 12750 / 25000 & 20 & 0.000 & 21.87 & 225.37 \\
+ & \texttt{T6} (5~ms, 51\%)  & 2550 / 5000   & 20 & 0.000 & 10.42 & 223.96 \\
+\midrule
+\texttt{intel} (Xeon KVM) & \texttt{T0} (50~ms, 51\%) & 25500 / 50000 & 20 & 4.255 & 43.34 & 201.75 \\
+ & \texttt{T1} (50~ms, 50\%) & 25000 / 50000 & 20 & 0.515 & 47.06 & 201.97 \\
+ & \texttt{T3} (25~ms, 51\%) & 12750 / 25000 & 20 & 0.015 & 27.62 & 201.03 \\
+ & \texttt{T6} (5~ms, 51\%)  & 2550 / 5000   & 20 & 0.020 & 26.81 & 201.43 \\
+\midrule
+\texttt{b4} (\texttt{LEC-069} sweep) & \texttt{T7} (Parent only) & \texttt{max} / 100000 & 20 & 10.003 & 52.32 & 190.42 \\
+ & \texttt{T2} (100~ms, 51\%) & 51000 / 100000 & 20 & 9.965 & 52.12 & 191.25 \\
+ & \texttt{T0} (50~ms, 51\%) & 25500 / 50000 & 20 & 2.290 & 36.13 & 179.42 \\
+ & \texttt{T3} (25~ms, 51\%) & 12750 / 25000 & 20 & 0.000 & 23.27 & 176.50 \\
+ & \texttt{T4} (20~ms, 51\%) & 10200 / 20000 & 20 & 0.000 & 23.10 & 178.41 \\
+ & \texttt{T5} (10~ms, 51\%) & 5100 / 10000 & 20 & 0.000 & 14.90 & 189.40 \\
+ & \texttt{T6} (5~ms, 51\%)  & 2550 / 5000 & 20 & 0.000 & 10.20 & 186.87 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!ht]
+\centering
+\caption{Full 8-arm \texttt{micro1} cross-ISA/kernel replication (Round~12 \texttt{LEC-018}/\texttt{069}/\texttt{058}; $n=5$ blocks per host).}
+\label{tab:supp_micro1}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|rrr|rrr|rrr@{}}
+\toprule
+ & \multicolumn{3}{c|}{\texttt{LEC-018} (\texttt{aarch64} 6.1 CFS)} & \multicolumn{3}{c|}{\texttt{LEC-069} (EPYC 6.12 EEVDF)} & \multicolumn{3}{c}{\texttt{LEC-058} (Xeon 6.12 EEVDF)} \\
+Arm & $\geq 10$~ms & Max (ms) & Ratio vs \texttt{H5} & $\geq 10$~ms & Max (ms) & Ratio vs \texttt{H5} & $\geq 10$~ms & Max (ms) & Mops/s \\
+\midrule
+\texttt{free}    & 0.0   & 6.54  & 0.535 [0.466, 0.614] & 0.0   & 1.94  & 0.152 [0.098, 0.233] & 1.0   & 22.64 & 404.52 \\
+\texttt{S5\_B}   & 0.0   & 7.33  & 0.623 [0.589, 0.659] & 0.0   & 7.41  & 0.626 [0.530, 0.737] & 10.0  & 66.43 & 197.77 \\
+\texttt{H5}      & 6.0   & 12.02 & 1.000 (368.0 Mops/s) & 20.0  & 11.55 & 1.000 (229.0 Mops/s) & 19.0  & 47.73 & 194.31 \\
+\texttt{H5\_Bc}  & 70.0  & 16.16 & 1.341 [1.335, 1.347] & 98.0  & 19.61 & 1.569 [1.278, 1.914] & 87.0  & 46.63 & 196.33 \\
+\texttt{H5\_Bpc} & 50.0  & 16.05 & 1.363 [1.333, 1.414] & 50.0  & 17.05 & 1.407 [1.227, 1.645] & 22.0  & 38.13 & 194.24 \\
+\texttt{H10\_Bpc}& 64.0  & 28.02 & 2.283 [2.193, 2.363] & 64.0  & 28.52 & 2.373 [1.923, 2.868] & 65.0  & 77.90 & 194.08 \\
+\texttt{H25\_Bpc}& 221.0 & 44.16 & 3.679 [3.665, 3.699] & 196.0 & 50.62 & 4.227 [3.598, 4.971] & 237.0 & 65.92 & 191.10 \\
+\texttt{H50}     & 200.0 & 33.13 & 2.789 [2.717, 2.864] & 158.0 & 49.35 & 3.529 [2.463, 4.833] & 200.0 & 33.21 & 187.35 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[!ht]
+\centering
+\caption{Complete Round~13 \texttt{K\_burst} scheduler telemetry across 4 kernels (\texttt{H5}/\texttt{H25}/\texttt{H50}/\texttt{H100}, $n=4$ blocks; voluntary switches $=0$, \texttt{se.wait\_sum} unavailable).}
+\label{tab:supp_kburst}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Node & Kernel (Sched.) & Max Gap (ms) & Throttled (s) & Nonvoluntary Context Switches & Steal (\%) \\
+\midrule
+\texttt{LEC-069} & 6.12.107 (EEVDF) & 13.66 / 28.74 / 50.62 / 55.59 & 4.113 / 2.588 / 2.213 / 0.402 & 1228 / 389 / 196 / 182 & 0.00\% \\
+\texttt{LEC-058} & 6.12.105 (EEVDF) & 43.65 / 42.38 / 47.89 / 64.42 & 4.156 / 2.581 / 1.863 / 0.169 & 1296 / 342 / 258 / 134 & 0.00\% \\
+\texttt{LEC-018} & 6.1.0-47 (CFS ARM64) & 12.02 / 20.40 / 32.41 / 52.54 & 4.126 / 3.073 / 2.103 / 0.280 & 1569 / 909 / 819 / 799 & 0.11--0.14\% \\
+\texttt{LEC-039} & 6.1.0-50 (CFS x86) & 14.00 / 30.55 / 35.41 / 58.92 & 4.074 / 2.923 / 2.021 / 0.000 & 1585 / 863 / 857 / 627 & 0.19--0.55\% \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\section{Extended Application Controls, Non-Lua Generalization, and Quota Sensitivity}
+
+\begin{table*}[!ht]
+\centering
+\caption{Round~10 medians (IQRs), dispatch $p99$, and achieved RPS on \texttt{LEC-069} ($n=20$ blocks per arm) plus Round~8 \texttt{F3} concurrency sensitivity.}
+\label{tab:supp_r10_controls}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Workload & Arm & $p99$ Median (ms) & $p99$ IQR / Mean Ratio [CI] & Dispatch $p99$ (ms) & RPS \\
+\midrule
+\multirow{7}{*}{Open Burst (Lua 10k)}
+ & \texttt{free}   & 26.614 & [24.111, 29.722] & 1.085 & 3000.0 \\
+ & \texttt{parent} & 24.498 & [22.667, 26.281] & 1.083 & 3000.0 \\
+ & \texttt{H100}   & 24.685 & [22.872, 27.400] & 1.084 & 3000.0 \\
+ & \texttt{H50}    & 46.261 & [41.921, 49.480] & 1.083 & 3000.0 \\
+ & \texttt{H25}    & 58.943 & [51.093, 63.852] & 1.080 & 3000.0 \\
+ & \texttt{H10}    & 70.102 & [65.537, 73.467] & 1.083 & 3000.0 \\
+ & \texttt{H5}     & 74.701 & [73.934, 77.093] & 1.079 & 3000.0 \\
+\midrule
+\multirow{5}{*}{Closed Loop ($c=16$)}
+ & \texttt{H100} & 52.132 & [50.842, 52.918] & 0.000 & 5638.0 \\
+ & \texttt{H50}  & 36.756 & [31.061, 51.574] & 0.000 & 5657.9 \\
+ & \texttt{H25}  & 18.762 & [17.455, 24.232] & 0.000 & 5678.9 \\
+ & \texttt{H10}  & 16.498 & [13.297, 17.328] & 0.000 & 5657.6 \\
+ & \texttt{H5}   & 10.745 & [8.720, 11.561]  & 0.000 & 5673.9 \\
+\midrule
+Open Burst (\texttt{GET} / \texttt{nginx}) & \texttt{H5} / \texttt{H50} & 1.259 / 0.530 & [1.22, 1.27] / [0.45, 1.07] & 1.053 / 0.211 & 3000.0 \\
+R8 \texttt{F3} ($c=1, 4, 16, 32$) & \texttt{T6/T0} mean vs.\ med. & --- & $c=1$: $22.91$ vs $1.023$; $c=4$: $1.823$ vs $0.514$ & --- & Saturated \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[!ht]
+\centering
+\caption{Full Round~12 non-Lua generalization (\texttt{B1} Redis \texttt{SORT} and \texttt{B4} C11 HTTP SHA256, $n=8$ blocks per host).}
+\label{tab:supp_b1_b4}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll|rrl|rrl@{}}
+\toprule
+ & & \multicolumn{3}{c|}{\texttt{LEC-069} (AMD EPYC, $\max \mathrm{disp}_{p99} \leq 1.95$~ms)} & \multicolumn{3}{c}{\texttt{LEC-058} (Intel Xeon KVM, shared host)} \\
+Track / Workload & Arm vs \texttt{H5} & Burst $p99$ (ms) & Burst Ratio [95\% CI] & Closed Ratio [95\% CI] & Burst $p99$ (ms) & Burst Ratio [95\% CI] & Closed Ratio [95\% CI] \\
+\midrule
+\multirow{3}{*}{\texttt{B1} (\texttt{redis\_sort})}
+ & \texttt{H100}     & 50.75 vs 101.32 & \textbf{0.538} [0.497, 0.617] & 5.289 [4.844, 5.791] & 98.29 vs 142.67  & 0.676 [0.446, 1.010] & 4.523 [4.113, 5.086] \\
+ & \texttt{H25\_Bpc} & 71.15 vs 101.32 & \textbf{0.694} [0.673, 0.714] & 4.725 [4.310, 5.238] & 104.83 vs 142.67 & \textbf{0.738} [0.560, 0.919] & 4.003 [3.608, 4.461] \\
+ & \texttt{H50}      & 91.40 vs 101.32 & 0.879 [0.828, 0.920] & 3.648 [3.111, 4.373] & 171.41 vs 142.67 & 1.259 [0.782, 1.969] & 2.866 [2.551, 3.224] \\
+\midrule
+\multirow{3}{*}{\texttt{B4} (\texttt{http\_work.c})}
+ & \texttt{H100}     & 39.20 vs 80.78  & \textbf{0.504} [0.446, 0.606] & 4.660 [4.404, 4.944] & 85.44 vs 99.88   & 0.765 [0.565, 1.071] & 4.352 [3.933, 4.762] \\
+ & \texttt{H25\_Bpc} & 54.89 vs 80.78  & \textbf{0.645} [0.592, 0.696] & 3.965 [3.581, 4.405] & 67.16 vs 99.88   & \textbf{0.646} [0.565, 0.718] & 3.635 [3.164, 4.149] \\
+ & \texttt{H50}      & 67.17 vs 80.78  & 0.809 [0.760, 0.855] & 3.103 [2.643, 3.647] & 84.10 vs 99.88   & 0.854 [0.726, 1.002] & 3.226 [2.686, 3.822] \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[!ht]
+\centering
+\caption{Full Round~13 \texttt{Q\_sens} ($n=4$) and \texttt{B\_mix} ($n=6$) across both \texttt{LEC-069} and \texttt{LEC-058}.}
+\label{tab:supp_qsens_bmix}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll|rrrl|rl@{}}
+\toprule
+ & & \multicolumn{4}{c|}{\texttt{LEC-069} (AMD EPYC 7K62)} & \multicolumn{2}{c}{\texttt{LEC-058} (Xeon KVM)} \\
+Track / Subgroup & Arm & Burst $p50/p95/p99/p99.9$ (ms) & Burst Ratio vs \texttt{P5} & Closed Ratio vs \texttt{P5} & Thru.\ (B/C) & Burst Ratio vs \texttt{P5} & Closed Ratio vs \texttt{P5} \\
+\midrule
+\texttt{Q\_sens} \texttt{P50C50\_100} & \texttt{P100} & 30.1 / 47.7 / 54.0 / 77.3 & \textbf{0.528} [0.398, 0.792] & 5.345 [4.470, 5.963] & 3000 / 5601 & \textbf{0.624} [0.517, 0.779] & 5.346 [4.544, 6.265] \\
+\texttt{Q\_sens} \texttt{P80C40\_100} & \texttt{P100} & 31.2 / 52.5 / 84.6 / 122.8 & \textbf{0.595} [0.447, 0.792] & 6.259 [5.474, 6.860] & 3000 / 4434 & \textbf{0.542} [0.264, 0.830] & 5.283 [4.912, 5.682] \\
+\texttt{Q\_sens} \texttt{P50C51\_50} & \texttt{P100} & 55.8 / 89.1 / 96.9 / 104.8 & \textbf{0.913} [0.864, 0.962] & 2.967 [2.793, 3.199] & 3000 / 5586 & 1.110 [0.996, 1.258] & 2.725 [2.624, 2.866] \\
+\texttt{Q\_sens} \texttt{P60C51\_100} & \texttt{P100} & 32.0 / 54.6 / 70.7 / 76.7 & \textbf{0.716} [0.581, 0.883] & 6.114 [5.892, 6.269] & 3000 / 5637 & \textbf{0.619} [0.501, 0.763] & 6.105 [5.876, 6.344] \\
+\midrule
+\texttt{B\_mix} \texttt{http\_mem} & \texttt{H5} vs \texttt{H100} & 42.8/84.0/96.6 vs 16.4/72.6/80.0 & \textbf{0.764} [0.615, 0.881] & 4.957 [4.540, 5.412] & 3000 / 4906 & \textbf{0.591} [0.475, 0.753] & 4.207 [3.931, 4.599] \\
+\texttt{B\_mix} \texttt{redis\_mix} & \texttt{H5} vs \texttt{H100} & 13.4/27.4/39.5 vs 12.9/26.8/31.2 & \textbf{0.798} [0.637, 0.955] & 1.011 [0.995, 1.022] & 3000 / 7830 & 1.636 [0.960, 2.887] & 1.043 [0.636, 1.660] \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\section{Burst Mechanics, Model Cell Errors, and Sibling Contention Tables}
+
+\begin{table*}[!ht]
+\centering
+\caption{Within-burst reply accumulation, kernel throttle counts, and adversarial warm-up bounds (\texttt{F1}, \texttt{LEC-069}, $n=40$ blocks).}
+\label{tab:supp_burst_mech}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Metric & \texttt{T0} (50~ms) & \texttt{T6} (5~ms) & Paired Difference / Bound & Consistency \\
+\midrule
+Sent by 40~ms (reqs/burst)        & 591.66 & 591.60 & $-0.06$ [$-0.59, 0.48$] & Matched pacing \\
+Replies by 40~ms (reqs/burst)     & 270.06 & 117.01 & $-153.05$ [$-168.98, -137.00$] & 40/40 fewer \\
+Last reply in burst (ms)          & 74.50  & 97.39  & $+22.89$ [$18.62, 27.11$] & 37/40 slower \\
+Replies at 70~ms (reqs/burst)     & 505.75 & 203.65 & $-302.10$ & Peak deficit \\
+Child \texttt{nr\_throttled} / wait (s)  & 237.03 / 3.212 & 2917.43 / 7.712 & $+1131\%$ / $+140\%$ & Sub-period slicing \\
+Adversarial $>35$ / $>50$~ms bounds & --- & --- & $+37.64..68.58$ / $+43.67..68.29$~pp & $39/40$ and $40/40$ worse \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!ht]
+\centering
+\caption{Full Round~13 \texttt{M\_model} cell-by-cell predictions vs.\ kernel measurements ($n=136$ runs/host: 120 impulses + 16 waves) and \texttt{H\_sib} contention.}
+\label{tab:supp_mmodel_hsib}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|rrrr|rrrr@{}}
+\toprule
+ & \multicolumn{4}{c|}{\texttt{LEC-069} (Blended MAE $= 5.125$~ms)} & \multicolumn{4}{c}{\texttt{LEC-058} (Blended MAE $= 4.125$~ms)} \\
+Cell ($n$) & $T_{\mathrm{pred}}$ (ms) & $T_{\mathrm{meas}}$ (ms) & Signed Err.\ & Cell MAE (ms) & $T_{\mathrm{pred}}$ & $T_{\mathrm{meas}}$ & Signed Err.\ & Cell MAE (ms) \\
+\midrule
+Impulse \texttt{P5} pre 0 / 50 (12 each) & 37.15 / 39.60 & 40.29 / 40.24 & $+3.29$ / $+0.37$ & 2.98 / 0.43 & 37.15 / 39.60 & 40.16 / 40.01 & $+3.22$ / $+0.55$ & 3.26 / 0.56 \\
+Impulse \texttt{P10} pre 0 / 50 (12 each) & 34.70 / 39.60 & 40.90 / 40.95 & $+6.16$ / $+2.12$ & 6.27 / 1.88 & 34.70 / 39.60 & 41.38 / 41.43 & $+6.76$ / $+1.76$ & 6.74 / 1.84 \\
+Impulse \texttt{P25} pre 0 / 50 (12 each) & 32.25 / 44.50 & 33.95 / 47.38 & $+1.89$ / $+2.50$ & 1.95 / 2.49 & 32.25 / 44.50 & 34.67 / 47.32 & $+2.26$ / $+2.30$ & 1.62 / 2.26 \\
+Impulse \texttt{P50} pre 0 / 50 (12 each) & 20.00 / 44.50 & 20.00 / 46.44 & $0.00$ / $+1.50$ & 0.67 / 2.41 & 20.00 / 44.50 & 20.01 / 42.80 & $+0.01$ / $0.00$ & 1.94 / 3.45 \\
+Impulse \texttt{P100} pre 0 / 50 (12 each) & 20.00 / 20.00 & 20.00 / 20.00 & $0.00$ / $0.00$ & 5.08 / 1.05 & 20.00 / 20.00 & 20.02 / 20.00 & $+0.01$ / $0.00$ & 3.46 / 0.95 \\
+\midrule
+40~ms wave \texttt{P5} / \texttt{P25} (4 each) & 91.92 / 84.57 & 111.24 / 103.91 & $+19.32$ / $+19.34$ & 18.91 / 18.66 & 101.79 / 101.79 & 120.06 / 111.09 & $+18.28$ / $+9.30$ & 18.53 / 9.58 \\
+40~ms wave \texttt{P50} / \texttt{P100} (4 each) & 72.32 / 47.82 & 109.33 / 66.12 & $+37.01$ / $+18.30$ & 31.69 / 29.39 & 101.79 / 101.79 & 112.07 / 76.35 & $+10.28$ / $-25.44$ & 9.15 / 24.73 \\
+\midrule
+\texttt{H\_sib} (\texttt{cont\_H100} vs.\ \texttt{none}, $n=4$) & \multicolumn{4}{c|}{\texttt{LEC-069}: \texttt{A5} $\mathbf{6.300\times}$ ($1007.9$~ms), \texttt{A25} $3.079\times$, \texttt{A100} $1.682\times$} & \multicolumn{4}{c}{\texttt{LEC-058}: \texttt{A5} $\mathbf{3.996\times}$ ($1188.5$~ms), \texttt{A25} $1.907\times$, \texttt{A100} $1.227\times$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\section{Round 14 Live Feature Ablation and Unfiltered Per-Block Tables}
+
+\begin{table*}[!ht]
+\centering
+\caption{Original Round~14 \texttt{C\_ablation} telemetry by logged label (\texttt{LEC-069}, $n=6$ blocks, $672$ windows/arm/mode) and per-block \texttt{poisson\_3k} / \texttt{joint3} contrasts.}
+\label{tab:supp_r14_ablation}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrr|rl@{}}
+\toprule
+Arm & Mode & Sw / RB & \% target H100 & Slot Frac / CV & \texttt{p50} / \texttt{p99} / Steady \texttt{p99} (ms) & Disp \texttt{p99} & Whole / Steady vs \texttt{H5} & \multicolumn{2}{c}{Per-Block Ratio (\texttt{b=0..5}) \& Behavior} \\
+\midrule
+\texttt{H5} (base) & B / P3k / Cl & 0/0/0 & 0 / 0 / 0 & 0.30 / 1.00 / 1.00 & 104.8 / 3.04 / 10.82 (\texttt{p99}) & $\leq 0.95$ & 1.000 & \multicolumn{2}{l}{Baseline blocks \texttt{0..5} \texttt{H5} burst: 103.63--107.70~ms} \\
+\texttt{H100} & B / P3k / Cl & 0/0/0 & 100 / 100 / 100 & 0.30 / 1.00 / 0.75 & 65.8 / 2.24 / 52.63 & $\leq 5.99$ & J3: 1.321 / 1.320 & \multicolumn{2}{l}{Closed $5.024\times$; P3k $0.699\times$} \\
+\midrule
+\multirow{3}{*}{\texttt{APC\_rate\_only}}
+ & \texttt{burst} & 6 / 0 & 99.40\% & 0.30 / 1.992 & 41.64 / 88.36 / 86.24 & 6.900 & 0.808 / 0.751 & P3k st.\ (0--2): 0.697, 0.798, 0.950 & \multirow{3}{*}{6/6 $<1$ P3k (holds H100); 4 sw/RB closed} \\
+ & \texttt{poisson\_3k} & 2 / 0 & \textbf{100.0\%} & 1.00 / 0.127 & 0.62 / 2.53 / 2.49 & 0.943 & 0.770 / \textbf{0.764} & P3k st.\ (3--5): 0.910, 0.807, 0.512 & \\
+ & \texttt{closed} & 4 / 4 & 0.45\% & 1.00 / 0.132 & 1.54 / 9.12 / 9.11 & 0.000 & 0.918 / 0.915 & J3 st.\ mean: 0.807 [0.738, 0.873] & \\
+\midrule
+\multirow{3}{*}{\texttt{APC\_slot\_only}}
+ & \texttt{burst} & 6 / 0 & 99.70\% & 0.30 / 1.992 & 35.17 / 74.46 / 63.47 & 3.954 & 0.708 / 0.664 & P3k st.\ (0--2): 0.652, 1.034, 1.286 & \multirow{3}{*}{Exits to H5 in 1 win; 0 sw/RB closed} \\
+ & \texttt{poisson\_3k} & 4 / 4 & \textbf{0.60\%} & 1.00 / 0.127 & 0.62 / 3.23 / 3.15 & 0.945 & 0.989 / 0.964 & P3k st.\ (3--5): 1.033, 1.229, 0.728 & \\
+ & \texttt{closed} & 0 / 0 & 0.00\% & 1.00 / 0.164 & 1.54 / 9.84 / 9.86 & 0.000 & 0.933 / 0.934 & J3 st.\ mean: 0.842 [0.785, 0.914] & \\
+\midrule
+\multirow{3}{*}{\texttt{APC\_combined}}
+ & \texttt{burst} & 6 / 0 & 99.40\% & 0.30 / 1.992 & 43.04 / 72.75 / 71.04 & 1.551 & 0.679 / \textbf{0.657} & P3k/J3 (0--1): 0.845/0.901, 1.070/0.868 & \multirow{3}{*}{5/6 J3 st.\ $<1$; 0 sw/RB closed} \\
+ & \texttt{poisson\_3k} & 4 / 4 & \textbf{0.60\%} & 1.00 / 0.127 & 0.62 / 3.93 / 3.12 & 0.947 & 1.107 / 1.022 & P3k/J3 (2--3): 0.957/0.734, 1.109/0.839 & \\
+ & \texttt{closed} & 0 / 0 & 0.00\% & 1.00 / 0.160 & 1.56 / 10.60 / 10.60 & 0.000 & 1.039 / 1.039 & P3k/J3 (4--5): 1.332/0.995, 0.889/1.013 & \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[!ht]
+\centering
+\caption{Unfiltered per-block \texttt{C\_live\_10} breakdown (\texttt{block\_effects\_C\_live\_10.csv}, blocks \texttt{0..9} on both \texttt{LEC-069} and \texttt{LEC-058}, $D=45$~s; ratios expressed as whole-stage / steady vs.\ paired block \texttt{H5}).}
+\label{tab:supp_r14_blocks}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|rrrrrr|rrrrrr@{}}
+\toprule
+ & \multicolumn{6}{c|}{\texttt{LEC-069} (AMD EPYC 7K62, $\mathrm{steal}=0.0\%$)} & \multicolumn{6}{c}{\texttt{LEC-058} (Intel Xeon Plat., $\mathrm{steal}=0.0\%$)} \\
+Blk & \texttt{H5} B / C & \texttt{1w} Burst & \texttt{1w} Cl. & \texttt{1w} Both & \texttt{2w} Both & \texttt{H100} Both & \texttt{H5} B / C & \texttt{1w} Burst & \texttt{1w} Cl. & \texttt{1w} Both & \texttt{2w} Both & \texttt{H100} Both \\
+\midrule
+00 & 99.5 / 10.4 & 0.604 / 0.530 & 1.093 & 0.812 / 0.761 & 0.890 / 0.771 & 1.807 & 104.6 / 8.8 & 0.575 / 0.538 & 1.048 & 0.776 / 0.748 & 0.960 / 0.828 & 2.441 \\
+01 & 106.3 / 9.3 & 0.749 / 0.718 & 1.028 & 0.877 / 0.857 & 0.924 / 0.851 & 2.560 & 107.1 / 9.1 & 0.990 / 0.990 & 0.883 & 0.935 / 0.935 & 0.880 / 0.845 & 1.986 \\
+02 & 102.9 / 12.1 & 0.629 / 0.514 & 0.975 & 0.783 / 0.708 & 0.843 / 0.841 & 2.055 & 106.9 / 10.6 & 0.948 / 0.959 & 0.900 & 0.924 / 0.929 & 0.870 / 0.743 & 2.217 \\
+03 & 106.5 / 8.9 & 0.986 / 1.009 & 1.088 & 1.036 / 1.047 & 0.993 / 0.986 & 2.352 & 106.4 / 11.6 & 0.806 / 0.786 & 1.010 & 0.902 / 0.890 & 0.867 / 0.807 & 1.557 \\
+04 & 107.8 / 8.8 & 0.772 / 0.760 & 1.285 & 0.996 / 0.988 & 1.079 / 1.076 & 1.915 & 105.0 / 9.7 & 0.708 / 0.625 & 1.197 & 0.920 / 0.865 & 0.941 / 0.854 & 2.277 \\
+05 & 104.8 / 8.6 & 0.841 / 0.833 & 1.280 & 1.038 / 1.031 & 0.944 / 0.786 & 1.753 & 106.2 / 10.7 & 0.841 / 0.760 & 0.797 & 0.819 / 0.765 & 1.049 / 1.004 & 2.151 \\
+06 & 171.9 / 8.0 & 0.369 / 0.353 & 1.456 & 0.733 / 0.708 & 0.847 / 0.843 & 1.835 & 106.7 / 8.6 & 0.964 / 0.965 & 1.473 & 1.192 / 1.191 & 0.984 / 0.966 & 2.453 \\
+07 & 109.6 / 10.5 & 0.778 / 0.675 & 0.875 & 0.825 / 0.768 & 0.766 / 0.635 & 1.693 & 106.5 / 9.5 & 0.678 / 0.550 & 1.115 & 0.870 / 0.783 & 1.015 / 1.013 & 1.756 \\
+08 & 102.9 / 9.7 & 0.999 / 0.998 & 1.317 & 1.147 / 1.146 & 1.119 / 1.117 & 1.848 & 104.0 / 8.5 & 1.001 / 1.001 & 1.306 & 1.143 / 1.120 & 1.139 / 1.089 & 1.870 \\
+09 & 109.6 / 11.9 & 0.935 / 0.932 & 0.705 & 0.812 / 0.807 & 0.922 / 0.920 & 2.010 & 106.2 / 12.6 & 0.736 / 0.720 & 0.768 & 0.752 / 0.742 & 0.836 / 0.721 & 1.495 \\
+\midrule
+Win & --- & \textbf{10/10} / \textbf{9/10} & 3/10 & 7/10 / 7/10 & 8/10 / 8/10 & 0/10 & --- & \textbf{9/10} / \textbf{9/10} & 4/10 & 8/10 / 8/10 & 7/10 / 7/10 & 0/10 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{table*}[!ht]
+\centering
+\caption{Client dispatch delay (\texttt{disp\_p99} $=s_i-a_i$) vs.\ kernel/server response (\texttt{resp\_p99} $=c_i-s_i$) across all 160 \texttt{C\_live\_10} stages/host (\texttt{stages.csv}; closed stages exhibit $0.000$~ms dispatch across every arm).}
+\label{tab:supp_r14_dispatch}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|rrrr|rrrr|l@{}}
+\toprule
+ & \multicolumn{4}{c|}{\texttt{LEC-069} Burst ($n=20$ stages/arm; 9/160 total $>3$~ms)} & \multicolumn{4}{c|}{\texttt{LEC-058} Burst ($n=20$ stages/arm; 0/160 $>3$~ms)} & \\
+Arm & \texttt{lat\_p99} Med & \texttt{resp\_p99} Med & \texttt{disp\_p99} Med & \texttt{disp\_p99} Max & \texttt{lat\_p99} Med & \texttt{resp\_p99} Med & \texttt{disp\_p99} Med & \texttt{disp\_p99} Max & \texttt{LEC-069} Stages $>3$~ms \texttt{disp\_p99} \\
+\midrule
+\texttt{H5}          & 105.428 & 105.256 & 0.504 & 3.389 & 106.125 & 106.117 & 0.609 & 1.024 & \texttt{blk=6 s=2} ($3.389$~ms) \\
+\texttt{H100}        &  84.969 &  79.094 & 1.040 & 9.529 &  85.989 &  85.372 & 0.783 & 1.406 & \texttt{blk=1 s=1,3} ($9.529, 7.057$~ms) \\
+\texttt{APC\_rate\_1w} & 83.961 & 83.940 & 0.784 & 6.371 &  86.483 &  85.406 & 0.691 & 1.120 & \texttt{blk=3 s=1,3} ($5.244, 6.371$~ms) \\
+\texttt{APC\_rate\_2w} & 96.620 & 96.595 & 1.229 & 6.064 &  87.425 &  85.321 & 0.677 & 1.101 & \texttt{blk=2 s=0,2}; \texttt{blk=4 s=1,3} ($4.616$--$6.064$~ms) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+
+\paragraph{Window alignment correction.}
+In Round 13 the same check found 40 mixed windows and 40 pure windows with incorrect labels out of 8,960. Table S11 preserves the original groups for reproducibility. Each 45 s stage has 112.5 nominal windows. Grouping by 112 windows shifts the labels by 0.2 s per stage. In the three-stage ablation, 30 windows span boundaries and another 30 pure windows have the wrong label across all arms. In each four-stage live experiment the corresponding counts are 80 and 80. Observation ends 0.6 s and 0.8 s early, respectively. Stage percentiles use the actual 45 s schedule. Labels do not enter the decision rule. In 670 pure Poisson windows per arm the combined controller chose H100 zero times, compared with 670 for rate alone. The preceding configuration was H100 in four and 668 windows, respectively. The four rate-only exits on entering closed service followed Poisson traffic.
+\clearpage
+\section{Round 15 paired comparisons and replay}
+Each guest ran 12 randomized blocks of five arms. Both schedules used 40 ms pulses and the same CPU fractions as the original combined controller. Offsets in block order were 0, 40, 80, 120, 160, 200, 240, 280, 320, 17, 137 and 257 ms, reduced modulo each spacing. Each arm began with 5 s of warm-up and four consecutive 60 s stages. The original and sparse rules started at H5. Stage transitions preserved controller state. Each stage contained 150 complete windows. The 350 ms schedule used 171 frames per stage, including at offsets for which another frame might have fit.
+
+\begin{table}[h]
+\centering
+\caption{Whole-stage p99 ratios for sparse priority. Columns A and B compare with the original rule at 350 and 200 ms. C compares with fixed 100 ms at 350 ms. D is the equal-weight geometric mean of A and B. A value above one indicates higher latency for sparse priority.}
+\small
+\begin{tabular}{r rrrr rrrr}
+\toprule
+& \multicolumn{4}{c}{EPYC} & \multicolumn{4}{c}{Xeon}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Block & A & B & C & D & A & B & C & D\\
+\midrule
+\csname @@input\endcsname r15_table.tex 
+\midrule
+Geometric mean & 0.831 & 1.165 & 0.962 & 0.984 & 0.861 & 0.996 & 0.939 & 0.926\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We used a separate bootstrap seed (1515) to reconstruct percentile intervals from archived stages. Small differences from the original run report reflect resampling. EPYC block 9 had the largest adverse 200 ms contrast (1.909). Five of twelve EPYC blocks improved at this spacing. The two-sided sign-flip value was 0.043 before adjustment and 0.859 after the original family adjustment. We retained all blocks.
+
+For the replay check we reconstructed planned dispatch times from offsets, frame counts and within-pulse midpoints. We evaluated the original combined controller across each entire sequence. The 350 ms H100 target fractions were 53.06\% predicted, 53.17\% observed on EPYC and 53.06\% observed on Xeon. This tests schedule sensitivity. It does not identify the causal effect of a single write.
+
+The one-sided 95\% lower bounds on the ratio of completions in timed windows at 350 ms were 0.99993 and 1.00000. These counts may include boundary spillover. Only the ten arm runs in the first block across both guests retained full request records. The remaining 110 runs support aggregate checks.
+\clearpage
+\section{Dynamic validation and cost measurements}
+The sparse rule was fixed before Round~16. Both guests used a pinned Redis Lua service with 16 connections. Each 56 s burst stage scheduled 168,000 requests. Offsets wrapped modulo the stage length. Each block shared one schedule across arms. We took geometric means across repeated stages within a mode, then across the three modes and finally across paired blocks. The two closed stages therefore received a combined weight of one third. Estimates include late completions according to their assigned stages. The measured endpoint is a geometric mean of ratios, not a pooled quantile.
+
+\begin{table}[h]
+\centering\small
+\caption{Sparse priority relative to each comparator. Intervals use 50,000 paired block draws per guest. The control experiment used eight independent block pairs per guest, the transition experiment fourteen.}
+\begin{tabular}{llcc}
+\toprule
+Endpoint & Reference & EPYC & Xeon\\
+\midrule
+Three modes & H100 & 0.670 [0.611, 0.741] & 0.591 [0.524, 0.663] \\
+Three modes & H5 & 0.972 [0.837, 1.135] & 1.021 [0.910, 1.155] \\
+Three modes & Original & 1.053 [0.947, 1.175] & 0.909 [0.744, 1.095] \\
+Closed p99 & H100 & 0.317 [0.232, 0.443] & 0.261 [0.206, 0.346] \\
+Closed p99 & H5 & 1.629 [1.142, 2.390] & 1.499 [1.154, 2.010] \\
+Closed p99 & Original & 1.624 [1.186, 2.255] & 1.273 [0.989, 1.704] \\
+350 ms p99 & H100 & 1.003 [0.954, 1.050] & 1.080 [0.888, 1.329] \\
+350 ms p99 & H5 & 0.800 [0.661, 0.919] & 1.009 [0.906, 1.191] \\
+350 ms p99 & Original & 0.792 [0.750, 0.840] & 0.783 [0.647, 0.965] \\
+200 ms p99 & H100 & 0.946 [0.825, 1.081] & 0.733 [0.547, 0.931] \\
+200 ms p99 & H5 & 0.705 [0.603, 0.821] & 0.704 [0.622, 0.800] \\
+200 ms p99 & Original & 0.907 [0.775, 1.062] & 0.753 [0.535, 0.966] \\
+Isolated 200 ms & H100 & 0.920 [0.740, 1.153] & 0.779 [0.468, 1.164] \\
+Isolated 200 ms & Original & 0.942 [0.842, 1.082] & 0.776 [0.487, 1.041] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A separate reconstruction used seed 1617. Its percentile endpoints can differ slightly from the original analysis. After freezing the analysis script, two corrections skipped empty groups and unpacked scalar block keys. The protocol and workload harness remained unchanged. Secondary comparisons are exploratory.
+
+\paragraph{Residence and timing.}
+Window-end targets counted 1,108 and 618 H100 decisions among 3,920 closed windows on EPYC and Xeon. Configurations entering those windows gave 1,122 and 635. We integrated the period state across stage boundaries using successful readback timestamps as proxies for effective changes. Sparse spent a mean 16.03 and 9.07 seconds at H100 per closed stage, compared with 0.24 and 0.36 seconds under the original rule. The 11 full-stage cases had p99 between 50.94 and 53.69 ms. Stage counts describe repeated observations within blocks.
+
+\paragraph{Incremental overhead.}
+Eight blocks per guest paired six arms over three 28 s stages. Fixed H5 arms retained request timing with monitoring off, slot counting alone or either controller in shadow mode. Live arms also changed quotas. Counting added 88.6 and 132.1 ms of main-thread CPU per 84 s run on EPYC and Xeon. Direct decision timings for the original shadow rule averaged 8.69 and 12.18 microseconds per window. These measurements exclude server CPU and do not bound deployment overhead.
+\section{Outstanding requests on recorded transition paths}
+We reconstructed 142,314,799 request records from the preceding study, with no additional trials. Across 784 stages the largest absolute discrepancy in p99 was one microsecond. Send and completion counts matched in all 89,600 windows. Replaying the original and Sparse rules on their respective transition paths reproduced all logged targets. We specified the screen after seeing stage summaries and before reconstructing occupancy. Neither guest was held out.
+
+For window $W$, we used $B=|W\cap\bigcup_i[s_i,d_i)|/|W|$, where $s_i$ and $d_i$ are client send and observed reply times. Overlapping requests count once. Each policy began at H5 and advanced its own state using unchanged observations. The boundary comparator forced Sparse to request H5 if a request remained outstanding immediately before the window ended.
+
+\begin{center}
+\begin{tabular}{lrrr}
+Guest & B200 (H100) & B350 (H100) & Closed16 (H5)\\
+EPYC & 99.95\% & 99.90\% & 100\%\\
+Xeon & 99.63\% & 99.49\% & 100\%\\
+Windows per guest & 7,840 & 7,840 & 15,680
+\end{tabular}
+\end{center}
+These are guarded target fractions pooled over four recorded arms in 14 blocks per guest. The reference periods describe expected directions, without establishing the optimal action in individual windows. The 11 failures occurred in nine guest--block combinations. The boundary comparator also requested H5 in all 11 first windows but frequently chose H5 during bursts. A closed client with think time can leave long idle gaps, and overlapping open requests can keep the client continuously busy. Thus $B$ alone cannot identify an arrival process.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.98\linewidth]{figures/Page010.pdf}
+\caption{Client activity and reference agreement pooled across transition paths. The dashed line marks 0.95. Guard and the occupancy-only comparator coincide. Windows within a run are dependent.}
+\end{figure}
+\end{document}
