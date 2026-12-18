@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540pt" height="244pt" viewBox="0 0 540 244">
+<rect x="0" y="0" width="540" height="244" fill="#ffffff"/>
+<text x="14.00" y="15.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="9.20" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">Figure R16-6. Closed-loop window throughput ratio and 2% non-inferiority test (Closed16 stages, transition experiment).</text>
+<text x="14.00" y="26.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.10" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="italic">Per block: closed-window completions / closed window time; 14 paired blocks per host. Point = geometric mean ratio, bars = 95% two-sided CI, triangles = one-sided 95% lower bound.</text>
+<text x="110.00" y="56.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.90" fill="#1a1a1a" text-anchor="end" font-weight="bold" font-style="normal">Sparse / H100</text>
+<line x1="324.87" y1="48.00" x2="324.87" y2="78.00" stroke="#777777" stroke-width="0.60"/>
+<line x1="285.20" y1="48.00" x2="285.20" y2="78.00" stroke="#2c7a2c" stroke-width="0.60" stroke-dasharray="2 2"/>
+<line x1="118.00" y1="48.00" x2="118.00" y2="78.00" stroke="#dddddd" stroke-width="0.30"/>
+<line x1="224.16" y1="48.00" x2="224.16" y2="78.00" stroke="#dddddd" stroke-width="0.30"/>
+<line x1="420.66" y1="48.00" x2="420.66" y2="78.00" stroke="#dddddd" stroke-width="0.30"/>
+<line x1="512.00" y1="48.00" x2="512.00" y2="78.00" stroke="#dddddd" stroke-width="0.30"/>
+<line x1="312.01" y1="55.50" x2="349.87" y2="55.50" stroke="#0072B2" stroke-width="0.75"/>
+<line x1="312.01" y1="53.70" x2="312.01" y2="57.30" stroke="#0072B2" stroke-width="0.75"/>
+<line x1="349.87" y1="53.70" x2="349.87" y2="57.30" stroke="#0072B2" stroke-width="0.75"/>
+<circle cx="330.10" cy="55.50" r="1.90" fill="#0072B2" stroke="#0072B2" stroke-width="0.40"/>
+<polygon points="314.80,53.30 312.80,57.10 316.80,57.10" fill="#0072B2" stroke="#0072B2" stroke-width="0.40"/>
+<line x1="294.35" y1="64.50" x2="317.98" y2="64.50" stroke="#D55E00" stroke-width="0.75"/>
+<line x1="294.35" y1="62.70" x2="294.35" y2="66.30" stroke="#D55E00" stroke-width="0.75"/>
+<line x1="317.98" y1="62.70" x2="317.98" y2="66.30" stroke="#D55E00" stroke-width="0.75"/>
+<circle cx="306.00" cy="64.50" r="1.90" fill="#D55E00" stroke="#D55E00" stroke-width="0.40"/>
+<polygon points="296.25,62.30 294.25,66.10 298.25,66.10" fill="#D55E00" stroke="#D55E00" stroke-width="0.40"/>
+<text x="110.00" y="84.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.90" fill="#333333" text-anchor="start" font-weight="normal" font-style="normal">LEC-069: 1.0027 [0.9935, 1.0128], lower 0.9949 (PASS)   |   LEC-058: 0.9904 [0.9846, 0.9965], lower 0.9855 (PASS)</text>
+<text x="110.00" y="104.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.90" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">Sparse / H5</text>
+<line x1="324.87" y1="96.00" x2="324.87" y2="126.00" stroke="#777777" stroke-width="0.60"/>
+<line x1="285.20" y1="96.00" x2="285.20" y2="126.00" stroke="#2c7a2c" stroke-width="0.60" stroke-dasharray="2 2"/>
+<line x1="118.00" y1="96.00" x2="118.00" y2="126.00" stroke="#dddddd" stroke-width="0.30"/>
+<line x1="224.16" y1="96.00" x2="224.16" y2="126.00" stroke="#dddddd" stroke-width="0.30"/>
+<line x1="420.66" y1="96.00" x2="420.66" y2="126.00" stroke="#dddddd" stroke-width="0.30"/>
+<line x1="512.00" y1="96.00" x2="512.00" y2="126.00" stroke="#dddddd" stroke-width="0.30"/>
+<line x1="320.09" y1="103.50" x2="349.98" y2="103.50" stroke="#0072B2" stroke-width="0.75"/>
+<line x1="320.09" y1="101.70" x2="320.09" y2="105.30" stroke="#0072B2" stroke-width="0.75"/>
+<line x1="349.98" y1="101.70" x2="349.98" y2="105.30" stroke="#0072B2" stroke-width="0.75"/>
+<circle cx="334.24" cy="103.50" r="1.90" fill="#0072B2" stroke="#0072B2" stroke-width="0.40"/>
+<polygon points="322.18,101.30 320.18,105.10 324.18,105.10" fill="#0072B2" stroke="#0072B2" stroke-width="0.40"/>
+<line x1="313.73" y1="112.50" x2="380.43" y2="112.50" stroke="#D55E00" stroke-width="0.75"/>
+<line x1="313.73" y1="110.70" x2="313.73" y2="114.30" stroke="#D55E00" stroke-width="0.75"/>
+<line x1="380.43" y1="110.70" x2="380.43" y2="114.30" stroke="#D55E00" stroke-width="0.75"/>
+<circle cx="339.95" cy="112.50" r="1.90" fill="#D55E00" stroke="#D55E00" stroke-width="0.40"/>
+<polygon points="316.52,110.30 314.52,114.10 318.52,114.10" fill="#D55E00" stroke="#D55E00" stroke-width="0.40"/>
+<text x="110.00" y="132.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.90" fill="#333333" text-anchor="start" font-weight="normal" font-style="normal">LEC-069: 1.0048 [0.9976, 1.0129], lower 0.9986 (PASS)   |   LEC-058: 1.0077 [0.9943, 1.0287], lower 0.9958 (PASS)</text>
+<text x="110.00" y="152.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.90" fill="#1a1a1a" text-anchor="end" font-weight="normal" font-style="normal">Sparse / Original</text>
+<line x1="324.87" y1="144.00" x2="324.87" y2="174.00" stroke="#777777" stroke-width="0.60"/>
+<line x1="285.20" y1="144.00" x2="285.20" y2="174.00" stroke="#2c7a2c" stroke-width="0.60" stroke-dasharray="2 2"/>
+<line x1="118.00" y1="144.00" x2="118.00" y2="174.00" stroke="#dddddd" stroke-width="0.30"/>
+<line x1="224.16" y1="144.00" x2="224.16" y2="174.00" stroke="#dddddd" stroke-width="0.30"/>
+<line x1="420.66" y1="144.00" x2="420.66" y2="174.00" stroke="#dddddd" stroke-width="0.30"/>
+<line x1="512.00" y1="144.00" x2="512.00" y2="174.00" stroke="#dddddd" stroke-width="0.30"/>
+<line x1="322.99" y1="151.50" x2="359.49" y2="151.50" stroke="#0072B2" stroke-width="0.75"/>
+<line x1="322.99" y1="149.70" x2="322.99" y2="153.30" stroke="#0072B2" stroke-width="0.75"/>
+<line x1="359.49" y1="149.70" x2="359.49" y2="153.30" stroke="#0072B2" stroke-width="0.75"/>
+<circle cx="342.11" cy="151.50" r="1.90" fill="#0072B2" stroke="#0072B2" stroke-width="0.40"/>
+<polygon points="326.23,149.30 324.23,153.10 328.23,153.10" fill="#0072B2" stroke="#0072B2" stroke-width="0.40"/>
+<line x1="317.39" y1="160.50" x2="353.67" y2="160.50" stroke="#D55E00" stroke-width="0.75"/>
+<line x1="317.39" y1="158.70" x2="317.39" y2="162.30" stroke="#D55E00" stroke-width="0.75"/>
+<line x1="353.67" y1="158.70" x2="353.67" y2="162.30" stroke="#D55E00" stroke-width="0.75"/>
+<circle cx="334.76" cy="160.50" r="1.90" fill="#D55E00" stroke="#D55E00" stroke-width="0.40"/>
+<polygon points="319.99,158.30 317.99,162.10 321.99,162.10" fill="#D55E00" stroke="#D55E00" stroke-width="0.40"/>
+<text x="110.00" y="180.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.90" fill="#333333" text-anchor="start" font-weight="normal" font-style="normal">LEC-069: 1.0088 [0.9990, 1.0178], lower 1.0007 (PASS)   |   LEC-058: 1.0051 [0.9962, 1.0148], lower 0.9975 (PASS)</text>
+<line x1="118.00" y1="194.00" x2="512.00" y2="194.00" stroke="#333333" stroke-width="0.50"/>
+<line x1="324.87" y1="194.00" x2="324.87" y2="196.50" stroke="#555555" stroke-width="0.40"/>
+<text x="324.87" y="203.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.00" fill="#444444" text-anchor="middle" font-weight="normal" font-style="normal">1</text>
+<line x1="285.20" y1="194.00" x2="285.20" y2="196.50" stroke="#555555" stroke-width="0.40"/>
+<text x="285.20" y="203.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.00" fill="#444444" text-anchor="middle" font-weight="normal" font-style="normal">0.98</text>
+<line x1="118.00" y1="194.00" x2="118.00" y2="196.50" stroke="#555555" stroke-width="0.40"/>
+<text x="118.00" y="203.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.00" fill="#444444" text-anchor="middle" font-weight="normal" font-style="normal">0.9</text>
+<line x1="224.16" y1="194.00" x2="224.16" y2="196.50" stroke="#555555" stroke-width="0.40"/>
+<text x="224.16" y="203.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.00" fill="#444444" text-anchor="middle" font-weight="normal" font-style="normal">0.95</text>
+<line x1="420.66" y1="194.00" x2="420.66" y2="196.50" stroke="#555555" stroke-width="0.40"/>
+<text x="420.66" y="203.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.00" fill="#444444" text-anchor="middle" font-weight="normal" font-style="normal">1.05</text>
+<line x1="512.00" y1="194.00" x2="512.00" y2="196.50" stroke="#555555" stroke-width="0.40"/>
+<text x="512.00" y="203.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.00" fill="#444444" text-anchor="middle" font-weight="normal" font-style="normal">1.1</text>
+<text x="315.00" y="213.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.20" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="italic">Sparse / baseline closed-loop window throughput ratio (log scale); dashed line = 0.98 non-inferiority margin</text>
+<text x="14.00" y="230.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.00" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="italic">Non-inferiority per protocol: one-sided 95% lower bound &gt;= 0.98. Fixed-arm closed-loop latency is shown in Figure R16-3; raw rows: data/&lt;host&gt;/throughput_transition.csv.</text>
+</svg>

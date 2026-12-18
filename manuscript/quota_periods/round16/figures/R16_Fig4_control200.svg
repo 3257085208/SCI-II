@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540pt" height="300pt" viewBox="0 0 540 300">
+<rect x="0" y="0" width="540" height="300" fill="#ffffff"/>
+<text x="14.00" y="15.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="9.20" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">Figure R16-4. Control-200: cold-start B200 vs the B200 stage of the transition experiment, and decision agreement.</text>
+<text x="14.00" y="26.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.20" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="italic">Left: whole-stage p99 geometric mean (cold n=8; main_even n=7, B350-first; main_odd n=7, Closed16-first), 95% bootstrap CI. Right: windows where Original and Sparse targets agree or differ.</text>
+<line x1="46.00" y1="200.00" x2="302.00" y2="200.00" stroke="#e3e3e3" stroke-width="0.25"/>
+<text x="43.00" y="202.20" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.00" fill="#444444" text-anchor="end" font-weight="normal" font-style="normal">0</text>
+<line x1="46.00" y1="129.00" x2="302.00" y2="129.00" stroke="#e3e3e3" stroke-width="0.25"/>
+<text x="43.00" y="131.20" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.00" fill="#444444" text-anchor="end" font-weight="normal" font-style="normal">119</text>
+<line x1="46.00" y1="58.00" x2="302.00" y2="58.00" stroke="#e3e3e3" stroke-width="0.25"/>
+<text x="43.00" y="60.20" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.00" fill="#444444" text-anchor="end" font-weight="normal" font-style="normal">237</text>
+<line x1="46.00" y1="58.00" x2="46.00" y2="200.00" stroke="#333333" stroke-width="0.50"/>
+<line x1="46.00" y1="200.00" x2="302.00" y2="200.00" stroke="#333333" stroke-width="0.50"/>
+<text x="15.00" y="129.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.80" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="italic" transform="rotate(-90.00 15.00 129.00)">Whole-stage p99 (ms)</text>
+<line x1="56.83" y1="155.39" x2="56.83" y2="142.32" stroke="#E69F00" stroke-width="0.70"/>
+<circle cx="56.83" cy="148.62" r="2.00" fill="#E69F00" stroke="#E69F00" stroke-width="0.40"/>
+<line x1="67.33" y1="157.18" x2="67.33" y2="142.58" stroke="#D55E00" stroke-width="0.70"/>
+<circle cx="67.33" cy="149.83" r="2.00" fill="#D55E00" stroke="#D55E00" stroke-width="0.40"/>
+<line x1="77.83" y1="160.09" x2="77.83" y2="145.15" stroke="#0072B2" stroke-width="0.70"/>
+<circle cx="77.83" cy="152.73" r="2.00" fill="#0072B2" stroke="#0072B2" stroke-width="0.40"/>
+<text x="67.33" y="210.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.10" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">cold</text>
+<line x1="99.50" y1="161.51" x2="99.50" y2="144.62" stroke="#E69F00" stroke-width="0.70"/>
+<circle cx="99.50" cy="153.55" r="2.00" fill="#E69F00" stroke="#E69F00" stroke-width="0.40"/>
+<line x1="110.00" y1="156.87" x2="110.00" y2="143.53" stroke="#D55E00" stroke-width="0.70"/>
+<circle cx="110.00" cy="149.96" r="2.00" fill="#D55E00" stroke="#D55E00" stroke-width="0.40"/>
+<line x1="120.50" y1="163.17" x2="120.50" y2="145.13" stroke="#0072B2" stroke-width="0.70"/>
+<circle cx="120.50" cy="155.13" r="2.00" fill="#0072B2" stroke="#0072B2" stroke-width="0.40"/>
+<text x="110.00" y="210.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.10" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">even</text>
+<line x1="142.17" y1="156.89" x2="142.17" y2="144.15" stroke="#E69F00" stroke-width="0.70"/>
+<circle cx="142.17" cy="150.65" r="2.00" fill="#E69F00" stroke="#E69F00" stroke-width="0.40"/>
+<line x1="152.67" y1="158.37" x2="152.67" y2="141.61" stroke="#D55E00" stroke-width="0.70"/>
+<circle cx="152.67" cy="150.17" r="2.00" fill="#D55E00" stroke="#D55E00" stroke-width="0.40"/>
+<line x1="163.17" y1="162.59" x2="163.17" y2="144.94" stroke="#0072B2" stroke-width="0.70"/>
+<circle cx="163.17" cy="154.28" r="2.00" fill="#0072B2" stroke="#0072B2" stroke-width="0.40"/>
+<text x="152.67" y="210.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.10" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">odd</text>
+<line x1="184.83" y1="154.38" x2="184.83" y2="108.62" stroke="#E69F00" stroke-width="0.70"/>
+<circle cx="184.83" cy="138.53" r="2.00" fill="#E69F00" stroke="#E69F00" stroke-width="0.40"/>
+<line x1="195.33" y1="155.23" x2="195.33" y2="101.02" stroke="#D55E00" stroke-width="0.70"/>
+<circle cx="195.33" cy="138.27" r="2.00" fill="#D55E00" stroke="#D55E00" stroke-width="0.40"/>
+<line x1="205.83" y1="159.00" x2="205.83" y2="144.42" stroke="#0072B2" stroke-width="0.70"/>
+<circle cx="205.83" cy="152.12" r="2.00" fill="#0072B2" stroke="#0072B2" stroke-width="0.40"/>
+<text x="195.33" y="210.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.10" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">cold</text>
+<line x1="227.50" y1="141.29" x2="227.50" y2="93.38" stroke="#E69F00" stroke-width="0.70"/>
+<circle cx="227.50" cy="127.02" r="2.00" fill="#E69F00" stroke="#E69F00" stroke-width="0.40"/>
+<line x1="238.00" y1="158.38" x2="238.00" y2="144.05" stroke="#D55E00" stroke-width="0.70"/>
+<circle cx="238.00" cy="151.64" r="2.00" fill="#D55E00" stroke="#D55E00" stroke-width="0.40"/>
+<line x1="248.50" y1="163.58" x2="248.50" y2="148.47" stroke="#0072B2" stroke-width="0.70"/>
+<circle cx="248.50" cy="157.17" r="2.00" fill="#0072B2" stroke="#0072B2" stroke-width="0.40"/>
+<text x="238.00" y="210.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.10" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">even</text>
+<line x1="270.17" y1="156.55" x2="270.17" y2="138.41" stroke="#E69F00" stroke-width="0.70"/>
+<circle cx="270.17" cy="147.84" r="2.00" fill="#E69F00" stroke="#E69F00" stroke-width="0.40"/>
+<line x1="280.67" y1="152.61" x2="280.67" y2="68.52" stroke="#D55E00" stroke-width="0.70"/>
+<circle cx="280.67" cy="125.33" r="2.00" fill="#D55E00" stroke="#D55E00" stroke-width="0.40"/>
+<line x1="291.17" y1="159.55" x2="291.17" y2="143.81" stroke="#0072B2" stroke-width="0.70"/>
+<circle cx="291.17" cy="152.21" r="2.00" fill="#0072B2" stroke="#0072B2" stroke-width="0.40"/>
+<text x="280.67" y="210.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.10" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">odd</text>
+<text x="110.00" y="221.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.80" fill="#1a1a1a" text-anchor="middle" font-weight="bold" font-style="normal">LEC-069</text>
+<text x="238.00" y="221.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.80" fill="#1a1a1a" text-anchor="middle" font-weight="bold" font-style="normal">LEC-058</text>
+<circle cx="52.00" cy="244.00" r="2.00" fill="#E69F00" stroke="#E69F00" stroke-width="0.40"/>
+<text x="56.50" y="246.20" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.20" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">H100</text>
+<circle cx="110.00" cy="244.00" r="2.00" fill="#D55E00" stroke="#D55E00" stroke-width="0.40"/>
+<text x="114.50" y="246.20" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.20" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">Original</text>
+<circle cx="168.00" cy="244.00" r="2.00" fill="#0072B2" stroke="#0072B2" stroke-width="0.40"/>
+<text x="172.50" y="246.20" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.20" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">Sparse</text>
+<text x="334.00" y="46.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.80" fill="#1a1a1a" text-anchor="start" font-weight="bold" font-style="normal">(b) Original vs Sparse window decisions</text>
+<rect x="342.00" y="64.00" width="22.00" height="136.00" fill="#cfe6f5" stroke="#666666" stroke-width="0.35"/>
+<rect x="342.00" y="64.00" width="22.00" height="0.00" fill="#D55E00" stroke="#666666" stroke-width="0.35"/>
+<rect x="342.00" y="64.00" width="22.00" height="0.00" fill="#cccccc" stroke="#666666" stroke-width="0.35"/>
+<text x="353.00" y="60.80" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.80" fill="#D55E00" text-anchor="middle" font-weight="bold" font-style="normal">diff 0</text>
+<text x="353.00" y="210.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.80" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">cold</text>
+<rect x="371.50" y="81.36" width="22.00" height="118.64" fill="#cfe6f5" stroke="#666666" stroke-width="0.35"/>
+<rect x="371.50" y="81.36" width="22.00" height="0.00" fill="#D55E00" stroke="#666666" stroke-width="0.35"/>
+<rect x="371.50" y="81.00" width="22.00" height="0.36" fill="#cccccc" stroke="#666666" stroke-width="0.35"/>
+<text x="382.50" y="77.80" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.80" fill="#D55E00" text-anchor="middle" font-weight="bold" font-style="normal">diff 0</text>
+<text x="382.50" y="210.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.80" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">even</text>
+<text x="382.50" y="221.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.30" fill="#1a1a1a" text-anchor="middle" font-weight="bold" font-style="normal">LEC-069</text>
+<rect x="401.00" y="81.00" width="22.00" height="119.00" fill="#cfe6f5" stroke="#666666" stroke-width="0.35"/>
+<rect x="401.00" y="81.00" width="22.00" height="0.00" fill="#D55E00" stroke="#666666" stroke-width="0.35"/>
+<rect x="401.00" y="81.00" width="22.00" height="0.00" fill="#cccccc" stroke="#666666" stroke-width="0.35"/>
+<text x="412.00" y="77.80" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.80" fill="#D55E00" text-anchor="middle" font-weight="bold" font-style="normal">diff 0</text>
+<text x="412.00" y="210.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.80" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">odd</text>
+<rect x="430.50" y="64.61" width="22.00" height="135.39" fill="#cfe6f5" stroke="#666666" stroke-width="0.35"/>
+<rect x="430.50" y="64.12" width="22.00" height="0.49" fill="#D55E00" stroke="#666666" stroke-width="0.35"/>
+<rect x="430.50" y="64.00" width="22.00" height="0.12" fill="#cccccc" stroke="#666666" stroke-width="0.35"/>
+<text x="441.50" y="60.80" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.80" fill="#D55E00" text-anchor="middle" font-weight="bold" font-style="normal">diff 4</text>
+<text x="441.50" y="210.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.80" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">cold</text>
+<rect x="460.00" y="81.12" width="22.00" height="118.88" fill="#cfe6f5" stroke="#666666" stroke-width="0.35"/>
+<rect x="460.00" y="81.12" width="22.00" height="0.00" fill="#D55E00" stroke="#666666" stroke-width="0.35"/>
+<rect x="460.00" y="81.00" width="22.00" height="0.12" fill="#cccccc" stroke="#666666" stroke-width="0.35"/>
+<text x="471.00" y="77.80" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.80" fill="#D55E00" text-anchor="middle" font-weight="bold" font-style="normal">diff 0</text>
+<text x="471.00" y="210.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.80" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">even</text>
+<text x="471.00" y="221.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.30" fill="#1a1a1a" text-anchor="middle" font-weight="bold" font-style="normal">LEC-058</text>
+<rect x="489.50" y="81.00" width="22.00" height="119.00" fill="#cfe6f5" stroke="#666666" stroke-width="0.35"/>
+<rect x="489.50" y="81.00" width="22.00" height="0.00" fill="#D55E00" stroke="#666666" stroke-width="0.35"/>
+<rect x="489.50" y="81.00" width="22.00" height="0.00" fill="#cccccc" stroke="#666666" stroke-width="0.35"/>
+<text x="500.50" y="77.80" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.80" fill="#D55E00" text-anchor="middle" font-weight="bold" font-style="normal">diff 0</text>
+<text x="500.50" y="210.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.80" fill="#1a1a1a" text-anchor="middle" font-weight="normal" font-style="normal">odd</text>
+<text x="336.00" y="232.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.80" fill="#444444" text-anchor="start" font-weight="normal" font-style="normal">windows per context: cold 8x140, main_even/main_odd 7x140</text>
+<rect x="338.00" y="241.00" width="6.00" height="6.00" fill="#cfe6f5" stroke="#666666" stroke-width="0.30"/>
+<text x="346.00" y="246.20" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.90" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">both same</text>
+<rect x="396.00" y="241.00" width="6.00" height="6.00" fill="#D55E00" stroke="#666666" stroke-width="0.30"/>
+<text x="404.00" y="246.20" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.90" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">diff target</text>
+<rect x="454.00" y="241.00" width="6.00" height="6.00" fill="#cccccc" stroke="#666666" stroke-width="0.30"/>
+<text x="462.00" y="246.20" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="5.90" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="normal">same target, diff prev</text>
+<text x="14.00" y="270.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.10" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="italic">Grouping windows by decision agreement is observational, not a causal decomposition. Cold and main contexts are separate runs with different prior histories and are compared descriptively.</text>
+<text x="14.00" y="282.00" font-family="Times New Roman, Times, FreeSerif, DejaVu Serif, serif" font-size="6.10" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-style="italic">Per-block agreement counts, q99 summaries and context tables: data/&lt;host&gt;/control200_decisions.csv, control200_decision_blocks.csv, control200_context.csv.</text>
+</svg>

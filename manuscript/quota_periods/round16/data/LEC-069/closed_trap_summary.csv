@@ -1,0 +1,15 @@
+host,track,arm,mode,windows,h100_target_windows,h100_residency_windows,h100_residency_share,median_active_frac_when_H100,mean_active_frac_when_H100,median_slot_cv_when_H100,median_sched_rps_when_H100
+LEC-069,transition,H100,B350,1960,0,1960,1.0,0.2,0.2017091836734694,2.6512,2625.0
+LEC-069,transition,H100,B200,1960,0,1960,1.0,0.3,0.2729591836734694,1.75,3000.0
+LEC-069,transition,H100,Closed16,3920,0,3920,1.0,0.75,0.727219387755102,0.8711,5560.0
+LEC-069,transition,H5,B350,1960,0,0,0.0,,,,
+LEC-069,transition,H5,B200,1960,0,0,0.0,,,,
+LEC-069,transition,H5,Closed16,3920,0,0,0.0,,,,
+LEC-069,transition,Original,B350,1960,858,858,0.4377551020408163,0.2,0.18904428904428902,2.6539,2625.0
+LEC-069,transition,Original,B200,1960,1960,1960,1.0,0.3,0.2746173469387755,1.75,3000.0
+LEC-069,transition,Original,Closed16,3920,0,0,0.0,,,,
+LEC-069,transition,Original,Closed16-H100-actual,3920,0,0,0.0,,,,
+LEC-069,transition,Sparse,B350,1960,1960,1960,1.0,0.2,0.2035204081632653,2.6512,2625.0
+LEC-069,transition,Sparse,B200,1960,1960,1960,1.0,0.3,0.2730867346938775,1.75,3000.0
+LEC-069,transition,Sparse,Closed16,3920,1108,1108,0.2826530612244898,0.6,0.6014891696750903,0.8529,5600.0
+LEC-069,transition,Sparse,Closed16-H100-actual,3920,1108,1108,0.2826530612244898,0.6,0.6014891696750903,0.8529,5600.0

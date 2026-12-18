@@ -1,0 +1,86 @@
+{
+ "generated_with": "r16stats.py seed=202616 boot=50000",
+ "node": "LEC-069",
+ "primary_transition": {
+  "ci95_hi": 0.7413198222469296,
+  "ci95_lo": 0.6108794342979746,
+  "contrast": "Sparse/H100",
+  "geo_mean_ratio": 0.6698194033920088,
+  "improved_blocks": 13,
+  "metric": "p99",
+  "mode": "COMPOSITE",
+  "n_blocks": 14,
+  "signflip_p_one_sided_improve": 0.0001220703125,
+  "signflip_p_two_sided": 0.000244140625,
+  "worst_block": 8,
+  "worst_ratio": 1.0128109058358987
+ },
+ "raw_bytes_sum": 267066361,
+ "total_raw_records": 72918874,
+ "total_requests": 72918874,
+ "total_windows": 44800,
+ "tracks": {
+  "control200": {
+   "arm_runs": 24,
+   "arms": [
+    "H100",
+    "Original",
+    "Sparse"
+   ],
+   "failed_rows": 0,
+   "measured_wall_s_sum": 1345.5226,
+   "modes": [
+    "B200"
+   ],
+   "raw_records": 4032000,
+   "requests": 4032000,
+   "stages": 24,
+   "steal_pct_max": 0.0,
+   "windows": 3360
+  },
+  "overhead": {
+   "arm_runs": 48,
+   "arms": [
+    "count",
+    "live_original",
+    "live_sparse",
+    "off",
+    "shadow_original",
+    "shadow_sparse"
+   ],
+   "failed_rows": 0,
+   "measured_wall_s_sum": 4034.7835,
+   "modes": [
+    "B200",
+    "B350",
+    "Closed16"
+   ],
+   "raw_records": 15439519,
+   "requests": 15439519,
+   "stages": 144,
+   "steal_pct_max": 0.0,
+   "windows": 10080
+  },
+  "transition": {
+   "arm_runs": 56,
+   "arms": [
+    "H100",
+    "H5",
+    "Original",
+    "Sparse"
+   ],
+   "failed_rows": 0,
+   "measured_wall_s_sum": 12547.7889,
+   "modes": [
+    "B200",
+    "B350",
+    "Closed16"
+   ],
+   "raw_records": 53447355,
+   "requests": 53447355,
+   "stages": 224,
+   "steal_pct_max": 0.0,
+   "windows": 31360
+  }
+ }
+}

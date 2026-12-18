@@ -265,6 +265,8 @@ def main():
         for ctx in ("cold", "main_even", "main_odd"):
             g = both[both.context == ctx]
             bl = sorted(g.block.unique())
+            if not bl:
+                continue
             for met in ("lat_p99", "steady_p99", "lat_p999", "first1s_p99"):
                 for cand, base in [("Sparse", "H100"), ("Sparse", "Original"), ("Original", "H100")]:
                     ca = np.array([g[(g.arm == cand) & (g.block == b)][met].iloc[0] for b in bl], dtype=float)
@@ -303,7 +305,7 @@ def main():
         # aggregate by context and subset
         for tag, wdf in [("control200", Cwin), ("transition_B200", Dwin[Dwin["mode"] == "B200"])]:
             rows = list(wdf.groupby("block"))
-            for (block,), gb in rows:
+            for block, gb in rows:
                 ctx = "cold" if tag == "control200" else ("main_even" if block % 2 == 0 else "main_odd")
                 o = gb[gb.arm == "Original"].set_index("win_global").sort_index()
                 s = gb[gb.arm == "Sparse"].set_index("win_global").sort_index()
