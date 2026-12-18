@@ -1,0 +1,56 @@
+{
+  "collected_utc": "2026-12-18T09:21:11Z",
+  "baseline_master": "73f81571cbf2e0e3129591abb6c28e48890194fd",
+  "round17_verification": {
+    "checks_sha256": "27/27 OK",
+    "run_sh_exit": 0,
+    "parts_verified": 266,
+    "streams_verified": 266,
+    "controller_replay_mismatches_original": 0,
+    "controller_replay_mismatches_sparse": 0
+  },
+  "nodes": {
+    "LEC-069": {
+      "kernel": "6.12.107+deb13-amd64",
+      "arch": "x86_64",
+      "cpus": 2,
+      "cpu_model": "AMD EPYC 7K62 48-Core Processor",
+      "loadavg_start": "0.01 0.08 0.05",
+      "mem_total_mb": 1973,
+      "mem_available_mb": 1515,
+      "root_disk_free_mb": 38445,
+      "redis_version": "8.0.2",
+      "python_version": "3.13.5",
+      "gpp_version": "Debian 14.2.0-19",
+      "cgroup_controllers": "cpuset,cpu,io,memory,hugetlb,pids,rdma,misc",
+      "cgroup_subtree_control": "cpu,memory,pids",
+      "existing_r18_cgroup": false,
+      "existing_root_r18": false,
+      "pre_existing_host_redis_processes": 1
+    },
+    "LEC-058": {
+      "kernel": "6.12.105+deb13-amd64",
+      "arch": "x86_64",
+      "cpus": 2,
+      "cpu_model": "Intel(R) Xeon(R) Platinum",
+      "loadavg_start": "0.06 0.02 0.00",
+      "mem_total_mb": 1746,
+      "mem_available_mb": 1435,
+      "root_disk_free_mb": 34076,
+      "redis_version": "8.0.2",
+      "python_version": "3.13.5",
+      "gpp_version": "Debian 14.2.0-19",
+      "cgroup_controllers": "cpuset,cpu,io,memory,hugetlb,pids,rdma,misc",
+      "cgroup_subtree_control": "cpu,memory,pids",
+      "existing_r18_cgroup": false,
+      "existing_root_r18": false,
+      "pre_existing_host_redis_processes": 1
+    }
+  },
+  "driver": {
+    "python": "3.15.2 (host orchestrator only)",
+    "local_venv": "temporary /tmp/r18_venv for offline analysis/round17 checks",
+    "node_python": "Python 3.13.5 on guests"
+  },
+  "access_policy": "authorized idle LEC-069 and LEC-058 only; no production, no global setting/key/payment/network-service changes; aliases only in outputs; fresh /sys/fs/cgroup/r18_delegated and /root/r18 only; host redis untouched"
+}

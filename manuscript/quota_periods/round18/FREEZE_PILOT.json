@@ -1,0 +1,98 @@
+{
+  "phase": "pilot",
+  "created_utc": "2026-12-18T09:23:25Z",
+  "baseline_master": "73f81571cbf2e0e3129591abb6c28e48890194fd",
+  "seed": 17018,
+  "bootstrap_resamples": 20000,
+  "arms": [
+    "H5",
+    "H100",
+    "Original",
+    "Sparse",
+    "busy_only"
+  ],
+  "guard_shadow": "Policy(\"guard\", threshold=.95) synchronously in every arm",
+  "pilot_design": "2 blocks per host (forward,reverse) x 5 arms = 10 arm-runs/host, 20 total; excluded from formal",
+  "files": [
+    {
+      "path": "PROTOCOL_PILOT.md",
+      "bytes": 22742,
+      "sha256": "6d3b637f9c2e48f96dd2fe20565dc7df12358d1d71b76d2d736ea0bc17224cd0"
+    },
+    {
+      "path": "ENVIRONMENT_PILOT.md",
+      "bytes": 2358,
+      "sha256": "28e33ff30358251da231d2ca736aa6cbd857ccf052bb6ee67e18c5135ef7fd12"
+    },
+    {
+      "path": "env/environment_pilot.json",
+      "bytes": 2072,
+      "sha256": "b19297c5e4ad839cdb22c0bbc9604d099526fd1ad02c629c8de59de259e1468c"
+    },
+    {
+      "path": "freeze/random_table.csv",
+      "bytes": 17818,
+      "sha256": "86e6e818bc694320d6668a77719bb1d7739968aac7e9501898a6e4c0a94f3c02"
+    },
+    {
+      "path": "freeze/pilot_plan.json",
+      "bytes": 15079,
+      "sha256": "8e9bbe669bf18fa5fa70cca5db40836feb6429643534047f6fc50de8fb91d37d"
+    },
+    {
+      "path": "logs/round17_run.log",
+      "bytes": 4209,
+      "sha256": "29bdfb8aba5e0df16f06da86aaf3f12614ee69b01a0f8151daaf4fc93c63e2fc"
+    },
+    {
+      "path": "harness/cgroups.py",
+      "bytes": 17803,
+      "sha256": "77b9ce58a3c4ad7f39bfe3c19c9811da122527a8ce9cc0c7e45f6a1588ccdb97"
+    },
+    {
+      "path": "harness/clients.py",
+      "bytes": 28312,
+      "sha256": "072a96f7830572203aa98ae739db926eb3d273caa63c89f1557571ac5c4cafeb"
+    },
+    {
+      "path": "harness/make_plans.py",
+      "bytes": 4191,
+      "sha256": "280be1dfae18215d5039aeb0df4264b7182026e5ba5ef021acdb51904b2fa8c0"
+    },
+    {
+      "path": "harness/meter_bench.py",
+      "bytes": 1938,
+      "sha256": "b908bfc3155602d2a5b39dd57b105023356a0d73a044499e04f7d96dbe69a40c"
+    },
+    {
+      "path": "harness/online_meter.py",
+      "bytes": 880,
+      "sha256": "59822bdfcf7b05bb87ba7fa0bdd92b6398ca9bd4af53c9e4f84b0d528df2af0b"
+    },
+    {
+      "path": "harness/policy.py",
+      "bytes": 1072,
+      "sha256": "a64ed08b047479de386f36f75ef8fcb0b00bc5099b36789041397982d91b8f21"
+    },
+    {
+      "path": "harness/protocol.py",
+      "bytes": 7070,
+      "sha256": "268a297d47fdf2c8e8efea6e3bcf4497062baf1c553784c2e2d6e957d1f0e929"
+    },
+    {
+      "path": "harness/r18core.py",
+      "bytes": 33169,
+      "sha256": "6012a6ece44184e7c9317a0202d815697f927a3c5a5952126105e332cf5ceadf"
+    },
+    {
+      "path": "harness/r18run.py",
+      "bytes": 18981,
+      "sha256": "6e5e52c575a180da3ee8ce65961cd7625fde3adf403a3fec74dcc44bc18724a0"
+    },
+    {
+      "path": "harness/r18test.py",
+      "bytes": 5735,
+      "sha256": "4ad7c9c643ee9a3d5d8532fea6d3fa65a4decf0f710cabc6e4b909b16c0df6be"
+    }
+  ]
+}
