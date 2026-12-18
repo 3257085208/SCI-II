@@ -1,0 +1,6 @@
+node,arm,closed_stages_total,entered_H100_n,entered_H100_recovered_n,entered_H100_unrecovered_n,unrecovered_prop_entry,entry_switchback_median_s,entry_switchback_mean_s,entry_switchback_max_s,ever_H100_n,ever_H100_recovered_n,ever_H100_unrecovered_n,unrecovered_prop_ever,ever_switchback_median_s,ever_switchback_mean_s,ever_switchback_max_s
+LEC-058,H100,40,40,0,40,1.0,,,,40,0,40,1.0,,,
+LEC-058,H5,40,0,0,0,,,,,0,0,0,,,,
+LEC-058,Original,40,24,24,0,0.0,0.401223949,0.4013648223333333,0.402123865,26,26,0,0.0,0.401205273,0.40125794746153853,0.402123865
+LEC-058,Sparse,40,30,26,4,0.13333333333333333,0.4019108615,2.924711229730769,35.602059633,30,26,4,0.13333333333333333,0.4019108615,2.924711229730769,35.602059633
+LEC-058,busy_only,40,30,30,0,0.0,0.4014495815,0.40155228899999995,0.403337245,30,30,0,0.0,0.4014495815,0.40155228899999995,0.403337245

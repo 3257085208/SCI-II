@@ -1,0 +1,4 @@
+node,arm,n_switches,n_rollbacks,max_write_ns,median_write_ns,median_readback_ns,max_readback_ns,median_effective_delay_ns
+LEC-069,Original,847,422,3500341.0,67658.0,41778.0,1838191.0,762947.0
+LEC-069,Sparse,61,24,114214.0,69561.0,44233.0,132449.0,1095617.0
+LEC-069,busy_only,72,31,93255.0,70477.0,44443.5,116519.0,949720.0

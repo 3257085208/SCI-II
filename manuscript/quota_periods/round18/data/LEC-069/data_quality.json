@@ -1,0 +1,11 @@
+{
+  "expected_arm_blocks": 100,
+  "observed_arm_blocks": 100,
+  "expected_stages": 400,
+  "observed_stages": 400,
+  "expected_windows": 56000,
+  "observed_windows": 56000,
+  "failures_rows": 0,
+  "missing_arm_blocks": [],
+  "complete_20_blocks": true
+}
