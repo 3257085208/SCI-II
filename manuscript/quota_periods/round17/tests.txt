@@ -1,0 +1,11 @@
+15 discrete-clock comparisons and policy transition checks passed
+event meter matches batch method on 24 synthetic traces
+LEC-069 Sparse block 3: 953889 requests, 560 windows match
+                      0.05      0.50      0.95
+node    mode                                  
+LEC-058 B200      0.337330  0.553689  0.582795
+        B350      0.370877  0.485206  0.616710
+        Closed16  1.000000  1.000000  1.000000
+LEC-069 B200      0.315344  0.503313  0.571310
+        B350      0.334339  0.447310  0.589218
+        Closed16  1.000000  1.000000  1.000000

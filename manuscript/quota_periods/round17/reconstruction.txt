@@ -1,0 +1,8 @@
+verified 266 parts 266 streams
+LEC-069 transition 224
+LEC-069 control200 248
+LEC-069 overhead 392
+LEC-058 transition 616
+LEC-058 control200 640
+LEC-058 overhead 784
+142314799 0.000999999999990564

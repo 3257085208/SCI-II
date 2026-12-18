@@ -1,0 +1,17 @@
+scenario,window,rate,f,cv,busy,pending,guard_target
+light_open,0,25.0,0.5,1.0,0.0125,0,H100
+light_open,1,25.0,0.5,1.0,0.0125,0,H100
+light_open,2,25.0,0.5,1.0,0.0125,0,H100
+light_open,3,25.0,0.5,1.0,0.0125,0,H100
+overlapping_open_pulses,0,3000.0,0.2,2.0002222098779145,1.0,600,H5
+overlapping_open_pulses,1,3000.0,0.2,2.0002222098779145,1.0,600,H5
+overlapping_open_pulses,2,3000.0,0.2,2.0002222098779145,1.0,600,H5
+overlapping_open_pulses,3,3000.0,0.2,2.0002222098779145,1.0,600,H5
+closed_think_time,0,400.0,0.5,1.0,0.05,0,H100
+closed_think_time,1,400.0,0.5,1.0,0.05,0,H100
+closed_think_time,2,400.0,0.5,1.0,0.05,0,H100
+closed_think_time,3,400.0,0.5,1.0,0.05,0,H100
+no_offers,0,0.0,0.0,0,0.0,0,H100
+no_offers,1,0.0,0.0,0,0.0,0,H100
+no_offers,2,0.0,0.0,0,0.0,0,H100
+no_offers,3,0.0,0.0,0,0.0,0,H100
