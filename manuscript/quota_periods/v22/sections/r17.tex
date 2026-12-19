@@ -1,0 +1,16 @@
+\subsection{Can outstanding requests distinguish the failure cases?}
+Sparse send slots can occur both when a burst has drained and when a closed client is waiting for replies. We therefore measured the fraction $B$ of each 400 ms window during which at least one sent request awaited an observed reply. This includes client handling delays. We retained outstanding requests across boundaries and requested H5 when $B\geq0.95$, allowing at most one 20 ms slot of total idle time. Otherwise the guarded rule followed Sparse. A simpler comparator requested H100 below this threshold. Both retained the same switching cooldown.
+
+On the recorded paths, both rules requested H5 after the first window in all 11 previously identified failures. The original rule did so too. The distinction emerged during 350 ms bursts, where the guarded rule targeted H100 in over 99\% of windows on each guest, compared with about 44\% for the original. The simpler comparator produced identical targets across all 62,720 transition windows (see supplement). These traces provide no evidence that the additional send features improved these decisions. Changing the period could change the subsequent replies and hence the signal itself. We therefore tested the simpler rule online.
+
+\paragraph{Prospective test.}
+On each guest we randomized five arms within 20 blocks. Each run contained two burst stages and two closed stages, each lasting 56 s. The primary outcome weighted the four stage p99 values equally on a log scale. Relative to the original rule, the geometric mean ratio was 0.960 on EPYC (95\% interval 0.900--1.026) and 0.946 on Xeon (0.906--0.991). Only Xeon met the superiority criterion.
+
+On each guest, the new rule returned to H5 in all 30 closed stages entered at H100, typically after 401 ms. Sparse failed to return in six and four stages, respectively. The original rule also returned in every eligible stage, with different entry counts. Against fixed H5, the new rule met the closed completion-rate requirement on both guests. The one-sided 95\% upper bounds for the closed p99 ratio were 1.145 and 1.141, exceeding the 1.05 limit. The joint protocol failed. Restoring the intended setting did not establish latency protection.
+
+\paragraph{Repeatability and switching delay.}
+Two identically configured H5 arms gave closed p99 ratios of 0.962 and 0.999 across 20 paired blocks per guest. Neither 90\% interval lay within the prespecified equivalence range $[1/1.05,1.05]$. This limits the precision of small-effect comparisons without explaining the earlier trial's outcome.
+
+We separately scheduled a return from H100 to H5 after a common burst prelude. On EPYC, delaying the return by 400 ms relative to an immediate return raised p99 during those first 400 ms by a factor of 4.95 (95\% interval 4.19--5.57). Over 56 s the ratio was 1.017 (0.930--1.112). This direct comparison was exploratory. Only six of 20 Xeon pairs had requests in both initial windows. In a separate four-block screen per guest, no alternative qualified for prospective validation (supplement).
+
+For a service with a deadline immediately after a load change, report both transition and full-stage tails. Retain both fixed periods as baselines. A controller that improves on the longer period alone may still miss a latency requirement met by the shorter one.

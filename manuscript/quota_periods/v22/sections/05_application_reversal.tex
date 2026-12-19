@@ -1,0 +1,61 @@
+\section{Application-Layer Tail Latency Inversion}
+\label{sec:reversal}
+
+We first compare periodic bursts with Poisson arrivals at the same mean rate. We then examine continuously active clients and test whether the direction of the effect depends on the application (Fig.~\ref{fig:inversion} and Table~\ref{tab:app_contrasts_main}).
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/Page003.pdf}
+    \caption{Application tail-latency inversion under hierarchical quota periods. (a)~Same-host paired slopes (\texttt{LEC-069}) comparing \texttt{F1} periodic bursts ($n=40$, 36/40 worse at 5~ms) vs.\ \texttt{F4} Poisson ($n=20$), showing exploratory interaction $I = 1.439$ $[1.263, 1.683]$. (b)~Paired $5~\mathrm{ms}/50~\mathrm{ms}$ $p99$ forest across Round~8 and Round~10 open bursts, neutral streams, and closed concurrency. (c)~Generalization across non-Lua Redis \texttt{SORT} (\texttt{B1}), C11 HTTP SHA256 (\texttt{B4}), 4~MiB RAM HTTP + List mixes (\texttt{B\_mix}), and four quota ratios (\texttt{Q\_sens}) plotted as uniform \texttt{P100/P5} ratios ($<1$ favors 100~ms).}
+    \label{fig:inversion}
+\end{figure}
+
+\subsection{Periodic Bursts vs.\ Poisson Arrivals and Control Baselines}
+The periodic client scheduled 600 requests during the first 40 ms of each 200 ms cycle. Sixteen connections issued the same Lua operation at a mean rate of 3,000 requests/s. On the EPYC guest, reducing the period from 50 to 5 ms increased median run p99 from 62.94 to 86.80 ms. The paired ratio was 1.333 [1.227, 1.437], with higher p99 in 36 of 40 blocks. The second guest gave a ratio of 1.237 [1.035, 1.467] and 15 of 20 increases. A serial client gave 1.282 [1.192, 1.391]. With Poisson arrivals on the first guest, the medians were 1.94 and 1.97 ms and the paired ratio was 0.926 [0.806, 1.016]. The exploratory ratio of the two effects was
+\begin{equation}
+\label{eq:interaction}
+I = \exp\!\big(\theta_{\mathrm{Burst}} - \theta_{\mathrm{Poisson}}\big) = 1.439 \qquad \big(95\%~\text{CI } [1.263,\; 1.683]\big),
+\end{equation}
+where each $\theta$ is a mean paired log ratio. The estimate before restricting arrivals to the formal window was 1.384 [1.252, 1.533].
+
+The 20 paired blocks in Round~10 separated the effect of the child period from the parent limit. Median burst p99 rose from 24.69 ms at 100 ms to 46.26, 58.94, 70.10 and 74.70 ms at 50, 25, 10 and 5 ms. Comparing 5 with 50 ms gave a paired ratio of 1.691 [1.535, 1.889]. With the parent limit removed and the child share fixed at 50\%, the corresponding ratio was 1.977 [1.796, 2.184]. The parent limit was therefore unnecessary for the observed penalty. The intervals for GET and static nginx responses included one.
+
+\subsection{Closed-Loop Saturation and Low-Concurrency Variance}
+With 16 continuously active clients in Round~10, median p99 fell from 52.13 ms at 100 ms to 36.76 ms at 50 ms and 10.75 ms at 5 ms. The paired 5-to-50 ms ratio was 0.269 [0.244, 0.295]. Throughput across these settings ranged from 5,638 to 5,679 requests/s. The corresponding ratios in Round~8 were 0.542 at concurrency 16 and 0.450 at 32. At concurrency four the interval for the ratio included one (0.687 [0.460, 1.378]).
+
+\subsection{Generalization Across Non-Lua Workloads, Memory Sweeps, and Quota Shapes}
+Rounds~12--13 demonstrate on both \texttt{LEC-069} and Intel Xeon \texttt{LEC-058} that the reversal is neither an artifact of Redis's Lua VM nor unique to 50\%/51\% CPU shares (Fig.~\ref{fig:inversion}c, Table~\ref{tab:app_contrasts_main}; complete host/arm quantiles in \emph{Supplementary Tables~S7--S8}):
+\begin{itemize}
+    \item \textbf{Native Redis \texttt{SORT} (\texttt{B1}) and C11 HTTP SHA256 (\texttt{B4}):} Calibrated via stage-0 pipelining to match per-request compute ($\sim 76$--$84~\mu\text{s}$ on \texttt{LEC-069}), both non-Lua servers reproduce clean bidirectional inversion: open burst \texttt{H100/H5} drops to $0.538$ (\texttt{SORT}) and $0.504$ (\texttt{http\_work.c}), while closed saturation reverses to $5.289\times$ and $4.660\times$. On \texttt{LEC-058}, C11 HTTP replicates both sides ($0.646\times$ \texttt{H25\_Bpc} burst vs.\ $3.635\times$ closed; \texttt{H100} $0.765\times$ vs.\ $4.352\times$), whereas $5/32$ \texttt{B1} burst runs saw unfiltered host VM preemption ($12.9$--$135.7$~ms dispatch spikes) widening \texttt{H50} ($1.259$ $[0.782, 1.969]$).
+    \item \textbf{Memory-intensive HTTP (\texttt{http\_mem}) and Redis list pipelines (\texttt{redis\_mix}):} Touching a 4~MiB cache-line arena in C11 HTTP retains the full inversion on both hosts (\texttt{LEC-069} \texttt{H100/H5} $=0.764$ burst vs.\ $4.957\times$ closed; \texttt{LEC-058} $0.591\times$ vs.\ $4.207\times$). Batching fast RESP2 list pipelines (\texttt{LPUSH}+\texttt{LTRIM}+\texttt{LRANGE}, closed $p50=1.99~\mathrm{ms} < Q_c^{(5)}$) makes closed mode period-indifferent ($1.011\times$) exactly as Corollary~\ref{cor:finite_arrivals} predicts, while aggregated 600-request bursts still cross $Q_c^{(5)}$ and restore coarse burst gains on clean \texttt{LEC-069} ($0.798$ $[0.637, 0.955]$; ambient dispatch jitter masks \texttt{058} list bursts).
+    \item \textbf{Alternative quota geometries (\texttt{Q\_sens}, $n=4$):} Equal shares (\texttt{P50C50\_100}), generous parents (\texttt{P80C40\_100}), halved parents (\texttt{P50C51\_50}), and \texttt{P60C51\_100} show the same direction of change on \texttt{LEC-069} ($0.528$--$0.913\times$ burst vs.\ $2.967$--$6.259\times$ closed at \texttt{P100/P5}, replicating directionally across \texttt{LEC-058} except \texttt{P50C51\_50} burst). Notice 50~ms parents cap single-cycle burst absorption at 50~ms regardless of child period ($0.913\times$), confirming the physical limit imposed by parent replenishment.
+\end{itemize}
+
+\begin{table*}[!t]
+\centering
+\caption{Paired p99 ratios (5 ms divided by 50 ms for R8--R10 or 100 ms for R12--R13). Values above one favor the longer period. Later ratios are reciprocals of rounded source estimates. B and C denote burst and closed modes.}
+\label{tab:app_contrasts_main}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll|rrl|ll@{}}
+\toprule
+Track / Payload & Condition & Pairs & Long (ms) & Short (ms) & Short/long & Direction \\
+\midrule
+R8 \texttt{F1} / \texttt{F1r} / \texttt{F2} & Periodic burst (Lua) & 40/20/20 & 62.9 / 137.4 / 64.9 & 86.8 / 149.0 / 79.4 & 1.333 / 1.237 / 1.282 & Worse at 5~ms (5/50) \\
+R10 Burst & Periodic burst (\texttt{H5/H50}) & 20 & 46.26 & 74.70 & 1.691 [1.535, 1.889] & Worse at 5~ms (5/50) \\
+R8 \texttt{F4} / R10 \texttt{GET},\texttt{nginx} & Poisson 3k / I/O bursts & 20 & 1.94 / 1.26 / 0.52 & 1.97 / 1.26 / 0.53 & 0.926 / 1.006 / 0.967 & Inconclusive (5/50) \\
+R8 \texttt{F3-c16},\texttt{c32} / R10 Cl. & Closed loop ($c=16,32$) & 39/10/20 & 34.5 / 36.0 / 36.76 & 18.4 / 16.6 / 10.75 & 0.542 / 0.450 / 0.269 & Better at 5~ms (5/50) \\
+\midrule
+R12 \texttt{B1} (\texttt{redis\_sort}) & Burst / Closed (\texttt{H5/H100}) & 8 & 50.8 / 52.8 & 101.3 / 10.1 & \textbf{1.859} / 0.189 & Flips B $\leftrightarrow$ C (P5/P100) \\
+R12 \texttt{B4} (\texttt{http\_work.c}) & Burst / Closed (\texttt{H5/H100}) & 8 & 39.2 / 53.0 & 80.8 / 11.7 & \textbf{1.984} / 0.215 & Flips B $\leftrightarrow$ C (P5/P100) \\
+R13 \texttt{B\_mix} (\texttt{http\_mem}) & 4~MiB RAM+SHA (B / C) & 6 & 80.0 / 51.6 & 96.6 / 10.4 & \textbf{1.309} / 0.202 & Flips B $\leftrightarrow$ C (P5/P100) \\
+R13 \texttt{B\_mix} (\texttt{redis\_mix}) & List pipelines (B / C) & 6 & 31.2 / 3.46 & 39.5 / 3.41 & \textbf{1.253} / 0.989 & Burst better; C neutral \\
+R13 \texttt{Q\_sens} \texttt{P50C50\_100} & Equal 50/50 (B / C) & 4 & 54.0 / --- & 115.5 / --- & \textbf{1.894} / 0.187 & Flips B $\leftrightarrow$ C (P5/P100) \\
+R13 \texttt{Q\_sens} \texttt{P80C40\_100} & Wide parent 80/40 (B / C) & 4 & 84.6 / --- & 136.1 / --- & \textbf{1.681} / 0.160 & Flips B $\leftrightarrow$ C (P5/P100) \\
+R13 \texttt{Q\_sens} \texttt{P50C51\_50} & Halved 50~ms parent (B / C) & 4 & 96.9 / --- & 106.9 / --- & \textbf{1.095} / 0.337 & Parent limits B absorption \\
+R13 \texttt{Q\_sens} \texttt{P60C51\_100} & 60/51 hierarchy (B / C) & 4 & 70.7 / --- & 103.1 / --- & \textbf{1.397} / 0.164 & Flips B $\leftrightarrow$ C (P5/P100) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

@@ -1,0 +1,135 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{linux2024cgroups}
+{The Linux Kernel Development Community},
+  \href{https://docs.kernel.org/admin-guide/cgroup-v2.html}{Control group v2
+  ({Documentation/admin-guide/cgroup-v2.rst})}, The Linux Kernel Documentation
+  (2024).
+\newline\urlprefix\url{https://docs.kernel.org/admin-guide/cgroup-v2.html}
+
+\bibitem{linux2024bwc}
+{The Linux Kernel Development Community},
+  \href{https://docs.kernel.org/scheduler/sched-bwc.html}{{CFS} bandwidth
+  control ({Documentation/scheduler/sched-bwc.rst})}, The Linux Kernel
+  Documentation (2024).
+\newline\urlprefix\url{https://docs.kernel.org/scheduler/sched-bwc.html}
+
+\bibitem{k8s67577}
+{Kubernetes Project},
+  \href{https://github.com/kubernetes/kubernetes/issues/67577}{Issue \#67577:
+  {CFS} quotas can lead to unnecessary throttling}, GitHub Issues,
+  kubernetes/kubernetes (2018).
+\newline\urlprefix\url{https://github.com/kubernetes/kubernetes/issues/67577}
+
+\bibitem{abeni1998cbs}
+L.~Abeni, G.~Buttazzo, Integrating multimedia applications in hard real-time
+  systems, in: Proceedings of the 19th IEEE Real-Time Systems Symposium (RTSS),
+  IEEE, 1998, pp. 4--13.
+
+\bibitem{shin2003periodic}
+I.~Shin, I.~Lee, Periodic resource model for compositional real-time
+  guarantees, in: Proceedings of the 24th IEEE Real-Time Systems Symposium
+  (RTSS), IEEE, 2003, pp. 2--13.
+\newblock \href {https://doi.org/10.1109/REAL.2003.1253249}
+  {\path{doi:10.1109/REAL.2003.1253249}}.
+
+\bibitem{shin2008compositional}
+I.~Shin, I.~Lee, Compositional real-time scheduling framework with periodic
+  model, ACM Transactions on Embedded Computing Systems 7~(3) (2008)
+  30:1--30:39.
+\newblock \href {https://doi.org/10.1145/1347375.1347383}
+  {\path{doi:10.1145/1347375.1347383}}.
+
+\bibitem{schroeder2006open}
+B.~Schroeder, A.~Wierman, M.~Harchol-Balter, Open versus closed: A cautionary
+  tale, in: 3rd USENIX Symposium on Networked Systems Design and Implementation
+  (NSDI 06), USENIX Association, 2006, pp. 239--252.
+
+\bibitem{turner2010cfs}
+P.~Turner, B.~B. Rao, N.~Rao, {CPU} bandwidth control for {CFS}, in:
+  Proceedings of the Linux Symposium, 2010, pp. 245--254.
+
+\bibitem{ugedal2022mitigating}
+O.~Ugedal, R.~Kumar, Mitigating unnecessary throttling in {Linux} {CFS}
+  bandwidth control, in: 2022 IEEE 34th International Symposium on Computer
+  Architecture and High Performance Computing (SBAC-PAD), IEEE, 2022.
+\newblock \href {https://doi.org/10.1109/SBAC-PAD55451.2022.00044}
+  {\path{doi:10.1109/SBAC-PAD55451.2022.00044}}.
+
+\bibitem{stoica1995eevdf}
+I.~Stoica, H.~Abdel-Wahab, Earliest eligible virtual deadline first: A flexible
+  and accurate mechanism for proportional share resource allocation, Tech. Rep.
+  TR-95-22, Department of Computer Science, Old Dominion University (1995).
+
+\bibitem{corbet2023eevdf}
+J.~Corbet, \href{https://lwn.net/Articles/925371/}{An {EEVDF} {CPU} scheduler
+  for {Linux}}, LWN.net Article 925371 (Mar. 2023).
+\newline\urlprefix\url{https://lwn.net/Articles/925371/}
+
+\bibitem{chang2021burstable}
+H.~Chang, \href{https://lwn.net/Articles/860383/}{{[PATCH v6 0/3] sched/fair:
+  Burstable CFS bandwidth controller}}, Linux Kernel Mailing List (LKML) /
+  LWN.net Article 860383 (Jun. 2021).
+\newline\urlprefix\url{https://lwn.net/Articles/860383/}
+
+\bibitem{luu2021throttling}
+D.~Luu, \href{https://danluu.com/cgroup-throttling/}{The container throttling
+  problem}, Technical Note (Dec. 2021).
+\newline\urlprefix\url{https://danluu.com/cgroup-throttling/}
+
+\bibitem{k8s104516}
+{Kubernetes Project},
+  \href{https://github.com/kubernetes/kubernetes/issues/104516}{Issue \#104516:
+  Use {Linux} {CFS} burst to get rid of unnecessary {CPU} throttling}, GitHub
+  Issues, kubernetes/kubernetes (2021).
+\newline\urlprefix\url{https://github.com/kubernetes/kubernetes/issues/104516}
+
+\bibitem{lipari2001hierarchical}
+G.~Lipari, S.~Baruah, A hierarchical extension to the constant bandwidth server
+  framework, in: Proceedings of the 7th IEEE Real-Time Technology and
+  Applications Symposium (RTAS), IEEE, 2001.
+\newblock \href {https://doi.org/10.1109/RTTAS.2001.929863}
+  {\path{doi:10.1109/RTTAS.2001.929863}}.
+
+\bibitem{georges2007rigorous}
+A.~Georges, D.~Buytaert, L.~Eeckhout, Statistically rigorous {Java} performance
+  evaluation, in: Proceedings of the 22nd Annual ACM SIGPLAN Conference on
+  Object-Oriented Programming, Systems, Languages, and Applications (OOPSLA
+  '07), ACM, 2007.
+\newblock \href {https://doi.org/10.1145/1297105.1297033}
+  {\path{doi:10.1145/1297105.1297033}}.
+
+\bibitem{maricq2018taming}
+A.~Maricq, D.~Duplyakin, I.~Jimenez, C.~Maltzahn, R.~Stutsman, R.~Ricci, Taming
+  performance variability, in: 13th USENIX Symposium on Operating Systems
+  Design and Implementation (OSDI 18), USENIX Association, Carlsbad, CA, 2018,
+  pp. 409--425.
+
+\bibitem{ali2018cedule}
+A.~Z.~E. Ali, R.~Pinciroli, F.~Yan, E.~Smirni, {CEDULE}: A scheduling framework
+  for burstable performance in cloud computing, in: 2018 IEEE International
+  Conference on Autonomic Computing (ICAC), IEEE, 2018.
+\newblock \href {https://doi.org/10.1109/ICAC.2018.00024}
+  {\path{doi:10.1109/ICAC.2018.00024}}.
+
+\bibitem{zhang2021sinan}
+Y.~Zhang, W.~Hua, Z.~Zhou, G.~E. Suh, C.~Delimitrou, {Sinan}: {ML}-based and
+  {QoS}-aware resource management for cloud microservices, in: Proceedings of
+  the 26th ACM International Conference on Architectural Support for
+  Programming Languages and Operating Systems (ASPLOS '21), ACM, 2021, pp.
+  167--181.
+\newblock \href {https://doi.org/10.1145/3445814.3446693}
+  {\path{doi:10.1145/3445814.3446693}}.
+
+\bibitem{wang2024autothrottle}
+Z.~Wang, P.~Li, C.-J.~M. Liang, F.~Wu, F.~Y. Yan, Autothrottle: A practical
+  bi-level approach to resource management for {SLO}-targeted microservices,
+  in: 21st USENIX Symposium on Networked Systems Design and Implementation
+  (NSDI 24), USENIX Association, 2024, pp. 149--165.
+
+\end{thebibliography}
