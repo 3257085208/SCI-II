@@ -1,0 +1,84 @@
+{
+  "phase": "B_freeze",
+  "baseline": "c92a6e44ee766c2462baff4709ac110245e6b4b0",
+  "plan_seed": 19019,
+  "bootstrap_seed": 19100,
+  "bootstrap_resamples": 20000,
+  "unit": "complete paired block",
+  "estimator": "exp(mean_b ln(numerator_arm(b)/denominator_arm(b)))",
+  "interval": "percentile bootstrap; two-sided95=[2.5,97.5]%; one-sided95 upper=95%; lower=5%; TOST 90% CI=[5,95]%",
+  "margin_ratio": 1.05,
+  "margin_log": 0.048790164169432,
+  "normal_inference": {
+    "description": "delta method/analytic power uses paired log-ratio SD; simulations use multivariate normal or block resampling with frozen SD",
+    "note": "A3 power table uses Round18 paired closed-loop busy_only/H5 log SD and A/A SD as sensitivity; no margin relaxation"
+  },
+  "quality_gate": {
+    "require_all_planned_arms_rc0": true,
+    "raw_sha_required": true,
+    "missing_policy": "report actual missing; no imputation/retry/replacement",
+    "failure_policy": "stop track on first hard error; preserve partial; no exclusion"
+  },
+  "tracks": {
+    "b1_aa": {
+      "plan": "freeze/b1_aa_plan.json",
+      "hosts": [
+        "LEC-069",
+        "LEC-058"
+      ],
+      "blocks_per_host": 20,
+      "arms": [
+        "H5-A",
+        "H5-B"
+      ],
+      "primary": "Gc closed16 p99 H5-A/H5-B; NI upper95<1.05; TOST 90%CI within [1/1.05,1.05]"
+    },
+    "b2_monitor": {
+      "plan": "freeze/b2_monitor_plan.json",
+      "hosts": [
+        "LEC-069",
+        "LEC-058"
+      ],
+      "blocks_per_host": 15,
+      "arms": [
+        "M0",
+        "M1",
+        "M2",
+        "M3"
+      ],
+      "primary": "Gc p99 and G4 p99 ratios Mk/M0; descriptive CI"
+    },
+    "b3_switch": {
+      "plan": "freeze/b3_switch_plan.json",
+      "hosts": [
+        "LEC-069",
+        "LEC-058"
+      ],
+      "blocks_per_host": 20,
+      "arms": [
+        "S0",
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "primary": "Closed16 p99 S_k/S0 full56; early overlapping slices for diagnosis only"
+    }
+  },
+  "slices_ms": [
+    0,
+    50,
+    100,
+    200,
+    400,
+    1000,
+    5000,
+    14000,
+    28000,
+    56000
+  ],
+  "multcomp": "Holm where family declared; B1/B2/B3 endpoint families recorded in reports",
+  "kernel_observations": "read-only cgroup cpu.stat/cpu.pressure when supported; tracepoint/perf/bpftrace blocked if absent; no global tracing"
+}
