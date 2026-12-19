@@ -1,0 +1,5 @@
+- Shorter CPU quota periods can raise burst p99 while helping saturated clients.
+- A burst penalty persisted without a parent CPU limit.
+- Sparse priority suppressed oscillation during 350 ms periodic bursts.
+- Waiting for replies can produce sparse dispatches under saturation.
+- Mixed-load gains depended on the fixed period used as a comparator.

@@ -1,0 +1,64 @@
+\section{Live period selection and its limits}
+\label{sec:adaptive}
+\subsection{From a static choice to a delayed action}
+Round~10 used ten training blocks to choose 100 ms for bursts and 5 ms for closed clients. On ten held-out blocks the geometric mean ratio against fixed 5 ms (H5) was 0.597 [0.569, 0.623]. The burst ratio was 0.356. The closed ratio equaled one because both strategies used the same runs. No transition occurred in this comparison.
+
+With four alternating 60 s stages, the first live controller required two consecutive 5 s labels. Its whole-stage ratio was 0.959 [0.908, 1.016] across ten blocks. The second controller used 400 ms windows but treated a burst p99 above 45 ms as evidence against burst mode. On EPYC it reversed 93 of 96 promotions and gave a steady ratio of 1.151 [1.101, 1.216] over six blocks. These failures motivated a rule that measures dispatch timing directly.
+
+For a latency target $T$, let $n$ of $N$ requests be exposed to delayed action. Let $p_L$ and $p_S$ denote the fractions exceeding $T$ in the exposed and remaining sets. A conservative empirical budget for quantile $q$ is
+\begin{equation}\label{eq:lag_bound}
+ n p_L+(N-n)p_S < (1-q)N .
+\end{equation}
+In the worst case set $p_L=1$. Even if $n/N<1-q$, the remaining requests may exhaust the budget. The time ratio of lag to stage length approximates $n/N$ only under uniform arrivals. We therefore retain the transition in the whole-stage endpoint.
+
+\subsection{Decision rule and measurement}
+\label{sec:r14_live}
+\begin{figure}[t]
+\centering\includegraphics[width=.96\linewidth]{figures/Page006.pdf}
+\caption{Controller state transitions. The combined rule exits immediately on a continuous-traffic decision. A pending candidate requires another burst decision.}
+\end{figure}
+\noindent\textbf{Algorithm 1. Combined period controller.}
+Start at H5 with zero cooldown and zero confirmations. For each completed 400 ms window count client dispatch offers in twenty 20 ms slots. Let $f$ denote the fraction of occupied slots, $v$ the population standard deviation divided by the mean count (zero for an empty window), and $r$ total offers divided by 0.4 s.
+\begin{enumerate}
+\item If $f\ge0.85$ or $r\ge4200$, request H5. Otherwise request H100 if $r\le3800$ and either $f\le0.72$ or $v\ge1$. In other cases retain the current setting.
+\item Exit H100 immediately on an H5 request, clear confirmations and impose three windows of cooldown. Otherwise decrement an active cooldown without promoting.
+\item Outside cooldown promote after $k$ consecutive H100 requests, where $k$ is one or two. Clear pending counts on promotion or a contrary decision. After promotion impose $k$ windows of cooldown.
+\item On change, write and verify the child quota and period together at constant nominal fraction. Where present, update and verify the burst limit separately. An error can interrupt the run. Crash recovery was not evaluated.
+\end{enumerate}
+
+We compute each mode's ratio by dividing the geometric mean of its repeated stage p99 values by the corresponding H5 mean in the same block. We average log ratios equally across modes and blocks and exponentiate. J2 includes burst and closed, J3 adds Poisson. These summaries differ from the p99 of pooled requests. A stage retains late completions, assigned by request time. Steady estimates exclude the first second by assigned time. Intervals resample whole blocks.
+
+\subsection{Live comparisons}
+\begin{table}[t]
+\centering\small
+\caption{Round 14 one-window rule relative to H5. Each guest contributed ten paired blocks with four 45 s stages per arm. B and C include transitions. Brackets give paired bootstrap intervals.}
+\label{tab:r14_control_summary}
+\begin{tabular}{lrrrr}
+\toprule
+Guest & Burst (B) & Closed (C) & Whole J2 & Steady J2 \\
+\midrule
+EPYC & 0.739 & 1.088 & 0.897 [0.823, 0.980] & 0.870 \\
+Xeon & 0.812 & 1.028 & 0.914 [0.839, 1.003] & 0.8855 \\
+\bottomrule
+\end{tabular}
+\end{table}
+The burst gain came with higher closed point estimates (Table~\ref{tab:r14_control_summary}). Whole-stage J2 improved in seven EPYC and eight Xeon blocks. The Xeon interval includes unity. As a sensitivity check, enumerating all $2^{10}$ sign assignments to the paired log differences gave two-sided $p$ values of 0.053 and 0.090 for the whole stages and 0.041 and 0.049 after excluding the first second. These exploratory values assume independent sign exchangeability and carry no multiplicity adjustment.
+
+In six additional EPYC blocks, a rate-only rule chose H100 in all 670 windows wholly inside Poisson stages at 3,000 requests/s. The combined and slot-only rules never did. Yet rate alone gave the lowest steady J3 (0.807 versus 0.842 for slots and 0.887 combined). Distinguishing traffic shapes did not ensure the lowest latency. Only four sequences transitioned directly from Poisson to closed per arm.
+
+The implementation grouped 112 windows per stage, or 44.8 s. Labels therefore shifted progressively relative to the 45 s stages. Each live guest had 80 mixed windows and 80 additional pure windows with incorrect labels across all arms. Labels were logged separately from controller inputs. We used absolute window times for the pure-window comparisons and the original 45 s stages for latency. In each guest ten promotions ended their nominal observation window 600 ms after a stage boundary. The observation period alone does not bound decision lag.
+
+\subsection{Sensitivity to burst spacing}
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/Page007.pdf}
+\caption{Offline decisions over 60 s sequences, with H5 as the initial setting. Each point in (a) uses 150 decisions. Bars in (b) average 40 simulations per rate. The variant prioritizes sparse occupancy. No service latency was simulated.}
+\label{fig:stress}
+\end{figure}
+In Fig.~\ref{fig:stress} we replayed the one-window rule on synthetic dispatch schedules without a service process. Each periodic stream offered a nominal 3,000 requests/s, spread evenly over pulses of 10, 40 or 80 ms. We swept initial offsets every 5 ms over a full period and ran each schedule for 60 s. For 40 ms pulses and periods of 150, 200 and 250 ms every decision selected H100. At 350 ms the mean fell to 49.3\% across 70 offsets, with 38.8 changes per minute. Two complete pulses of 1,050 requests inside one observation window imply 5,250 requests/s and trigger the rate override.
+
+An exploratory variant prioritizes $f\le0.72$ over the high-rate override. At 350 ms it selected H100 throughout the tested pulse schedules after the first observation, with one change per run. Both rules also chose H100 throughout 40 Poisson simulations at 25 requests/s. Empty slots can reflect low demand. The original rule reproduced all 10,976 logged one-window combined decisions across the two live guests and the ablation. The variant changed 50 decisions on those same inputs. This fixed-trace comparison cannot establish the effect of changed actions on later dispatches or latency.
+
+For a focal child requiring average share $d_*$ and siblings requiring $d_i$, feasibility requires $d_*\le\rho_c$ and $d_*+\sum_{i\ne *}d_i\le\rho_p$. Finite windows additionally require accounting for carry-in and competing demand. A quota alone guarantees no minimum service.
+\input{sections/r15}
+\input{sections/r16}
+\input{sections/r17}

@@ -1,0 +1,9 @@
+# Round 18 post hoc checks
+
+Run python formal.py, python audit.py and python figure.py here with the sibling round18 archive from c7dab6a, v20/figures, g++, NumPy, pandas and Matplotlib. Formal ratios and intervals match the archived comparisons within 1e-10. Completion rates use the archived arm-block metrics. The latency checks use the stage tables, then the archived decoder and 80 raw H5 and busy_only runs (73,412,256 request records including bursts). We verified SHA256 for 239 available files, including those 80, without rechecking all 441 entries. Raw-stage checks use the original 3 microsecond tolerance.
+
+All time slices other than full are exploratory. Select closed requests by send time and retain their replies past the slice. Recalculate p99 within each stage, then average paired log ratios within block and across blocks. Bootstrap whole blocks. Subgroup entry is the candidate setting for both members of the pair. Each eligible block receives equal weight. H5 entry coincides with the opening closed stage of the reverse schedule. Subgroup differences cannot isolate an entry effect. These overlapping slices do not decompose the overall quantile.
+
+The initial spike is specific to the long-entry subset in these traces. The last half remains uncertain around parity. Neither a persistent causal penalty nor equivalence is established. Keep the frozen verdict. Do not deploy or relax the margin.
+
+Before a new tuning trial, randomize two independent fixed H5 replicas with identical monitoring and compare against a third H100-to-H5 transition at a prescribed time, balancing order and preceding load. Estimate within-block dispersion and size the subsequent test for the original margin. Separate transition timing from the effect of the quota write. Retain the full-stage endpoint. Report early slices only as secondary diagnostics.
