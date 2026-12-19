@@ -1,0 +1,4050 @@
+[
+  {
+    "arm": "P4",
+    "block": 0,
+    "controller": "busy100",
+    "decision_ms": 100,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 0,
+    "phase": "d_screen",
+    "seed": 753934251,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 1,
+    "phase": "d_screen",
+    "seed": 753934251,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P1",
+    "block": 0,
+    "controller": "sparse",
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 2,
+    "phase": "d_screen",
+    "seed": 753934251,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P6",
+    "block": 0,
+    "controller": "p6",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 3,
+      "up_confirm": 3,
+      "up_cooldown": 1,
+      "up_threshold": 0.8
+    },
+    "decision_ms": 100,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 3,
+    "phase": "d_screen",
+    "seed": 753934251,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "P0",
+    "block": 0,
+    "controller": "original",
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 4,
+    "phase": "d_screen",
+    "seed": 753934251,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "H100",
+    "block": 0,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H100",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 5,
+    "phase": "d_screen",
+    "seed": 753934251,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P3",
+    "block": 0,
+    "controller": "busy200",
+    "decision_ms": 200,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 6,
+    "phase": "d_screen",
+    "seed": 753934251,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 200
+  },
+  {
+    "arm": "P5",
+    "block": 0,
+    "controller": "busy50",
+    "decision_ms": 50,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 7,
+    "phase": "d_screen",
+    "seed": 753934251,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 50
+  },
+  {
+    "arm": "P2",
+    "block": 0,
+    "controller": "busy_only",
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 8,
+    "phase": "d_screen",
+    "seed": 753934251,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P7",
+    "block": 0,
+    "controller": "p7",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 4,
+      "up_confirm": 5,
+      "up_cooldown": 2,
+      "up_threshold": 0.65
+    },
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 9,
+    "phase": "d_screen",
+    "seed": 753934251,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P1",
+    "block": 1,
+    "controller": "sparse",
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 0,
+    "phase": "d_screen",
+    "seed": 218696038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P5",
+    "block": 1,
+    "controller": "busy50",
+    "decision_ms": 50,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 1,
+    "phase": "d_screen",
+    "seed": 218696038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 50
+  },
+  {
+    "arm": "P2",
+    "block": 1,
+    "controller": "busy_only",
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 2,
+    "phase": "d_screen",
+    "seed": 218696038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P6",
+    "block": 1,
+    "controller": "p6",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 3,
+      "up_confirm": 3,
+      "up_cooldown": 1,
+      "up_threshold": 0.8
+    },
+    "decision_ms": 100,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 3,
+    "phase": "d_screen",
+    "seed": 218696038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "P7",
+    "block": 1,
+    "controller": "p7",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 4,
+      "up_confirm": 5,
+      "up_cooldown": 2,
+      "up_threshold": 0.65
+    },
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 4,
+    "phase": "d_screen",
+    "seed": 218696038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P4",
+    "block": 1,
+    "controller": "busy100",
+    "decision_ms": 100,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 5,
+    "phase": "d_screen",
+    "seed": 218696038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "H100",
+    "block": 1,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H100",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 6,
+    "phase": "d_screen",
+    "seed": 218696038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P3",
+    "block": 1,
+    "controller": "busy200",
+    "decision_ms": 200,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 7,
+    "phase": "d_screen",
+    "seed": 218696038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 200
+  },
+  {
+    "arm": "H5",
+    "block": 1,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 8,
+    "phase": "d_screen",
+    "seed": 218696038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P0",
+    "block": 1,
+    "controller": "original",
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 300,
+    "offset_us": 300000,
+    "order": 9,
+    "phase": "d_screen",
+    "seed": 218696038,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P6",
+    "block": 2,
+    "controller": "p6",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 3,
+      "up_confirm": 3,
+      "up_cooldown": 1,
+      "up_threshold": 0.8
+    },
+    "decision_ms": 100,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 0,
+    "phase": "d_screen",
+    "seed": 1009011101,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "P1",
+    "block": 2,
+    "controller": "sparse",
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 1,
+    "phase": "d_screen",
+    "seed": 1009011101,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P5",
+    "block": 2,
+    "controller": "busy50",
+    "decision_ms": 50,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 2,
+    "phase": "d_screen",
+    "seed": 1009011101,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 50
+  },
+  {
+    "arm": "P3",
+    "block": 2,
+    "controller": "busy200",
+    "decision_ms": 200,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 3,
+    "phase": "d_screen",
+    "seed": 1009011101,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 200
+  },
+  {
+    "arm": "P2",
+    "block": 2,
+    "controller": "busy_only",
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 4,
+    "phase": "d_screen",
+    "seed": 1009011101,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "H100",
+    "block": 2,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H100",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 5,
+    "phase": "d_screen",
+    "seed": 1009011101,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P4",
+    "block": 2,
+    "controller": "busy100",
+    "decision_ms": 100,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 6,
+    "phase": "d_screen",
+    "seed": 1009011101,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "H5",
+    "block": 2,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 7,
+    "phase": "d_screen",
+    "seed": 1009011101,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P7",
+    "block": 2,
+    "controller": "p7",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 4,
+      "up_confirm": 5,
+      "up_cooldown": 2,
+      "up_threshold": 0.65
+    },
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 8,
+    "phase": "d_screen",
+    "seed": 1009011101,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P0",
+    "block": 2,
+    "controller": "original",
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 75,
+    "offset_us": 75000,
+    "order": 9,
+    "phase": "d_screen",
+    "seed": 1009011101,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P3",
+    "block": 3,
+    "controller": "busy200",
+    "decision_ms": 200,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 0,
+    "phase": "d_screen",
+    "seed": 968842354,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 200
+  },
+  {
+    "arm": "H5",
+    "block": 3,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 1,
+    "phase": "d_screen",
+    "seed": 968842354,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P5",
+    "block": 3,
+    "controller": "busy50",
+    "decision_ms": 50,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 2,
+    "phase": "d_screen",
+    "seed": 968842354,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 50
+  },
+  {
+    "arm": "P4",
+    "block": 3,
+    "controller": "busy100",
+    "decision_ms": 100,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 3,
+    "phase": "d_screen",
+    "seed": 968842354,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "P7",
+    "block": 3,
+    "controller": "p7",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 4,
+      "up_confirm": 5,
+      "up_cooldown": 2,
+      "up_threshold": 0.65
+    },
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 4,
+    "phase": "d_screen",
+    "seed": 968842354,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P0",
+    "block": 3,
+    "controller": "original",
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 5,
+    "phase": "d_screen",
+    "seed": 968842354,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P2",
+    "block": 3,
+    "controller": "busy_only",
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 6,
+    "phase": "d_screen",
+    "seed": 968842354,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "H100",
+    "block": 3,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H100",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 7,
+    "phase": "d_screen",
+    "seed": 968842354,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P6",
+    "block": 3,
+    "controller": "p6",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 3,
+      "up_confirm": 3,
+      "up_cooldown": 1,
+      "up_threshold": 0.8
+    },
+    "decision_ms": 100,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 8,
+    "phase": "d_screen",
+    "seed": 968842354,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "P1",
+    "block": 3,
+    "controller": "sparse",
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-058",
+    "offset_ms": 25,
+    "offset_us": 25000,
+    "order": 9,
+    "phase": "d_screen",
+    "seed": 968842354,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P4",
+    "block": 0,
+    "controller": "busy100",
+    "decision_ms": 100,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 0,
+    "phase": "d_screen",
+    "seed": 364141938,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "P5",
+    "block": 0,
+    "controller": "busy50",
+    "decision_ms": 50,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 1,
+    "phase": "d_screen",
+    "seed": 364141938,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 50
+  },
+  {
+    "arm": "P7",
+    "block": 0,
+    "controller": "p7",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 4,
+      "up_confirm": 5,
+      "up_cooldown": 2,
+      "up_threshold": 0.65
+    },
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 2,
+    "phase": "d_screen",
+    "seed": 364141938,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P2",
+    "block": 0,
+    "controller": "busy_only",
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 3,
+    "phase": "d_screen",
+    "seed": 364141938,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "H100",
+    "block": 0,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H100",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 4,
+    "phase": "d_screen",
+    "seed": 364141938,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P1",
+    "block": 0,
+    "controller": "sparse",
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 5,
+    "phase": "d_screen",
+    "seed": 364141938,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P6",
+    "block": 0,
+    "controller": "p6",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 3,
+      "up_confirm": 3,
+      "up_cooldown": 1,
+      "up_threshold": 0.8
+    },
+    "decision_ms": 100,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 6,
+    "phase": "d_screen",
+    "seed": 364141938,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "P3",
+    "block": 0,
+    "controller": "busy200",
+    "decision_ms": 200,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 7,
+    "phase": "d_screen",
+    "seed": 364141938,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 200
+  },
+  {
+    "arm": "H5",
+    "block": 0,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 8,
+    "phase": "d_screen",
+    "seed": 364141938,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P0",
+    "block": 0,
+    "controller": "original",
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 9,
+    "phase": "d_screen",
+    "seed": 364141938,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "H100",
+    "block": 1,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H100",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 0,
+    "phase": "d_screen",
+    "seed": 398352673,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P6",
+    "block": 1,
+    "controller": "p6",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 3,
+      "up_confirm": 3,
+      "up_cooldown": 1,
+      "up_threshold": 0.8
+    },
+    "decision_ms": 100,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 1,
+    "phase": "d_screen",
+    "seed": 398352673,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "P3",
+    "block": 1,
+    "controller": "busy200",
+    "decision_ms": 200,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 2,
+    "phase": "d_screen",
+    "seed": 398352673,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 200
+  },
+  {
+    "arm": "P7",
+    "block": 1,
+    "controller": "p7",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 4,
+      "up_confirm": 5,
+      "up_cooldown": 2,
+      "up_threshold": 0.65
+    },
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 3,
+    "phase": "d_screen",
+    "seed": 398352673,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P1",
+    "block": 1,
+    "controller": "sparse",
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 4,
+    "phase": "d_screen",
+    "seed": 398352673,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P2",
+    "block": 1,
+    "controller": "busy_only",
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 5,
+    "phase": "d_screen",
+    "seed": 398352673,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P5",
+    "block": 1,
+    "controller": "busy50",
+    "decision_ms": 50,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 6,
+    "phase": "d_screen",
+    "seed": 398352673,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 50
+  },
+  {
+    "arm": "P4",
+    "block": 1,
+    "controller": "busy100",
+    "decision_ms": 100,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 7,
+    "phase": "d_screen",
+    "seed": 398352673,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "P0",
+    "block": 1,
+    "controller": "original",
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 8,
+    "phase": "d_screen",
+    "seed": 398352673,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "H5",
+    "block": 1,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 0,
+    "offset_us": 0,
+    "order": 9,
+    "phase": "d_screen",
+    "seed": 398352673,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P5",
+    "block": 2,
+    "controller": "busy50",
+    "decision_ms": 50,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 0,
+    "phase": "d_screen",
+    "seed": 846324218,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 50
+  },
+  {
+    "arm": "P4",
+    "block": 2,
+    "controller": "busy100",
+    "decision_ms": 100,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 1,
+    "phase": "d_screen",
+    "seed": 846324218,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "P7",
+    "block": 2,
+    "controller": "p7",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 4,
+      "up_confirm": 5,
+      "up_cooldown": 2,
+      "up_threshold": 0.65
+    },
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 2,
+    "phase": "d_screen",
+    "seed": 846324218,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P3",
+    "block": 2,
+    "controller": "busy200",
+    "decision_ms": 200,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 3,
+    "phase": "d_screen",
+    "seed": 846324218,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 200
+  },
+  {
+    "arm": "H100",
+    "block": 2,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H100",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 4,
+    "phase": "d_screen",
+    "seed": 846324218,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P0",
+    "block": 2,
+    "controller": "original",
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 5,
+    "phase": "d_screen",
+    "seed": 846324218,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P1",
+    "block": 2,
+    "controller": "sparse",
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 6,
+    "phase": "d_screen",
+    "seed": 846324218,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P6",
+    "block": 2,
+    "controller": "p6",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 3,
+      "up_confirm": 3,
+      "up_cooldown": 1,
+      "up_threshold": 0.8
+    },
+    "decision_ms": 100,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 7,
+    "phase": "d_screen",
+    "seed": 846324218,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "H5",
+    "block": 2,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 8,
+    "phase": "d_screen",
+    "seed": 846324218,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P2",
+    "block": 2,
+    "controller": "busy_only",
+    "decision_ms": 400,
+    "direction": "forward",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 150,
+    "offset_us": 150000,
+    "order": 9,
+    "phase": "d_screen",
+    "seed": 846324218,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "H5",
+    "block": 3,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 0,
+    "phase": "d_screen",
+    "seed": 354572213,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P2",
+    "block": 3,
+    "controller": "busy_only",
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 1,
+    "phase": "d_screen",
+    "seed": 354572213,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P6",
+    "block": 3,
+    "controller": "p6",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 3,
+      "up_confirm": 3,
+      "up_cooldown": 1,
+      "up_threshold": 0.8
+    },
+    "decision_ms": 100,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 2,
+    "phase": "d_screen",
+    "seed": 354572213,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "P5",
+    "block": 3,
+    "controller": "busy50",
+    "decision_ms": 50,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 3,
+    "phase": "d_screen",
+    "seed": 354572213,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 50
+  },
+  {
+    "arm": "P1",
+    "block": 3,
+    "controller": "sparse",
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 4,
+    "phase": "d_screen",
+    "seed": 354572213,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P7",
+    "block": 3,
+    "controller": "p7",
+    "controller_args": {
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 4,
+      "up_confirm": 5,
+      "up_cooldown": 2,
+      "up_threshold": 0.65
+    },
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 5,
+    "phase": "d_screen",
+    "seed": 354572213,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P4",
+    "block": 3,
+    "controller": "busy100",
+    "decision_ms": 100,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 6,
+    "phase": "d_screen",
+    "seed": 354572213,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 100
+  },
+  {
+    "arm": "H100",
+    "block": 3,
+    "controller": null,
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H100",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 7,
+    "phase": "d_screen",
+    "seed": 354572213,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  },
+  {
+    "arm": "P3",
+    "block": 3,
+    "controller": "busy200",
+    "decision_ms": 200,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 8,
+    "phase": "d_screen",
+    "seed": 354572213,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 200
+  },
+  {
+    "arm": "P0",
+    "block": 3,
+    "controller": "original",
+    "decision_ms": 400,
+    "direction": "reverse",
+    "guard_rule": "guard",
+    "guard_shadow": true,
+    "initial": "H5",
+    "monitor": "full",
+    "node": "LEC-069",
+    "offset_ms": 225,
+    "offset_us": 225000,
+    "order": 9,
+    "phase": "d_screen",
+    "seed": 354572213,
+    "stages": [
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B200",
+        "period_ms": 200,
+        "reqs": 600,
+        "width_ms": 40
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "closed",
+        "label": "Closed16"
+      },
+      {
+        "dur_s": 56.0,
+        "kind": "burst",
+        "label": "B350",
+        "period_ms": 350,
+        "reqs": 1050,
+        "width_ms": 40
+      }
+    ],
+    "threshold": 0.95,
+    "track": "d_screen",
+    "warm_s": 5.0,
+    "window_ms": 400
+  }
+]

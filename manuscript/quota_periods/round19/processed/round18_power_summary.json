@@ -1,0 +1,16 @@
+{
+  "sigmas_log": {
+    "LEC-069_primary_busy_Original": 0.1547731387968799,
+    "LEC-069_closed_busy_H5": 0.2547853640518964,
+    "LEC-058_primary_busy_Original": 0.10559147302683518,
+    "LEC-058_closed_busy_H5": 0.22028438858131827
+  },
+  "sigma_closed_mean": 0.23816044338607387,
+  "sigma_primary_mean": 0.13018230591185753,
+  "margin_ratio": 1.05,
+  "margin_log": 0.04879016416943205,
+  "alpha_one_sided": 0.05,
+  "bootstrap_seed": 19100,
+  "simulation_seed_base": 19102,
+  "notes": "Analytic uses z normal approximation; simulation uses sample SD t-like rejection; joint uses independent hosts with their R18 sigmas and equal-sigma analytic n. Power is per-host unless labelled joint; no margin change."
+}

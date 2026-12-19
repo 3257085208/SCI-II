@@ -1,0 +1,71 @@
+{
+  "note": "synthetic logic/counterexample simulation only; not real latency; fine trace 50ms,60s",
+  "candidates": {
+    "P0": {
+      "rule": "original"
+    },
+    "P1": {
+      "rule": "sparse"
+    },
+    "P2": {
+      "rule": "busy_only",
+      "decision_ms": 400,
+      "window_ms": 400,
+      "threshold": 0.95
+    },
+    "P3": {
+      "rule": "busy200",
+      "decision_ms": 200,
+      "window_ms": 200,
+      "threshold": 0.95
+    },
+    "P4": {
+      "rule": "busy100",
+      "decision_ms": 100,
+      "window_ms": 100,
+      "threshold": 0.95
+    },
+    "P5": {
+      "rule": "busy50",
+      "decision_ms": 50,
+      "window_ms": 50,
+      "threshold": 0.95
+    },
+    "P6": {
+      "rule": "p6",
+      "decision_ms": 100,
+      "window_ms": 100,
+      "threshold": 0.95,
+      "up_confirm": 3,
+      "up_threshold": 0.8,
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 3,
+      "up_cooldown": 1
+    },
+    "P7": {
+      "rule": "p7",
+      "decision_ms": 400,
+      "window_ms": 400,
+      "threshold": 0.95,
+      "up_confirm": 5,
+      "up_threshold": 0.65,
+      "down_threshold": 0.95,
+      "min_rate": 1500,
+      "rollback_cooldown": 4,
+      "up_cooldown": 2
+    }
+  },
+  "scenarios": [
+    "sparse_open",
+    "persistent_closed",
+    "closed_think",
+    "overlapping_bursts",
+    "random_bursts",
+    "poisson",
+    "long_idle",
+    "sudden_end",
+    "rapid_alternate",
+    "light_load"
+  ]
+}

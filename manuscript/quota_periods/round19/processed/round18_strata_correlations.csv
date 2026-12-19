@@ -1,0 +1,9 @@
+node,arm,x,y,n_stages,spearman_rho,p_value
+LEC-069,busy_only,wake_max_ms,p99,40,-0.0851782363977486,0.5982011342588585
+LEC-069,busy_only,wake_mean_ms,p99,40,-0.07579737335834899,0.6393595645294373
+LEC-069,busy_only,steal_pct,p99,40,constant_or_insufficient,
+LEC-069,busy_only,stage,p99,40,0.11235163241277867,0.485805927975818
+LEC-058,busy_only,wake_max_ms,p99,40,-0.20217656529541642,0.20316712383619476
+LEC-058,busy_only,wake_mean_ms,p99,40,0.24580167103201436,0.11800992269174324
+LEC-058,busy_only,steal_pct,p99,40,constant_or_insufficient,
+LEC-058,busy_only,stage,p99,40,-0.16079414476296833,0.31524884415125415

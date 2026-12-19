@@ -1,0 +1,2675 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 27,
+    "db_response_time_ms": 117,
+    "page": 1,
+    "per_page": 15,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works since 2018-01-01 with (linux CFS bandwidth control cpu quota throttling tail latency) in the title, abstract, or full text",
+      "x_new_oql": "get works since 2018-01-01 with (linux CFS bandwidth control cpu quota throttling tail latency) in the title, abstract, or full text",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "from_publication_date",
+            "value": "2018-01-01"
+          },
+          {
+            "column_id": "fulltext.search",
+            "value": "linux CFS bandwidth control cpu quota throttling tail latency",
+            "operator": "has"
+          }
+        ]
+      },
+      "url": "/works?filter=from_publication_date:2018-01-01,fulltext.search:linux CFS bandwidth control cpu quota throttling tail latency&per_page=15",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W7236841749",
+      "doi": "https://doi.org/10.48550/arxiv.2611.23655",
+      "title": "Benchmarking Linux CGroup and Schedule Idle",
+      "publication_year": 2026,
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2611.23655",
+        "doi": "https://doi.org/10.48550/arxiv.2611.23655",
+        "is_oa": true,
+        "landing_page_url": "https://arxiv.org/abs/2611.23655",
+        "pdf_url": "https://arxiv.org/pdf/2611.23655",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5097278245",
+            "display_name": "Anna Arpaci-Dusseau",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Arpaci-Dusseau, Anna",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ],
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W4403754942",
+      "doi": "https://doi.org/10.48550/arxiv.2407.11582",
+      "title": "Reducing Tail Latencies Through Environment- and Neighbour-aware Thread Management",
+      "publication_year": 2024,
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2407.11582",
+        "doi": "https://doi.org/10.48550/arxiv.2407.11582",
+        "is_oa": true,
+        "landing_page_url": "http://arxiv.org/abs/2407.11582",
+        "pdf_url": "https://arxiv.org/pdf/2407.11582",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5084531817",
+            "display_name": "Andrew Jeffery",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0440-0493",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0440-0493"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I241749",
+              "display_name": "University of Cambridge",
+              "ror": "https://ror.org/013meh722",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jeffery, Andrew",
+          "raw_affiliation_strings": [
+            "University of Cambridge"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Cambridge",
+              "institution_ids": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5082653266",
+            "display_name": "Chris Jensen",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0003-5993-9725",
+            "observed_orcids": [
+              "https://orcid.org/0009-0003-5993-9725",
+              "https://orcid.org/0009-0009-6076-7530"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I241749",
+              "display_name": "University of Cambridge",
+              "ror": "https://ror.org/013meh722",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jensen, Chris",
+          "raw_affiliation_strings": [
+            "University of Cambridge"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Cambridge",
+              "institution_ids": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5043629070",
+            "display_name": "Richard Mortier",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5205-5992",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5205-5992"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I241749",
+              "display_name": "University of Cambridge",
+              "ror": "https://ror.org/013meh722",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mortier, Richard",
+          "raw_affiliation_strings": [
+            "University of Cambridge"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Cambridge",
+              "institution_ids": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 3
+    },
+    {
+      "id": "https://openalex.org/W4416051417",
+      "doi": "https://doi.org/10.48550/arxiv.2508.15703",
+      "title": "Mitigating context switching in densely packed Linux clusters with Latency-Aware Group Scheduling",
+      "publication_year": 2025,
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2508.15703",
+        "doi": "https://doi.org/10.48550/arxiv.2508.15703",
+        "is_oa": true,
+        "landing_page_url": "http://arxiv.org/abs/2508.15703",
+        "pdf_url": "https://arxiv.org/pdf/2508.15703",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5075535816",
+            "display_name": "Al Amjad Tawfiq Isstaif",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0546-7745",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0546-7745"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I241749",
+              "display_name": "University of Cambridge",
+              "ror": "https://ror.org/013meh722",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Isstaif, Al Amjad Tawfiq",
+          "raw_affiliation_strings": [
+            "University of Cambridge, Cambridge, UK"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Cambridge, Cambridge, UK",
+              "institution_ids": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5051440292",
+            "display_name": "Evangelia Kalyvianaki",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0753-1261",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0753-1261"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Kalyvianaki, Evangelia",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5043629070",
+            "display_name": "Richard Mortier",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5205-5992",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5205-5992"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I241749",
+              "display_name": "University of Cambridge",
+              "ror": "https://ror.org/013meh722",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mortier, Richard",
+          "raw_affiliation_strings": [
+            "University of Cambridge Cambridge , UK"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Cambridge Cambridge , UK",
+              "institution_ids": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 3
+    },
+    {
+      "id": "https://openalex.org/W4327911818",
+      "doi": "https://doi.org/10.1145/3582016.3582054",
+      "title": "Efficient Scheduler Live Update for Linux Kernel with Modularization",
+      "publication_year": 2023,
+      "primary_location": {
+        "id": "doi:10.1145/3582016.3582054",
+        "doi": "https://doi.org/10.1145/3582016.3582054",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1145/3582016.3582054",
+        "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3582016.3582054",
+        "source": {
+          "id": "https://openalex.org/S7407086669",
+          "display_name": "International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 3",
+        "raw_type": "proceedings-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5100738600",
+            "display_name": "Teng Ma",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-7104-1526",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-7104-1526"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I45928872",
+              "display_name": "Alibaba Group (China)",
+              "ror": "https://ror.org/00k642b80",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I45928872"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Teng Ma",
+          "raw_affiliation_strings": [
+            "Alibaba Group, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Alibaba Group, China",
+              "institution_ids": [
+                "https://openalex.org/I45928872"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5090968531",
+            "display_name": "Shan-Pei Chen",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I45928872",
+              "display_name": "Alibaba Group (China)",
+              "ror": "https://ror.org/00k642b80",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I45928872"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Shanpei Chen",
+          "raw_affiliation_strings": [
+            "Alibaba Group, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Alibaba Group, China",
+              "institution_ids": [
+                "https://openalex.org/I45928872"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5013691572",
+            "display_name": "Yihao Wu",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I45928872",
+              "display_name": "Alibaba Group (China)",
+              "ror": "https://ror.org/00k642b80",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I45928872"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yihao Wu",
+          "raw_affiliation_strings": [
+            "Alibaba Group, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Alibaba Group, China",
+              "institution_ids": [
+                "https://openalex.org/I45928872"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5069519599",
+            "display_name": "Erwei Deng",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I45928872",
+              "display_name": "Alibaba Group (China)",
+              "ror": "https://ror.org/00k642b80",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I45928872"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Erwei Deng",
+          "raw_affiliation_strings": [
+            "Alibaba Group, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Alibaba Group, China",
+              "institution_ids": [
+                "https://openalex.org/I45928872"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5055733274",
+            "display_name": "Zhuo Song",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0003-3244-5186",
+            "observed_orcids": [
+              "https://orcid.org/0009-0003-3244-5186"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I183067930",
+              "display_name": "Shanghai Jiao Tong University",
+              "ror": "https://ror.org/0220qvk04",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I183067930"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I45928872",
+              "display_name": "Alibaba Group (China)",
+              "ror": "https://ror.org/00k642b80",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I45928872"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Zhuo Song",
+          "raw_affiliation_strings": [
+            "Alibaba Group, China / Shanghai Jiao Tong University, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Alibaba Group, China / Shanghai Jiao Tong University, China",
+              "institution_ids": [
+                "https://openalex.org/I183067930",
+                "https://openalex.org/I45928872"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5100377840",
+            "display_name": "Quan Chen",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5832-0347",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5832-0347"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I183067930",
+              "display_name": "Shanghai Jiao Tong University",
+              "ror": "https://ror.org/0220qvk04",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I183067930"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Quan Chen",
+          "raw_affiliation_strings": [
+            "Shanghai Jiao Tong University, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Shanghai Jiao Tong University, China",
+              "institution_ids": [
+                "https://openalex.org/I183067930"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5039318240",
+            "display_name": "Minyi Guo",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0034-2302",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0034-2302"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I183067930",
+              "display_name": "Shanghai Jiao Tong University",
+              "ror": "https://ror.org/0220qvk04",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I183067930"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Minyi Guo",
+          "raw_affiliation_strings": [
+            "Shanghai Jiao Tong University, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Shanghai Jiao Tong University, China",
+              "institution_ids": [
+                "https://openalex.org/I183067930"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 17
+    },
+    {
+      "id": "https://openalex.org/W3210160855",
+      "doi": "https://doi.org/10.1145/3472883.3486997",
+      "title": "Mind the Gap: Broken Promises of CPU Reservations in Containerized Multi-tenant Clouds",
+      "publication_year": 2021,
+      "primary_location": {
+        "id": "doi:10.1145/3472883.3486997",
+        "doi": "https://doi.org/10.1145/3472883.3486997",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1145/3472883.3486997",
+        "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3472883.3486997",
+        "source": {
+          "id": "https://openalex.org/S7407088165",
+          "display_name": "ACM Symposium on Cloud Computing (SoCC)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the ACM Symposium on Cloud Computing",
+        "raw_type": "proceedings-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5100418876",
+            "display_name": "Li Liu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-9949-9678",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-9949-9678"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I162714631",
+              "display_name": "George Mason University",
+              "ror": "https://ror.org/02jqj7156",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I162714631"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Li Liu",
+          "raw_affiliation_strings": [
+            "George Mason University, Fairfax, VA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "George Mason University, Fairfax, VA, USA",
+              "institution_ids": [
+                "https://openalex.org/I162714631"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5100775993",
+            "display_name": "Haoliang Wang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4222-9893",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4222-9893"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1306409833",
+              "display_name": "Adobe Systems (United States)",
+              "ror": "https://ror.org/059tvcg64",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I1306409833"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Haoliang Wang",
+          "raw_affiliation_strings": [
+            "Adobe Research, San Jose, CA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Adobe Research, San Jose, CA, USA",
+              "institution_ids": [
+                "https://openalex.org/I1306409833"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5100419959",
+            "display_name": "An Wang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1701-9176",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1701-9176"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I58956616",
+              "display_name": "Case Western Reserve University",
+              "ror": "https://ror.org/051fd9666",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I58956616"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "An Wang",
+          "raw_affiliation_strings": [
+            "Case Western Reserve University, Cleveland, OH, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Case Western Reserve University, Cleveland, OH, USA",
+              "institution_ids": [
+                "https://openalex.org/I58956616"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5010058430",
+            "display_name": "Mengbai Xiao",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-6305-8125",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-6305-8125"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I154099455",
+              "display_name": "Shandong University",
+              "ror": "https://ror.org/0207yh398",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I154099455"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mengbai Xiao",
+          "raw_affiliation_strings": [
+            "Shandong University Qingdao, Shandong, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Shandong University Qingdao, Shandong, China",
+              "institution_ids": [
+                "https://openalex.org/I154099455"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5079187166",
+            "display_name": "Yue Cheng",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1695-4864",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1695-4864"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I162714631",
+              "display_name": "George Mason University",
+              "ror": "https://ror.org/02jqj7156",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I162714631"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yue Cheng",
+          "raw_affiliation_strings": [
+            "George Mason University, Fairfax, VA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "George Mason University, Fairfax, VA, USA",
+              "institution_ids": [
+                "https://openalex.org/I162714631"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5065505890",
+            "display_name": "Songqing Chen",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4650-7125",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4650-7125"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I162714631",
+              "display_name": "George Mason University",
+              "ror": "https://ror.org/02jqj7156",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I162714631"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Songqing Chen",
+          "raw_affiliation_strings": [
+            "George Mason University, Fairfax, VA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "George Mason University, Fairfax, VA, USA",
+              "institution_ids": [
+                "https://openalex.org/I162714631"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 17
+    },
+    {
+      "id": "https://openalex.org/W7225164531",
+      "doi": "https://doi.org/10.21590/ijhit.05.1.08",
+      "title": "Interference-Aware Resource Scheduling for Cloud Microservices on Kubernetes",
+      "publication_year": 2023,
+      "primary_location": {
+        "id": "doi:10.21590/ijhit.05.1.08",
+        "doi": "https://doi.org/10.21590/ijhit.05.1.08",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.21590/ijhit.05.1.08",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S5407000516",
+          "display_name": "International Journal of Humanities and Information Technology",
+          "issn_l": "2456-1142",
+          "issn": [
+            "2456-1142"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "International Journal of Humanities and Information Technology",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5133892630",
+            "display_name": "Manoj Kumar Reddy Kalakoti",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I181414168",
+              "display_name": "Texas A&M University – Kingsville",
+              "ror": "https://ror.org/05abs3w97",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I181414168"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/conceptualization",
+              "display_name": "Conceptualization"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/data-curation",
+              "display_name": "Data curation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/formal-analysis",
+              "display_name": "Formal analysis"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/investigation",
+              "display_name": "Investigation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/methodology",
+              "display_name": "Methodology"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/project-administration",
+              "display_name": "Project administration"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/resources",
+              "display_name": "Resources"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/software",
+              "display_name": "Software"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/validation",
+              "display_name": "Validation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/visualization",
+              "display_name": "Visualization"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/writing-original-draft",
+              "display_name": "Writing – original draft"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/writing-review-editing",
+              "display_name": "Writing – review & editing"
+            }
+          ],
+          "raw_author_name": "Manoj Kumar Reddy Kalakoti",
+          "raw_affiliation_strings": [
+            "Texas A&M University, Kingsville, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Texas A&M University, Kingsville, USA",
+              "institution_ids": [
+                "https://openalex.org/I181414168"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 11
+    },
+    {
+      "id": "https://openalex.org/W7222984455",
+      "doi": "https://doi.org/10.15662/ijfist.2023.0601002",
+      "title": "Interference-Aware Resource Scheduling for Cloud Microservices on Kubernetes",
+      "publication_year": 2023,
+      "primary_location": {
+        "id": "doi:10.15662/ijfist.2023.0601002",
+        "doi": "https://doi.org/10.15662/ijfist.2023.0601002",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.15662/ijfist.2023.0601002",
+        "pdf_url": "https://iadier-academy.org/index.php/IJFIST/article/download/573/492",
+        "source": {
+          "id": "https://openalex.org/S5407056407",
+          "display_name": "International Journal of Future Innovative Science and Technology",
+          "issn_l": "2454-194X",
+          "issn": [
+            "2454-194X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4323238129",
+          "host_organization_name": "Ess And Ess Research Publications",
+          "host_organization_lineage": [
+            "https://openalex.org/P4323238129"
+          ],
+          "host_organization_lineage_names": [
+            "Ess And Ess Research Publications"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "International Journal of Future Innovative Science and Technology",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5133892630",
+            "display_name": "Manoj Kumar Reddy Kalakoti",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I181414168",
+              "display_name": "Texas A&M University – Kingsville",
+              "ror": "https://ror.org/05abs3w97",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I181414168"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [
+            {
+              "id": "https://openalex.org/contributor-roles/conceptualization",
+              "display_name": "Conceptualization"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/data-curation",
+              "display_name": "Data curation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/formal-analysis",
+              "display_name": "Formal analysis"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/investigation",
+              "display_name": "Investigation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/methodology",
+              "display_name": "Methodology"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/project-administration",
+              "display_name": "Project administration"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/resources",
+              "display_name": "Resources"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/software",
+              "display_name": "Software"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/validation",
+              "display_name": "Validation"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/visualization",
+              "display_name": "Visualization"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/writing-original-draft",
+              "display_name": "Writing – original draft"
+            },
+            {
+              "id": "https://openalex.org/contributor-roles/writing-review-editing",
+              "display_name": "Writing – review & editing"
+            }
+          ],
+          "raw_author_name": "Manoj Kumar Reddy Kalakoti",
+          "raw_affiliation_strings": [
+            "Texas A&M University, Kingsville, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Texas A&M University, Kingsville, USA",
+              "institution_ids": [
+                "https://openalex.org/I181414168"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 4
+    },
+    {
+      "id": "https://openalex.org/W7207810000",
+      "doi": "https://doi.org/10.48550/arxiv.2609.02052",
+      "title": "SchedBlame: Who Ran While You Waited? Culprit-Attributed CPU Contention for Containers on Stock Kernels",
+      "publication_year": 2026,
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2609.02052",
+        "doi": "https://doi.org/10.48550/arxiv.2609.02052",
+        "is_oa": true,
+        "landing_page_url": "https://arxiv.org/abs/2609.02052",
+        "pdf_url": "https://arxiv.org/pdf/2609.02052",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5149939909",
+            "display_name": "Hao Li",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-7577-1366",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-7577-1366"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4401726870",
+              "display_name": "Didi Chuxing (China)",
+              "ror": "https://ror.org/02ksqcf75",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I4401726870"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Li, Hao",
+          "raw_affiliation_strings": [
+            "DiDi Chuxing Beijing , China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "DiDi Chuxing Beijing , China",
+              "institution_ids": [
+                "https://openalex.org/I4401726870"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5149805740",
+            "display_name": "Tonghao Zhang",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4401726870",
+              "display_name": "Didi Chuxing (China)",
+              "ror": "https://ror.org/02ksqcf75",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I4401726870"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Zhang, Tonghao",
+          "raw_affiliation_strings": [
+            "DiDi Chuxing Beijing , China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "DiDi Chuxing Beijing , China",
+              "institution_ids": [
+                "https://openalex.org/I4401726870"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5100447131",
+            "display_name": "Honglei Wang",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0005-2320-182X",
+            "observed_orcids": [
+              "https://orcid.org/0009-0005-2320-182X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4401726870",
+              "display_name": "Didi Chuxing (China)",
+              "ror": "https://ror.org/02ksqcf75",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I4401726870"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Wang, Honglei",
+          "raw_affiliation_strings": [
+            "DiDi Chuxing Beijing , China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "DiDi Chuxing Beijing , China",
+              "institution_ids": [
+                "https://openalex.org/I4401726870"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W7242022993",
+      "doi": "https://doi.org/10.37824/sij.v9i2.2026.1607",
+      "title": "Performance Analysis of Mosquitto, EMQX, and NanoMQ MQTT Brokers under Varying QoS Levels and CPU Allocations for Docker-Based IoT Edge Gateway Simulation",
+      "publication_year": 2026,
+      "primary_location": {
+        "id": "doi:10.37824/sij.v9i2.2026.1607",
+        "doi": "https://doi.org/10.37824/sij.v9i2.2026.1607",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.37824/sij.v9i2.2026.1607",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4387282813",
+          "display_name": "SainsTech Innovation Journal",
+          "issn_l": "2615-5400",
+          "issn": [
+            "2615-5400"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "sinta-s4"
+          ],
+          "host_organization": "https://openalex.org/I4405274454",
+          "host_organization_name": "Universitas Qamarul Huda Badaruddin",
+          "host_organization_lineage": [
+            "https://openalex.org/I4405274454"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "journal"
+        },
+        "license": "cc-by-sa",
+        "license_id": "https://openalex.org/licenses/cc-by-sa",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "SainsTech Innovation Journal",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5165231531",
+            "display_name": "Jumriati",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0007-8601-3476",
+            "observed_orcids": [
+              "https://orcid.org/0009-0007-8601-3476"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4405274095",
+              "display_name": "Universitas Teknologi Akba Makassar",
+              "ror": "https://ror.org/012abpm49",
+              "country_code": "ID",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4405274095"
+              ]
+            }
+          ],
+          "countries": [
+            "ID"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Jumriati",
+          "raw_affiliation_strings": [
+            "Universitas Teknologi Akba Makassar"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Universitas Teknologi Akba Makassar",
+              "institution_ids": [
+                "https://openalex.org/I4405274095"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5165221872",
+            "display_name": "Rahmaniar",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4429535",
+              "display_name": "State University of Makassar",
+              "ror": "https://ror.org/05fzw1z08",
+              "country_code": "ID",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4429535"
+              ]
+            }
+          ],
+          "countries": [
+            "ID"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Rahmaniar",
+          "raw_affiliation_strings": [
+            "Universitas Negeri Makassar"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Universitas Negeri Makassar",
+              "institution_ids": [
+                "https://openalex.org/I4429535"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5160283775",
+            "display_name": "Ayu Angreini",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ayu Angreini",
+          "raw_affiliation_strings": [
+            "Politeknik Wahdah Islamiyah"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Politeknik Wahdah Islamiyah",
+              "institution_ids": []
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W3086747336",
+      "doi": "https://doi.org/10.5075/epfl-thesis-9775",
+      "title": "Efficient Workload Colocation in Modern Data Centers",
+      "publication_year": 2019,
+      "primary_location": {
+        "id": "pmh:oai:infoscience.epfl.ch:271313",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "http://infoscience.epfl.ch/record/271313",
+        "pdf_url": "https://infoscience.epfl.ch/bitstreams/9d119a51-b87c-43fd-813d-9f57ab993f5a/download",
+        "source": {
+          "id": "https://openalex.org/S4306400487",
+          "display_name": "Infoscience (Ecole Polytechnique Fédérale de Lausanne)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I5124864",
+          "host_organization_name": "École Polytechnique Fédérale de Lausanne",
+          "host_organization_lineage": [
+            "https://openalex.org/I5124864"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "doctoral thesis"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5055719945",
+            "display_name": "Călin Iorgulescu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0382-6820",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0382-6820"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I5124864",
+              "display_name": "École Polytechnique Fédérale de Lausanne",
+              "ror": "https://ror.org/02s376052",
+              "country_code": "CH",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I2799323385",
+                "https://openalex.org/I5124864"
+              ]
+            }
+          ],
+          "countries": [
+            "CH"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Iorgulescu, Calin",
+          "raw_affiliation_strings": [
+            "Faculté informatique et communications, Laboratoire de systèmes d'exploitation, Programme doctoral en informatique et communications, ÉCOLE POLYTECHNIQUE FÉDÉRALE DE LAUSANNE"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Faculté informatique et communications, Laboratoire de systèmes d'exploitation, Programme doctoral en informatique et communications, ÉCOLE POLYTECHNIQUE FÉDÉRALE DE LAUSANNE",
+              "institution_ids": [
+                "https://openalex.org/I5124864"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 1
+    },
+    {
+      "id": "https://openalex.org/W7131119779",
+      "doi": "https://doi.org/10.48456/tr-1004",
+      "title": "Contention-resilient overcommitment for serverless deployments",
+      "publication_year": 2026,
+      "primary_location": {
+        "id": "doi:10.48456/tr-1004",
+        "doi": "https://doi.org/10.48456/tr-1004",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.48456/tr-1004",
+        "pdf_url": "https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-1004.pdf",
+        "source": {
+          "id": "https://openalex.org/S7407052044",
+          "display_name": "CL Technical Reports",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Report"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5075535816",
+            "display_name": "Al Amjad Tawfiq Isstaif",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0546-7745",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0546-7745"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Al Amjad Tawfiq Isstaif",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ],
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W3167541523",
+      "doi": "https://doi.org/10.1002/cpe.6422",
+      "title": "QoS for best‐effort batch jobs in container‐based cloud",
+      "publication_year": 2021,
+      "primary_location": {
+        "id": "doi:10.1002/cpe.6422",
+        "doi": "https://doi.org/10.1002/cpe.6422",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1002/cpe.6422",
+        "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/cpe.6422",
+        "source": {
+          "id": "https://openalex.org/S11065456",
+          "display_name": "Concurrency and Computation: Practice and Experience",
+          "issn_l": "1532-0626",
+          "issn": [
+            "1532-0626",
+            "1532-0634"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "ccf-c",
+            "cwts-core",
+            "dongbi-d",
+            "jufo-1",
+            "norway-1",
+            "poland-100",
+            "russia-white-list-2"
+          ],
+          "host_organization": "https://openalex.org/P4310320595",
+          "host_organization_name": "Wiley",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320595"
+          ],
+          "host_organization_lineage_names": [
+            "Wiley"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Concurrency and Computation: Practice and Experience",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5045529623",
+            "display_name": "Yin-goo Yim",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I24062138",
+              "display_name": "Konkuk University",
+              "ror": "https://ror.org/025h1m602",
+              "country_code": "KR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I24062138"
+              ]
+            }
+          ],
+          "countries": [
+            "KR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yin‐Goo Yim",
+          "raw_affiliation_strings": [
+            "Department of Computer Science and Engineering, Konkuk University, Seoul, South Korea"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computer Science and Engineering, Konkuk University, Seoul, South Korea",
+              "institution_ids": [
+                "https://openalex.org/I24062138"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5000391880",
+            "display_name": "Hyeonjun Jang",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I24062138",
+              "display_name": "Konkuk University",
+              "ror": "https://ror.org/025h1m602",
+              "country_code": "KR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I24062138"
+              ]
+            }
+          ],
+          "countries": [
+            "KR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Hyeon‐Jun Jang",
+          "raw_affiliation_strings": [
+            "Department of Computer Science and Engineering, Konkuk University, Seoul, South Korea"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computer Science and Engineering, Konkuk University, Seoul, South Korea",
+              "institution_ids": [
+                "https://openalex.org/I24062138"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5060454909",
+            "display_name": "Hyun‐Wook Jin",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-9496-3486",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-9496-3486"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I24062138",
+              "display_name": "Konkuk University",
+              "ror": "https://ror.org/025h1m602",
+              "country_code": "KR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I24062138"
+              ]
+            }
+          ],
+          "countries": [
+            "KR"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Hyun‐Wook Jin",
+          "raw_affiliation_strings": [
+            "Department of Computer Science and Engineering, Konkuk University, Seoul, South Korea"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-9496-3486",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computer Science and Engineering, Konkuk University, Seoul, South Korea",
+              "institution_ids": [
+                "https://openalex.org/I24062138"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 11
+    },
+    {
+      "id": "https://openalex.org/W4404400682",
+      "doi": "https://doi.org/10.1145/3694715.3695976",
+      "title": "Fast Core Scheduling with Userspace Process Abstraction",
+      "publication_year": 2024,
+      "primary_location": {
+        "id": "doi:10.1145/3694715.3695976",
+        "doi": "https://doi.org/10.1145/3694715.3695976",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1145/3694715.3695976",
+        "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3694715.3695976",
+        "source": {
+          "id": "https://openalex.org/S7407089168",
+          "display_name": "ACM SIGOPS Symposium on Operating Systems Principles (SOSP)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the ACM SIGOPS 30th Symposium on Operating Systems Principles",
+        "raw_type": "proceedings-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": null,
+            "display_name": "Jiazhen Lin",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0004-0901-8829",
+            "observed_orcids": [
+              "https://orcid.org/0009-0004-0901-8829"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I99065089",
+              "display_name": "Tsinghua University",
+              "ror": "https://ror.org/03cve4549",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I99065089"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jiazhen Lin",
+          "raw_affiliation_strings": [
+            "Tsinghua University, Beijing, China"
+          ],
+          "raw_orcid": "https://orcid.org/0009-0004-0901-8829",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Tsinghua University, Beijing, China",
+              "institution_ids": [
+                "https://openalex.org/I99065089"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5028549167",
+            "display_name": "Youmin Chen",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4171-4299",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4171-4299"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I99065089",
+              "display_name": "Tsinghua University",
+              "ror": "https://ror.org/03cve4549",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I99065089"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Youmin Chen",
+          "raw_affiliation_strings": [
+            "Tsinghua University, Beijing, China"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-4171-4299",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Tsinghua University, Beijing, China",
+              "institution_ids": [
+                "https://openalex.org/I99065089"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Shiwei Gao",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0009-5259-115X",
+            "observed_orcids": [
+              "https://orcid.org/0009-0009-5259-115X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I99065089",
+              "display_name": "Tsinghua University",
+              "ror": "https://ror.org/03cve4549",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I99065089"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Shiwei Gao",
+          "raw_affiliation_strings": [
+            "Tsinghua University, Beijing, China"
+          ],
+          "raw_orcid": "https://orcid.org/0009-0009-5259-115X",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Tsinghua University, Beijing, China",
+              "institution_ids": [
+                "https://openalex.org/I99065089"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5052095173",
+            "display_name": "Youyou Lu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-6214-5390",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-6214-5390"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I99065089",
+              "display_name": "Tsinghua University",
+              "ror": "https://ror.org/03cve4549",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I99065089"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Youyou Lu",
+          "raw_affiliation_strings": [
+            "Tsinghua University, Beijing, China"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-6214-5390",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Tsinghua University, Beijing, China",
+              "institution_ids": [
+                "https://openalex.org/I99065089"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 22
+    },
+    {
+      "id": "https://openalex.org/W3186424576",
+      "doi": "https://doi.org/10.1109/access.2021.3100082",
+      "title": "Zeus: Improving Resource Efficiency via Workload Colocation for Massive Kubernetes Clusters",
+      "publication_year": 2021,
+      "primary_location": {
+        "id": "doi:10.1109/access.2021.3100082",
+        "doi": "https://doi.org/10.1109/access.2021.3100082",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1109/access.2021.3100082",
+        "pdf_url": "https://ieeexplore.ieee.org/ielx7/6287639/9312710/09496625.pdf",
+        "source": {
+          "id": "https://openalex.org/S2485537415",
+          "display_name": "IEEE Access",
+          "issn_l": "2169-3536",
+          "issn": [
+            "2169-3536"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "jufo-1",
+            "ki-jl-1",
+            "norway-1",
+            "oarl",
+            "poland-100",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Access",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5100395686",
+            "display_name": "Xiaolong Zhang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-4595-5965",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-4595-5965"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210091137",
+              "display_name": "NetEase (China)",
+              "ror": "https://ror.org/00fp6fj05",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I4210091137"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I76130692",
+              "display_name": "Zhejiang University",
+              "ror": "https://ror.org/00a2xv884",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Xiaolong Zhang",
+          "raw_affiliation_strings": [
+            "College of Computer Science and Technology, Zhejiang University, Hangzhou, China",
+            "NetEase (Hangzhou) Network Company Ltd., Hangzhou, China"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-4595-5965",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "College of Computer Science and Technology, Zhejiang University, Hangzhou, China",
+              "institution_ids": [
+                "https://openalex.org/I76130692"
+              ]
+            },
+            {
+              "raw_affiliation_string": "NetEase (Hangzhou) Network Company Ltd., Hangzhou, China",
+              "institution_ids": [
+                "https://openalex.org/I4210091137"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5101858543",
+            "display_name": "Lanqing Li",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-4881-6557",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-4881-6557"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210091137",
+              "display_name": "NetEase (China)",
+              "ror": "https://ror.org/00fp6fj05",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I4210091137"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Lanqing Li",
+          "raw_affiliation_strings": [
+            "NetEase (Hangzhou) Network Company Ltd., Hangzhou, China"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-4881-6557",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "NetEase (Hangzhou) Network Company Ltd., Hangzhou, China",
+              "institution_ids": [
+                "https://openalex.org/I4210091137"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5100344831",
+            "display_name": "Yuan Wang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0166-8075",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0166-8075"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210091137",
+              "display_name": "NetEase (China)",
+              "ror": "https://ror.org/00fp6fj05",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I4210091137"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yuan Wang",
+          "raw_affiliation_strings": [
+            "NetEase (Hangzhou) Network Company Ltd., Hangzhou, China"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-0166-8075",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "NetEase (Hangzhou) Network Company Ltd., Hangzhou, China",
+              "institution_ids": [
+                "https://openalex.org/I4210091137"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5083163273",
+            "display_name": "Evelyn Chen",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3520-2070",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3520-2070"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210091137",
+              "display_name": "NetEase (China)",
+              "ror": "https://ror.org/00fp6fj05",
+              "country_code": "CN",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I4210091137"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "E. Chen",
+          "raw_affiliation_strings": [
+            "NetEase (Hangzhou) Network Company Ltd., Hangzhou, China"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-3520-2070",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "NetEase (Hangzhou) Network Company Ltd., Hangzhou, China",
+              "institution_ids": [
+                "https://openalex.org/I4210091137"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5103017455",
+            "display_name": "Lidan Shou",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-8062-8356",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-8062-8356"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I76130692",
+              "display_name": "Zhejiang University",
+              "ror": "https://ror.org/00a2xv884",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Lidan Shou",
+          "raw_affiliation_strings": [
+            "College of Computer Science and Technology, Zhejiang University, Hangzhou, China"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-8062-8356",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "College of Computer Science and Technology, Zhejiang University, Hangzhou, China",
+              "institution_ids": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 51
+    },
+    {
+      "id": "https://openalex.org/W4415124198",
+      "doi": "https://doi.org/10.1109/tsc.2025.3619151",
+      "title": "Performance Isolation for Serverless Functions",
+      "publication_year": 2025,
+      "primary_location": {
+        "id": "doi:10.1109/tsc.2025.3619151",
+        "doi": "https://doi.org/10.1109/tsc.2025.3619151",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1109/tsc.2025.3619151",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S204223317",
+          "display_name": "IEEE Transactions on Services Computing",
+          "issn_l": "1939-1374",
+          "issn": [
+            "1939-1374",
+            "2372-0204"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "ccf-a",
+            "cwts-core",
+            "dongbi-a",
+            "jufo-2",
+            "norway-1",
+            "poland-140",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Transactions on Services Computing",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5092453829",
+            "display_name": "Rastko Gajanin",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5775-5322",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5775-5322"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I145847075",
+              "display_name": "TU Wien",
+              "ror": "https://ror.org/04d836q62",
+              "country_code": "AT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I145847075"
+              ]
+            }
+          ],
+          "countries": [
+            "AT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Rastko Gajanin",
+          "raw_affiliation_strings": [
+            "Distributed Systems Group (DSG), TU Wien, Vienna, Austria"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-5775-5322",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Distributed Systems Group (DSG), TU Wien, Vienna, Austria",
+              "institution_ids": [
+                "https://openalex.org/I145847075"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5030136198",
+            "display_name": "Cynthia Marcelino",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1707-3014",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1707-3014"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I145847075",
+              "display_name": "TU Wien",
+              "ror": "https://ror.org/04d836q62",
+              "country_code": "AT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I145847075"
+              ]
+            }
+          ],
+          "countries": [
+            "AT"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Cynthia Marcelino",
+          "raw_affiliation_strings": [
+            "Distributed Systems Group (DSG), TU Wien, Vienna, Austria"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-1707-3014",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Distributed Systems Group (DSG), TU Wien, Vienna, Austria",
+              "institution_ids": [
+                "https://openalex.org/I145847075"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5089835704",
+            "display_name": "Stefan Nastić",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0410-6315",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0410-6315"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I145847075",
+              "display_name": "TU Wien",
+              "ror": "https://ror.org/04d836q62",
+              "country_code": "AT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I145847075"
+              ]
+            }
+          ],
+          "countries": [
+            "AT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Stefan Nastic",
+          "raw_affiliation_strings": [
+            "Distributed Systems Group (DSG), TU Wien, Vienna, Austria"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-0410-6315",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Distributed Systems Group (DSG), TU Wien, Vienna, Austria",
+              "institution_ids": [
+                "https://openalex.org/I145847075"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 15
+    }
+  ],
+  "group_by": []
+}

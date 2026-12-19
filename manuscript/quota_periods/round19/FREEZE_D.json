@@ -1,0 +1,108 @@
+{
+  "phase": "D_freezed",
+  "utc": "2026-12-19T10:13:50Z",
+  "plan": "freeze/d_screen_plan.json",
+  "plan_seed": 19020,
+  "blocks_per_host": 4,
+  "arms": [
+    "H5",
+    "H100",
+    "P0",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7"
+  ],
+  "items": 80,
+  "files": [
+    {
+      "path": "analysis/r19_bstats.py",
+      "bytes": 10584,
+      "sha256": "d3c0278618039846e2dcda3177d1e366be72393805a0b19d67c00eb72bd0474a"
+    },
+    {
+      "path": "analysis/r19_dscore.py",
+      "bytes": 7291,
+      "sha256": "96b3ea963e1dc8c2c7ca5367eddb4a4e19028c2f3aab1477e9848c1398376e5b"
+    },
+    {
+      "path": "analysis/r19_replay_sim.py",
+      "bytes": 6025,
+      "sha256": "faed5113bef7b778053bf8fe4783249d06db48d5e98cf06ba51e466a2c9af674"
+    },
+    {
+      "path": "analysis/r19_verify.py",
+      "bytes": 4449,
+      "sha256": "bc34e944e58e34455881552d8e78ab3c1566e380a9d37bc20d976255609518ae"
+    },
+    {
+      "path": "controllers/fast_harness/cgroups.py",
+      "bytes": 17803,
+      "sha256": "77b9ce58a3c4ad7f39bfe3c19c9811da122527a8ce9cc0c7e45f6a1588ccdb97"
+    },
+    {
+      "path": "controllers/fast_harness/clients.py",
+      "bytes": 28312,
+      "sha256": "072a96f7830572203aa98ae739db926eb3d273caa63c89f1557571ac5c4cafeb"
+    },
+    {
+      "path": "controllers/fast_harness/fasttest.py",
+      "bytes": 1455,
+      "sha256": "c956146f07ad99a93010f693e7369268b07a545a758a60f6e1afe49c6c90139a"
+    },
+    {
+      "path": "controllers/fast_harness/make_r19_plans.py",
+      "bytes": 5380,
+      "sha256": "964c664e2eb5a5597c0c84c080541bad6d5d138a42089440d72645706c53c5ab"
+    },
+    {
+      "path": "controllers/fast_harness/online_meter.py",
+      "bytes": 880,
+      "sha256": "59822bdfcf7b05bb87ba7fa0bdd92b6398ca9bd4af53c9e4f84b0d528df2af0b"
+    },
+    {
+      "path": "controllers/fast_harness/policy.py",
+      "bytes": 4470,
+      "sha256": "f78178d9a3256a4fa4e95ab1b97851aa601b84133ef917cf9bebd0d60d48f1da"
+    },
+    {
+      "path": "controllers/fast_harness/protocol.py",
+      "bytes": 7070,
+      "sha256": "268a297d47fdf2c8e8efea6e3bcf4497062baf1c553784c2e2d6e957d1f0e929"
+    },
+    {
+      "path": "controllers/fast_harness/r19dcore.py",
+      "bytes": 43192,
+      "sha256": "d3a810cb5a8cd368290fd9da26843529d995060ed090a5e6bb4dba0098d3877b"
+    },
+    {
+      "path": "controllers/fast_harness/r19drun.py",
+      "bytes": 22840,
+      "sha256": "5afd82ef897611cb1eddd39a8cc71b533d02c6d72f0ad3b544e31cdbd7415d4c"
+    },
+    {
+      "path": "controllers/fast_harness/r19dtest.py",
+      "bytes": 5208,
+      "sha256": "1388a1013ee0392bb1908209e9600d8e839010bf22ee8e4bdf4f86b262a82581"
+    },
+    {
+      "path": "freeze/d_screen_plan.json",
+      "bytes": 80619,
+      "sha256": "1bc760a6222b3e2059221e7287a9fe767e50ae8fc846a73293ccb531a44250e2"
+    },
+    {
+      "path": "harness/make_r19d_plan.py",
+      "bytes": 2873,
+      "sha256": "564c8a4d9c849eeee42e85ddc9b4b8e05a8cf90ace79d26b8e4dc801a9d520c1"
+    },
+    {
+      "path": "protocols/PROTOCOL_D_SCREEN.md",
+      "bytes": 5335,
+      "sha256": "9fde74ddfb4c6579e54d26815c5e6e8fe177b5479c17780f5d1391bddf6dd2b5"
+    }
+  ],
+  "note": "D fast harness is separate from frozen B harness commit eddea0e; frozen before any D measurement."
+}

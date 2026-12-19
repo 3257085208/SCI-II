@@ -1,0 +1,1893 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 158,
+    "db_response_time_ms": 193,
+    "page": 1,
+    "per_page": 15,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works since 2018-01-01 with (adaptive CPU quota container cloud tail latency throttling) in the title, abstract, or full text",
+      "x_new_oql": "get works since 2018-01-01 with (adaptive CPU quota container cloud tail latency throttling) in the title, abstract, or full text",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "from_publication_date",
+            "value": "2018-01-01"
+          },
+          {
+            "column_id": "fulltext.search",
+            "value": "adaptive CPU quota container cloud tail latency throttling",
+            "operator": "has"
+          }
+        ]
+      },
+      "url": "/works?filter=from_publication_date:2018-01-01,fulltext.search:adaptive CPU quota container cloud tail latency throttling&per_page=15",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W7202242919",
+      "doi": "https://doi.org/10.5281/zenodo.21896254",
+      "title": "The Tail Latency Paradox: CPU Affinity and Scheduling under Host CPU Saturation",
+      "publication_year": 2026,
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.21896254",
+        "doi": "https://doi.org/10.5281/zenodo.21896254",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.21896254",
+        "pdf_url": "https://zenodo.org/records/22999251/files/The_Tail_Latency_Paradox%20-%20CPU_Affinity_and_Scheduling_under_Host_CPU_Saturation.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Preprint"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5146994595",
+            "display_name": "Tsun Wa Yiu",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Yiu, Tsun Wa",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ],
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W4417088692",
+      "doi": "https://doi.org/10.48550/arxiv.2505.07417",
+      "title": "LA-IMR: Latency-Aware, Predictive In-Memory Routing and Proactive Autoscaling for Tail-Latency-Sensitive Cloud Robotics",
+      "publication_year": 2025,
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2505.07417",
+        "doi": "https://doi.org/10.48550/arxiv.2505.07417",
+        "is_oa": true,
+        "landing_page_url": "https://arxiv.org/abs/2505.07417",
+        "pdf_url": "https://arxiv.org/pdf/2505.07417",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5073002189",
+            "display_name": "Eunil Seo",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2514-3043",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2514-3043"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I90267481",
+              "display_name": "Umeå University",
+              "ror": "https://ror.org/05kb8h459",
+              "country_code": "SE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I90267481"
+              ]
+            }
+          ],
+          "countries": [
+            "SE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Seo, Eunil",
+          "raw_affiliation_strings": [
+            "Department of Computing Science , Umeå University , 90187 Umeå , Sweden"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computing Science , Umeå University , 90187 Umeå , Sweden",
+              "institution_ids": [
+                "https://openalex.org/I90267481"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5032361459",
+            "display_name": "Chanh Le Tan Nguyen",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-9156-3364",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-9156-3364"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I90267481",
+              "display_name": "Umeå University",
+              "ror": "https://ror.org/05kb8h459",
+              "country_code": "SE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I90267481"
+              ]
+            }
+          ],
+          "countries": [
+            "SE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Nguyen, Chanh",
+          "raw_affiliation_strings": [
+            "Department of Computing Science , Umeå University , 90187 Umeå , Sweden"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computing Science , Umeå University , 90187 Umeå , Sweden",
+              "institution_ids": [
+                "https://openalex.org/I90267481"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5070862414",
+            "display_name": "Erik Elmroth",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-2633-6798",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2633-6798"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I90267481",
+              "display_name": "Umeå University",
+              "ror": "https://ror.org/05kb8h459",
+              "country_code": "SE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I90267481"
+              ]
+            }
+          ],
+          "countries": [
+            "SE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Elmroth, Erik",
+          "raw_affiliation_strings": [
+            "Department of Computing Science , Umeå University , 90187 Umeå , Sweden"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computing Science , Umeå University , 90187 Umeå , Sweden",
+              "institution_ids": [
+                "https://openalex.org/I90267481"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 7
+    },
+    {
+      "id": "https://openalex.org/W7140064706",
+      "doi": null,
+      "title": "Reducing Latency Through Adaptive Load Balancing in Multi-Cloud Kubernetes",
+      "publication_year": 2025,
+      "primary_location": {
+        "id": "pmh:oai:norma.ncirl.ie:9199",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "https://norma.ncirl.ie/9199/1/yashvanthshivamurthybasavaraja.pdf",
+        "pdf_url": "https://norma.ncirl.ie/9199/2/yashvanthshivamurthybasavarajaconfigurationmanual.pdf",
+        "source": {
+          "id": "https://openalex.org/S7407055118",
+          "display_name": "NORMA",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Thesis"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5130322136",
+            "display_name": "Yashvanth Shivamurthy Basavaraja",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Basavaraja, Yashvanth Shivamurthy",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ],
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W7167721965",
+      "doi": "https://doi.org/10.63397/iscsitr-ijcse_2026_07_02_001",
+      "title": "Adaptive Minimum-Score Estimation (AME): A New Load Balancing Algorithm for Nginx and OpenResty — An Empirical Study of Latency, Throughput, and Tail-Latency Reduction Under Heterogeneous Workloads",
+      "publication_year": 2026,
+      "primary_location": {
+        "id": "doi:10.63397/iscsitr-ijcse_2026_07_02_001",
+        "doi": "https://doi.org/10.63397/iscsitr-ijcse_2026_07_02_001",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.63397/iscsitr-ijcse_2026_07_02_001",
+        "pdf_url": "https://doi.org/10.63397/iscsitr-ijcse_2026_07_02_001",
+        "source": {
+          "id": "https://openalex.org/S5407048928",
+          "display_name": "ISCSITR- INTERNATIONAL JOURNAL OF COMPUTER SCIENCE AND ENGINEERING",
+          "issn_l": "3067-7394",
+          "issn": [
+            "3067-7394"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core"
+          ],
+          "host_organization": "https://openalex.org/P4404682364",
+          "host_organization_name": "International Society for Computer Science and Information Technology Research (ISCSITR)",
+          "host_organization_lineage": [
+            "https://openalex.org/P4404682364"
+          ],
+          "host_organization_lineage_names": [
+            "International Society for Computer Science and Information Technology Research (ISCSITR)"
+          ],
+          "type": "journal"
+        },
+        "license": "other-oa",
+        "license_id": "https://openalex.org/licenses/other-oa",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "ISCSITR- INTERNATIONAL JOURNAL OF COMPUTER SCIENCE AND ENGINEERING",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5139378032",
+            "display_name": "Satish Chavali",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0006-2479-1873",
+            "observed_orcids": [
+              "https://orcid.org/0009-0006-2479-1873"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210113521",
+              "display_name": "Systems, Applications & Products in Data Processing (United States)",
+              "ror": "https://ror.org/01gbhv690",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I4210113521",
+                "https://openalex.org/I4210132444"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Satish Chavali",
+          "raw_affiliation_strings": [
+            "SAP America INC , USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "SAP America INC , USA",
+              "institution_ids": [
+                "https://openalex.org/I4210113521"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W4403754942",
+      "doi": "https://doi.org/10.48550/arxiv.2407.11582",
+      "title": "Reducing Tail Latencies Through Environment- and Neighbour-aware Thread Management",
+      "publication_year": 2024,
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2407.11582",
+        "doi": "https://doi.org/10.48550/arxiv.2407.11582",
+        "is_oa": true,
+        "landing_page_url": "http://arxiv.org/abs/2407.11582",
+        "pdf_url": "https://arxiv.org/pdf/2407.11582",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5084531817",
+            "display_name": "Andrew Jeffery",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0440-0493",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0440-0493"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I241749",
+              "display_name": "University of Cambridge",
+              "ror": "https://ror.org/013meh722",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jeffery, Andrew",
+          "raw_affiliation_strings": [
+            "University of Cambridge"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Cambridge",
+              "institution_ids": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5082653266",
+            "display_name": "Chris Jensen",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0003-5993-9725",
+            "observed_orcids": [
+              "https://orcid.org/0009-0003-5993-9725",
+              "https://orcid.org/0009-0009-6076-7530"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I241749",
+              "display_name": "University of Cambridge",
+              "ror": "https://ror.org/013meh722",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jensen, Chris",
+          "raw_affiliation_strings": [
+            "University of Cambridge"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Cambridge",
+              "institution_ids": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5043629070",
+            "display_name": "Richard Mortier",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5205-5992",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5205-5992"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I241749",
+              "display_name": "University of Cambridge",
+              "ror": "https://ror.org/013meh722",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mortier, Richard",
+          "raw_affiliation_strings": [
+            "University of Cambridge"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Cambridge",
+              "institution_ids": [
+                "https://openalex.org/I241749"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 3
+    },
+    {
+      "id": "https://openalex.org/W3210160855",
+      "doi": "https://doi.org/10.1145/3472883.3486997",
+      "title": "Mind the Gap: Broken Promises of CPU Reservations in Containerized Multi-tenant Clouds",
+      "publication_year": 2021,
+      "primary_location": {
+        "id": "doi:10.1145/3472883.3486997",
+        "doi": "https://doi.org/10.1145/3472883.3486997",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1145/3472883.3486997",
+        "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3472883.3486997",
+        "source": {
+          "id": "https://openalex.org/S7407088165",
+          "display_name": "ACM Symposium on Cloud Computing (SoCC)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the ACM Symposium on Cloud Computing",
+        "raw_type": "proceedings-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5100418876",
+            "display_name": "Li Liu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-9949-9678",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-9949-9678"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I162714631",
+              "display_name": "George Mason University",
+              "ror": "https://ror.org/02jqj7156",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I162714631"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Li Liu",
+          "raw_affiliation_strings": [
+            "George Mason University, Fairfax, VA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "George Mason University, Fairfax, VA, USA",
+              "institution_ids": [
+                "https://openalex.org/I162714631"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5100775993",
+            "display_name": "Haoliang Wang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4222-9893",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4222-9893"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1306409833",
+              "display_name": "Adobe Systems (United States)",
+              "ror": "https://ror.org/059tvcg64",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I1306409833"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Haoliang Wang",
+          "raw_affiliation_strings": [
+            "Adobe Research, San Jose, CA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Adobe Research, San Jose, CA, USA",
+              "institution_ids": [
+                "https://openalex.org/I1306409833"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5100419959",
+            "display_name": "An Wang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1701-9176",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1701-9176"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I58956616",
+              "display_name": "Case Western Reserve University",
+              "ror": "https://ror.org/051fd9666",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I58956616"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "An Wang",
+          "raw_affiliation_strings": [
+            "Case Western Reserve University, Cleveland, OH, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Case Western Reserve University, Cleveland, OH, USA",
+              "institution_ids": [
+                "https://openalex.org/I58956616"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5010058430",
+            "display_name": "Mengbai Xiao",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-6305-8125",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-6305-8125"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I154099455",
+              "display_name": "Shandong University",
+              "ror": "https://ror.org/0207yh398",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I154099455"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mengbai Xiao",
+          "raw_affiliation_strings": [
+            "Shandong University Qingdao, Shandong, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Shandong University Qingdao, Shandong, China",
+              "institution_ids": [
+                "https://openalex.org/I154099455"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5079187166",
+            "display_name": "Yue Cheng",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1695-4864",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1695-4864"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I162714631",
+              "display_name": "George Mason University",
+              "ror": "https://ror.org/02jqj7156",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I162714631"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yue Cheng",
+          "raw_affiliation_strings": [
+            "George Mason University, Fairfax, VA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "George Mason University, Fairfax, VA, USA",
+              "institution_ids": [
+                "https://openalex.org/I162714631"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5065505890",
+            "display_name": "Songqing Chen",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4650-7125",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4650-7125"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I162714631",
+              "display_name": "George Mason University",
+              "ror": "https://ror.org/02jqj7156",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I162714631"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Songqing Chen",
+          "raw_affiliation_strings": [
+            "George Mason University, Fairfax, VA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "George Mason University, Fairfax, VA, USA",
+              "institution_ids": [
+                "https://openalex.org/I162714631"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 17
+    },
+    {
+      "id": "https://openalex.org/W3209969420",
+      "doi": "https://doi.org/10.1145/3472883.3486979",
+      "title": "ServerMore: Opportunistic Execution of Serverless Functions in the Cloud",
+      "publication_year": 2021,
+      "primary_location": {
+        "id": "doi:10.1145/3472883.3486979",
+        "doi": "https://doi.org/10.1145/3472883.3486979",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1145/3472883.3486979",
+        "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3472883.3486979",
+        "source": {
+          "id": "https://openalex.org/S7407088165",
+          "display_name": "ACM Symposium on Cloud Computing (SoCC)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the ACM Symposium on Cloud Computing",
+        "raw_type": "proceedings-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5103870027",
+            "display_name": "Amoghavarsha Suresh",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0005-0999-6638",
+            "observed_orcids": [
+              "https://orcid.org/0009-0005-0999-6638"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I59553526",
+              "display_name": "Stony Brook University",
+              "ror": "https://ror.org/05qghxh33",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I59553526"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Amoghavarsha Suresh",
+          "raw_affiliation_strings": [
+            "PACE Lab, Stony Brook University, Stony Brook, NY, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "PACE Lab, Stony Brook University, Stony Brook, NY, USA",
+              "institution_ids": [
+                "https://openalex.org/I59553526"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5024346889",
+            "display_name": "Anshul Gandhi",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-2351-6523",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2351-6523"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I59553526",
+              "display_name": "Stony Brook University",
+              "ror": "https://ror.org/05qghxh33",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I59553526"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Anshul Gandhi",
+          "raw_affiliation_strings": [
+            "PACE Lab, Stony Brook University, Stony Brook, NY, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "PACE Lab, Stony Brook University, Stony Brook, NY, USA",
+              "institution_ids": [
+                "https://openalex.org/I59553526"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 35
+    },
+    {
+      "id": "https://openalex.org/W7151932488",
+      "doi": "https://doi.org/10.4018/ijcac.406105",
+      "title": "Evaluating Multi-Cloud Portability and Elastic Scaling Across Serverless-Container Platforms",
+      "publication_year": 2026,
+      "primary_location": {
+        "id": "doi:10.4018/ijcac.406105",
+        "doi": "https://doi.org/10.4018/ijcac.406105",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.4018/ijcac.406105",
+        "pdf_url": "https://www.igi-global.com/ViewTitle.aspx?TitleId=406105&isxn=9798337386911",
+        "source": {
+          "id": "https://openalex.org/S4210173373",
+          "display_name": "International Journal of Cloud Applications and Computing",
+          "issn_l": "2156-1834",
+          "issn": [
+            "2156-1834",
+            "2156-1826"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "poland-20",
+            "russia-white-list-4"
+          ],
+          "host_organization": "https://openalex.org/P4310320424",
+          "host_organization_name": "IGI Global",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320424"
+          ],
+          "host_organization_lineage_names": [
+            "IGI Global"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "International Journal of Cloud Applications and Computing",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5133174124",
+            "display_name": "Dac Tuan Thanh Nguyen",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0009-3700-3866",
+            "observed_orcids": [
+              "https://orcid.org/0009-0009-3700-3866"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I196829312",
+              "display_name": "La Trobe University",
+              "ror": "https://ror.org/01rxfrp27",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I196829312"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Dac Tuan Thanh Nguyen",
+          "raw_affiliation_strings": [
+            "Department of Computer Science and Information Technology, School of Computing, La Trobe University, Melbourne, Australia"
+          ],
+          "raw_orcid": "https://orcid.org/0009-0009-3700-3866",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computer Science and Information Technology, School of Computing, La Trobe University, Melbourne, Australia",
+              "institution_ids": [
+                "https://openalex.org/I196829312"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5062209494",
+            "display_name": "Tony de Souza-Daw",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0829-0850",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0829-0850"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I196829312",
+              "display_name": "La Trobe University",
+              "ror": "https://ror.org/01rxfrp27",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I196829312"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Tony de Souza-Daw",
+          "raw_affiliation_strings": [
+            "Department of Computer Science and Information Technology, School of Computing, La Trobe University, Melbourne, Australia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computer Science and Information Technology, School of Computing, La Trobe University, Melbourne, Australia",
+              "institution_ids": [
+                "https://openalex.org/I196829312"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 3
+    },
+    {
+      "id": "https://openalex.org/W7115016229",
+      "doi": "https://doi.org/10.63282/3117-5481/aijcst-v1i4p102",
+      "title": "Adaptive Resource Allocation and Scheduling in Edge–Cloud Continuum Using Multi-Agent Federated Learning Architectures",
+      "publication_year": 2019,
+      "primary_location": {
+        "id": "doi:10.63282/3117-5481/aijcst-v1i4p102",
+        "doi": "https://doi.org/10.63282/3117-5481/aijcst-v1i4p102",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.63282/3117-5481/aijcst-v1i4p102",
+        "pdf_url": "https://aijcst.org/index.php/aijcst/article/download/11/8",
+        "source": {
+          "id": "https://openalex.org/S5407054643",
+          "display_name": "American International Journal of Computer Science and Technology",
+          "issn_l": "3117-5481",
+          "issn": [
+            "3117-5481"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "American International Journal of Computer Science and Technology",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": null,
+            "display_name": "Subash R",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [
+            "IN"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Subash R",
+          "raw_affiliation_strings": [
+            "Independent Researcher, India"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Independent Researcher, India",
+              "institution_ids": []
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W4412985121",
+      "doi": "https://doi.org/10.1109/access.2025.3596118",
+      "title": "Service-Level Objective-Aware Load-Adaptive Timeout: Balancing Failure Rate and Latency in Microservices Communication",
+      "publication_year": 2025,
+      "primary_location": {
+        "id": "doi:10.1109/access.2025.3596118",
+        "doi": "https://doi.org/10.1109/access.2025.3596118",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1109/access.2025.3596118",
+        "pdf_url": "https://ieeexplore.ieee.org/ielx8/6287639/10820123/11113294.pdf?arnumber=11113294",
+        "source": {
+          "id": "https://openalex.org/S2485537415",
+          "display_name": "IEEE Access",
+          "issn_l": "2169-3536",
+          "issn": [
+            "2169-3536"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "jufo-1",
+            "ki-jl-1",
+            "norway-1",
+            "oarl",
+            "poland-100",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Access",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5106737434",
+            "display_name": "Hiroki Hanada",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0003-3364-6043",
+            "observed_orcids": [
+              "https://orcid.org/0009-0003-3364-6043"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I199080787",
+              "display_name": "International Christian University",
+              "ror": "https://ror.org/01cg0k189",
+              "country_code": "JP",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I199080787"
+              ]
+            }
+          ],
+          "countries": [
+            "JP"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Hiroki Hanada",
+          "raw_affiliation_strings": [
+            "Graduate School of Arts and Sciences, International Christian University, Tokyo, Japan"
+          ],
+          "raw_orcid": "https://orcid.org/0009-0003-3364-6043",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Graduate School of Arts and Sciences, International Christian University, Tokyo, Japan",
+              "institution_ids": [
+                "https://openalex.org/I199080787"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5009276295",
+            "display_name": "Keisuke Ishibashi",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1987-4456",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1987-4456"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I199080787",
+              "display_name": "International Christian University",
+              "ror": "https://ror.org/01cg0k189",
+              "country_code": "JP",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I199080787"
+              ]
+            }
+          ],
+          "countries": [
+            "JP"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Keisuke Ishibashi",
+          "raw_affiliation_strings": [
+            "College of Liberal Arts, Division of Arts and Sciences, International Christian University, Tokyo, Japan"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-1987-4456",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "College of Liberal Arts, Division of Arts and Sciences, International Christian University, Tokyo, Japan",
+              "institution_ids": [
+                "https://openalex.org/I199080787"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 6
+    },
+    {
+      "id": "https://openalex.org/W4415693359",
+      "doi": "https://doi.org/10.63282/3050-9416.ijaibdcms-v5i1p115",
+      "title": "ML Algorithms that Dynamically Allocate CPU, Memory, and I/O Resources",
+      "publication_year": 2024,
+      "primary_location": {
+        "id": "doi:10.63282/3050-9416.ijaibdcms-v5i1p115",
+        "doi": "https://doi.org/10.63282/3050-9416.ijaibdcms-v5i1p115",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.63282/3050-9416.ijaibdcms-v5i1p115",
+        "pdf_url": "https://ijaibdcms.org/index.php/ijaibdcms/article/download/276/277",
+        "source": {
+          "id": "https://openalex.org/S5407047516",
+          "display_name": "International Journal of AI BigData Computational and Management Studies",
+          "issn_l": "3050-9408",
+          "issn": [
+            "3050-9408",
+            "3050-9416"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core"
+          ],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "International Journal of AI, BigData, Computational and Management Studies",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": null,
+            "display_name": "Nagireddy Karri",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210112717",
+              "display_name": "Sherwin Williams (United States)",
+              "ror": "https://ror.org/01v37t224",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I4210112717"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Nagireddy Karri",
+          "raw_affiliation_strings": [
+            "Senior IT Administrator Database, Sherwin-Williams, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Senior IT Administrator Database, Sherwin-Williams, USA",
+              "institution_ids": [
+                "https://openalex.org/I4210112717"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 16
+    },
+    {
+      "id": "https://openalex.org/W7212568941",
+      "doi": "https://doi.org/10.1109/access.2026.3733369",
+      "title": "Elastic Pod CPU Auto-Scaler (EPCAS): An Open-Source Kubernetes Operator for Restart-Free Vertical CPU Scaling With Typed-Refusal Semantics",
+      "publication_year": 2026,
+      "primary_location": {
+        "id": "doi:10.1109/access.2026.3733369",
+        "doi": "https://doi.org/10.1109/access.2026.3733369",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1109/access.2026.3733369",
+        "pdf_url": "https://ieeexplore.ieee.org/ielx8/6287639/11323511/11687772.pdf?arnumber=11687772",
+        "source": {
+          "id": "https://openalex.org/S2485537415",
+          "display_name": "IEEE Access",
+          "issn_l": "2169-3536",
+          "issn": [
+            "2169-3536"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "jufo-1",
+            "ki-jl-1",
+            "norway-1",
+            "oarl",
+            "poland-100",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Access",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5118273611",
+            "display_name": "Hari Ohm Prasath Rajagopal",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0009-2216-2442",
+            "observed_orcids": [
+              "https://orcid.org/0009-0009-2216-2442"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Hari Ohm Prasath Rajagopal",
+          "raw_affiliation_strings": [
+            "DoorDash Inc., San Francisco, CA, USA"
+          ],
+          "raw_orcid": "https://orcid.org/0009-0009-2216-2442",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "DoorDash Inc., San Francisco, CA, USA",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5151614898",
+            "display_name": "Kavya Vishwanath",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Kavya Vishwanath",
+          "raw_affiliation_strings": [
+            "DoorDash Inc., San Francisco, CA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "DoorDash Inc., San Francisco, CA, USA",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5053020774",
+            "display_name": "Daniel Shafer",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Daniel Shafer",
+          "raw_affiliation_strings": [
+            "DoorDash Inc., San Francisco, CA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "DoorDash Inc., San Francisco, CA, USA",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5151667000",
+            "display_name": "Mayank Verma",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mayank Verma",
+          "raw_affiliation_strings": [
+            "DoorDash Inc., San Francisco, CA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "DoorDash Inc., San Francisco, CA, USA",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5151628931",
+            "display_name": "Ivar Lazzaro",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ivar Lazzaro",
+          "raw_affiliation_strings": [
+            "DoorDash Inc., San Francisco, CA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "DoorDash Inc., San Francisco, CA, USA",
+              "institution_ids": []
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W4417293135",
+      "doi": "https://doi.org/10.63282/3117-5481/aijcst-v3i2p101",
+      "title": "Adaptive Resource Management in Cloud-Native Architectures Using Predictive Analytics and Reinforcement Learning Techniques",
+      "publication_year": 2021,
+      "primary_location": {
+        "id": "doi:10.63282/3117-5481/aijcst-v3i2p101",
+        "doi": "https://doi.org/10.63282/3117-5481/aijcst-v3i2p101",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.63282/3117-5481/aijcst-v3i2p101",
+        "pdf_url": "https://aijcst.org/index.php/aijcst/article/download/28/24",
+        "source": {
+          "id": "https://openalex.org/S5407054643",
+          "display_name": "American International Journal of Computer Science and Technology",
+          "issn_l": "3117-5481",
+          "issn": [
+            "3117-5481"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "American International Journal of Computer Science and Technology",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5017861176",
+            "display_name": "Takashi G. Sato",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1577-8259",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1577-8259"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [
+            "JP"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Takashi Sato",
+          "raw_affiliation_strings": [
+            "Graduate School of Informatics, Kawasaki Technical University, Tokyo, Japan"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Graduate School of Informatics, Kawasaki Technical University, Tokyo, Japan",
+              "institution_ids": []
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 3
+    },
+    {
+      "id": "https://openalex.org/W2794838918",
+      "doi": null,
+      "title": "Energy-efficient cloud computing : autonomic resource provisioning for datacenters",
+      "publication_year": 2018,
+      "primary_location": {
+        "id": "pmh:oai:DiVA.org:umu-145926",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "http://urn.kb.se/resolve?urn=urn:nbn:se:umu:diva-145926",
+        "pdf_url": "https://umu.diva-portal.org/smash/get/diva2:1192294/FULLTEXT02",
+        "source": {
+          "id": "https://openalex.org/S4306400361",
+          "display_name": "DiVA at Umeå University (Umeå University)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I90267481",
+          "host_organization_name": "Umeå University",
+          "host_organization_lineage": [
+            "https://openalex.org/I90267481"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "other-oa",
+        "license_id": "https://openalex.org/licenses/other-oa",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "info:eu-repo/semantics/doctoralThesis"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5011987741",
+            "display_name": "Selome Kostentinos Tesfatsion",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3166-506X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3166-506X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I90267481",
+              "display_name": "Umeå University",
+              "ror": "https://ror.org/05kb8h459",
+              "country_code": "SE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I90267481"
+              ]
+            }
+          ],
+          "countries": [
+            "SE"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Selome Kostentinos Tesfatsion",
+          "raw_affiliation_strings": [
+            "Department of Computing Science, Umeå University"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computing Science, Umeå University",
+              "institution_ids": [
+                "https://openalex.org/I90267481"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 11
+    },
+    {
+      "id": "https://openalex.org/W4416094421",
+      "doi": "https://doi.org/10.52783/jisem.v10i61s.13473",
+      "title": "SLO-First Autoscaling for Multi-Tenant Microservices: A Control-Theoretic Approach to P95/P99 Latency",
+      "publication_year": 2025,
+      "primary_location": {
+        "id": "doi:10.52783/jisem.v10i61s.13473",
+        "doi": "https://doi.org/10.52783/jisem.v10i61s.13473",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.52783/jisem.v10i61s.13473",
+        "pdf_url": "https://www.jisem-journal.com/index.php/journal/article/download/13473/6334",
+        "source": {
+          "id": "https://openalex.org/S2737791640",
+          "display_name": "Journal of Information Systems Engineering & Management",
+          "issn_l": "2468-4376",
+          "issn": [
+            "2468-4376",
+            "2468-2071"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core"
+          ],
+          "host_organization": "https://openalex.org/P4310320063",
+          "host_organization_name": "Lectito Journals",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320063"
+          ],
+          "host_organization_lineage_names": [
+            "Lectito Journals"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Journal of Information Systems Engineering and Management",
+        "raw_type": "journal-article"
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5117798396",
+            "display_name": "Karthik Chakravarthy Cheekuri",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1290206253",
+              "display_name": "Microsoft (United States)",
+              "ror": "https://ror.org/00d0nc645",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I1290206253"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Karthik Chakravarthy Cheekuri",
+          "raw_affiliation_strings": [
+            "Microsoft Technologies , USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Microsoft Technologies , USA",
+              "institution_ids": [
+                "https://openalex.org/I1290206253"
+              ]
+            }
+          ]
+        }
+      ],
+      "cited_by_count": 2
+    }
+  ],
+  "group_by": []
+}
