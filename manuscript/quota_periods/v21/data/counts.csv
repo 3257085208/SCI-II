@@ -1,0 +1,7 @@
+host,track,runs,stages,windows,requests
+LEC-069,transition,56,224,31360,53447355
+LEC-069,control200,24,24,3360,4032000
+LEC-069,overhead,48,144,10080,15439519
+LEC-058,transition,56,224,31360,50517944
+LEC-058,control200,24,24,3360,4032000
+LEC-058,overhead,48,144,10080,14845981

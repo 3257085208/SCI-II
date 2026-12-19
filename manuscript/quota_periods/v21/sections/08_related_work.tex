@@ -1,0 +1,8 @@
+\section{Related Work}
+\label{sec:related}
+
+Linux bandwidth control limits runtime within each period \cite{turner2010cfs,linux2024bwc}. Ugedal and Kumar investigate unnecessary throttling in CFS bandwidth accounting \cite{ugedal2022mitigating}. The distinction matters for interpretation. A server can also exhaust a correctly enforced budget before finishing a batch. We vary the duration of the allowance while holding the nominal CPU fraction fixed, and compare continuous demand with arrivals separated by idle time.
+
+Periodic resource models characterize service available over an interval \cite{shin2003periodic,shin2008compositional}. For application measurements, the arrivals also depend on the request driver. Schroeder et al.\ distinguish open arrivals from closed clients whose next request depends on a previous completion \cite{schroeder2006open}. Here this dependence affects both the measured tail and the information available to a controller. A long interval without sends can indicate either spare capacity or outstanding work.
+
+CEDULE studies scheduling for burstable cloud performance \cite{ali2018cedule}. Sinan and Autothrottle address resource management for latency-sensitive microservices \cite{zhang2021sinan,wang2024autothrottle}. Our intervention changes the distribution of CPU time within a fixed nominal allocation. We compare its effect on batch progress, saturated clients and transitions between them. A lower tail during one traffic pattern does not guarantee a safe transition to the next.

@@ -1,0 +1,15 @@
+\subsection{Live test of the sparse-priority rule}
+\label{sec:r15}
+Round~15 tested the timing failure on both guests. Each of 12 blocks per guest randomized five arms: H5, H100, rate only, the original combined rule and sparse priority. Each run retained controller state through four 60 s stages after 5 s of warm-up. Even blocks used spacings of 200, 350, 350 and 200 ms. Odd blocks reversed the assignment of spacings. All arms shared the block offset. The driver sent 600 or 1,050 requests per 40 ms pulse, respectively. Rounding the number of frames to 300 and 171 gave 3,000 and 2,992.5 requests/s. We compare policies within each schedule.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/Page008.pdf}
+\caption{Live replay. (a) Period at each window start in the first 350 ms stage of EPYC block zero. The sparse trace is offset vertically for visibility. (b) Sparse priority relative to each reference, with 95\% paired percentile intervals. Both gives equal weight to the two spacings.}
+\label{fig:r15}
+\end{figure}
+
+Replaying the planned arrivals with the 12 measured offsets and actual stage order predicted 848 changes per guest over 24 minutes of 350 ms stages. The original controller made 846 changes on EPYC and 848 on Xeon. Only four of 3,600 target decisions on EPYC and none on Xeon differed from the schedule replay. The wider synthetic phase sweep averaged 38.8 changes/min, compared with 35.33 predicted for the experimental design. Sparse priority switched once at the start of each run and stayed at H100. The schedule therefore explains most decisions, while the latency contrast includes both period residency and switching effects.
+
+The primary comparison used each block's geometric mean of the two whole-stage p99 values at 350 ms. Sparse priority reduced the geometric mean from 190.27 to 158.15 ms on EPYC and from 187.00 to 160.97 ms on Xeon. Ratios were 0.831 [0.783, 0.888] and 0.861 [0.806, 0.928], with improvements in 11 and 10 blocks, respectively (Fig.~\ref{fig:r15}). We resampled complete blocks 50,000 times. Two-sided sign-flip tests gave $p=0.00098$ and $0.00586$ under sign exchangeability. The original 33-comparison Holm adjustment yielded 0.029 and 0.170. Completion rates met the 0.98 non-inferiority margin at the offered loads. These tests do not measure spare capacity.
+
+At 200 ms the ratios were 1.165 [1.033, 1.331] and 0.996 [0.843, 1.177]. The policies differed in only four target decisions per 3,600 windows on each guest. Prior-stage history and quota phase remain possible explanations for the EPYC regression. The equal-weight estimates across spacings were 0.984 [0.919, 1.058] and 0.926 [0.848, 1.018]. Against fixed H100 at 350 ms, the ratios were 0.962 [0.908, 1.017] and 0.939 [0.829, 1.041]. These data support a targeted mitigation under periodic input. The next experiment introduces saturated clients.
