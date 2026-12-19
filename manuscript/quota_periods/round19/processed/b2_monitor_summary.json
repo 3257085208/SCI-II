@@ -1,0 +1,168 @@
+{
+  "LEC-069": {
+    "node": "LEC-069",
+    "track": "b2_monitor",
+    "planned_arm_runs": 60,
+    "observed_runs": 60,
+    "missing_cells": [],
+    "failures_file_exists": false,
+    "errors_nonempty": 0,
+    "warm_mismatch": 0,
+    "window_monitor_stats": {
+      "M0": {
+        "guard_decision_cost_mean_ns": NaN,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 344168.66321428574,
+        "write_n_rows": 8400,
+        "wake_max_ms": 21.90966,
+        "wake_gt1ms_windows": 554
+      },
+      "M1": {
+        "guard_decision_cost_mean_ns": NaN,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 325754.2916666667,
+        "write_n_rows": 8400,
+        "wake_max_ms": 16.551511,
+        "wake_gt1ms_windows": 522
+      },
+      "M2": {
+        "guard_decision_cost_mean_ns": 3946.4909523809524,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 347309.9905952381,
+        "write_n_rows": 8400,
+        "wake_max_ms": 17.040242,
+        "wake_gt1ms_windows": 574
+      },
+      "M3": {
+        "guard_decision_cost_mean_ns": NaN,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 337248.9119047619,
+        "write_n_rows": 8400,
+        "wake_max_ms": 27.944921,
+        "wake_gt1ms_windows": 477
+      }
+    },
+    "blocks": 15,
+    "arm_means": {
+      "M0": {
+        "G4_p99": 38.504,
+        "Gc_closed_p99": 10.711,
+        "Gc_closed_rate": 5414.951,
+        "thread_cpu_s": 31.011,
+        "redis_cpu_s": 88.433,
+        "meter_event_calls": 0.0,
+        "monitor_event_cost_ns": 0.0
+      },
+      "M1": {
+        "G4_p99": 39.523,
+        "Gc_closed_p99": 11.215,
+        "Gc_closed_rate": 5278.899,
+        "thread_cpu_s": 33.662,
+        "redis_cpu_s": 88.619,
+        "meter_event_calls": 1854146.267,
+        "monitor_event_cost_ns": 1176610849.867
+      },
+      "M2": {
+        "G4_p99": 41.004,
+        "Gc_closed_p99": 11.691,
+        "Gc_closed_rate": 5336.716,
+        "thread_cpu_s": 33.335,
+        "redis_cpu_s": 88.677,
+        "meter_event_calls": 1867054.667,
+        "monitor_event_cost_ns": 1178511948.8
+      },
+      "M3": {
+        "G4_p99": 38.569,
+        "Gc_closed_p99": 10.891,
+        "Gc_closed_rate": 5342.851,
+        "thread_cpu_s": 33.488,
+        "redis_cpu_s": 88.648,
+        "meter_event_calls": 1868403.333,
+        "monitor_event_cost_ns": 1180524112.4
+      }
+    }
+  },
+  "LEC-058": {
+    "node": "LEC-058",
+    "track": "b2_monitor",
+    "planned_arm_runs": 60,
+    "observed_runs": 60,
+    "missing_cells": [],
+    "failures_file_exists": false,
+    "errors_nonempty": 0,
+    "warm_mismatch": 0,
+    "window_monitor_stats": {
+      "M0": {
+        "guard_decision_cost_mean_ns": NaN,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 576316.4438095238,
+        "write_n_rows": 8400,
+        "wake_max_ms": 132.043413,
+        "wake_gt1ms_windows": 1914
+      },
+      "M1": {
+        "guard_decision_cost_mean_ns": NaN,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 579702.5747619048,
+        "write_n_rows": 8400,
+        "wake_max_ms": 94.584253,
+        "wake_gt1ms_windows": 2038
+      },
+      "M2": {
+        "guard_decision_cost_mean_ns": 10062.291428571429,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 542979.2740476191,
+        "write_n_rows": 8400,
+        "wake_max_ms": 81.09432,
+        "wake_gt1ms_windows": 1949
+      },
+      "M3": {
+        "guard_decision_cost_mean_ns": NaN,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 582549.7988095238,
+        "write_n_rows": 8400,
+        "wake_max_ms": 181.716195,
+        "wake_gt1ms_windows": 2345
+      }
+    },
+    "blocks": 15,
+    "arm_means": {
+      "M0": {
+        "G4_p99": 205.367,
+        "Gc_closed_p99": 15.959,
+        "Gc_closed_rate": 3854.36,
+        "thread_cpu_s": 34.828,
+        "redis_cpu_s": 99.786,
+        "meter_event_calls": 0.0,
+        "monitor_event_cost_ns": 0.0
+      },
+      "M1": {
+        "G4_p99": 243.151,
+        "Gc_closed_p99": 16.568,
+        "Gc_closed_rate": 3832.368,
+        "thread_cpu_s": 38.196,
+        "redis_cpu_s": 100.789,
+        "meter_event_calls": 1492957.067,
+        "monitor_event_cost_ns": 1419771555.067
+      },
+      "M2": {
+        "G4_p99": 193.772,
+        "Gc_closed_p99": 16.0,
+        "Gc_closed_rate": 3740.317,
+        "thread_cpu_s": 39.154,
+        "redis_cpu_s": 98.479,
+        "meter_event_calls": 1479382.8,
+        "monitor_event_cost_ns": 1425131099.533
+      },
+      "M3": {
+        "G4_p99": 283.322,
+        "Gc_closed_p99": 18.573,
+        "Gc_closed_rate": 3582.953,
+        "thread_cpu_s": 38.369,
+        "redis_cpu_s": 101.241,
+        "meter_event_calls": 1437118.933,
+        "monitor_event_cost_ns": 1444239030.267
+      }
+    }
+  }
+}

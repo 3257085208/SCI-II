@@ -1,0 +1,2 @@
+track,node,block,order,arm,direction,utc,stage,error
+mechanism_probe,LEC-069,0,0,S2,fixed_prelude,2026-12-19T16:33:41+00:00,run,"NameError(""name 'subprocess' is not defined"")"

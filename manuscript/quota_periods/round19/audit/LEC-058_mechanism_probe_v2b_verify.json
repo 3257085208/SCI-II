@@ -1,0 +1,10 @@
+{
+  "node": "LEC-058",
+  "track": "mechanism_probe_v2b",
+  "runs": 10,
+  "raw_rows": 2960062,
+  "windows": 1700,
+  "mismatch_count": 0,
+  "max_stage_p99_err_ms": 0.000700000000000145,
+  "examples": []
+}

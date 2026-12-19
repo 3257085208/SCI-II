@@ -1,0 +1,2 @@
+AUDIT LEC-058 main runs 100 raw_rows 89545734 windows 56000 mismatch_sum 0 max_busy_err 0.0 max_pending_err 0 max_q99_err_ms 0.001040000000010366 max_stage_err_ms 0.0009699999999810416 busy_guard_target_mm 0 busy_guard_switch_mm 0
+audit_LEC-058_rc=0

@@ -1,0 +1,48 @@
+/private/tmp/r18_repo2/manuscript/quota_periods/round19/analysis/r19_bstats.py:43: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  q={"node":node,"track":a.track,"planned_arm_runs":len(blocks)*len(arms),"observed_runs":len(runs),"missing_cells":missing,"failures_file_exists":(res/"failures.csv").exists(),"errors_nonempty":int((runs["error"].fillna("").astype(str)!="").sum()),"warm_mismatch":int((runs.warm_replies!=runs.warm_expected).sum())}
+/private/tmp/r18_repo2/manuscript/quota_periods/round19/analysis/r19_bstats.py:43: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  q={"node":node,"track":a.track,"planned_arm_runs":len(blocks)*len(arms),"observed_runs":len(runs),"missing_cells":missing,"failures_file_exists":(res/"failures.csv").exists(),"errors_nonempty":int((runs["error"].fillna("").astype(str)!="").sum()),"warm_mismatch":int((runs.warm_replies!=runs.warm_expected).sum())}
+b1_aa rows 80 ratios 12
+{
+  "LEC-069": {
+    "node": "LEC-069",
+    "track": "b1_aa",
+    "planned_arm_runs": 40,
+    "observed_runs": 40,
+    "missing_cells": [],
+    "failures_file_exists": false,
+    "errors_nonempty": 0,
+    "warm_mismatch": 0,
+    "window_monitor_stats": {
+      "H5-A": {
+        "guard_decision_cost_mean_ns": 3277.69125,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 365566.3635714286,
+        "write_n_rows": 11200,
+        "wake_max_ms": 13.534232,
+        "wake_gt1ms_windows": 827
+      },
+      "H5-B": {
+        "guard_decision_cost_mean_ns": 3226.6174107142856,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 350862.74133928574,
+        "write_n_rows": 11200,
+        "wake_max_ms": 11.91681,
+        "wake_gt1ms_windows": 806
+      }
+    },
+    "blocks": 20,
+    "arm_means": {
+      "H5-A": {
+        "G4_p99": 39.059,
+        "Gc_closed_p99": 11.101,
+        "Gc_closed_rate": 5322.031,
+        "thread_cpu_s": 33.433,
+        "redis_cpu_s": 88.805,
+        "meter_event_calls": 1863521.2,
+        "monitor_event_cost_ns": 1189022452.65
+      },
+      "H5-B": {
+        "G4_p99": 40.407,
+        "Gc_closed_p99": 11.481,
+        "Gc_closed_rate

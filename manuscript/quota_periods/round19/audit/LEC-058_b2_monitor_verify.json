@@ -1,0 +1,10 @@
+{
+  "node": "LEC-058",
+  "track": "b2_monitor",
+  "runs": 60,
+  "raw_rows": 44373162,
+  "windows": 33600,
+  "mismatch_count": 0,
+  "max_stage_p99_err_ms": 0.0008499999999891372,
+  "examples": []
+}

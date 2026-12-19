@@ -1,0 +1,34 @@
+{
+  "phase": "C_mechanism_observation",
+  "utc": "2026-12-19T16:09:34Z",
+  "plan": "freeze/mechanism_plan.json",
+  "rows": 20,
+  "files": [
+    {
+      "path": "protocols/PROTOCOL_C_MECHANISM.md",
+      "bytes": 1463,
+      "sha256": "917e8fd05c17983a0b78c1b72ae59c7509f776db4fb7bedcfad842c32274ab4d"
+    },
+    {
+      "path": "freeze/mechanism_plan.json",
+      "bytes": 15434,
+      "sha256": "02232f60d21e49b0ae07a847156e19fba5a27344f084f265aa8e7f22f60e2d26"
+    },
+    {
+      "path": "controllers/probe_cgroup.py",
+      "bytes": 1596,
+      "sha256": "93776b99a7e611ce3cebe86986849e818c89f349aed10057304b36b626827050"
+    },
+    {
+      "path": "controllers/fast_harness/mechanism_runner.py",
+      "bytes": 23754,
+      "sha256": "47323da4ce1ab088b23fe57bf8beb398a87ffb303664cdedcf70b5bdcddcbb9f"
+    },
+    {
+      "path": "controllers/fast_harness/r19dcore.py",
+      "bytes": 43192,
+      "sha256": "d3a810cb5a8cd368290fd9da26843529d995060ed090a5e6bb4dba0098d3877b"
+    }
+  ],
+  "note": "read-only cgroup counters/pressure; global tracepoints disabled for safety; separate from performance"
+}

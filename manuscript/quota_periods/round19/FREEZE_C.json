@@ -1,0 +1,43 @@
+{
+  "phase": "C_mechanism_observation",
+  "utc": "2026-12-19T16:09:34Z",
+  "plan": "freeze/mechanism_plan.json",
+  "rows": 20,
+  "files": [
+    {
+      "path": "protocols/PROTOCOL_C_MECHANISM.md",
+      "bytes": 1463,
+      "sha256": "917e8fd05c17983a0b78c1b72ae59c7509f776db4fb7bedcfad842c32274ab4d"
+    },
+    {
+      "path": "freeze/mechanism_plan.json",
+      "bytes": 15434,
+      "sha256": "02232f60d21e49b0ae07a847156e19fba5a27344f084f265aa8e7f22f60e2d26"
+    },
+    {
+      "path": "controllers/probe_cgroup.py",
+      "bytes": 1596,
+      "sha256": "93776b99a7e611ce3cebe86986849e818c89f349aed10057304b36b626827050"
+    },
+    {
+      "path": "controllers/fast_harness/mechanism_runner.py",
+      "bytes": 23754,
+      "sha256": "47323da4ce1ab088b23fe57bf8beb398a87ffb303664cdedcf70b5bdcddcbb9f"
+    },
+    {
+      "path": "controllers/fast_harness/r19dcore.py",
+      "bytes": 43192,
+      "sha256": "d3a810cb5a8cd368290fd9da26843529d995060ed090a5e6bb4dba0098d3877b"
+    }
+  ],
+  "note": "read-only cgroup counters/pressure; global tracepoints disabled for safety; separate from performance",
+  "revision": 3,
+  "utc_v2": "2026-12-19T16:34:55Z",
+  "v1_failure": "v1 mechanism_runner lacked import subprocess: NameError before first run_sequence; failures.csv preserved; no mechanism data from v1; v2 same plan/probe plus import only",
+  "track_v2": "mechanism_probe_v2",
+  "plan_v2": "freeze/mechanism_plan_v2.json",
+  "v2_note": "same 20 items/seed19021 as v1 with track field mechanism_probe_v2 to match runner filter; no other change",
+  "utc_v3": "2026-12-19T16:35:29Z",
+  "v3_note": "Intel v2 run failed NameError because earlier deploy loop only delivered patched mechanism_runner.py to first node; v2b on Intel uses same fixed code/seed/items with track field mechanism_probe_v2b; AMD runs v2 with identical plan items. v1/v2 failure rows preserved; no mechanism probe data from failed attempts.",
+  "plan_v2b": "freeze/mechanism_plan_v2b.json"
+}

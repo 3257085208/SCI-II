@@ -1,0 +1,44 @@
+/private/tmp/r18_repo2/manuscript/quota_periods/round19/analysis/r19_bstats.py:43: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  q={"node":node,"track":a.track,"planned_arm_runs":len(blocks)*len(arms),"observed_runs":len(runs),"missing_cells":missing,"failures_file_exists":(res/"failures.csv").exists(),"errors_nonempty":int((runs["error"].fillna("").astype(str)!="").sum()),"warm_mismatch":int((runs.warm_replies!=runs.warm_expected).sum())}
+/private/tmp/r18_repo2/manuscript/quota_periods/round19/analysis/r19_bstats.py:43: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  q={"node":node,"track":a.track,"planned_arm_runs":len(blocks)*len(arms),"observed_runs":len(runs),"missing_cells":missing,"failures_file_exists":(res/"failures.csv").exists(),"errors_nonempty":int((runs["error"].fillna("").astype(str)!="").sum()),"warm_mismatch":int((runs.warm_replies!=runs.warm_expected).sum())}
+b3_switch rows 280 ratios 61
+{
+  "LEC-069": {
+    "node": "LEC-069",
+    "track": "b3_switch",
+    "planned_arm_runs": 140,
+    "observed_runs": 140,
+    "missing_cells": [],
+    "failures_file_exists": false,
+    "errors_nonempty": 0,
+    "warm_mismatch": 0,
+    "window_monitor_stats": {
+      "S0": {
+        "guard_decision_cost_mean_ns": 3080.5252941176473,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 416892.9605882353,
+        "write_n_rows": 3400,
+        "wake_max_ms": 10.20759,
+        "wake_gt1ms_windows": 193
+      },
+      "S1": {
+        "guard_decision_cost_mean_ns": 3200.900588235294,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 427795.75411764707,
+        "write_n_rows": 3400,
+        "wake_max_ms": 6.061837,
+        "wake_gt1ms_windows": 113
+      },
+      "S2": {
+        "guard_decision_cost_mean_ns": 3108.639117647059,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 431706.34647058824,
+        "write_n_rows": 3400,
+        "wake_max_ms": 6.351767,
+        "wake_gt1ms_windows": 151
+      },
+      "S3": {
+        "guard_decision_cost_mean_ns": 3242.2388235294115,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_n

@@ -1,41 +1,36 @@
-# Round 19 reproducibility guide (independent toolkit)
+# Round19 Reproducibility Guide (Task H)
 
-This directory is a standalone toolkit for Round 19. It does not hardcode any experiment host, public IP, credential, password, port or private key path. Node selection is an argument/env alias; public network services are never opened (Redis uses a private Unix socket under the per-run temp directory).
+所有正式/探索实验已于2026-12-19在既有LEC-069/LEC-058授权节点完成；本目录自包含冻结协议、代码、去标识化日志、结果CSV、全部原始R19RAW1请求归档（raw/，580个*.r19.gz（正式/探索B/D 560 + Task C 20），1.2328GB=~1.148GiB）、审计JSON、处理后CSV与10组SVG/PDF图。
 
-## 1. Environment requirements and one-click check
-- Linux x86_64 experimental host: Python >=3.11 with numpy and pandas (matplotlib only for figures), g++, redis-server >=8 (private Unix socket), cgroup v2 with cpu controller available. The archived two-host run used Debian 13 kernels 6.12.107+deb13-amd64 (AMD EPYC 7K62, 2 vCPU) and 6.12.105+deb13-amd64 (Intel Xeon Platinum, 2 vCPU).
-- Offline analysis works on macOS/Linux with Python numpy/pandas/matplotlib; no experiment host needed.
-- Command: bash reproduce/check_env.sh   (optional read-only remote check: bash reproduce/check_env.sh --ssh your-node-alias)
-- Fixed dependencies/seeds: R19 random table seed19019; bootstrap seed19100 with 20,000 complete-block resamples; synthetic replay seed19019; fast-controller plan seed19020. Dependency versions used for archiving: Python3.15.2 + numpy2.5.5 + pandas3.1.2 + matplotlib3.11.2 for local analysis; host Python3.13.5 for runner; redis-server8.0.2; g++ Debian14.2.0-19. Exact file hashes are in MANIFEST.csv/SHA256SUMS.txt and freeze KIT files.
+## 前置环境
+- Python3 + numpy + pandas（本机验证环境 /tmp/r18_venv/bin/python；环境缺库时设 R19_PYTHON 指向可用解释器）。matplotlib仅重画图时需要。
+- g++（编译 Linux x86_64 独立raw解码共享库 analysis/r19decode.cpp 为 /tmp/r19decode.so；或设 R19_DECODE_LIB 指向已编译文件）。
+- 不硬编码任何节点名/IP/端口/密码；实验节点名LEC-069/LEC-058仅作为数据目录标签/去标识化运行标识，无登录信息。
 
-## 2. One-click build and smoke
-    bash reproduce/build.sh          # compile analysis/r19decode.cpp to /tmp/r19decode.so (or R19_DECODE_LIB) and py_compile
-    bash reproduce/smoke.sh          # local synthetic socket tests: schedules, policy, M0-M3, scheduled switch, think loop
-Real-node smoke (only on an authorized idle host, fresh isolated subtree; never production):
-    mkdir -p /sys/fs/cgroup/r19_delegated; echo +cpu > /sys/fs/cgroup/r19_delegated/cgroup.subtree_control
-    python3 -u harness/r19run.py --plan freeze/smoke_small_plan.json --node NODE --track smoke --out results/NODE --raw-dir raw/NODE --work /tmp/r19_work --subtree /sys/fs/cgroup/r19_delegated
-(The archived engineering smoke used tiny synthetic plan; its data were not part of any analysis and deleted.)
+## 最小独立验证（无需实验节点）
+```bash
+cd round19
+export R19_PYTHON=/tmp/r18_venv/bin/python   # 任何有numpy/pandas的Python
+bash reproduce/build.sh        # 编译raw解码器+py_compile全部核心脚本
+bash reproduce/smoke.sh        # 合成单元测试（schedule/WindowCache/Policy/M0-M3/closed_think；内置合成事件）
+bash reproduce/verify_raw.sh LEC-069 b1_aa   # 对8个track分别运行；核验SHA/记录计数/窗口数/stage分位
+bash reproduce/compute_stats.sh # 重算B1/B2/B3/D统计、B3 raw切片、D gate（若../round18存在同时重算R18；否则仅R19）
+bash reproduce/make_figures.sh # 从processed/重生成figures/Page001..Page010 .svg/.pdf
+```
+- 自检基线：8个raw audit JSON均 mismatch_count=0、max stage p99 err≤0.00101ms；B1/B2/B3/D统计与processed/一致；D gate输出 selected=null、eligible=[]；10组图生成。
+- `reproduce/run_track.sh`仅作安全包装：默认只打印命令；真实执行需 R19_REAL_CONFIRM=YES、已注册节点、空delegated cgroup；本归档不包含真实主机信息或自动连接配置。
+- `reproduce/cleanup.sh`仅删除 /tmp/r19_work、/root/r19 与空 r19_delegated，拒绝当runner存在或subtree非空；不触碰pre-existing redis、/root/r14或任何全局配置。
 
-## 3. CPU topology and binding
-Two vCPUs per host. All experiment processes: supervisor/driver Python pinned CPU1 (runner asserts sched_getaffinity=={1}); private redis-server pinned CPU0 via preexec affinity; fresh study child cgroup service under parent cpu.max 50000 100000; child H5=2550 5000 (51% of one CPU per 5ms period), H100=51000 100000 (51% per 100ms period); burst=0. Host pre-existing redis and services are never touched. Only temporary subtree r19_delegated and /tmp/r19_work are created by the toolkit and removed by reproduce/cleanup.sh. Loadavg1<0.5, no other experiment process, empty subtree before launch.
+## 目录
+- protocols/：冻结B协议与A/B/D/C补充协议、ROUND19_MASTER。
+- freeze/：随机计划b1_aa_plan.json/b2_monitor_plan.json/b3_switch_plan.json/d_screen_plan.json/mechanism_plan*.json、ANALYSIS_SPEC_B.json、make_r19d_plan.py/make_kit_c.py。
+- harness/：B冻结runner/core/policy/r19test（commit eddea0e）；controllers/fast_harness/：D候选policy/runner/core（commit e021f1c）；controllers/probe_cgroup.py与fast_harness/mechanism_runner.py：C补充探针（KIT_C）。
+- results/<node>/tracks/<track>/：runs.csv, stages.csv, windows.csv, switches.csv, controls.csv, probe_*.csv（如适用）。
+- raw/<node>/<track>/：全部*.r19.gz；raw_index按track存为 raw/<node>/<track>_raw_index.csv（含file,bytes,records,sha256等）。
+- audit/：8个r19_verify JSON；processed/：全部派生表；logs/：运行/审计日志（去标识化；不含凭据）；reports/：01–17与00执行摘要；figures/：Page001–010 SVG+PDF；literature/：公开OpenAlex检索原始结果；novelty_audit/、round17/round18等为历史对照（如打包内存在）。
+- MANIFEST.csv列出关键归档文件/大小/SHA256；SHA256SUMS.txt为整个归档校验（若内容后续补丁以最终重生成版本为准）；顶层README_ARCHIVE说明分卷。
 
-## 4. One-click run of tracks (opt-in safety)
-    R19_REAL_CONFIRM=YES bash reproduce/run_track.sh freeze/b1_aa_plan.json NODE b1_aa results/NODE raw/NODE
-    R19_REAL_CONFIRM=YES bash reproduce/run_track.sh freeze/b2_monitor_plan.json NODE b2_monitor results/NODE raw/NODE
-    R19_REAL_CONFIRM=YES bash reproduce/run_track.sh freeze/b3_switch_plan.json NODE b3_switch results/NODE raw/NODE
-    R19_REAL_CONFIRM=YES bash reproduce/run_track.sh freeze/d_screen_plan.json NODE d_screen results/NODE raw/NODE   # after D freeze; uses controllers/fast_harness/r19drun.py
-Full frozen mixed sequence: B350(56s)|Closed16(56s)|B200(56s)|Closed16(56s), reverse for odd blocks; Redis Lua 10000-iteration CPU script, 16 connections, B200 40ms periodic bursts (1050 reqs per350ms; 600 per200ms), Closed16 closed-loop requests; warm 5s B200 (15000 replies), fresh Meter after warm/drain; raw R19RAW1 per run. B3 uses 12s common B200 prelude +56s Closed16 (2s warm), scheduled switches at prescribed clock times; B2 M0-M3 as protocol. D fast controllers use controllers/fast_harness with exact trailing-window busy ticks 50/100/200/400ms.
-
-## 5. One-click statistics and figures (no experiment host)
-    bash reproduce/compute_stats.sh   # regenerates processed tables from archived results/raw + existing verification
-    bash reproduce/make_figures.sh    # regenerates Page001..SVG/PDF
-(Exact scripts are delivered; all inputs are in results/, raw/, data/ and processed/. If main windows.csv are compressed as .csv.gz in the archive, decompress to temporary copy or use delivered results as unpacked; see README.)
-
-## 6. Raw verification, cleanup, seeds and field definitions
-    bash reproduce/verify_raw.sh NODE TRACK [out.json]   # independent R19RAW1 SHA/bytes/index/record count/stage p99/planned count checks
-    bash reproduce/cleanup.sh                             # refuses if runner process exists or subtree nonempty; removes only /tmp/r19_work, /root/r19, empty r19_delegated
-Seeds: random tables freeze/random_table.csv (B1/B2/B3), freeze/d_screen_plan.json (D); bootstrap seed19100; simulated/permutation seed19052/19019 in reports; alpha/margin fixed in protocols. Raw R19RAW1 fields per request: stage index, conn id, sched_delta us, dispatch us, response us (absolute times derived by prefix sums; see analysis/r19decode.cpp and analysis/r19_verify.py). Result CSV field definitions: harness/r19run.py RUN_FIELDS/STAGE_FIELDS/WIN_FIELDS/SWITCH_FIELDS/CONTROL_FIELDS; data/processed CSV columns are self-describing and reports define every estimand.
-Expected ranges and failure diagnosis: a 4x56s full arm-run ~230-235s wall on tested nodes, raw 2.5-3.8 MB, ~850k-950k requests; B3 70-73s and ~400k-600k requests; B1/B2/B3 raw verifier mismatch must be 0; hard errors stop track (failures.csv preserved, no retry). If node load high, subtree nonempty, missing redis/g++, or windows pending !=0, stop and do not measure; if a run fails, retain partial and report missing, never fabricate or substitute.
-
-## 7. Workloads and scope
-Round19 B tracks use the same Redis Lua CPU-bound request as Round18 formal. Task F's broader workloads (HTTP/Nginx/Poisson/other quotas) are reported separately as exploratory and only if actually run; absence is explicitly recorded in reports/10_generalization.md. No result in this toolkit should be used as production validation.
+## 注意与限制
+- raw归档为正式冻结数据，本次未修改任何原始请求记录；B2/B3在LEC-058的host异常完整保留（见报告04/05/06），不是数据损坏。
+- 分析脚本内置seed与Bootstrap：随机计划19019/19020，bootstrap19100（20,000重采样）；机制探针19021。重新运行应产生相同点估计；不同软件版本浮点/分位类型可能有微小的数值差异。
+- 大规模raw逐请求重算会消耗数分钟CPU/内存；如机器资源有限，先运行verify_raw或只读processed/。

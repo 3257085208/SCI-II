@@ -2,7 +2,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
-./build.sh
+./reproduce/build.sh
 PY="${R19_PYTHON:-python3}"
 "$PY" -c 'import numpy,pandas' 2>/dev/null || { echo "Need Python with numpy,pandas"; exit 2; }
 (cd harness && "$PY" r19test.py)

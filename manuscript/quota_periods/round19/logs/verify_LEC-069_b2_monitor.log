@@ -1,0 +1,3 @@
+R19_VERIFY LEC-069 b2_monitor runs 60 raw_rows 56056065 windows 33600 mismatch 0 max_p99_err 0.0008799999999808961
+/private/tmp/r18_repo2/manuscript/quota_periods/round19/analysis/r19_verify.py:10: DtypeWarning: Columns (42: guard_previous, 43: guard_target, 56: readback_text, 57: parent_setting) have mixed types. Specify dtype option on import or set low_memory=False.
+  res=a.root/"results"/a.node/"tracks"/a.track; runs=list(csv.DictReader(open(res/"runs.csv"))); stages=pd.read_csv(res/"stages.csv"); wins=pd.read_csv(res/"windows.csv")

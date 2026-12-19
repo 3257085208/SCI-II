@@ -1,0 +1,2 @@
+R19 runner start utc=2026-12-19T16:35:12+00:00 node=LEC-058 track=mechanism_probe_v2 items=10 pid=209329 driver_cpus=1
+[mechanism_probe_v2] b=00 o=0 arm=S0 FAILED NameError("name 'subprocess' is not defined") -- aborting track

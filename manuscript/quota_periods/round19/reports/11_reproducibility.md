@@ -20,3 +20,9 @@
 4. python3 analysis/r19_bstats.py --root . --track b1_aa --out processed 等，生成全部表；运行 make_figures.sh 生成Page*.svg/pdf。
 5. sha256sum -c SHA256SUMS.txt 与 MANIFEST.csv 对账；预期 hash/行数见报告11/final sync。
 （待最终归档后，本报告追加实际 smoke/脚本运行结果与限制。）
+
+## 最终验证（2026-12-20）
+- 路径修正：smoke.sh/verify_raw.sh相对路径改为 ./reproduce/build.sh（首轮直接运行暴露No such file；修复后验证通过）；R19_PYTHON示例 /tmp/r18_venv/bin/python（系统python3无numpy/pandas）。
+- 实际运行：R19_PYTHON=... R19_DECODE_LIB=/tmp/r19decode_test.so bash reproduce/build.sh → "build OK"；bash reproduce/smoke.sh → ALL R19 SMOKE TESTS PASSED（M3 event_calls102232/writes4/advance_cost8790；scheduled switch wake late0.016ms；closed_think n10244）；bash reproduce/make_figures.sh → FIGURES_DONE 10；/tmp/r19decode.so与独立verifier编译/使用正常。
+- 原始验证：所有8个audit JSON mismatch_count=0，max stage p99 err≤0.00101ms；560原始归档SHA/bytes bad=0（合计1,209,839,108 bytes）；合计318,192,339原始请求、204,400 windows。
+- 最终归档：MANIFEST.csv 881条（path/category/bytes/sha256），SHA256SUMS.txt 883行（含MANIFEST与dist/review_round19.zip）；dist/review_round19.zip（225 entries，约1.39MB）轻量审阅包（报告/协议/代码/processed/图/audit/literature/manifest；不含raw/results大文件；完整raw/results在本目录）。raw共580文件1,232,805,283 bytes（B/D 560=1,209,839,108 + C 20=22,966,175）；单文件max~3.5MB；results windows.csv最大~11MB<12MiB。隐私正则扫描非gz文本：IP/私钥/root@/password/SSH凭据命中0；数据标签LEC-069/LEC-058为去标识节点别名。所有文件≤12MiB阈值或已由raw原格式单文件<4MB满足；不生成额外未验证分卷。Git普通fast-forward推送、不强推；B/D/C冻结与最终提交见README/报告14。

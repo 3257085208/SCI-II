@@ -1,0 +1,270 @@
+{
+  "LEC-069": {
+    "node": "LEC-069",
+    "track": "b3_switch",
+    "planned_arm_runs": 140,
+    "observed_runs": 140,
+    "missing_cells": [],
+    "failures_file_exists": false,
+    "errors_nonempty": 0,
+    "warm_mismatch": 0,
+    "window_monitor_stats": {
+      "S0": {
+        "guard_decision_cost_mean_ns": 3080.5252941176473,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 416892.9605882353,
+        "write_n_rows": 3400,
+        "wake_max_ms": 10.20759,
+        "wake_gt1ms_windows": 193
+      },
+      "S1": {
+        "guard_decision_cost_mean_ns": 3200.900588235294,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 427795.75411764707,
+        "write_n_rows": 3400,
+        "wake_max_ms": 6.061837,
+        "wake_gt1ms_windows": 113
+      },
+      "S2": {
+        "guard_decision_cost_mean_ns": 3108.639117647059,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 431706.34647058824,
+        "write_n_rows": 3400,
+        "wake_max_ms": 6.351767,
+        "wake_gt1ms_windows": 151
+      },
+      "S3": {
+        "guard_decision_cost_mean_ns": 3242.2388235294115,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 430404.33470588236,
+        "write_n_rows": 3400,
+        "wake_max_ms": 9.993043,
+        "wake_gt1ms_windows": 172
+      },
+      "S4": {
+        "guard_decision_cost_mean_ns": 3166.324705882353,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 427999.55294117646,
+        "write_n_rows": 3400,
+        "wake_max_ms": 13.27872,
+        "wake_gt1ms_windows": 133
+      },
+      "S5": {
+        "guard_decision_cost_mean_ns": 3160.9747058823527,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 424389.68411764706,
+        "write_n_rows": 3400,
+        "wake_max_ms": 3.26584,
+        "wake_gt1ms_windows": 131
+      },
+      "S6": {
+        "guard_decision_cost_mean_ns": 3197.5758823529413,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 401679.0611764706,
+        "write_n_rows": 3400,
+        "wake_max_ms": 3.957545,
+        "wake_gt1ms_windows": 589
+      }
+    },
+    "blocks": 20,
+    "arm_means": {
+      "S0": {
+        "G4_p99": NaN,
+        "Gc_closed_p99": 11.59,
+        "Gc_closed_rate": 5360.57,
+        "thread_cpu_s": 9.761,
+        "redis_cpu_s": 32.046,
+        "meter_event_calls": 672199.6,
+        "monitor_event_cost_ns": 427652529.8
+      },
+      "S1": {
+        "G4_p99": NaN,
+        "Gc_closed_p99": 10.884,
+        "Gc_closed_rate": 5356.924,
+        "thread_cpu_s": 9.82,
+        "redis_cpu_s": 32.032,
+        "meter_event_calls": 671752.8,
+        "monitor_event_cost_ns": 428315291.55
+      },
+      "S2": {
+        "G4_p99": NaN,
+        "Gc_closed_p99": 10.823,
+        "Gc_closed_rate": 5354.818,
+        "thread_cpu_s": 9.922,
+        "redis_cpu_s": 32.48,
+        "meter_event_calls": 671698.9,
+        "monitor_event_cost_ns": 433171986.0
+      },
+      "S3": {
+        "G4_p99": NaN,
+        "Gc_closed_p99": 11.033,
+        "Gc_closed_rate": 5372.479,
+        "thread_cpu_s": 9.75,
+        "redis_cpu_s": 32.489,
+        "meter_event_calls": 673657.8,
+        "monitor_event_cost_ns": 431844721.2
+      },
+      "S4": {
+        "G4_p99": NaN,
+        "Gc_closed_p99": 10.491,
+        "Gc_closed_rate": 5362.943,
+        "thread_cpu_s": 9.756,
+        "redis_cpu_s": 32.492,
+        "meter_event_calls": 672606.0,
+        "monitor_event_cost_ns": 433185171.75
+      },
+      "S5": {
+        "G4_p99": NaN,
+        "Gc_closed_p99": 10.191,
+        "Gc_closed_rate": 5317.567,
+        "thread_cpu_s": 9.687,
+        "redis_cpu_s": 32.516,
+        "meter_event_calls": 667467.0,
+        "monitor_event_cost_ns": 428447232.45
+      },
+      "S6": {
+        "G4_p99": NaN,
+        "Gc_closed_p99": 51.917,
+        "Gc_closed_rate": 5374.444,
+        "thread_cpu_s": 9.808,
+        "redis_cpu_s": 32.513,
+        "meter_event_calls": 673826.8,
+        "monitor_event_cost_ns": 431349408.75
+      }
+    }
+  },
+  "LEC-058": {
+    "node": "LEC-058",
+    "track": "b3_switch",
+    "planned_arm_runs": 140,
+    "observed_runs": 140,
+    "missing_cells": [],
+    "failures_file_exists": false,
+    "errors_nonempty": 0,
+    "warm_mismatch": 0,
+    "window_monitor_stats": {
+      "S0": {
+        "guard_decision_cost_mean_ns": 12208.498529411765,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 793905.0511764706,
+        "write_n_rows": 3400,
+        "wake_max_ms": 162.851296,
+        "wake_gt1ms_windows": 1206
+      },
+      "S1": {
+        "guard_decision_cost_mean_ns": 12160.341470588235,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 804311.9170588235,
+        "write_n_rows": 3400,
+        "wake_max_ms": 92.420357,
+        "wake_gt1ms_windows": 1255
+      },
+      "S2": {
+        "guard_decision_cost_mean_ns": 13353.013235294118,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 815054.3329411765,
+        "write_n_rows": 3400,
+        "wake_max_ms": 91.447145,
+        "wake_gt1ms_windows": 1226
+      },
+      "S3": {
+        "guard_decision_cost_mean_ns": 12738.500294117646,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 828652.6473529412,
+        "write_n_rows": 3400,
+        "wake_max_ms": 105.050168,
+        "wake_gt1ms_windows": 1211
+      },
+      "S4": {
+        "guard_decision_cost_mean_ns": 11423.595882352942,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 766233.6973529411,
+        "write_n_rows": 3400,
+        "wake_max_ms": 81.223965,
+        "wake_gt1ms_windows": 1135
+      },
+      "S5": {
+        "guard_decision_cost_mean_ns": 11049.607352941177,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 765484.3397058824,
+        "write_n_rows": 3400,
+        "wake_max_ms": 101.755352,
+        "wake_gt1ms_windows": 1090
+      },
+      "S6": {
+        "guard_decision_cost_mean_ns": 15383.209117647059,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 748412.7802941176,
+        "write_n_rows": 3400,
+        "wake_max_ms": 139.876711,
+        "wake_gt1ms_windows": 1141
+      }
+    },
+    "blocks": 20,
+    "arm_means": {
+      "S0": {
+        "G4_p99": NaN,
+        "Gc_closed_p99": 22.013,
+        "Gc_closed_rate": 2581.24,
+        "thread_cpu_s": 14.46,
+        "redis_cpu_s": 34.425,
+        "meter_event_calls": 350019.5,
+        "monitor_event_cost_ns": 544317715.55
+      },
+      "S1": {
+        "G4_p99": NaN,
+        "Gc_closed_p99": 22.851,
+        "Gc_closed_rate": 2560.446,
+        "thread_cpu_s": 14.845,
+        "redis_cpu_s": 34.443,
+        "meter_event_calls": 346484.8,
+        "monitor_event_cost_ns": 538574810.75
+      },
+      "S2": {
+        "G4_p99": NaN,
+        "Gc_closed_p99": 22.106,
+        "Gc_closed_rate": 2575.658,
+        "thread_cpu_s": 15.0,
+        "redis_cpu_s": 34.409,
+        "meter_event_calls": 351402.0,
+        "monitor_event_cost_ns": 546512180.25
+      },
+      "S3": {
+        "G4_p99": NaN,
+        "Gc_closed_p99": 22.379,
+        "Gc_closed_rate": 2483.674,
+        "thread_cpu_s": 14.953,
+        "redis_cpu_s": 34.538,
+        "meter_event_calls": 340978.3,
+        "monitor_event_cost_ns": 563096631.65
+      },
+      "S4": {
+        "G4_p99": NaN,
+        "Gc_closed_p99": 22.289,
+        "Gc_closed_rate": 2611.482,
+        "thread_cpu_s": 14.519,
+        "redis_cpu_s": 34.47,
+        "meter_event_calls": 357631.9,
+        "monitor_event_cost_ns": 538561119.65
+      },
+      "S5": {
+        "G4_p99": NaN,
+        "Gc_closed_p99": 21.344,
+        "Gc_closed_rate": 2807.438,
+        "thread_cpu_s": 14.927,
+        "redis_cpu_s": 34.136,
+        "meter_event_calls": 377661.6,
+        "monitor_event_cost_ns": 545289825.8
+      },
+      "S6": {
+        "G4_p99": NaN,
+        "Gc_closed_p99": 56.792,
+        "Gc_closed_rate": 2796.858,
+        "thread_cpu_s": 14.647,
+        "redis_cpu_s": 34.479,
+        "meter_event_calls": 376716.4,
+        "monitor_event_cost_ns": 559015021.75
+      }
+    }
+  }
+}

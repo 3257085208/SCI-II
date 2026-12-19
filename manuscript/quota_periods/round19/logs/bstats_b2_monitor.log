@@ -1,0 +1,49 @@
+/private/tmp/r18_repo2/manuscript/quota_periods/round19/analysis/r19_bstats.py:37: DtypeWarning: Columns (42: guard_previous, 43: guard_target, 56: readback_text, 57: parent_setting) have mixed types. Specify dtype option on import or set low_memory=False.
+  res=a.root/"results"/node/"tracks"/a.track; runs=pd.read_csv(res/"runs.csv"); st=pd.read_csv(res/"stages.csv"); w=pd.read_csv(res/"windows.csv")
+/private/tmp/r18_repo2/manuscript/quota_periods/round19/analysis/r19_bstats.py:43: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  q={"node":node,"track":a.track,"planned_arm_runs":len(blocks)*len(arms),"observed_runs":len(runs),"missing_cells":missing,"failures_file_exists":(res/"failures.csv").exists(),"errors_nonempty":int((runs["error"].fillna("").astype(str)!="").sum()),"warm_mismatch":int((runs.warm_replies!=runs.warm_expected).sum())}
+/private/tmp/r18_repo2/manuscript/quota_periods/round19/analysis/r19_bstats.py:37: DtypeWarning: Columns (42: guard_previous, 43: guard_target, 56: readback_text, 57: parent_setting) have mixed types. Specify dtype option on import or set low_memory=False.
+  res=a.root/"results"/node/"tracks"/a.track; runs=pd.read_csv(res/"runs.csv"); st=pd.read_csv(res/"stages.csv"); w=pd.read_csv(res/"windows.csv")
+/private/tmp/r18_repo2/manuscript/quota_periods/round19/analysis/r19_bstats.py:43: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+  q={"node":node,"track":a.track,"planned_arm_runs":len(blocks)*len(arms),"observed_runs":len(runs),"missing_cells":missing,"failures_file_exists":(res/"failures.csv").exists(),"errors_nonempty":int((runs["error"].fillna("").astype(str)!="").sum()),"warm_mismatch":int((runs.warm_replies!=runs.warm_expected).sum())}
+b2_monitor rows 120 ratios 36
+{
+  "LEC-069": {
+    "node": "LEC-069",
+    "track": "b2_monitor",
+    "planned_arm_runs": 60,
+    "observed_runs": 60,
+    "missing_cells": [],
+    "failures_file_exists": false,
+    "errors_nonempty": 0,
+    "warm_mismatch": 0,
+    "window_monitor_stats": {
+      "M0": {
+        "guard_decision_cost_mean_ns": NaN,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 344168.66321428574,
+        "write_n_rows": 8400,
+        "wake_max_ms": 21.90966,
+        "wake_gt1ms_windows": 554
+      },
+      "M1": {
+        "guard_decision_cost_mean_ns": NaN,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 325754.2916666667,
+        "write_n_rows": 8400,
+        "wake_max_ms": 16.551511,
+        "wake_gt1ms_windows": 522
+      },
+      "M2": {
+        "guard_decision_cost_mean_ns": 3946.4909523809524,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 347309.9905952381,
+        "write_n_rows": 8400,
+        "wake_max_ms": 17.040242,
+        "wake_gt1ms_windows": 574
+      },
+      "M3": {
+        "guard_decision_cost_mean_ns": NaN,
+        "decision_cost_mean_ns": NaN,
+        "sample_cost_mean_ns": 337248.9119047619,
+        "write_n_row
