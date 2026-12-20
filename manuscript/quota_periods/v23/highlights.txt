@@ -1,0 +1,5 @@
+- Shorter CPU periods raised burst p99 but reduced saturated closed-loop p99.
+- The burst penalty persisted without a binding parent CPU limit.
+- Waiting for replies can make saturated clients look idle to a controller.
+- Restoring the short period did not establish latency noninferiority.
+- Full-stage p99 can mask a large delay during a workload transition.

@@ -1,0 +1,83 @@
+\documentclass[preprint,11pt,number]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\makeatletter\if@twocolumn\else\usepackage[a4paper,margin=2.25cm]{geometry}\fi\makeatother
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=tealcol,urlcolor=navy]{hyperref}
+\pdfstringdefDisableCommands{\def\corref#1{}\def\cnotenum{}}
+
+\definecolor{navy}{HTML}{1B3A57}
+\definecolor{vermilion}{HTML}{C84B18}
+\definecolor{tealcol}{HTML}{00806E}
+\definecolor{amberfg}{HTML}{B45309}
+\definecolor{amberbg}{HTML}{FEF3C7}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\journal{Journal of Systems Architecture}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{When Shorter CPU Quota Periods Hurt: Workload-Dependent Tail Latency and the Limits of Adaptive Period Control}
+
+\author[inst1]{Kaixiang Nie\corref{cor1}}
+\ead{me@niekaixiang.com}
+\cortext[cor1]{Corresponding author.}
+\affiliation[inst1]{organization={Fujian Chuanzheng Communications College},
+            city={Fuzhou},
+            state={Fujian},
+            country={China}}
+
+\begin{abstract}
+A CPU quota limits both how much work a server can do and how often its budget is replenished. We held the nominal CPU share fixed and shortened the child period from 50 to 5 ms. For periodic Redis bursts, the paired geometric mean of the short-to-long p99 latency ratio was 1.333 on one Linux 6.12 guest and 1.237 on another. In a separate comparison on the first guest, the ratio was 1.691 for bursts and 0.269 for 16 continuously active clients. Smaller budgets can interrupt a batch even as they shorten the wait for replenishment. This difference complicates online period selection. A controller that interpreted sparse sends as idle time retained a 100 ms period throughout 11 of 56 closed stages. Tracking outstanding requests restored the 5 ms period in all 60 eligible stages of a subsequent trial, but neither guest met the closed-loop latency noninferiority criterion. In an exploratory comparison on one guest, delaying a scheduled return by 400 ms multiplied p99 during that interval by 4.95. The ratio over the full 56 s was 1.017. A whole-stage percentile can therefore obscure the cost of changing workloads.
+\end{abstract}
+
+\begin{keyword}
+Linux cgroups \sep CPU bandwidth control \sep Tail latency \sep EEVDF scheduler \sep Burst headroom \sep Sub-second adaptive control
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/01_introduction}
+\input{sections/02_background_model}
+\input{sections/03_methodology}
+\input{sections/04_microbenchmark}
+\input{sections/05_application_reversal}
+\input{sections/06_mechanism_scope}
+\input{sections/07_adaptive_control}
+\input{sections/08_related_work}
+\input{sections/09_threats_conclusion}
+
+\section*{CRediT authorship contribution statement}
+\textbf{Kaixiang Nie}: Conceptualization, Methodology, Software, Investigation, Formal analysis, Validation, Data curation, Writing -- original draft, Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The author declares no competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\section*{Use of generative AI}
+The author used ChatGPT, DeepSeek and Gemini to assist with code, experiment orchestration, data analysis and writing. The author takes responsibility for the work.
+
+\section*{Data availability}
+The \href{https://github.com/3257085208/cgroup-period-tail-latency/tree/v1.5.0}{public artifact v1.5.0} (commit \texttt{88dbb8a}) contains experimental code, summary tables and window logs. It excludes the full request-level archive. The public release predates Rounds~15--19. The supplement reports these later analyses. The complete later archive remains private. For Round~15 only block zero on each guest retained individual request traces. All blocks retained stage and window summaries.
+{\small
+\setlength{\bibsep}{2.5pt plus 0.3ex}
+\bibliographystyle{elsarticle-num}
+\bibliography{refs}
+}
+
+\end{document}

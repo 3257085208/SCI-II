@@ -1,0 +1,44 @@
+\section{Execution Continuity and Kernel Burst Semantics Across Platforms}
+\label{sec:micro}
+
+We verify first whether shrinking child quota periods stabilizes runnable CPU execution continuity across architectures, hypervisors, and CFS vs.\ EEVDF schedulers at fixed $\min\{\rho_p, \rho_c\} = 50\%$, and confirm atomic kernel enforcement of Proposition~\ref{prop:burst_cap}.
+
+\begin{figure}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/Page002.pdf}
+    \caption{Continuous-compute gap contraction across platforms and kernels. (a)~Mean frequency ($G_{35}$) and run scatter of $>35$~ms runnable stalls across \texttt{LEC-005} (6.18 EEVDF, $n=30$), \texttt{LEC-069} (6.12 EPYC, $n=20$), and Xeon KVM ($n=20$). (b)~Full period sweep (\texttt{b4}, $n=20$) exposing parent-lock cliffs at $\geq 50$~ms vs.\ monotone max-gap reduction ($52.32 \to 10.20$~ms). (c)~Cross-ISA and cross-scheduler \texttt{micro1} comparison spanning ARM64 6.1~CFS (\texttt{LEC-018}), x86\_64 6.1~CFS (\texttt{LEC-039}), and x86\_64 6.12~EEVDF (\texttt{LEC-069}, \texttt{LEC-058}), demonstrating consistent re-stalling once \texttt{cpu.max.burst} unlocks coarse period debt at \texttt{H25\_Bpc}.}
+    \label{fig:microbench}
+\end{figure}
+
+\subsection{Bimodal Phase Locking and Long-Gap Reduction}
+Fig.~\ref{fig:microbench}a--b summarizes continuous-compute audit runs across \texttt{LEC-005} (6.18~EEVDF, $n=30$), \texttt{LEC-069} (6.12~EEVDF, $n=20$), and an Intel Xeon KVM guest ($n=20$; complete tables appear in \emph{Supplementary Table~S3}). Under 50~ms periods (\texttt{T0}, 25.5/50~ms beneath 50/100~ms parent), runs bifurcate bimodally with initial parent--child wakeup phase: phase-locked runs suffer $\sim 10~\mathrm{s}^{-1}$ pauses exceeding 35~ms, yielding means $G_{35} = 4.42$, $4.25$, and $4.26~\mathrm{s}^{-1}$ (max gaps $39.87$--$43.34$~ms). Shrinking $P_c$ to 25~ms (\texttt{T3}) or 5~ms (\texttt{T6}) substantially reduces long gaps, collapsing $G_{35}$ to $0.00~\mathrm{s}^{-1}$ on \texttt{LEC-005} and \texttt{LEC-069} ($0.015$--$0.020~\mathrm{s}^{-1}$ under ambient steal on Intel) and compressing max stalls to $10.42$~ms (\texttt{T6} on \texttt{LEC-069}). In the seven-point \texttt{b4} sweep (Fig.~\ref{fig:microbench}b), parent-only (\texttt{T7}) and 100~ms (\texttt{T2}) hit one $\sim 50$~ms parent stall every 100~ms ($10.00$ and $9.97~\mathrm{s}^{-1}$), even equal-ratio 50\%/50~ms (\texttt{T1}) retains $0.45$--$0.52~\mathrm{s}^{-1}$ long stalls, and only $P_c \leq 25$~ms clears them ($23.27 \to 10.20$~ms max gap across 25--5~ms) at $+17.2\%$ involuntary switches ($24{,}914 \to 29{,}203$) with neutral compute throughput ($179.4$ vs.\ $186.9$~Mops/s).
+
+\subsection{Same-ISA CFS vs.\ EEVDF Replication and Kernel Burst Matrix}
+Using the C11 worker (\texttt{micro\_work.c}, 3~$\mu$s \texttt{CLOCK\_MONOTONIC} steps) in Round~12 (\texttt{LEC-018} ARM64 6.1~CFS, \texttt{LEC-069}, \texttt{LEC-058}) and Round~13 (resolving our Round~12 \texttt{ps} preflight artifact on \texttt{LEC-039} x86\_64 6.1~CFS alongside \texttt{LEC-018} re-check), Table~\ref{tab:micro_burst_matrix} and Fig.~\ref{fig:microbench}c confirm three invariants across architectures and schedulers (\emph{Supplementary Tables~S4--S5} list full 8-arm medians):
+\begin{enumerate}
+    \item \textbf{Consistent continuity across 6.1~CFS (ARM64/x86\_64) and 6.12~EEVDF:} Shrinking from \texttt{H50} to \texttt{H5} slashes $\geq 10$~ms stalls per 10~s run on ARM64~6.1~CFS ($200 \to 3$--$6$), x86\_64~6.1~CFS ($200 \to 10$), and x86\_64~6.12~EEVDF ($158 \to 20$), with \texttt{K\_burst} voluntary switches strictly $0$ and nonvoluntary switches scaling cleanly from $134$--$799$ (\texttt{H100}) to $1228$--$1585$ (\texttt{H5}; \texttt{wait\_sum\_ms} unexposed across distro builds).
+    \item \textbf{Burst provisioning at coarse periods reintroduces parent stalls:} Adding child/parent burst headroom (\texttt{H25\_Bpc}) allows continuous compute loops to spend multi-period credit and collide with 100~ms parent caps, restoring $\geq 10$~ms stalls identically across every ISA and kernel ($221$--$237$ stalls, $44.2$--$65.9$~ms max gaps).
+    \item \textbf{Uniform atomic \texttt{Order-A/B/C} enforcement across 6.1 and 6.12:} On all four tested kernels, forward \texttt{Order-A} writes accept $\texttt{burst}=5000=Q_c$ and reject $5001$ and $10000=P_c$ with \texttt{errno~22} (\texttt{EINVAL}); reverse \texttt{Order-B} shrinks from $25000/50000$ to $5000/10000$ under $\texttt{burst}=25000$ fail atomically (\texttt{EINVAL}, retaining $25000/50000$); and runtime \texttt{Order-C} probes expend $5.0$--$12.5$~ms of burst credit (\texttt{nr\_bursts} $2$--$5$), deferring \texttt{first\_stall\_cpu\_ns} from $3.28$--$8.09$~ms to $7.56$--$10.61$~ms (Proposition~\ref{prop:burst_cap}).
+\end{enumerate}
+
+\begin{table*}[!t]
+\centering
+\caption{Cross-ISA \texttt{micro1} continuity, \texttt{K\_burst} scheduler telemetry ($n=4$ blocks), and atomic \texttt{Order-A/B/C} kernel probes.}
+\label{tab:micro_burst_matrix}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll|rrr|llll@{}}
+\toprule
+ & & \multicolumn{3}{c|}{\texttt{micro1} $\geq 10$~ms gaps (\texttt{S5\_B}/\texttt{H5}/\texttt{H25\_Bpc}/\texttt{H50})} & \multicolumn{4}{c}{\texttt{burst\_matrix} ($Q_c/P_c=5000/10000~\mu$s) \& \texttt{K\_burst} (\texttt{H5}/\texttt{H100})} \\
+Node & Kernel (Sched.) & Gaps / 10~s & Max Gap (\texttt{H5}/\texttt{H50}) & \texttt{H50}/\texttt{H5} [CI] & Order-A ($Q$/$Q{+}1$/$P$) & Order-B Shrink & \texttt{Order-C} $t_1^{\mathrm{cpu}}$ (Base$\to$Burst) & \texttt{K\_burst} Nonvol.\ ctxt \\
+\midrule
+\texttt{LEC-069} & 6.12.107 (EEVDF) & 0 / 20 / 196 / 158 & 11.55 / 49.35 & 3.53 [2.46, 4.83] & OK / \texttt{EINVAL} / \texttt{EINVAL} & \texttt{EINVAL} (retained) & $8.09 \to 9.00$~ms (2 / 5,000) & $1228 \to 182$ ($0.00\%$ steal) \\
+\texttt{LEC-058} & 6.12.105 (EEVDF) & 10 / 19 / 237 / 200 & 47.73 / 33.21 & 0.92 [0.63, 1.35]$^\dagger$ & OK / \texttt{EINVAL} / \texttt{EINVAL} & \texttt{EINVAL} (retained) & $3.28 \to 10.61$~ms (3 / 7,550) & $1296 \to 134$ ($0.00\%$ steal) \\
+\texttt{LEC-018} & 6.1.0-47 (CFS, ARM) & 0 / 3 / 227 / 200 & 12.01 / 32.56 & 2.79 [2.71, 2.90] & OK / \texttt{EINVAL} / \texttt{EINVAL} & \texttt{EINVAL} (retained) & $3.78 \to 8.01$~ms (2 / 5,000) & $1569 \to 799$ ($0.11$--$0.14\%$) \\
+\texttt{LEC-039} & 6.1.0-50 (CFS, x86) & 8 / 10 / 235 / 200 & 17.28 / 35.00 & 1.61 [0.88, 2.76] & OK / \texttt{EINVAL} / \texttt{EINVAL} & \texttt{EINVAL} (retained) & $3.99 \to 7.56$~ms (5 / 12,459) & $1585 \to 627$ ($0.19$--$0.55\%$) \\
+\bottomrule
+\end{tabular}%
+}
+\\[2pt]\raggedright\footnotesize{$^\dagger$\,\texttt{LEC-058} unfiltered hypervisor preemption widens peak-gap intervals (\texttt{free} max $22.64$~ms); \texttt{LEC-018} R12 \texttt{H50/H5} $= 2.79$ [2.72, 2.86] ($6$ vs.\ $200$ gaps), matching R13. On \texttt{LEC-069} \texttt{Order-C}, the baseline run crossed a period tick (\texttt{first\_stall\_cpu\_ns} $=8.09$~ms, \texttt{rel\_ns} $=12.47$~ms), compressing the observed CPU-time shift.}
+\end{table*}

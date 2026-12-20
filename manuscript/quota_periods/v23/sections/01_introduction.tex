@@ -1,0 +1,10 @@
+\section{Introduction}
+\label{sec:intro}
+
+Linux control groups enforce a CPU budget over a configurable period \cite{linux2024cgroups,linux2024bwc}. Operators can change the allowance $Q_c$ and period $P_c$ together, preserving the nominal CPU fraction $\rho_c=Q_c/P_c$. Reports of throttling in Kubernetes motivate a practical question \cite{k8s67577}. If a service receives the same nominal share, should it receive smaller allowances more often?
+
+Consider a server with half a CPU. A shorter period can bring the next replenishment closer for a continuously busy thread. A batch arriving after idle time may instead benefit from a larger uninterrupted allowance. A request driver that waits for replies also changes its offered traffic as the server slows. These differences connect supply models \cite{abeni1998cbs,shin2003periodic,shin2008compositional} to the distinction between open and closed workloads \cite{schroeder2006open}.
+
+We ask when the same change in period reverses direction, which parts of the reversal a CPU supply model explains, and how much of a static period choice survives online switching. We hold the nominal CPU fraction fixed within each comparison. This isolates a different decision from changing a service's CPU share or enabling additional burst credit.
+
+Our first contribution is a paired comparison of computational gaps and service tails across traffic shapes. Our second is a phase-dependent supply analysis evaluated against impulse and finite-wave measurements, with separate tests of hierarchy, credit and sibling contention. Our third is a live period-selection prototype and a study of its limits. We report both successful and adverse comparisons, including a synthetic timing pattern that destabilizes the original rule.
